@@ -1,0 +1,4142 @@
+host_doctor_training,医生（急救训练）
+host_examine_the_patient_use_the_kit_then_hand_over_to_the_medbay_crew,先给患者做检查，用手头的器材把人救稳，再把患者交给医疗舱来接应的人。
+host_bedside_monitor_and_aed,监护仪、AED，各配一块满电的能量电池
+host_practice_supplies,演练耗材
+counter_receipt_record_filed,这次接诊的记录，我已经归档好了。
+counter_receipt_return,回柜台。
+bed_receipt_return_counter,回柜台
+revolution_case_job,"货运工"
+revolution_case_sister,"姐姐"
+revolution_case_pair,"货运工和姐姐"
+revolution_case_history,大夫，我弟下班时被铁箱划伤了左大腿。去另一家诊所得报工号，他怕领班知道。您能先给他看看吗？
+revolution_case_crew,我在革命军的救济点帮忙搭把手。绷带钱是工友们凑的。姐，就先用我的那一份吧。
+revolution_case_budget,行。连绷带钱算上，我们最多能出 {0} 信用点。
+revolution_case_payer_private,"患者与工友"
+revolution_case_payer_named,"革命军救济点"
+revolution_case_thanks,"谢了啊，大夫。我先把他带回去吧，省得他又惦记着要去接下一班。"
+revolution_case_aftercare,"要是伤口又出血了，就回来找我。"
+revolution_case_receipt_private,收据未列救济点
+revolution_case_receipt_named,收据注明救济点
+revolution_case_reply_private,收据上只写了你们凑的那些钱。救济点和工号，我都没写。
+revolution_case_reply_named,收据上，我给救济点记了一笔。不过工号还是空着的。
+chase_title,"CHASE IT DOWN"
+chase_history_cluster_walk,护士给了我两张心电图。我哥罗鸣一直说胸口闷，像有人压在上头似的。刚才他还能自己走呢，可一走到您窗口前，腿一软就倒下去了。
+chase_filed_shift_one,"值班诊所那边只能打单导联的心电图。记录上写着，罗鸣的胸口一直有压迫感。"
+chase_filed_shift_two,"值班诊所的记录上写着：病人出汗，胸骨后面有压迫感。他们那儿做不了十二导联心电图。"
+chase_intake_security,自从上次罢工以后，治安部就盯上他了。医疗舱那边，一进门就要扫腕环。所以他还没见着大夫呢，治安部的人就会把他带走。
+chase_intake_luo,"罗鸣，你听得见吗？……他胸口没有起伏了。"
+chase_intake_local,来，搭把手，咱们先把他抬到床上去。
+chase_budget,调度批了 {0} 信用点。大夫，我能搭把手吗？
+chase_transfer_locked,"医疗舱一查腕环，治安部就会扣下罗鸣。我得留他在诊所救治。"
+chase_observe_rhythm,"我得接着观察他的心律，等心律稳住了，才能让他出诊所。"
+chase_diagnosis_stemi,"他离院前，得在「记录诊断」里选上心肌梗死。"
+chase_reperfuse_local,"得用自动手术机，把冠脉供血恢复过来。"
+chase_wide_complex,"宽波群的形态每一搏都在变，所以这张图没法判读 ST 段。"
+chase_poly_mode,"宽波群的形态还在变。我得重新评估一遍，再决定要不要用同步。"
+chase_final_pressure,"罗鸣离开诊所前，得再给他测一次血压。"
+chase_dose_retry,"这一针没起效。我从库存里换一支药再试。"
+chase_thought_watch,"心电先别撤，还得接着看。要是室速又回来了，观察就得从头重新计时。"
+chase_thought_stemi,"罗鸣总算稳住了。他走之前，我还得点一下「记录诊断」，选上心肌梗死才行。"
+chase_thought_heparin,"先给他用肝素吧，从前臂打进去。"
+chase_thought_flow,"该启动自动手术机了，得把冠脉的供血恢复过来。"
+chase_thought_poly,"他每一拍的形态都在变，所以除颤器锁不住同步点。"
+chase_thought_pressure,"罗鸣走之前，我得再给他量一次血压才放心。"
+chase_thought_repeat,"心律稳下来了，那我再给他打一张十二导联看看。"
+chase_thought_reperfusion,"自动手术机正在恢复血流呢，这会儿心电可不能断，得一直接着。"
+chase_settlement_local,"冠脉供血已经恢复，观察期间心律一直稳定。已经安排他去值班诊所复查。"
+chase_sister_discharge,"我哥刚才让我给他拿外套呢。这可是他今晚头一回一口气把话说完。谢谢您啊，大夫。"
+chase_discharge_slip,"复查单你拿好啊。值班护士六点上班。"
+chase_patient,"罗鸣"
+chase_sister,"罗鸣的妹妹"
+chase_history_cluster,我哥上工上到一半，突然就捂住了胸口。护士让我把这两张心电图带上。结果人刚到您门口，一下子就软下去了。
+chase_history_incessant,我哥罗鸣说，胸口跟压了块石头似的。刚才在电梯里他还吐了，后来我怎么叫他，他都不应了。这张心电图是护士给我的。
+chase_finding_cluster,"他的衬衣都被汗湿透了。叫他，他没有反应，胸口也看不到起伏。"
+chase_finding_incessant,"他脸色发灰，皮肤摸着又冷又湿。怎么叫都叫不醒，也看不到他在呼吸。"
+chase_breath_support,罗鸣没有呼吸了，得先帮他通气。
+chase_shock_unsync,这是室性心律，所以得用非同步电击。
+chase_pea,心电是变了，可还是摸不到脉搏，得继续按压。
+chase_epinephrine_prompt,按压不能断。我从前臂的药盘那儿给他用肾上腺素。
+chase_keep_support,我得一直通气、一直按压，直到他的循环恢复为止。
+chase_own_breathing,罗鸣能自己呼吸了。把呼吸机停掉，再接着观察。
+chase_thought_breath_support,他胸口不动了，没在喘气。我得先帮他通气。
+chase_thought_unsync,这是室性心律，所以我得用非同步电击。
+chase_thought_no_pulse,波形是变了，可脉搏还没回来，所以我得接着按，不能停。
+chase_thought_epi,按压可不能断。我腾出手，从前臂那边的药盘里拿肾上腺素。
+chase_thought_keep_support,光有心电还不够啊，我还得继续给他通气、按压。
+chase_thought_own_breathing,他能自己喘气了。那我先把呼吸机停掉，再盯他一会儿。
+chase_vent_motion,呼吸机正带着罗鸣的胸口一起一伏。
+chase_unresponsive,罗鸣没有反应，胸口也没有起伏。
+chase_chest_spontaneous,罗鸣的胸口能自己起伏了。
+chase_chest_assisted,给他辅助通气的时候，能看到胸口有起伏。
+chase_arrival_cluster,"转诊记录 · 10:14 和 11:48 各发作了一次。袖带血压 133/92，是转运前测的。"
+chase_arrival_incessant,"转诊记录 · 心率短暂回落了一下，之后又加快了。袖带血压 133/92，是转运前测的。"
+chase_rhythms_cluster,"转诊心电图上记了两次宽波心律。两次都做过处理，中间隔了一段时间。"
+chase_rhythms_incessant,"转诊心电图上能看到，心律短暂恢复规则以后，又出现了宽波心律。"
+chase_chart,"转诊记录"
+chase_prior_strip,转诊心电图
+chase_followup,大夫，我哥已经到病房了。替他顶班的那个人，把他的值班本也一起送过去了。
+chase_death,我哥每次下班，总会给我打个电话。今天我还一直在等他打来呢。
+chase_transfer,人已经交到他们手里了。我把手机开着，就等病房给我来电话。
+chase_sync_issue,"现在没法可靠同步，得重新检查心律和循环。"
+case_review_admitted,"已收治患者。"
+case_review_pulse,"摸到脉搏"
+case_review_pressure,"袖带血压 {0}/{1}"
+case_review_sync,"同步电击 · {0} J"
+case_review_shock,"已放电 · {0} J"
+case_review_manual,"徒手按压"
+case_review_ventilation,"机械通气"
+case_review_bag_mask,球囊面罩辅助通气
+case_review_rest,让病人休息。
+case_review_crew,"接应人员已经到床边接手了。"
+case_review_death,"已记录患者死亡。"
+case_review_unavailable,"暂无时间线。"
+case_review_title,"病例复盘"
+case_review_recent,"近期病例"
+case_review_findings,"检查结果"
+case_review_treatments,"治疗"
+case_review_devices,器材与接应
+case_review_disposition,"转归"
+case_review_missing,"部分早期记录已省略。"
+case_review_previous,"上一条"
+case_review_next,"下一条"
+case_review_receipt,诊疗收据
+case_receipt_dispatch,第{0}天 · 调度转诊
+area_dispatch_receipt,第{0}天 · 区域转诊
+case_receipt_courier,第{0}天 · 快递员就诊
+case_receipt_extra,第{0}天 · 额外接诊
+case_receipt_counter,第{0}天 · 柜台接诊
+case_receipt_visit,第{0}天 · 诊所接诊
+case_receipt_numbered,第{0}天 · 诊所接诊编号 {1}
+case_receipt_total,费用合计 · {0} 信用点
+case_receipt_missing,收据未载明的项目用“—”表示。
+case_review_event_count,共 {0} 条记录
+case_review_empty,"暂无归档病例。"
+counter_porter,码头搬运工和工友
+history_freight,我们当时正在货台上清点货物。我工友刚把清单放下，整个人就一头倒在秤上了。
+history_lift,货梯卡住了，我们这才把人从里面拖出来。里面的空气呛得很，送过来的这一路上，几乎都听不见喘气声了。
+history_bench,这一班刚上到一半，我工友就说胸口发闷。刚在码头的长凳上坐下来，人就一下子滑到地上去了。
+history_flood,泵房进水了。我们是把人捞上来了，可还没走到店门口呢，呼吸就越来越弱了。
+history_cart,货运警报一响，我回头一看，就看见人已经倒在推车旁边了。明明刚才还在跟我说话呢。
+history_smoke,维修通道里全是烟。我工友跟着我们爬过了舱门，可这会儿怎么叫都没反应了。
+counter_mechanic,泵房机修工和工友
+counter_escort,工友
+counter_ready,诊金由医疗舱来出。你这儿能接下这个病人吗？
+counter_wait,能帮帮忙吗？你先去把床备好吧，我就在这儿等着。
+counter_accept,把人抬进来吧。
+counter_setup,我得先去把器材备好。
+counter_setup_ready,床旁器材已备好，可以接诊了。
+counter_setup_optional_glucose,这次没装血糖仪也能接诊，血糖可交给医疗舱测。
+counter_setup_monitor_power,检查床旁监护仪的供电。
+counter_setup_ecg,请装上十二导联心电图机。
+counter_refer,还是直接送去医疗舱吧。
+counter_equipment,诊所器材
+counter_fit_first,要接转诊的病人，得先把床旁的器材都装好才行。
+host_training,训练
+host_clinic_training,诊所训练
+host_doctor_training_0_1_0,诊所训练
+counter_freight_worker,货运工和工友
+shop_bedside_sign,抢救床
+role_doctor,医生
+role_doctor_dayone,你以前在席尔瓦医生的诊所里值过夜班。现在他让你自己开一家诊所，一个人独立接诊。诊所挣上钱以前，房租先靠柜台的买卖撑着。
+role_stretcher,执照牌和床旁器材架
+role_clinic,诊所
+visit_first_patient,首诊患者 / 接诊记录
+visit_receipt,患者满意度 {0}/100　·　实收诊金 {1} 信用点
+visit_posting,正在结算诊金……
+visit_quote,交接后可在收据上查看实付金额。
+visit_admit_hint,先看看接诊记录和诊金。等你准备好了，就按「接诊」。
+visit_failed,患者死亡了，这次接诊也就到此结束。
+visit_done,医疗舱已经把人接手了。把收据关掉，就能回到柜台。
+visit_handover,医疗舱已经派人来接应了。把患者转交给他们以后，再结算诊金。
+visit_observe,先复查一下脉搏，再把血氧探头夹上。辅助通气不要停，留观的这段时间里还要再量一次血压。
+visit_shock,AED 建议电击。先确认没有人碰着患者，再按设备的提示一步步操作。
+visit_pulse,先检查一下脉搏。检查的结果会记在左边的接诊记录里。
+visit_ecg,要是摸不到脉搏，就马上开始心肺复苏。然后接上心电导联，看看是什么心律。
+visit_airway,留意随车员是怎么报告的，再按「辅助通气」帮患者呼吸。
+visit_aed,摸不到脉搏的时候，心肺复苏不能停。先用 AED 分析一下心律，再照它的提示处理。
+visit_title,第 1 天 / 店内诊所
+visit_referral,医疗舱转诊 · 首次接诊
+host_practice_patients_press_f6_to_reopen,在这里可以接诊模拟患者。关掉以后，按 Ctrl+F7 就能再次打开。
+host_open_clinic,打开诊所
+ui_not_measured,未测量
+ui_patient_a,患者甲
+ui_patient_b,患者乙
+ui_pause_p,暂停 [P]
+ui_resume_p,继续 [P]
+ui_mute_m,静音 [M]
+ui_sound_on_m,开启声音 [M]
+ui_close_f6,关闭 [Ctrl+F7]
+ui_reset_practice,重新演练
+ui_admit_patient,接诊
+ui_check_pulse,检查脉搏
+ui_check_connections,检查接线
+ui_start_selected,接诊所选患者
+ui_confirm_switch,要换一位患者吗？换了的话，这次救治的进度会全部清空。计时现在已经暂停了。
+ui_low_oxygen_pressure,血氧饱和度或者血压太低了，得马上复查患者。
+audio_ready,监护音已就绪
+audio_unavailable,设备音不可用 · 请留意屏幕警报
+ui_attach_ecg,接上心电导联
+ui_attach_oximeter,夹上血氧探头
+ui_measure_cuff_bp,测血压
+ui_start_cpr,开始心肺复苏
+ui_stop_cpr,停止按压
+ui_disposition_stop_cpr,得先把按压停下来，才能结束这次诊疗。
+ui_support_airway,辅助通气
+ui_aed_analyze,AED 分析心律
+ui_aed_advised_shock,AED 执行电击
+ui_supported_handover,转交医疗舱
+ui_reset_this_patient,重新接诊
+ui_keep_treating,继续救治
+ui_select_an_anonymous_repeatable_practice_arrival,接诊第一位模拟患者。
+ui_select_a_second_anonymous_practice_arrival,接诊第二位模拟患者。
+ui_awaiting_admission,等待接诊
+ui_supported_recovery,复苏后观察
+ui_handover_complete,已完成交接
+ui_discharge_complete,已离诊
+ui_consultation_complete,咨询结束
+ui_crew_takeover,医疗队已接手
+ui_drill_complete,演练完成
+ui_case_ended,救治结束
+ui_active_care,救治中
+ui_audio_muted_all_alerts_remain_visible,已静音 · 警报仍在屏幕上显示
+ui_observation_based_audio_pulse_clinical_technical_alerts,监护音已开启 · 脉搏、病情及设备警报
+ui_select_patient_a_or_b_read_the_arrival_then_admit_the_care_clock,先选一个练习病例，看看它的接诊记录。点了「接诊」以后才开始计时。
+ui_recovery_is_active_care_reassess_pulse_cuff_pressure_and_oxygenat,辅助通气要继续。交接之前，把脉搏、血压和血氧饱和度都再复查一遍。
+ui_review_the_findings_and_feedback_select_another_anonymous_arrival,可以回头看看这次的记录，也可以选下一位模拟患者接着练。
+ui_assess_the_patient_obtain_useful_measurements_and_support_circula,先查呼吸和脉搏，再结合监护仪上的读数来判断。就算监护仪上显示有心律，也得亲手摸一摸，确认脉搏是不是真的在。
+ui_measurement_in_progress,正在测量
+ui_signal_unavailable_check_patient_sensor,信号丢失 · 检查患者和探头
+ui_uncertain_signal_reassess,信号不稳 · 请复查
+ui_measured_0_s_ago,{0} 秒前测得
+ui_doctor_bedside_training,医生 / 床旁急救训练
+ui_arrival_findings,送诊情况 / 检查记录
+ui_ecg_electrical_activity,心电图 · 心脏电活动
+ui_pleth_peripheral_pulse_signal,脉搏波 · 末梢脉搏信号
+ui_ecg_rate_min,心率 / 次/分
+ui_pulse_min,脉率 / 次/分
+ui_spo2,血氧 SpO₂ / %
+ui_cuff_bp_mmhg,袖带血压 / mmHg
+ui_paused_the_clinical_clock_and_device_audio_are_suspended,已暂停 · 计时及设备音已暂停
+ui_live_closing_this_panel_does_not_pause_an_admitted_patient,救治中 · 就算关掉面板，患者的病情也还会继续变化
+ui_reset_this_practice_patient_current_care_will_be_discarded_the_cl,要重新接诊这位患者吗？重来的话，这次的进度会全部清空。计时现在已经暂停了。
+ui_no_usable_measured_signal_assess_patient_and_sensor,暂无可靠信号 · 检查患者和传感器
+ui_no_complaint_recorded,暂无主诉记录。
+ui_pulse_has_not_been_assessed,尚未检查脉搏。
+ui_aed_not_analyzed,AED 尚未分析心律。
+sim_patient,患者
+sim_unresponsive_adult_breathing_is_abnormal,成年患者，呼唤无反应，呼吸异常。
+sim_bed_ready_admit_when_you_are_ready,床位已经备好了，接诊以后就开始救治。
+sim_not_assessed,尚未检查
+sim_not_analyzed,尚未分析
+sim_not_measured,尚未测量
+sim_ecg,心电
+sim_oximeter,血氧仪
+sim_cuff,袖带
+sim_this_patient_is_already_admitted,这位患者已接诊。
+sim_patient_admitted_check_breathing_and_pulse,已经接诊了。我先检查一下呼吸和脉搏。
+sim_admit_the_patient_before_bedside_actions,得先接诊，然后才能开始处置。
+sim_this_encounter_has_ended,本次接诊已结束。
+sim_ecg_connected_check_the_patient_for_a_pulse,心电导联接上了。我再摸一下脉搏。
+sim_oximeter_attached_searching_for_a_pulse_signal,血氧探头夹上了，正在等它找到脉搏信号。
+sim_connections_checked_reassess_the_patient,接线都检查过了。我再看看患者的情况。
+sim_finish_the_current_brief_assessment_first,得先把手头这项检查做完。
+sim_assessing,正在检查……
+sim_checking_pulse_and_breathing,正在检查脉搏和呼吸。
+sim_finish_the_brief_rhythm_pulse_assessment_first,请等一等，等心律或脉搏检查做完再说。
+sim_pulse_confirmed_support_breathing_and_monitor,摸到脉搏了。辅助通气和监护都得继续。
+sim_cpr_started,已开始心肺复苏。
+sim_compressions_stopped_reassess_the_patient,按压停下来了。我得重新检查一下患者。
+sim_assisted_breathing_is_already_established,正在辅助通气。
+sim_breathing_support_is_being_prepared,正在准备通气设备。
+sim_preparing_breathing_support,正在准备辅助通气。
+sim_the_cuff_is_already_measuring,袖带正在测量。
+sim_measuring_previous_result_shown,测量中 · 显示上次结果
+sim_measuring,测量中
+sim_cuff_measuring,正在测量血压。
+sim_analyzing_keep_clear,正在分析，请勿接触患者
+sim_aed_analyzing_keep_clear,AED 正在分析心律，请勿接触患者。
+sim_stop_compressions_and_stand_clear_before_shock,先停止按压。确认没有人碰着患者以后，再放电。
+sim_analyze_first_shock_only_when_advised,得先分析心律。只有 AED 建议电击的时候，才能放电。
+sim_shock_delivered_resume_the_care_cycle,已放电 · 按流程复查
+sim_shock_delivered_cpr_resumed_reassess_pulse,已经放电，也已经恢复按压了。到时候记得复查脉搏。
+sim_keep_supporting_and_observing_recheck_pulse_pressure_and_oxygen,辅助通气要继续，同时把脉搏、血压和血氧饱和度都复查一遍。
+sim_handover_complete_the_crew_takes_over,交接完了，医疗舱已经把人接手了。
+sim_action_is_unavailable,暂时无法操作。
+sim_earlier_pulse_finding_is_stale_reassess,上次脉搏记录已过时 · 请复查
+sim_patient_deteriorating_recheck_breathing_and_pulse,病情在恶化。我得马上复查呼吸和脉搏。
+sim_resuscitation_unsuccessful,抢救无效。
+sim_assisted_breathing_established,已开始辅助通气。
+sim_pulse_felt_support_breathing,摸到脉搏了。辅助通气还得继续。
+sim_no_definite_pulse_felt,未摸到明确脉搏
+sim_measurement_complete,测量完成
+sim_could_not_measure_previous_result_shown,本次未测出 · 显示上次结果
+sim_could_not_measure,本次未测出
+sim_cuff_measurement_complete,血压测量完成。
+sim_cuff_could_not_measure_assess_the_patient,袖带没能测出血压来。我得先看看患者怎么样了。
+sim_shock_advised_stay_clear,建议电击 · 请勿接触患者
+sim_no_shock_advised_continue_cpr_if_no_pulse,不建议电击 · 无脉搏时继续心肺复苏
+sim_earlier_finding_is_stale_reassess_circulation,上次的检查结果已经过时了，我得再摸一次脉搏。
+sim_patient_response_changed_recheck_pulse_support_breathing,患者的反应有变化了。我先复查脉搏，辅助通气也不能停。
+sim_reliable_measured_pulse,已检测到可靠脉搏
+sim_resuscitation_unsuccessful_review_the_bedside_record,抢救无效。这次的床旁记录可以打开来看看。
+sim_encounter_ended_patient_could_not_be_resuscitated,患者死亡了，这次救治也就结束了。
+sim_ready_for_monitored_handover,现在可以把患者转交给医疗舱了。
+sim_support_breathing_recheck_pulse_pressure_and_oxygen_watch_the_tre,辅助通气要继续。脉搏、血压和血氧都得复查，还要留意读数是怎么变的。
+sim_continue_support_and_observation,支持治疗接着做，人先留在床上观察。
+sim_assess_treat_then_recheck_the_response,先检查，再处置，处置完了还要复查一下有没有效果。
+sim_no_pulse_felt_continue_cpr,没摸到脉搏，所以心肺复苏得继续。
+sim_unresponsive_check_breathing_and_pulse_now,患者没有反应。我得马上检查呼吸和脉搏。
+sim_ecg_signal_lost_check_leads,心电信号丢失 · 检查导联。
+sim_oximeter_contact_problem_check_probe,血氧信号接触不好，我得检查一下指夹。
+sim_ecg_contains_compression_artifact,胸外按压正在干扰心电波形。
+sim_pulse_signal_unreliable_check_the_patient_and_sensor,脉搏信号靠不住。我得看看患者，再检查一下探头。
+starter_arrival_no_rise,气囊往里送气的时候，病人的胸口几乎没什么起伏。
+starter_arrival_rising,病人是突然倒下的。气囊每送一次气，胸口就跟着抬起来一次。
+starter_hands_busy,手头的操作还没做完呢。
+starter_airway_resume,正在调整面罩。等面罩接好了，再继续按压。
+starter_airway_connect,正在调整面罩，同时把它接到床旁的气源上。
+starter_airway_resume_done,胸口有起伏了，按压也已经恢复了。
+starter_airway_done,辅助通气的时候，能看到胸廓有起伏。
+starter_doctor_clear,医生已退开。
+starter_doctor_checking,医生正在检查脉搏。
+starter_doctor_mask,医生正在调整面罩。
+starter_doctor_cpr,医生正在按压。
+starter_doctor_ready,医生待命。
+starter_attendant_clear,AED 在操作的时候，请不要碰病人。
+starter_attendant_holding,正在调整面罩。
+starter_attendant_bedside,辅助通气中，胸廓有起伏。
+starter_attendant_empty,转运气瓶已经空了，请接上床旁的气源。
+bed_locker_airway,转运气瓶已空。点“头部”，再选“辅助通气”。
+bed_locker_airway_instruments,关闭器械面板。点“头部”，再选“辅助通气”。
+bed_locker_airway_rack,转运气瓶已空。请在床旁架上装好气囊和面罩。
+starter_attendant_poor_rise,用气囊通气的时候，胸廓的起伏很微弱。转运气源还剩 {0} 秒。
+starter_attendant_good_rise,用气囊通气的时候，能看到胸廓有起伏。转运气源还剩 {0} 秒。
+bed_cold_machine_airway,点“头部”，再选“辅助通气”。
+bed_cold_machine_cpr,保持辅助通气，持续按压，直到恢复脉搏。
+bed_cold_machine_transfer,恢复脉搏后，接诊人员才能转运。
+guide_doctor_item_name,如何成为一名医生
+guide_doctor_item_desc,这是医疗舱的值班手册。看完以后可以收进档案箱。
+kit_rack_name,床旁器材架
+kit_rack_desc,用来安装床旁器材的钢架。打开它，就能看到已经装上的仪器。
+kit_cabinet_name,药品收纳箱
+kit_cabinet_desc,用来收纳药品、血袋和诊疗耗材。只要放在店里任何一处能用的储物区，在床旁就都能取用。
+kit_monitor_name,M2 床旁监护仪
+kit_monitor_desc,一台旧监护仪，可以接心电导联、指夹探头和血压袖带。
+kit_probe_name,指夹探头
+kit_probe_desc,接到监护仪上以后夹在指尖，就能测血氧和脉率。
+kit_cuff_name,血压袖带
+kit_cuff_desc,缠在上臂，用来测量血压。
+kit_bagmask_name,呼吸囊和面罩
+kit_bagmask_desc,带面罩的呼吸囊，可接入床旁气源。
+kit_aed_name,便携式 AED
+kit_aed_desc,配了两片电极片的自动体外除颤器。照着它分析心律后给的提示操作就行。
+kit_monitor3_name,M3 诊断监护仪
+kit_monitor3_desc,配有扩展测量通道的诊断监护仪。
+kit_monitor4_name,M4 重症监护仪
+kit_monitor4_desc,为重症工作站准备的加固型监护仪。
+kit_station_name,工作站控制模块
+kit_station_desc,连接床旁器材与手术工作站。
+rack_tab,器材架
+rack_supply,采购与执照
+rack_functions,监护仪功能
+rack_bedside,回到床旁
+rack_counter,回店里
+rack_ledger,医生执照 {0}/4　·　已交接 {1} 人　·　现金 {2} 信用点
+rack_prepare,接诊之前，要先把店里的器材装到床旁器材架上。
+rack_loan,演练床旁边备了一套借给你用的入门器材。
+rack_need_license,需要 {0} 级医生执照
+rack_fitted,已装到床旁
+rack_stock,店内有货
+rack_empty,缺货
+rack_buy,购买 · {0} 信用点
+rack_remove,收回库存
+rack_mount,装到床旁
+rack_promotion_terms,要升下一级执照，得累计交接 {0} 人，还要交 {1} 信用点的费用。
+rack_promotion,缴费升级执照
+rack_promoted,执照升级了，现在可以去采购新的器材了。
+rack_not_promoted,还没达到升级的条件。
+rack_replace,补购床旁器材架 · 45 信用点
+rack_treating,已经接诊了。交接之前，请把装好的器材都留在床旁。
+rack_intake_gear,接诊之前，要把监护仪、指夹探头、袖带、呼吸囊面罩和 AED 都备齐。
+rack_model,当前监护仪：M{0}
+rack_m3_save,保存心电
+rack_ecg_stamp,已存心电图 · 第 {0} 秒
+rack_save_hint,只要装上 M3 或 M4，再把导联接好，就能把心电图存下来做对照。
+rack_stop_cuff,停止循环测压
+rack_m4_cuff,自动测压
+rack_cuff_hint,每次自动测压，都会把测量的时间记下来。
+rack_station_record,归档读数
+rack_observation,第 {0} 秒　心率 {1}　脉率 {2}　血氧 {3}%　袖带血压 {4}/{5}
+station_saved_vitals,{0}秒 心率{1} 脉率{2} 血氧{3}%
+station_saved_pressure,血压 {0}/{1}
+rack_station_hint,工作站可以把最近两次手动记录的读数放在一起对照。
+rack_m2_details,单导联心电图，可接指夹和袖带
+rack_probe_details,测脉率、血氧，显示脉搏波
+rack_cuff_details,按需测量袖带血压
+rack_airway_details,由随车员辅助通气
+rack_aed_details,分析心律，设备提示电击时可放电
+rack_m3_details,保存六秒心电图，用来对照
+rack_m4_details,保存心电图，定时自动测压
+rack_station_details,记录并对照两次床旁读数
+rack_no_funds,信用点不足。
+rack_no_room,得先在店里腾出一块地方来。
+rack_delivered,已送入店铺库存。
+rack_locked,需要更高级的医生执照。
+rack_returned,已收回店铺库存。
+rack_swap_monitor,要换型号的话，得先把床旁的监护仪收起来。
+rack_mounted,已装到抢救床旁。
+rack_missing,店里没有这件器材。
+rack_intake_caption,接诊摘要
+rack_setup_title,抢救床 / 器材
+rack_care_title,店铺诊所 / 已接诊患者
+rack_referral_title,医疗舱转诊
+rack_gear,床旁器材
+rack_history_porter,码头搬运工正搬着货，突然就倒下了。同事亲眼看见的，赶紧联系了医疗舱。
+rack_history_mechanic,泵房的排风扇坏了，大家把维修工从里面抬了出来。送过来的路上，病人的呼吸越来越浅。
+charge_no_energy_select,现在没法调电击的能量。
+charge_energy_selected,已设定能量。
+power_insufficient,电量不足。
+charge_no_unit,尚未接上除颤器。
+charge_check,充电之前，先核对一下心律和能量。
+charge_in_progress,电容充电中。
+charge_first,先给除颤器充电。
+charge_delivered,已放电。
+charge_reassess,已放电。复查患者。
+charge_analysis_expired,上次的心律分析已经过时了，请重新分析一次。
+charge_timeout,储能放得太久，已经超时了，电荷也已经放掉了。
+charge_clear,充好电了，先停止按压。请不要碰患者。
+charge_advised,建议电击。先给除颤器充电吧。
+kit_manual_name,手动除颤器
+kit_manual_desc,先选好能量，再充电。确认没有人碰着患者以后，才能放电。
+kit_module_bay,模块
+kit_recover_modules,取回旧模块
+rack_manual_details,以焦耳为单位选择电击能量
+rack_swap_defib,要换型号的话，得先把床旁的除颤器收回库存。
+service_tab,供电与检修
+rack_power_intake,接诊之前，要备齐指夹探头、袖带和呼吸囊面罩，还要确认监护仪和除颤器都有电。
+service_empty,未装电池
+service_cell_units,{0:0.#}/{1} 格
+service_short_manual,手动除颤器
+charge_countdown,充电中 · {0:0.0} 秒
+charge_analysis_timer,分析中 · {0:0.0} 秒
+charge_stored,已储能 {0} J · 暂停按压
+defib_manual_stored,已储能 · {0} J
+defib_manual_energy_low,电量不足
+charge_ready,就绪 · {0} J
+charge_ready_compressor,就绪 · {0} J · 按压机运行中
+compressor_button,按压机
+compressor_manual_short,手动
+compressor_auto_short,自动
+bedside_open_compressor,打开按压机
+bedside_open_ventilator,打开呼吸机
+compressor_automatic_compressions,自动按压
+compressor_run_cue,心肺复苏 · 按压机
+compressor_missing,请先把胸外按压机装到器材架上。
+compressor_missing_powered,请先装上胸外按压机并接通电源。
+compressor_pulse_gate,病人有脉搏，按压机不会启动。
+compressor_procedure_gate,等手头这步操作做完了，再启动。
+compressor_fit_progress,正在安装按压机支架。
+compressor_fit_first,得先把按压机的支架固定到胸部。
+compressor_power_lost,先恢复胸外按压机的供电，再启动。
+compressor_running,胸外按压机运行中。
+compressor_stop_first,请先停下按压机。
+compressor_frame_fitted,支架固定好了，现在可以启动了。
+compressor_frame_unfitted,得先把支架固定好，才能启动按压机。
+compressor_start,启动按压机
+compressor_fit,安装按压机支架
+compressor_shock_ready,充电完成了。按压机可以接着运行，但请不要碰病人。
+compressor_shock_sent,已经放电了，按压机还在照常运行。
+compressor_aed_shock,建议电击。充电的时候，按压机可以不停。
+compressor_aed_clear,不需要电击，按压机还在运行。
+compressor_aed_no_shock,不建议电击。
+compressor_controls,按压机控制
+compressor_stop,停止按压机
+compressor_remove,移除按压机
+compressor_removed,按压机支架已移开。
+compressor_only,请用胸外按压机进行按压。
+compressor_clear_chest,先移开按压机支架，再检查或处理胸部。
+compressor_repeat_exam,再做一次全身检查，看看胸部。
+compressor_thought_running,按压机还在运行，我继续救治。
+compressor_thought_restart,我来重新启动胸外按压机。
+compressor_thought_fit,我先装好胸外按压机。
+charge_selected,设定 · {0} J
+charge_icon_prompt,充电 · {0} J
+service_cell_meter,电池 {0}
+charge_analyze,分析心律
+charge_charge,充电
+charge_deliver,放电
+service_defib,除颤器
+service_monitor,床旁监护仪
+service_loan_aed,借用 AED
+service_loan_manual,借用手动除颤器
+service_fit_first,得先把这台器材装到床旁，然后才能检修。
+service_stored,剩余电量　{0}
+service_cuff_usage,接诊时至少得有 4 格电。每量一次袖带血压要用掉 1 格。要是连续监测心电或者指夹信号，每分钟一共用掉 1 格。
+service_defib_usage,接诊时至少得有 8 格电。每充进 50 J 的能量，就要用掉 1 格。
+service_practice,借来的器材各用各的电池。接诊之前先选好机型；换一名演练病人以后，电量会自动补满。
+service_remove_cell,把电池收回库存
+service_fit_cell,从库存装入电池
+service_native_recharger,从库存里拿能量电池装进去。电不够了要补的时候，就把电池放进充能器里充。
+service_station_draw,工作站每记录一次读数，它自己的电池就会用掉 1 格电。
+service_station_empty,工作站没电了。得装进一块有电的电池，才能接着记录读数。
+service_monitor_modules,性能越高，袖带量血压就越快。品质越好，脉搏一恢复，指夹就能越早测到。
+service_defib_modules,性能会影响充电要花多久。遇到可以电击的心律时，品质会影响除颤的效果。
+service_locked,只有在接诊之前或者交接之后，才能检修器材。
+service_perf,性能模块
+service_quality,品质模块
+service_ratio,{0:0}%
+service_unfit_performance,卸下性能模块
+service_fit_performance,装入性能模块
+service_unfit_quality,卸下品质模块
+service_fit_quality,装入品质模块
+service_success,检修完毕。
+service_space,先看看店里的库存，再留出能放东西的空位。
+charge_manual_read,现在是手动模式，请自己看心电图来判断。
+visit_stored_cpr,充电就绪了。先停止按压，确认没有人碰着患者以后再放电。
+visit_charge_ready,充电就绪了。确认没有人碰着患者以后，再按「放电」。
+visit_charging,正在充电。这会儿要留意储能的进度，也要盯着病人的状况。
+visit_charge_advice,建议电击。先按「充电」，等它就绪，再确认没有人碰着患者。
+visit_manual_read,先检查脉搏，再看心电图。用手动除颤器的话，能量得自己设定。
+service_monitor_offline,监护仪断电 · 请检查机器和电池
+supplier_name,医疗器材商
+supplier_intro,我从医疗舱带了点货过来，你看看吧。
+supplier_silva_farewell,我听说了。他上回还问我，你床边的记录纸够不够用。
+supplier_s17_nudge,席尔瓦以前老托我翻一张旧单子。他没给你留个话？
+supplier_jackson_core,杰克逊让我给你留了一台自动手术机，就在车上。价钱照旧，这个我做不了主。
+supplier_jackson_lab,又是杰克逊交代的，这回是一台床旁检验仪。价钱还是老价钱。
+supplier_full_counter,柜台上已经摆不下了。这几件，我就先留在车上吧。
+machine_vacant,空床
+machine_empty_bed,空置病床
+machine_bed,抢救床
+machine_practice,演练床
+machine_empty_hint,接诊之前，请检查一下床旁的器材齐不齐、电池有没有电。
+machine_ready_hint,器材都齐了。那我去柜台叫下一位客人吧。
+machine_plate_hint,要想接病人，我得先把医生执照牌摆进卷帘左边的展示柜里。
+machine_held_day,今天不接诊了。
+machine_induction_tomorrow,明天才是我头一天出诊呢，到时候席尔瓦会来带我。
+machine_induction_counter,我该去柜台找席尔瓦了。
+machine_courier_counter,送件员要带受伤的工友过来，我得去柜台接人。
+machine_bed_free,病床空出来了，那我先回柜台去。
+machine_kit,床旁器材
+machine_empty_kit,尚未安装器材。
+machine_rack,打开床旁器材架
+machine_close,关闭
+machine_again,要换一名演练病人吗？
+machine_station,工作站
+machine_stats,性{0:+0;-0;0}% 效{1:+0;-0;0}% 质{2:+0;-0;0}%
+machine_defib_absent,尚未安装除颤器。
+machine_waiting,等待接诊。
+clinic5_fit_monitor,请装上床旁监护仪。
+clinic5_fit_probe,请装上指夹探头。
+clinic5_fit_cuff,请装上血压袖带。
+clinic5_fit_mask,请装上呼吸囊和面罩。
+clinic5_fit_defib,请装上除颤器。
+clinic5_fit_cell,请装入有电的能量电池。
+clinic5_fit_m3,请装上 M3 或 M4 监护仪。
+clinic5_fit_m4,请装上 M4 监护仪。
+clinic5_fit_station,请装上工作站控制模块。
+clinic5_attach_sensor,请先连接传感器。
+clinic5_attach_ecg,请先接好心电导联。
+clinic5_channel_pleth,脉搏波
+clinic5_vital_hr,心率 / 次/分
+clinic5_vital_pr,脉率 / 次/分
+clinic5_vital_nibp,无创血压 / mmHg
+clinic5_no_signal,无信号
+monitor_ecg_leads_off,心电导联未接
+monitor_spo2_probe_off,血氧探头未接
+monitor_power_lost,监护仪断电
+monitor_ecg_unstable,心电导联接触不良
+monitor_ecg_amplifier_recovering,心电信号恢复中
+monitor_ecg_check_rhythm,请检查心律
+monitor_hr_low,心率偏低
+monitor_hr_high,心率偏高
+monitor_spo2_weak,血氧信号弱
+monitor_spo2_awaiting_pulse,等待脉搏信号
+monitor_spo2_low,血氧偏低
+monitor_abp_zeroing,有创血压调零中
+monitor_abp_disconnected,有创血压管路已断开
+monitor_abp_no_pulse,未检出动脉搏动
+monitor_abp_low,动脉压偏低
+monitor_abp_high,动脉压偏高
+monitor_co2_disconnected,二氧化碳采样管已断开
+monitor_co2_waiting,等待呼气采样
+monitor_co2_low,呼气末二氧化碳偏低
+monitor_co2_high,呼气末二氧化碳偏高
+monitor_co2_no_breath,未检测到呼吸
+monitor_co2_disconnect,拔下二氧化碳采样管
+monitor_co2_reconnect,接回二氧化碳采样管
+wound_hold_pressure,加压止血
+wound_clear_debris,清理松动碎屑
+wound_covered_site,我得先做个全身检查，看看被遮住的部位到底怎么样。
+wound_brace_object,得先把扎在伤口里的异物固定住，再准备转运。
+wound_no_debris_visible,这里看不到松动的碎屑。
+wound_no_pressure_needed,这里没有看得见的出血点，用不着加压。
+wound_debris_finding,右手掌的擦伤里有松动的碎屑。
+wound_debris_cleared,碎屑都清理干净了，不过擦伤的地方还在渗血。
+wound_chip_to_tray,把碎屑一片一片拖到托盘里；也可以先点一下碎屑，再点托盘。
+wound_ready_wrap,手一松开，伤口还会接着出血。选一卷绷带把它包好吧。
+wound_released_wrap,手已经松开了。伤口还在出血，得选一卷绷带把它包扎上。
+wound_hold_pad,在圈里按住敷料，先别松手。
+wound_pad_target,加压敷料
+wound_chip_target,碎屑 {0}
+wound_tray_target,托盘
+wound_wrap_basic,基础绷带
+wound_wrap_hemostatic,止血绷带
+wound_wrap_topical,药膏绷带
+clinic5_license_name,医生执照牌
+clinic5_license_desc,把执照牌直接摆进卷帘左边的展示柜。开诊首日过后，即使开门后才摆出，当天也可能有病人上门。一级牌丢了找审核员补办，二级起找器材商。
+clinic5_officer_name,医疗执照审核员
+clinic5_officer_intro,我是医疗舱执照处的。麻烦你把接诊记录给我看一下。
+clinic5_officer_quote,你已经交接了 {0} 名患者，可以升到 {1} 级了。手续费是 {2} 信用点。
+clinic5_officer_return,那你下周再来吧。
+clinic5_officer_pay,缴纳手续费（{0} 信用点）。
+clinic5_officer_promote,给，这是你的 {0} 级执照。从现在起，器材商那边的新设备你就可以买了。
+clinic5_officer_intro_silva,我是医疗舱执照处的。席尔瓦医生的事，我听说了。麻烦你把接诊记录给我看一下。
+clinic5_officer_last_page,最后一页是席尔瓦医生的，诊金那一栏空着。不急，前面的你慢慢翻给我看。
+clinic5_officer_ward_pending,最后这一页还写着“正在等病房那边的消息”。
+clinic5_officer_registration,先办另一件事。席尔瓦医生的死亡登记上，“在场医生”这一栏还空着。
+clinic5_registration_sign,我签。
+clinic5_registration_stayed,那天我没当他的医生，就写“陪同”吧。
+clinic5_registration_line,表上有这一栏。签这儿。
+clinic5_registration_signed,你在登记表的末尾，签下了自己的名字。
+clinic5_officer_folded_page,这里头夹着一张折起来的纸，不是我们的表。外头写着“给今晚值班的你”。那就是给你的了。
+clinic5_officer_handwriting,折页上那行字，是我自己的笔迹。
+clinic5_officer_supervisor,这块牌子有一处改了。带教医生那一栏，往后签你自己的名字。
+clinic5_officer_due,那钱你就先收着吧。我第 {0} 天再过来。
+clinic5_plate_grade,医生执照 · {0} 级（共 4 级）
+clinic5_plate_obsolete,此执照牌已作废。
+clinic5_plate_displayed,执照已摆出，供上门的病人辨认。
+clinic5_plate_stored,想要接诊，就把这块牌子直接放进卷帘左边的展示柜里。
+clinic5_plate_progress,升至 {0} 级 · 病例进度 {1}/{2}
+clinic5_plate_gap,还差 {0} 例符合条件的病例。
+clinic5_plate_qualified,病例数已达到升级要求。
+clinic5_plate_max,已是最高级 · 累计完成 {0} 例有效病例
+clinic5_plate_supervisor,带教：席尔瓦医生
+clinic5_plate_independent,独立执业 · 第 {0} 天起
+clinic5_plate_s17_closed,S-17 结案 · 第 {0} 天
+bed_silva_admit,接诊训练假人
+bed_silva_title,席尔瓦的带教课
+bed_silva_subject,席尔瓦的训练假人
+bed_silva_loan,教学用设备
+bed_silva_return,回去找席尔瓦
+bed_silva_history_first,假人手腕上的泵由我来管。你捏气囊的时候，留意看看它的胸口有没有起伏。
+bed_silva_history_strip,假人的测试心律，我已经调好了。记录纸和手动除颤器我也都带来了，今天这些就归你管。
+bed_silva_history_cuff,袖带我已经给假人装好了。等它量上两回，你看看这中间，M4 上的数是怎么变的。
+bed_silva_admission,你先给假人开一张接诊单吧。控制盒由我来管。
+bed_silva_complete,这一回练完了。你到柜台来，跟我说说刚才都看见了什么。
+bed_silva_cycle,把 M4 的自动测压打开吧。还是同一条胳膊，咱们量上两回。
+bed_silva_stop_cycle,按一下下方的「停止循环测压」。你看看，这一回袖带的读数，跟动脉压对得上吗？
+bed_silva_first_pressure,你看无创血压那一栏。袖带会先充气，再放气，等它把第一组数报出来。
+bed_silva_second_pressure,自动测压先别关。我把假人的泵调低一点。你盯着看，是哪个数先变。
+bed_silva_zero_line,压力管我已经接好了。你先在 M4 上调零，然后再量袖带血压。
+bed_silva_wait_line,等一下，先看看动脉压的波形出来了没有。
+bed_silva_flag_low,两边的读数都偏低。你把这个写进交接单里，好让接班的人知道。
+field_pressure_steady,血压平稳
+field_pressure_low,标记低血压
+field_pressure_compare,我把刚量的袖带血压和动脉压放在一起对照一下。
+field_pressure_rationale,病人的手又凉了。我得把袖带血压和动脉压对照一下，看看循环是不是变差了。
+field_pressure_document,病人的手又凉了。我得把两组读数对照一下，再把血压的变化写进交接单里。
+field_pressure_record_steady,血压平稳
+field_pressure_record_low,标记低血压
+field_pressure_retry,我再把这两组读数核对一遍，然后再填单。
+field_pressure_low_recorded,交接单上已经标明了低血压。
+field_pressure_steady_recorded,复测的结果已经记下来了，血压是平稳的。
+bed_silva_wait_aed,手先离开假人。等 AED 分析完了，看看它给你什么提示。
+bed_silva_wait_pulse,手指先别挪开，再等一下。仔细摸一摸。
+bed_silva_wait_mask,把面罩贴紧了。等气囊接上以后，你看看胸板会不会抬起来。
+bed_silva_m3_leads,把 M3 的导联接到假人身上。咱们把这一段心律记下来。
+bed_silva_six_seconds,让 M3 的波形走满六秒钟。你得留一段完整的给我看。
+bed_silva_strip,把这一段心电图打出来吧。等会儿你要是想再看，就去翻床边的病历夹。
+bed_ecg_filed,心电图已经收进床边的病历夹里了。
+bed_ecg_unreadable,没录到清楚的波形，我得检查一下胸前的导联。
+bed_silva_energy,这一回由你来调。咱们是在假人身上练，你把手动除颤器设到 300 J。
+bed_silva_recover_pulse,心律变了。你再摸摸手腕。脉搏回来了没有？跟我说一声。
+bed_silva_probe,现在把指夹探头夹上去。看看它能不能测到你刚才摸着的那个脉。
+bed_silva_pressure,用袖带量一次血压。一会儿交班的时候，你把这个数报给我。
+bed_silva_handover,脉你摸过了，血压也记下了。准备好了的话，就交给我吧。
+bed_silva_settle,让袖带和指夹再测一会儿。等血压出来了，你再看看脉率稳不稳。
+bed_silva_deliver,大家都离开假人了吗？好，那就用训练电极片，按「放电」。
+bed_silva_clear,按一下下方的「停止按压」。马上要放电了，手得离开假人。
+bed_silva_charging,你看着进度条，等它显示就绪了，咱们再往下做。
+bed_silva_charge,开始充电吧，眼睛盯着进度条。
+bed_silva_wrist,看你的左边，那是假人的右手。你点一下，摸摸它的手腕。有搏动吗？
+bed_silva_compress,脉没摸到是吧？那就开始按压胸板。
+bed_silva_ecg,按压别停。同时把心电导联接上，咱们看看这是什么心律。
+bed_silva_mask,把气囊和面罩都接好，然后看看胸板能不能抬起来。
+bed_silva_analyze,手先离开假人，让 AED 来分析心律。你听听它怎么说。
+bed_silva_lung,模拟肺已经接好了。挤压气囊的时候，胸板会跟着抬起来。
+bed_silva_drill,假人演练
+bed_silva_feeling,正在检查脉搏泵……
+bed_silva_still,脉搏泵没有动静。
+bed_silva_recheck,需要再检查一次脉搏泵。
+bed_silva_beating,脉搏泵在跳动。
+bed_silva_quiet,他的呼吸慢下来，停了。你又陪了他一会儿。
+bed_silva_wrist_second,摸吧。第二回摸到什么，再告诉我。
+bed_silva_wrist_nothing,摸不到腕脉。
+bed_silva_blank_line,病历最后一行空着，等值班医生签字。
+bed_silva_read_chart,看他的病历
+bed_silva_quiet_counter,你的手指搭在他腕上。那一下一下的，慢了，停了。
+bed_silva_pillow,你替他把枕头垫好了。
+bed_silva_chair,席尔瓦抬眼看着你，呼吸很浅。
+bed_silva_died,席尔瓦医生去世了。
+bed_silva_chart,在病历上签字
+bed_silva_comfort,帮他垫好枕头
+bed_silva_sit,坐下来陪他
+bed_silva_hand,你握住席尔瓦的手。
+silva_case_note_name,席尔瓦的病例笔记
+silva_case_note_desc,席尔瓦留下的一张折页，可以收进档案箱。
+silva_archive_card_name,S-17 复苏观察卡
+silva_archive_card_desc,器材商捎回来的复写件，边角都已经磨软了。
+silva_ask_s17,席尔瓦的字条里提到了 S-17。那份复写件，你还能帮我找着吗？
+silva_collect_s17,S-17 那份档案，有着落了吗？
+silva_archive_request,S-17 啊？我知道该去哪个库房找。等我下回推车过来，你再问我要吧。
+silva_archive_delivered,找着了。两个时间都是他的笔迹。后来那几回，货箱都是我替他开的。给，跟他的字条放一块儿吧。
+silva_archive_no_space,我带来了，就压在车上的绑带底下。可你这儿没地方放啊。你先在档案箱或者柜台上腾个位置，我下回再拿给你。
+silva_name,席尔瓦医生
+silva_intro,我看见你的名字挂在招牌上了。来，搭把手。咱们那具老假人啊，还是这么沉。
+silva_dummy,小心那根线啊。假人手腕里的那个小泵，我总算是给修好了。
+silva_offer,咱们一块儿把假人抬到床上去吧？
+silva_setup,你先把监护仪和自动除颤器装到架子上。我来扶着假人，免得它从床上滑下去。
+silva_day1_history,这是一具训练假人，树脂外壳、金属骨架，可以模拟脉搏。席尔瓦医生已经给它启动了心脏骤停的练习。
+silva_start,一、二、三，起。
+silva_skip,老师，今天先不练了。
+silva_skip_reply,行。假人我先抬回去。
+silva_debrief,刚才我看见你又摸了一回手腕。第二回呢，摸到了没有？
+silva_debrief_plate,医生执照牌别压在抽屉里。摆进卷帘左边的展示柜，外头看得见，才有人敲窗。
+mentor_intern_debrief_plate,乔介绍来的人，多半练完这一回就没下文了。你把医生执照牌摆进卷帘左边的展示柜，我就知道你跟他们不一样。
+silva_goodbye_i,摸到了，第二回就摸到脉搏了。
+silva_l1_a,有空吗？要不要来试试咱们那只脉搏泵？
+silva_l1_b,先摸脉。等做完一遍以后，交班之前可别忘了再查一遍。
+silva_l2_a,你看，我外套兜里还塞着一卷记录纸呢。以前值夜班的时候，纸总是你给我备好的。
+silva_l2_b,你先把假人的心电录满六秒。然后呢，手动除颤器由你来调。我就把手揣在兜里，看着你做。
+silva_l3_a,你能帮我开一下搭扣吗？我在电梯里试了好几回，愣是掰不开。
+silva_l3_b,你把假人胳膊上的袖带设成自动测量。等量完两次，再跟我说说，这两个读数有什么变化。
+silva_l4_a,让我坐一下吧。就从电梯口到这儿这么点路，我都歇了两回。
+silva_l4_b,您慢点，扶着我。今天怎么没带箱子啊？
+silva_l4_c,嗯，放在家里了。我今天啊，就是来看看你的。
+silva_visit_a_open,今天没带假人，就是路过。你上回送上楼的那位，交接单留底了吧？给我看一眼。
+silva_visit_a_back,嗯，签得清楚。病房后来给你回话了吗？
+silva_visit_a_unasked,签收了。后来怎么样，我没问。
+silva_visit_a_returned,有一张给退回来了。夜班护士要我在血压旁边补上时间。
+silva_visit_a_reply_unasked,我也有一回没问。就那一回，记到现在。
+silva_visit_a_reply_returned,那你比我强。有张单子，我等了好些年，也没等着回话。
+silva_visit_b_open,从电梯口过来，我歇了一回。替我写一行字，行吗？我这手握不稳笔了。
+silva_visit_b_fold,就写在折页外头：“给今晚值班的你”。
+silva_visit_b_done,写好了。
+silva_visit_b_who,这是写给谁的？
+silva_visit_b_reply,谁值班，就是给谁的。
+silva_visit_b_leaving,{0} 例了。到四十，执照处的人就该来了。我想赶在他前头，再来一趟。
+silva_visit_c_open,听说昨天那位没留住。病历你回头看过没有？
+silva_visit_c_read,看过了。最后一次读数是我量的。
+silva_visit_c_not_yet,还没看。
+silva_visit_c_reply_read,那就对了。没留住的，也是你的病人。
+silva_visit_c_reply_not_yet,空床边的「近期病例」里翻得到。先看最后一次读数是几点量的，再看别的。没留住的，也是你的病人。
+silva_visit_continue,继续。
+silva_case_arrival,席尔瓦医生家里清出来了。他那具假人，就在外头推车上。
+silva_case_tag,还有这只箱子。搭扣上拴的条子，写的是您这儿的门牌。搭扣我们没动。
+silva_case_open,打开搭扣。
+silva_case_contents,搭扣一掰就开了。里头是一卷记录纸，还有假人手腕里那个小泵的备用橡皮球。
+silva_newcomer_name,新来的实习生
+silva_newcomer_asks,乔说，席尔瓦医生的假人现在在您这儿。我抬哪一头？
+silva_newcomer_answer,你抬脚那一头。手腕里有个小泵，摸两回。
+silva_newcomer_sign,今天这张交接单，你来签。
+silva_newcomer_pockets,你把手揣进兜里，看着。
+silva_newcomer_step_back,你退后一步，看着。
+silva_l1_choice,那我们就练一练吧。
+silva_l4_ack,不着急，您慢慢说。
+silva_last_a,老师，今天是我值班。您慢慢来，我就在这儿陪着您。
+silva_last_b,有你在这儿，我心里就踏实了。谢谢你啊。
+silva_recollect_a,你在他病历的末尾，签下了自己的名字。
+silva_thanks_a,医疗舱已经把人接走了。谢了啊，大夫。我得去给工友们报个信，他们都还等着呢。
+silva_thanks_b,人已经跟着医疗舱走了。谢谢你让我在这儿陪着。我朋友要是一个人过去的话，心里得有多慌啊。
+silva_thanks_c,交接单我拿到了，一会儿我就跟着车去医疗舱。大夫，谢谢你肯开门让我们进来。
+silva_thanks_d,我已经跟工头说过要迟到了。就让他等着吧。谢谢你照顾我朋友。
+clinic_reply_transfer_solo_ride,大夫，谢谢你帮我叫车。等我到了医疗舱，该怎么跟他们说呢？
+clinic_ack_transfer_solo_ride,路上要是觉得哪里不舒服，就马上跟转运队的人说。
+clinic_reply_attendant_loss,谢谢。让我先缓一会儿吧。
+clinic_reply_takeover,人就交给我们吧。病历我也一起带上楼。
+clinic_reply_takeover_resident,是你啊。夜班少了你，没人追着我们要第二个读数了。
+clinic_reply_takeover_intern,你就是乔介绍的那位？席尔瓦医生在楼上提过你，说你手稳。
+clinic_ack_takeover,最新的检查结果，我都写在病历里了。
+clinic_reply_takeover_witness,大夫，谢谢你叫了人来。医疗舱是不是已经接手了？
+clinic_ack_takeover_witness,已经接手了，病历我也交给他们了。
+clinic_ack_deferred,以后要是还想谈，随时过来就行。
+clinic_ack_discharge_note,单子你收好。要是觉得更难受了，就再回来看看。
+clinic_reply_discharge_solo,我好多了。大夫，谢谢你刚才给我看病。
+clinic_ack_discharge_solo,回去以后先好好歇一歇吧。
+clinic_ack_discharge_escort,好，回去以后先让病人好好歇歇。
+clinic_reply_discharge_escort,人总算是好些了。大夫，谢谢你肯抽空给看看。
+clinic_ack_discharge_return,要是情况又变差了，就赶紧带他回来。
+clinic_ack_transfer_solo,到了那边，就把单子拿给医疗舱的人看。
+clinic_ack_transfer_cot,移床以后量的那次读数，我已经标出来了，护士一翻开就能看见。
+clinic_ack_transfer_grate,靴子的事不着急，你先把交接单拿好。
+clinic_ack_transfer_courier,等送完这一趟，记得去看看你搭档啊。
+clinic_ack_transfer_security,该交代的事，我都跟医疗舱说过了。
+clinic_ack_transfer_neighbor,等家里人到了病区，可以直接问那边是怎么安排的。
+clinic_ack_transfer_news,你可以让他们直接去医疗舱问消息。
+clinic_ack_transfer_company,有你陪着，他就能安心些了。
+clinic_ack_transfer_slip,到了那边，把这张单子交给接诊的人就行。
+clinic_ack_transfer_boss,工头要是问起来，你就让他来找我。
+silva_last_ack,老师，再见。
+silva_counter_stool,你把凳子推回原处。今天不接诊了。
+silva_diagnosis,老师，今天这张交接单，真的归我来签啊？
+silva_host_stay,你能在这儿陪我一会儿吗？
+silva_host_admit,扶他上床。
+silva_host_sit,坐下来陪他。
+silva_farewell_stay,先陪着席尔瓦。
+silva_host_plate_note,打开这块执照牌，就能看到席尔瓦的病例笔记。
+silva_note_unfolded,审核员走了，你把那张纸展开。是席尔瓦的字。
+silva_note_request,他只托我一件事：替他查查，S-17 那位病人后来复测的血压是多少。复写件得找推器材车的师傅要。
+silva_note_request_bed,老师只托我一件事：替他查查，S-17 那位病人后来复测的血压是多少。复写件得找推器材车的师傅要。
+s17_new_file,空床边多了一份档案。S-17。
+bed_silva_stopped,席尔瓦已经没有反应了。我得摸摸他的脉搏。
+bed_silva_bag,挤压气囊的时候，能看到他的胸口有起伏。
+bed_silva_personal,我可以接着照护他，也可以坐下来陪陪他。
+bed_silva_quiet_bed,席尔瓦闭着眼，一动不动。
+bed_silva_quiet_chair,你轻声叫他，他没应。
+bed_silva_return_bed,回到床前
+silva_resident_reply,还是老规矩，脚先进。老师，这一头我来抬。
+silva_choice_clinic,以前只要是你值夜班，我都能放心地回家睡个整觉。所以这张交接单，就由你来签吧。
+mentor_intern_intro,乔跟我说你在这儿。我是席尔瓦。来，帮我接一下假人。
+mentor_intern_lift,行啊。您说吧，我抬哪一头？
+mentor_intern_pump,你抬脚那一头。它的手腕里藏着一个小泵。待会儿我拨一下开关，你就摸摸看。
+mentor_intern_sign_question,练完了，这张交接单谁签？
+mentor_intern_sign_reply,你签。我看着。
+mentor_intern_water,乔说这一层的水是你在卖。那你比我清楚，谁家这个月连水都赊着。来看病的，也是这些人。
+mentor_intern_fish,乔说你在养殖场干活。那你见过有人靴子都湿透了，还硬是把一班站完。
+mentor_intern_ranch,乔说你养鼠。挨过咬吧？那你知道，伤口到第二天才说实话。
+mentor_intern_strip_paper,我给你带了一卷备用的记录纸。就搁在床边吧，这样你要用的时候，一伸手就能拿到。
+mentor_intern_grade2,{0} 例了。乔欠我一顿酒。
+mentor_intern_grade3,{0} 例了。往后别再说自己是实习的了。你是大夫。
+mentor_intern_stay,我在这儿呢。您就握着我的手吧。
+ui_handover_manikin,向席尔瓦交班
+supplier_browse,先让我看看货吧。
+license_reissue_visit,我是医疗舱执照处的。听说你的执照牌丢了，要补办的话，得交 20 信用点。
+license_reissue_pay,补办执照牌（20 信用点）。
+license_reissue_defer,这次先不用了。
+license_reissue_granted,这是新牌子，给你。以后要接诊的时候，记得把它摆在展示柜里。
+license_reissue_wait,你先留出一块地方来放执照牌，再备好 20 信用点。我改天再来。
+ui_drill_handed_over,席尔瓦已经接班了，这次练习到这儿就结束了。
+clinical_freight_history,货运闸口那边有件货滑下来了，正好压在他胸口上。我们把货抬开的时候，他还有呼吸呢。
+clinical_freight_weak,他的脉搏很弱。我得留意着他的呼吸。
+clinical_freight_airway,用上气囊以后，他的呼吸好些了。我再摸摸脉搏，量一次血压。
+referral_patrol_gate,我们当时正在查通行证呢。我搭档抓了一下栏杆，人就倒下去了。我在闸口就给医疗舱报了信。
+referral_neighbor_smoke,通风管着火了，楼道里全是烟。我把邻居扶到了外头，可那会儿人就已经隔好久才喘一口气了。
+referral_neighbor_lift,我邻居在上层的电梯边上坐了下来，说胸口疼。等我喊了人来帮忙，再怎么叫也叫不应了。
+referral_patrol_smoke,我们刚把最后几个人从烟里带出来。我搭档一摘下面罩，就贴着墙滑下去了。我几乎都看不出来还有没有呼吸。
+referral_patrol_title,安保员和巡逻搭档
+referral_neighbor_title,上层居民和邻居
+referral_patrol_speaker,巡逻搭档
+referral_neighbor_speaker,邻居
+referral_patrol_handover,我回闸口去说一声，就说医疗舱已经接手了。大夫，多谢你肯收治我搭档。
+referral_neighbor_handover,我这就去告诉家里人，该上哪间病房找人。大夫，谢谢你帮我照看邻居。
+bed_site_airway,口鼻
+bed_site_chest,胸部
+bed_site_arm,手臂
+bed_site_hint,点选病人的部位。
+body_head,头部
+body_abdomen,腹部
+body_right_upper_arm,右上臂
+body_right_forearm,右前臂
+body_right_hand,右手
+body_left_upper_arm,左上臂
+body_left_forearm,左前臂
+body_left_hand,左手
+body_right_thigh,右大腿
+body_right_lower_leg,右小腿
+body_right_foot,右脚
+body_left_thigh,左大腿
+body_left_lower_leg,左小腿
+body_left_foot,左脚
+body_body_chart,人体图
+body_practice_hint,点一下带标记的部位，看看伤在哪儿。
+body_case_notes,接诊记录
+body_trauma_practice,外伤练习
+body_fracture,骨折
+body_bleeding,出血
+body_splint_in_place,已用夹板固定
+body_bleeding_controlled,已止血
+body_no_visible_injury,未见外伤。
+body_apply_dressing,包扎止血
+dressing_choices,选择绷带
+dressing_included,备用敷料
+dressing_hemostatic,止血绷带
+dressing_topical,外用药膏绷带
+dressing_standard,割伤和烧伤都可以用。
+dressing_long_wrap,大量出血时需要更多纱布。
+dressing_short_wrap,从第一层就用止血绷带，用量更少。
+dressing_quick_check,伤口浅的话，可以早一点复查。
+dressing_topical_heavy,按常规时间复查。
+dressing_hemostatic_issue,止血绷带是给大量出血用的。
+dressing_topical_issue,烧伤请用干净的敷料盖住。
+dressing_stock_changed,刚才选的那种绷带，库存里已经没有了。
+dressing_name_price,{0} · {1} 信用点
+dressing_two_wraps,沿虚线绕，缠满一圈算一层。
+body_apply_splint,夹板固定
+trauma_cart,货车在坡道上翻了。人是抬出来了，可担架上还有血。抬的时候，一直在喊手疼、腿疼。
+trauma_dock,我工友在装卸台上，胳膊让一条铁边给划了。一直拿布按着呢，可血还是渗出来了。
+trauma_no_bleed,这里没有出血点，用不着包扎。
+trauma_no_fracture,这里没有骨折，用不着固定。
+trauma_dress_first,得先把这一处出血包扎好。
+trauma_dressing,正在包扎。
+trauma_splinting,正在固定夹板。
+trauma_dressed,敷料包好了，这里的血已经止住了。
+trauma_splinted,夹板已经固定好。
+trauma_stop_bleed,还有地方在出血，得先止住血，才能交接。
+trauma_secure_limb,骨折的地方还得用夹板固定，处理好了才能交接。
+trauma_spontaneous,脉搏摸得到，病人也能自己呼吸。
+trauma_recheck,血止住了。我再摸一次脉搏，量一下血压。
+trauma_watch,病人能自主呼吸。
+trauma_soaking,血已经渗出来了。我得看看四肢到底是哪里在出血。
+procedure_cancel,取消
+procedure_wrap,把绷带卷往外拉到虚线，再沿着虚线绕过伤处。
+procedure_wrap_taut,沿虚线拉紧绷带，缠满一圈算一层。
+procedure_wrap_pull,把绷带卷往外拉，拉紧绷带。
+procedure_wrap_ease,把绷带卷往里收一点，回到虚线。
+procedure_wrap_slack,沿着松开的绷带往回走，直到绷带拉直。
+procedure_regrip,重新拿起绷带卷，拉紧后接着缠。
+procedure_release,松开绷带卷，固定敷料。
+procedure_fastening,正在固定敷料…
+procedure_fastened,敷料已固定。
+procedure_wrap_refasten,按住绷带卷再松手，固定敷料。
+procedure_align,把两段骨头分别拖进各自对应的虚线轮廓里。
+procedure_plate,把方形的固定板拖到两段骨头接上的地方。
+joint_practice,脱臼练习
+joint_dislocated,肩关节脱臼
+joint_done,关节已复位
+joint_action,关节复位
+joint_arrival,我工友在装卸台的台阶上滑了一跤。人倒是清醒的，就是肩膀看着不太对劲，一直托着胳膊，不敢动。
+joint_wrong,这里没有需要复位的关节。
+joint_work,正在给关节复位。
+joint_finished,关节已经回到原位了。我再看看这条胳膊。
+joint_before_handover,肩膀还脱着臼呢，得先复位，才能交接。
+joint_observation,病人托着胳膊，不敢动肩膀。
+joint_followup,我再摸一下脉搏，看看血氧，再量一回血压。
+joint_socket,按住圆形的骨端，把它拖进关节窝里，然后松手。
+joint_ready,可以交接了。
+joint_phase,留观中
+case_loading_dock,装卸台摔伤
+case_freight_cart,货车翻覆
+case_pump_room,泵房晕倒
+case_sudden_collapse,突然倒地
+clinic_check_circulation,检查血运
+clinic_bedside_equipment,床旁器材
+clinic_close_equipment,收起器材面板
+clinic_treatment_record,救治记录
+clinic_consultation_record,咨询记录
+clinic_confirm_consultation,这次就先聊到这里吗？
+clinic_discharge_wrist,离诊之前，我得再检查一次腕部的血运。
+clinic_discharge_pressure,离诊之前，我得用袖带再量一次血压。
+clinic_parcel_courier,送件员和工友
+clinic_courier_thanks,剩下的件就由我来送吧。大夫，谢谢你给我搭档包扎。
+clinic_dock_wound_history,我搭档在装卸台上，右脚让箱子给刮伤了，袜子都湿透了。大夫，你这儿有绷带吗？
+clinic_courier_arrival,我工友在装卸台上踩到了一只破木箱，靴子上都沾了血。那只脚现在一踩地就疼。
+clinic_checking_site,正在检查这处的血运。
+clinic_pulse_other_side,这一边能摸到脉搏。我再看看受伤的那一侧。
+clinic_recheck_after_care,能摸到脉搏。等把伤处处理完了，我再查一次。
+clinic_pulse_dry_dressing,脉搏能摸到，敷料也没有再渗血了。
+clinic_warm_hand,手是暖的，也能摸到脉搏。
+clinic_check_right_foot,摸摸右脚的脉搏。
+clinic_check_left_foot,摸摸左脚的脉搏。
+clinic_check_right_hand,摸摸右手腕的脉搏。
+clinic_check_left_hand,摸摸左手腕的脉搏。
+clinic_watch_wound,我再看一会儿，留意敷料有没有渗血。
+clinic_rest_arm,先让这条胳膊歇一会儿吧。
+clinic_wound_receipt,出血已止，伤侧血运已复查。
+clinic_joint_receipt,关节已经复位了，伤侧的血运也复查过了。
+clinic_delayed_dressing,包扎之前，伤口已经持续出了一阵子血。
+clinic_repeat_observations,复查记录，医疗舱已经收到了。
+clinic_repeat_cuff,交接之前，得再用袖带量一次血压。
+clinic_repeat_probe,先把指夹夹好，等读数稳下来。
+clinic_observe_longer,还得再观察一会儿。
+clinic_observation_paused,观察先停一下，我得先给病人复查一遍。
+clinic_observation_watch_paused,观察暂停
+clinic_observation_thought,情况有变化了。我先给病人复查，等稳下来了，再重新开始观察。
+clinic_basic_intake,简单的伤口我现在就能处理。可要是想抢救病人，还得先给器材架配齐设备、接上电才行。
+clinic_med_history_chest,我们正从升降机上卸货呢，工友突然就坐了下来，满头是汗，一个劲儿说胸口像压着什么东西。
+clinic_med_history_neuro,上工的铃刚响那会儿，我们还有说有笑的呢。可干到一半，钥匙就从他手里掉了，连话也说不利索了。
+clinic_med_history_burn,他昨天碰着了蒸汽管，把右胳膊给烫了。今天就冷得直打哆嗦，站都站不稳了。
+clinic_med_sternal_pressure,病人说，干活的时候胸口就开始闷痛了，到现在一直没缓过来。
+clinic_med_burn_chills,烫伤周围又红又肿，还发热，人也还在打寒战。看样子，伤口可能是感染了。
+clinic_med_burn_response,伤口周围还是红的。不过病人不怎么打颤了，问他话也能答上来了。
+clinic_med_neuro_clear,病人说话又清楚了，两只胳膊也都能抬稳了。
+clinic_med_neuro_tremor,病人说话含含糊糊的，想抬起双手的时候，手抖个不停。
+clinic_med_neuro_drift,病人笑起来的时候，一侧嘴角是歪的；抬起来的左臂也慢慢落了下去。
+clinic_med_busy,得先把手头的操作做完。
+clinic_med_nothing_new,这个部位我看过了，没发现别的异常。
+clinic_med_fit_sampler,还没装血糖仪呢，我得先把它装上。
+clinic_med_glucose_logged,血糖测好了，结果我已经记进接诊单了。
+clinic_med_transport_booked,医疗舱已经派人过来接了。
+clinic_med_indication,按现在的检查结果来看，这种药不用再给了。
+clinic_med_out_of_stock,要给药的话，我得有一包没开封的药，还得有一支注射器。
+clinic_med_given,药已经给上了，过一会儿我再来复查。
+clinic_med_check_chest,先看看病人的胸口，再问问哪儿不舒服。
+clinic_med_check_sleeve,我把右边袖子卷起来，看看伤处怎么样了。
+clinic_med_check_neuro,先听听病人说话，再让他把两只胳膊抬起来。
+clinic_med_record_rhythm,交接之前，得先接上心电导联，等波形清楚了再交。
+clinic_med_sample_finger,先测一下指尖血糖吧。
+clinic_med_burn_untreated,先选一侧前臂，再点广谱抗感染包。要是没药了，就请医疗舱来接手。
+clinic_burn_examine,先把右边袖子掀开，检查一下前臂。
+clinic_burn_lift_sleeve,我把右边袖子掀开，看看皮肤怎么样。
+clinic_burn_cover,包扎烫伤
+clinic_burn_cover_hint,拿干净的敷料，把右前臂的烫伤盖住。
+clinic_burn_dressed,烫伤已经盖好了。
+clinic_burn_referral,请医疗舱接治烫伤
+clinic_burn_referral_pending,感染的治疗会由医疗舱接手。交接之前，我再摸一次腕脉。
+clinic_burn_referral_receipt,烫伤已经盖好了。检查记录医疗队也收到了，感染他们会接着处理。
+clinic_infection_pack,先选一侧前臂，再用广谱抗感染包。
+clinic_broadguard_referral,我手头没有能用的广谱抗感染包了，只能呼叫医疗舱，让他们来接手治感染。
+clinic_broadguard_referral_thought,手头没有能用的广谱抗感染包了。那我还是叫医疗舱来接手吧。
+clinic_broadguard_referral_done,医疗舱已经接手了。不过感染还得接着治。
+clinic_infection_hint,疑似感染 · 选一侧前臂给药
+clinic_electric_live,小心，这根破了的电源线还带着电呢。
+clinic_electric_disconnect,断开电源线
+clinic_scav_second_opinion,再查一次
+clinic_scav_counter,他们就问了问我喝的是什么水，连听都没给我听一下。
+clinic_scav_budget,我身上能拿出 {0} 信用点。您能不能帮我看看？
+clinic_scav_admit,来，我给你查查这咳嗽是怎么回事。
+clinic_scav_trade,咱们还是先说说买水的事吧。
+clinic_scav_history,我最愁的就是这咳嗽，老也不好。我清完装卸层底下的通风口，就开始咳了，那会儿到处都是灰。
+clinic_scav_wheeze,病人每次呼气都带着哨音，面罩滤芯上还沾着灰呢。
+clinic_scav_mask,先选头部，再给病人接上呼吸囊和面罩。
+clinic_scav_response,喘鸣轻了些，病人现在能一口气说完一句话了。
+clinic_scav_receipt,病人的呼吸比刚来的时候顺多了。通风口粉尘的记录，医疗队也收到了。
+clinic_scav_thanks,这会儿总算能喘匀了。大夫，谢谢您还肯给我查查这咳嗽。
+clinic_med_low_result,血糖偏低了，看看注射盘里有什么药能用。
+clinic_med_recheck_glucose,先等药起效，然后再测一次血糖。
+clinic_med_call_crew,得联系医疗舱，请他们过来接人。
+clinic_med_recheck_wrist,交接之前，我再摸一次手腕上的脉搏。
+clinic_med_crew_coming,医疗舱的人正在往这儿赶呢。
+clinic_med_receipt_coronary,胸痛的经过和心律，我都已经跟接诊人员交代过了。
+clinic_med_receipt_neuro,说话不清楚、手臂没力气，还有血糖读数，我都已经交代过了。
+clinic_med_receipt_sugar,复测的时候，血糖已经回升了。
+clinic_med_receipt_infection,烫伤的情况和用药记录，我都已经跟接诊人员交代过了。
+clinic_med_practice_lift,升降机旁
+clinic_med_practice_keys,掉落的钥匙
+clinic_med_practice_roll,点名没答应
+clinic_med_practice_steam,蒸汽管烫伤
+clinic_med_neuro_exam,检查言语和动作
+clinic_med_examine,查看患处
+clinic_med_glucose_action,测血糖
+clinic_med_fit_tray,得先把注射盘装上。
+clinic_med_crew_called,已呼叫
+clinic_med_call_medbay,呼叫医疗舱
+clinic_med_crew_here,接诊人员已到
+clinic_med_crew_eta,预计 {0} 秒后到达
+clinic_med_glucose_value,血糖 · {0:0.0} mmol/L
+clinic_med_selection,已选 · {0}
+clinic_med_administer,确认给药
+clinic_med_first_cases,基础练习
+clinic_med_more_cases,更多病例
+clinic_supply_pulsevine,脉藤
+clinic_supply_moonmoss,月苔
+clinic_supply_frostkelp,霜藻
+clinic_supply_sugarpod,糖荚
+clinic_supply_pulseseed,脉藤种子
+clinic_supply_mossseed,月苔孢子
+clinic_supply_kelpseed,霜藻孢子
+clinic_supply_sugarseed,糖荚种子
+clinic_supply_pulseraw,脉藤嫩梢
+clinic_supply_mossraw,月苔叶
+clinic_supply_kelpraw,霜藻条
+clinic_supply_sugarraw,糖荚仁
+clinic_supply_sow,先给水培机通上电、加足水，种子过一夜就会长起来。
+clinic_supply_harvest,先把它放进搅拌机，再装一只空量筒，用来接汁。
+clinic_supply_tray,注射盘
+clinic_supply_tray_info,把它装进床旁器材架，就能在床边准备给药了。
+clinic_supply_meter,血糖仪
+clinic_supply_meter_info,把它装进床旁器材架，就能测指尖血糖了。
+clinic_supply_syringe,无菌注射器
+clinic_supply_syringe_info,每用一份药包，就要用掉一支。
+clinic_supply_broad,广谱抗感染包
+clinic_supply_gluco,补糖包
+clinic_supply_clear,补液包
+clinic_supply_pulse,循环支持包
+clinic_supply_broad_info,密封的抗感染药包。感染要是对这种药敏感，就可以用它。
+clinic_supply_gluco_info,密封的补糖包，给测出低血糖的病人用。
+clinic_supply_clear_info,密封的补液包，可以用来支持循环。
+clinic_supply_pulse_info,密封的药包，可以帮着维持循环。心跳慢又血压低、过敏反应、气道痉挛引起喘鸣时，都能用。
+clinic_supply_bench,无菌配制台
+clinic_supply_bench_info,把精制好的提取物放进去，再选好配方，就能封装成两份药包。
+clinic_supply_hydro,水培机
+clinic_supply_tools,床旁检测器材
+clinic_receipt_standing_loss,{0}声望 −{1:0.##}
+clinic_receipt_security,治安部
+clinic_receipt_upper,上层区
+clinic_receipt_lower,下层区
+clinic_med_escort_workers,工人和同事
+clinic_chem_finished,先检查一下这批提取物，合格了再拿到无菌配制台去封装。
+clinic_joe_booking,申请医生实习
+clinic_joe_description,在乔的关系网里办实习登记。办了以后，乔会带着报价上门；要是还缺器材，最多再付 210 信用点。
+clinic_joe_subtitle,诊所介绍
+clinic_joe_booked,乔已经把你的名字记下了。
+clinic_joe_welcome,席尔瓦还想再带一个实习医生。我来帮你办个诊所登记吧，店里的生意你照做就行。
+clinic_joe_bedside,你床边还缺这几样器材：{0}。
+clinic_joe_supplies,这几样还得再花 {0} 信用点：{1}。
+clinic_joe_quote,登记费是 100 信用点。再算上缺的器材，一共是 {0}。现在就给你办吗？
+clinic_joe_prepaid,登记已经办好了。不过缺的器材还得再花 {0} 信用点。现在就给你配齐吗？
+clinic_joe_prepaid_fitted,登记办好了，器材你也都有了。那现在就开诊吗？
+clinic_joe_open_fitted,开诊。
+clinic_joe_pay,我交 {0} 信用点，把登记办了吧。
+clinic_joe_registered,登记办好了。席尔瓦明天就来，器材我给你放在店里了。
+clinic_joe_changed,这一单现在办不了了。钱你先收好，我明天再来一趟。
+clinic_joe_later,行啊，那我下周再把表带过来。
+clinic_joe_loan,诊所借用器材 · 不得转售
+clinic_wild_hard,复杂病例转诊
+clinic_wild_hard_desc,二级起，展示接诊霓虹招牌就能多接一位患者。花 {0} 点恩惠或信用点开通转诊后，器材和药品够用时，王尔德也会转来复杂病例。打烊后还能去夜班交接站。
+clinic_wild_hard_bought,把接诊霓虹招牌和执照牌一起展示，每天最多多来一位患者。器材和药品备齐时，王尔德也会转来复杂病例。打烊后可从交通图去夜班交接站。
+clinic_wild_night,夜班病房转诊
+clinic_wild_night_desc,站内病房满员时，可在空床旁打开「病房转诊」预约。完成诊疗后病房另付 150 信用点，诊费和耗材合计最多报销 550 信用点。开通需要四级医生执照，付清店款，并开通复杂病例转诊。
+clinic_wild_night_bought,夜班病房已经把你的诊所加进转诊名单了。
+clinic_wild_require_doctor,医生执照
+clinic_wild_require_ii,二级医生执照
+clinic_wild_require_iv,四级医生执照
+clinic_wild_require_shop,付清店铺款项
+clinic_supply_choose_recipe,选配方
+clinic_supply_required_materials,所需材料：
+clinic_supply_bench_finished_stock,成品
+clinic_supply_bench_output_full,无菌配制台的成品格已经满了，得先取走一些成品，才能接着做。
+clinic_supply_craft,制作
+clinic_chem_broad,抗感染药提取物
+clinic_chem_gluco,补糖剂提取物
+clinic_chem_clear,补液剂提取物
+clinic_chem_pulse,循环支持剂提取物
+clinic_chem_sap,{0}原汁
+clinic_chem_active,活化{0}原汁
+clinic_chem_reacted,反应完成了，现在可以用精制机做{0}了。
+clinic_chem_passed,检验合格，可以封装。
+clinic_chem_failed_dry,这批没过检。请把霜藻和糖荚放在一起蒸干，再用留下来的干料重新精制。
+clinic_chem_failed,这批没过检。先核对一下原料和加工步骤，再看看量筒里是不是混进了别的东西。
+clinic_chem_clarified,糖荚清液
+clinic_chem_filter_prompt,糖荚汁里的渣已经分出来了。把它倒进装好干净韧棉织物的水壶里，把残渣滤掉。
+clinic_chem_trades_locked,想自己封装药包的话，得先去王尔德的人脉网络里，找退休农夫和退休化学家学手艺。
+clinic_chem_filter_failed,得先把糖荚汁加热，再用韧棉织物把残渣滤掉，最后才能用成型机精制。
+clinic_chem_clarifier,无菌澄清液
+clinic_chem_stabilizer,脉稳载液
+clinic_chem_unbound,还有试剂没反应完。先核对瓶子上的标签，记得在加热之前量取 2 mL。
+clinic_chem_refined,精制{0}
+clinic_reagent_clarifier_tip,月苔或者糖荚加热之前，先用 1 mL 滴管加两管澄清液。糖荚加热之后，还是得过滤。
+clinic_reagent_stabilizer_tip,脉藤加热之前，先加 2 mL。霜藻和糖荚的混合汁也可以加 2 mL，不过得先加热到 40–64 °C，然后再蒸干。
+clinic_medbox_label1,无菌澄清液瓶
+clinic_medbox_label2,脉稳载液瓶
+clinic_medbox_bottle,用滴管量取试剂，再加到要加工的原料里。
+clinic_medbox_tip,双击就能拆包，可以取出两瓶 10 mL 的诊所试剂。
+clinic_medbox_open,要拆开一份医疗用品，取出两瓶 10 mL 的试剂吗？
+clinic_medbox_room,得先在店面或者后仓给两瓶试剂留出位置，然后再来拆包。
+clinic_dose_preview,{0} · 纯度 {1}% · 起效概率 {2}%
+clinic_dose_response,纯度 {0}% · 起效概率 {1}%
+clinic_dose_change_batch,切换批次 · {0}/{1}  ›
+clinic_open_instruments,床旁仪器
+clinic_dose_no_response,这包药没见到反应。可以换一包再试一次，也可以呼叫医疗舱。
+clinic_dose_miss_finding,这一针药打下去，没起效。
+clinic_no_retry_dose,我配不出第二针了，只能呼叫医疗舱。
+doctor_thought_no_retry_dose,手头已经配不出第二针了，所以我得叫医疗舱来接人。
+clinic_dose_transfer,药包没起效，医疗舱的人已经接手了。
+clinic_dose_not_given,药包还没用上，医疗舱的人就接手了。
+clinic_kelp_salts,稳定霜藻盐
+clinic_kelp_finish,已经结盐了，把量筒移到蒸发器上吧。
+clinic_pack_purity,药包纯度 {0}%
+clinic_compound_inputs,原液 #{0}（{1}%）和 #{2}（{3}%）· 载液 #{4}
+clinic_compound_inputs_sealed,原液 #{0}（{1}%）和 #{2}（{3}%）· 载液 #{4} · 无菌封芯 #{5}
+clinic_extract_purity,这批的纯度是 {0}%，可以封成两包药。
+doctor_ecg_cart_label,十二导联心电图机
+doctor_ecg_cart_info,把它装进床架，再接上胸部导联就能用。它由监护仪供电。
+doctor_art_line_label,动脉压传感器
+doctor_art_line_info,接好以后得先校零，校完就能连续测压了。它由监护仪供电。
+doctor_infusion_pump_label,输液泵
+doctor_infusion_pump_info,接好管路以后，它会按设定的速度输液。需要装一块电池。
+doctor_ventilator_label,转运呼吸机
+doctor_ventilator_info,可以辅助呼吸；接上 M4 的话，还能看到呼气末二氧化碳。需要装一块电池。
+doctor_blood_station_label,输血台
+ui_ward_blood_guide,点床尾的输血台。
+ui_ward_medication_tray,给药托盘
+ui_ward_bedside_monitor,床旁监护仪
+doctor_blood_station_info,先核对血袋，核对好了再输血。需要装一块电池。
+doctor_ultrasound_label,便携超声仪
+doctor_ultrasound_info,用来扫查可疑的部位，找出从体表看不到的损伤。需要装一块电池。
+doctor_surgery_core_label,自动手术机
+doctor_surgery_core_info,选好要修复的部位以后，就由机器来操作。这期间要留意病人的监护读数。需要装一块电池。
+doctor_bedside_lab_label,床旁检验仪
+doctor_bedside_lab_info,可以在床边检查恢复期的样本。需要装一块电池。
+doctor_second_bed_label,留观床
+doctor_second_bed_info,配有一名护理员，病人恢复的这段时间，就由护理员来照看。
+doctor_sterile_kit_label,无菌手术包
+doctor_sterile_kit_info,里面装着做一次机器辅助手术要用的无菌耗材。
+clinic_invoice_quote,我们一共能付 {0} 信用点，药费也算在这里头了。您这儿能给看吗？
+clinic_invoice_record,诊费 {0} · 耗材 {1} · 操作 {2} · 预算 {3} · 实付 {4}
+clinic_invoice_satisfaction_bonus,{0} · 实付 {1} 信用点（含满意度奖金 {2}）
+clinic_dispatch_practice,模拟出诊
+clinic_dispatch_order,预约出诊
+clinic_dispatch_cancel,取消预约
+transfer_board_area,区域转诊
+transfer_board_ward,病房转诊
+transfer_board_area_desc,外区诊所或救援队会转来患者。备齐各区域的器材才能预约，优先安排你没接诊过的病例。
+transfer_board_ward_desc,站内病房满员时会把患者转来这里，并按约定限额支付诊费和耗材费。
+transfer_board_area_book,预约区域转诊
+transfer_board_ward_book,预约病房转诊
+transfer_board_area_cancel,取消区域转诊预约
+transfer_board_ward_cancel,取消病房转诊预约
+transfer_board_ward_unlock,通过王尔德的人脉网络开通夜班病房转诊。
+clinic_dispatch_defer,让调度下周再来吧。
+story_patient_000,码头有个工人让叉车给挤了。外套上倒是没见血，可手却冰凉。你这儿的输血设备能用吗？
+story_patient_001,伤口周围一圈又红又烫，鲜血还在从袖子里往外渗。
+story_patient_002,这个地址是邻居给我们的。这事跟哪个派系都没关系，伤的是右前臂。
+story_patient_003,我同事昨天让鼠给抓了右前臂，到今天连饲料勺都拿不稳了。没办法，鼠栏只好先交给下一班。
+story_patient_004,我去接水的时候，龙头突然爆了。我去关阀门，结果把右前臂给划伤了。绷带我自己带了，还顺手接了点龙头里的水。急救队要是想取样的话，就用这份吧。
+story_patient_005,进诊室来吧。
+story_patient_006,我们养鱼场有个工友，左脚让池子边上的破格栅给划了，靴子都湿透了。敷料我带过来了。
+story_patient_007,改天再来吧。
+story_patient_008,请医疗舱派人过来接吧。
+story_patient_009,基础绷带
+story_patient_010,血袋
+story_patient_011,蓝血的使用情况已经记下来了，所以观察时长调整为45秒。
+story_patient_012,联系医疗舱
+story_patient_013,能把卷帘放下来吗？我的水昨天就喝完了。现在嘴干得厉害，站都站不稳。
+story_patient_014,我走之前，你能不能帮我看一看？
+story_patient_015,得检查一下面部和口腔。
+story_patient_016,按原计划，继续观察血管恢复得怎么样。
+story_patient_017,埃莉诺跟我们说，没医保的工人你也肯接。敷料是我们班组拿互助金买的。你看，这位工友右边的袖子全都湿透了。
+story_patient_018,检查此处
+story_patient_019,我来检查一下患者的这个部位。
+story_patient_020,得检查一下右前臂。
+story_patient_021,来，让我看看你的伤。
+story_patient_022,这是救济班送来的第一副担架。箱子裂开了，把这位工人的右胳膊给划伤了。敷料我们自己带了。
+story_patient_023,谢了，大夫。我跑这条线，能顺道捎些物资。有人凑不齐钱，我也能领来吗？
+story_patient_024,谢谢你肯见我。还有几个人也得看大夫。转诊单上，要我写革命军的名字吗？
+story_patient_025,我捡废料的时候把右胳膊划伤了。昨天伤口就红了，今天连工具都快拿不住了。
+story_patient_026,你得先把货架腾出来，再把咱们说好的货款备齐。等你下回开门，我再过来。
+story_patient_027,把地址给他们就行，资助方那栏留空。
+story_patient_028,卷帘别开得太高。我躲起来的那几天，右胳膊上烫伤的地方是越来越烫。可现在呢，我浑身都在发冷。
+story_patient_029,这事你可别声张。我中了埋伏，右边袖子到现在还一直在渗血。
+story_patient_030,咱们还是接着谈生意吧。
+story_patient_031,病人嘴唇干裂，回答得很慢，不过还知道自己在哪儿。
+story_patient_032,写吧，资助方填革命军。（基金补贴诊费 · 埃莉诺的货每单少 2 信用点）
+story_patient_033,医疗舱已经把伤口给我缝上了。上岗之前，你能帮我看看切口吗？
+story_patient_034,医疗舱已经接手了。那咱们就把柜台上的事办完吧。
+story_patient_035,医疗舱已经把移植物修好了。我给这位病人带了一袋没开封的蓝血。你先看看切口和手吧。
+story_patient_036,血还没止住，医疗舱就已经接手了。
+story_patient_037,观察剩余 {0} 秒
+story_patient_038,我们这儿有个跑腿的，右边袖子让破门给划破了，伤口就在袖子底下。
+story_patient_039,先只接付得起的。（物资按原价）
+story_patient_040,革命军
+story_patient_041,这是第二副担架。这位搬运工的右胳膊让舱口给蹭伤了。干净的绷带我们带来了。
+story_patient_042,这是第二副担架。这个工人让叉车给压住了，请你把超声仪和输血设备都备好。
+story_patient_043,值班工人
+story_patient_044,这次预约已经取消了。
+story_patient_045,我现在收治不了，不过可以转送医疗舱。
+story_patient_046,平民救济基金已经替你出了一部分货款。你挑一样吧，我给你摆到货架上。
+story_patient_047,平民救济基金只补贴那些谁都能来看的门诊。不过，你还是可以按原价进货的。
+story_patient_048,接诊的人已经拿到病历了。谢谢你啊，医生。
+story_patient_049,敷料是干的。我再检查一次右手。
+story_patient_050,切口已经合上了。我再查查右手的皮温和脉搏。
+story_patient_051,饲养员的右前臂让鼠栏的门闩给划伤了。敷料是我们从养殖场带过来的。
+story_patient_052,袖子已经湿透了。把布料一掀开，血就涌了出来。
+story_patient_053,他们已经在路上了。趁这会儿，咱们先把买卖办完吧。
+story_patient_054,使用资助方提供的蓝血
+story_patient_055,领来吧。（平民救济基金补贴诊费 · 救济物资七五折）
+story_patient_056,你订的货，我已经放到货架上了。等你再开七回门，我就再来。
+story_patient_057,{0} · {1} 信用点
+story_patient_058,这次包扎，得用店里自己的绷带。
+s17_001,两份记录都归档了。杰克逊回了张条子，训练床也备好了。
+s17_002,那只是头一张。夜班观察簿上还有一行。
+s17_003,夜班病房明天会把观察簿送过来。
+s17_004,请先在档案箱或者桌面上腾出个位置。
+s17_005,杰克逊把模块送来了，条子上只有一句：“他会去找的地方。”把它装到床旁器材架上，跟自动手术机配合着用。
+s17_006,请先在店里腾出个位置来放模块。
+s17_007,得先备好手术床，或者留一支验真的免疫宁，然后才能预约。
+s17_008,玛拉明天过来。病房今天已经给她用过验真的免疫宁了。
+s17_009,玛拉：我昨晚一觉睡到了天亮。这张记录条，你也拿给杰克逊看看吧。
+s17_010,已经给你预留了，领取的时候按报价付款就行。
+s17_011,信用点不够，这支针暂时还领不了。
+s17_012,请先在店里的库存腾出位置，然后再来领针。
+s17_013,验真的免疫宁已经入库了。
+s17_014,得有一支能用的正品免疫宁才行。
+s17_015,验真的药剂已经用上了，下次维持治疗的日期也更新了。
+s17_016,自动手术机的电量不够。这台手术要用四格电。
+s17_core_owned,先把店里的自动手术机装到床旁器材架上。
+s17_core_supplier,医疗器材商有时候会带自动手术机来。买到以后，把它装到床旁器材架上就行。
+s17_ward_return_later,今天要是做不了也没事，我先回病房，改天再来吧。
+s17_017,先把免疫调节模块装进床旁器材架。
+s17_018,先把床旁检验设备装好。
+s17_019,先给检验设备装上一块有电的电池。
+s17_020,先把带电的监护仪、指夹、袖带和面罩呼吸囊都备好。
+s17_021,先在店里准备一套没上锁的无菌包。
+s17_022,得先留出 160 信用点，用来聘请床旁助手。
+s17_023,请先把柜台上的客人接待完。
+s17_024,请先核对一下席尔瓦标出来的那两条观察记录。
+s17_025,请先把杰克逊的练习做完。
+s17_026,这份病历上没有活动期的哨兵崩溃综合征。
+s17_027,可以继续做维持治疗。至于永久治疗，这个游戏版本的存档兼容性还有待验证。
+s17_028,患者明天过来看诊。
+s17_029,患者还是需要维持治疗。记得按期用针，手术床另外再约。
+s17_030,S-17  /  哨兵病门诊
+s17_031,返回器材架
+s17_032,要中止手术吗？已经开封的无菌包和已经安排的人手，都算用掉了。而且患者还是需要维持治疗。
+s17_033,中止并交接
+s17_034,病房档案
+s17_035,店主病历
+s17_036,玛拉的转诊单
+s17_037,医生四级 · 按席尔瓦的笔记，托医疗器材商寻找 S-17 复写件。
+s17_copy_requested,器材商已经答应帮忙找 S-17 的复写件了。等他下次推车过来，再问他要吧。
+s17_archive_grade,要调阅病房的旧档案，得先有四级执照。
+s17_038,席尔瓦在页边写了两个时间：01:40 和 02:25。夜班病房那边，另外还有一本观察簿。
+s17_039,档案送达 · 第 {0} 天
+s17_040,调取夜班观察簿
+s17_041,领取并归档观察簿
+s17_042,夜班病房 · S-17
+s17_043,01:40  |  植入信号稳定。交接单已经签字，但上面只记了这一项。
+s17_044,02:25  |  转舱以后血氧下降，做了辅助呼吸才回升。复测的时候，血压是稳定的。
+s17_045,她转舱时，是我们签的字。后来谁去看过她？
+s17_margin_carbon,席尔瓦在复写件页边写着：
+s17_046,01:40 以后，这张单子上再没有人。
+s17_047,夜班病房，02:25。帮她把气喘匀了，又量了一回血压，稳住了。
+s17_write_note,写在席尔瓦的笔记上
+s17_written_note,已写在席尔瓦的笔记上
+s17_note_line_a,02:25，复测血压稳住了。有人等到了第二次读数。——值班医生，第 {0} 天
+s17_note_line_b,老师，她那晚挺过来了。有人一直守着。——值班医生，第 {0} 天
+s17_048,杰克逊：我把那台老记录仪接到假人上了。等观察组都查完了，再给患者签字。
+s17_049,杰克逊的免费练习
+s17_050,模块已领取
+s17_051,领取研究模块
+s17_052,第 {0} 天签字停针 · 既往损伤 {1}
+s17_053,观察记录已经签字了。当天的治疗结果会在就寝时保存。
+s17_054,听玛拉的康复回访
+s17_055,你的病历上没有活动期的哨兵崩溃综合征。
+s17_056,病房搬运员玛拉申请来看哨兵病门诊。转过来之前，病房会先帮她把病情稳定住。
+s17_057,预约明日门诊
+s17_mara_review_first,先打开「病房档案」，照着席尔瓦留下的线索，把两份记录查齐。
+s17_mara_booking_dose_missing,店里备一支验真的免疫宁，也可以预约。
+s17_mara_booking_dose_ready,店里有一支验真的免疫宁，可以先预约。
+s17_mara_compare_log,夜班观察簿已经归档了。到「病房档案」里，把两条记录对照着看一看。
+s17_mara_sign_practice,先到「病房档案」把杰克逊的练习做完，记得最后要签字。
+s17_058,距上次用针 {0} 天 · 下次用针第 {1} 天 · 损伤 {2}
+s17_059,今晚预计：危重
+s17_060,今晚预计：重度
+s17_061,今晚预计：有损伤风险
+s17_062,今晚预计：维持治疗提醒
+s17_063,今晚预计：处于稳定期
+s17_064,库存中有验真的免疫宁
+s17_065,库存中没有验真的免疫宁
+s17_066,免疫宁 · {0} 信用点 · 第 {1} 天到货 · 第 {2} 天可再订
+s17_067,领取预留针剂
+s17_068,预订维持针剂
+s17_069,使用验真的免疫宁
+s17_070,四级执照 · 床旁检验仪、自动手术机和监护仪供电 · 免疫调节模块、指夹探头、血压袖带、呼吸囊和面罩 · 无菌手术包
+s17_071,床旁值守：接诊医生
+s17_072,床旁值守：受聘助手 · 开始时付 160 信用点
+s17_073,床旁值守：康复床助手
+s17_074,收治并开始手术
+s17_075,床位、检验、耗材和电力都准备好了。
+s17_076,植入装置正在运行。先看看转舱记录。
+s17_077,血氧在往下掉。得先安排辅助呼吸，然后再校准。
+s17_078,辅助呼吸已经接上了，核心正在校准。
+s17_079,校准完成了。恢复期间，监护要一直接着。
+s17_080,对照着转舱记录，把血压和呼吸再复查一遍。
+s17_081,恢复期的读数对得上。观察结束之前，请留人在旁边守着。
+s17_082,观察完成了，请签署治疗结果。
+s17_083,杰克逊的训练假人
+s17_practice_silva_manikin,席尔瓦的假人
+s17_practice_recorder,接在杰克逊的记录仪上
+s17_practice_pump,手腕里那个小泵还在跳。
+s17_practice_pump_fixed,手腕里那个小泵还在跳。是老师修好的。
+s17_084,玛拉 · 病房搬运员
+s17_085,自动手术机 {0}/90 秒  ·  恢复观察 {1}/45 秒
+s17_086,安排面罩呼吸囊辅助
+s17_087,复查呼吸和血压
+s17_088,签署观察完成记录
+s17_089,中止手术
+s17_090,今早的记录条我带来了。这本病历能结案了吗？
+s17_091,病房让我来做调节器手术。我的病历在你这儿吗？
+s17_092,打开玛拉的病历
+s17_practice_stop_prompt,要结束这次练习吗？下次可以从头再练。
+s17_practice_continue,继续练习
+s17_practice_stop,结束练习
+s17_practice_stopped,练习结束了。想再试的话，随时都可以从头开始。
+s17_log_name,S-17 夜班观察簿
+s17_log_desc,席尔瓦那份 S-17 复写件里缺了一页，这就是缺的那页夜班记录。
+s17_jackson_slip_name,杰克逊的回条
+s17_jackson_slip_desc,杰克逊写来的回条，说的是 S-17 那一晚。
+bed_critical_001,先把许可的设备装好，再接通电源。
+bed_critical_002,想检查或者处理哪个部位，就点患者身上的那个部位。
+bed_critical_003,正在采集诊断记录。
+bed_critical_004,动脉管路已经调好零了。
+bed_critical_005,呼吸机正在送气。
+bed_critical_006,得先检查一下气道接口。
+bed_critical_007,呼吸机已停止。
+bed_critical_008,等待 R 波。
+bed_critical_009,这个部位没有记录到接口故障。
+bed_critical_010,这个部位没有记录到回路故障。
+bed_critical_011,得先检查皮肤，然后再处理冷热损伤。
+bed_critical_012,得先确认出血的部位和低血压，然后才能接替代血液。
+bed_critical_013,蓝血只用在有监测的血管恢复期。
+bed_critical_014,得先确认病灶，还要确保呼吸和血压都有支持，才能往下做。
+bed_critical_015,我得先看看生化检验的结果。
+bed_critical_016,没有预留合适的物资，这一步做不了。
+bed_critical_017,已经选了同步模式。我再确认一下脉搏和 R 波标记。
+bed_critical_018,已选非同步模式。
+bed_critical_019,正在采集十二导联，得让波形保持清晰。
+bed_critical_020,正在采集所选区域图像。
+bed_critical_021,正在连接动脉管路并调零。
+bed_critical_022,输液泵正在运行。等输完了，我再复查血压。
+bed_critical_023,筛查合格的替代血液已经接通了，我得留意血压。
+bed_critical_024,蓝血的使用情况已经记下来了，需要观察的时间也缩短了。
+bed_critical_025,自动手术机正在运行，各项支持不能停。
+bed_critical_026,回路正在送气。我得看看胸廓有没有起伏，呼出的二氧化碳怎么样。
+clinic_ventilator_extra,呼吸机已经启动了。可病人原本就能自己呼吸。
+bed_critical_027,电解质检查结果不正常，可以用纠正药包。
+clinic_clearflow_infusion,补液包输注
+clinic_clearflow_infusion_running,补液包正在输注。
+clinic_clearflow_pressure_adequate,按目前的血压，还用不着补液。
+clinic_clearflow_given,补液包已经用过了，请复查一下。
+clinic_clearflow_chemistry_normal,从生化结果来看，不需要纠正电解质。
+clinic_clearflow_use_pump,补液包要用输液泵来给。
+clinic_clearflow_flow_chemistry,电解质不正常。我先量血压，再用输液泵给补液包。
+clinic_clearflow_forearm,补液包要从前臂的通路给。
+bed_critical_028,电解质在正常范围。
+bed_critical_029,气道接口已经重新接好了。
+bed_critical_030,端口已经隔离了，植入体维修组也通知到了。
+bed_critical_031,体温正在恢复。
+clinic_thermal_extra,体温已经接近平时的水平了，所以这次处理没带来什么明显变化。
+clinic_thermal_worse,体温离正常范围更远了，我得马上复查。
+clinic_unsafe_thermal,处理的方向反了，体温异常反而加重了。
+bed_critical_032,纠正药包已经用上了，我再复查一下心律。
+bed_critical_033,得先松开，然后再按下一次。
+bed_critical_034,节奏平稳
+bed_critical_035,跟着节拍再按一次
+bed_critical_036,每按一次空格，就做一次按压。
+bed_critical_037,我先检查一下接诊时提到的那个部位。
+bed_critical_038,得检查一下植入体的检修口。
+bed_critical_039,得采一份床旁生化的样本。
+bed_critical_040,再摸摸手腕，对照着心电图来判断。
+bed_critical_041,我先启动机械通气，再看看胸廓有没有起伏。
+bed_critical_042,得采一份诊断用的心电图。
+bed_critical_043,医疗队已经在路上了，我继续盯着监护仪。
+bed_critical_044,得先把脉搏、心律和血压对照着看一遍，然后再选模式。
+bed_critical_045,先检查病人，再看情况保暖或者降温。
+bed_critical_046,我结合查体的结果，看看哪种药包适用。
+bed_critical_047,得先接上动脉压力传感器，再调零。
+bed_critical_048,先量一下血压，再检查输液泵。
+bed_critical_049,查体的时候哪儿有压痛，我就在哪儿做超声。
+bed_critical_050,我先复查血压，再看看供血工作站。
+bed_critical_051,病灶已经确认了，得为自动修复做好准备。
+bed_critical_052,病灶可以预约医疗队来处理，也可以用自动手术机。
+bed_critical_053,采集中断了，得重新接好以后再测。
+bed_critical_054,这个切面没看到局部异常。
+bed_critical_055,复查的切面显示，修复的地方是完整的。
+bed_critical_056,腹腔脏器周围能看到游离的液体。
+bed_critical_057,胸部有一个切面没看到滑动。
+bed_critical_058,皮下能看到积液。
+bed_critical_059,输液完成了，请跟下一次量的血压对比一下。
+bed_critical_060,血液替代完成了，我再复查一下出血的部位。
+bed_critical_061,手术机已经归位，病灶也控制住了，请给患者复查。
+bed_critical_062,同步已经取消了，我得复查心律和腕部脉搏。
+bed_critical_063,II、III、aVF 导联 ST 段抬高，aVL 有对应改变。
+bed_critical_064,没看到局部抬高，可胸闷一直没缓解，还是需要紧急转运。
+bed_critical_065,窄波群间期不齐，没有一致的 P 波。
+bed_critical_066,这是快速的宽波群，请对照腕部脉搏来看。
+bed_critical_067,本次记录未见局部 ST 段抬高。
+bed_critical_068,同步放电完成了，我再复查脉搏和血压。
+bed_critical_069,心律还是很快，请复查一下脉搏和模式。
+bed_critical_070,病灶已经修复了，复查记录会跟着医疗队一起转交。
+bed_critical_071,医疗队已经接手处理病灶，超声和支持的记录他们也收到了。
+bed_critical_072,循环已经恢复了，复苏后的观察记录也交接过了。
+bed_critical_073,诊断心电图和复查记录，都已经交给医疗舱了。
+bed_critical_074,查体、治疗和复查的记录，都已经交给医疗舱了。
+bed_critical_075,采集十二导联
+bed_critical_076,接动脉管并调零
+bed_critical_077,开始输液
+bed_critical_078,启动呼吸机
+bed_critical_079,停止呼吸机
+bed_critical_080,采集超声
+bed_critical_081,已筛查血液
+bed_critical_082,蓝血
+bed_critical_rack_device,请将{0}装到床旁器材架上。
+bed_critical_manual,请装上手动除颤器。
+bed_critical_083,自动修复
+bed_critical_084,生化检验
+bed_critical_085,电解质支持
+bed_critical_086,保暖
+bed_critical_087,降温
+bed_critical_088,重接气道回路
+bed_critical_089,隔离植入体端口
+bed_critical_090,同步
+bed_critical_091,检查
+bed_critical_092,支持
+bed_critical_093,治疗托盘
+bed_critical_094,病灶与转运
+bed_critical_095,选「检查」，就能查看这个部位的体征。
+bed_critical_096,床旁仪器
+bed_critical_097,观察 · {0} 秒
+bed_critical_098,查看十二导联
+bed_critical_099,请在床旁核对一下所选的物资，没问题再确认。
+bed_critical_100,确认
+bed_critical_101,超声 · {0} 秒前
+bed_critical_102,仪器正在运行，这期间可以继续照护患者。
+bed_critical_103,十二导联 · {0} 秒
+bed_machine_seconds,{0} 秒
+bed_machine_seconds_compact,{0} 秒
+bed_critical_104,返回
+bed_critical_105,动脉压 · {0}/{1} mmHg
+bedside_signal_abp,动脉压
+bedside_signal_co2,CO₂
+bed_critical_106,CO₂ {0} mmHg · 呼吸 {1} / {2}
+bed_critical_107,练习病历
+bed_critical_108,胸外按压 · 空格键
+bed_critical_109,空格按一下、松一下，稳稳地来三次。
+bed_critical_110,正在调整面罩，调好了我再回到胸前。
+bed_critical_111,要做同步放电，得同时满足三样：最近查过脉搏、血压偏低、快速心律清晰可辨。
+bed_critical_112,已经放电了，我回到胸前重新评估。
+bed_critical_113,胸廓又有起伏了，请回到胸前继续手动按压。
+bed_critical_114,呼吸机正在运转。
+bed_critical_115,码头地磅
+bed_critical_116,他正称着货呢，突然就倒下了。这一路上，都是搬运工在帮他捏呼吸囊。
+bed_critical_117,叫他没有反应；捏呼吸囊的时候，胸口有起伏。
+bed_critical_118,检修栈桥
+bed_critical_119,我在梯子边上把他扶住了，可不管怎么叫，他一直都没应声。
+bed_critical_120,病人脸色灰白，四肢都没有自主动作。
+bed_critical_121,停运货梯
+bed_critical_122,货梯卡在两层中间了。我们把门撬开，才把人抬上来。
+bed_critical_123,用转运呼吸囊的时候，胸口几乎没有起伏。
+bed_critical_124,冷机房
+bed_critical_125,警报响了老半天，可一直没人去机房看一眼。
+bed_critical_126,病人没有反应，面罩已经松脱了。
+bed_critical_127,装货台
+bed_critical_128,他在装货台那儿就觉得胸口发紧，走了一路也没缓过来。
+bed_critical_129,病人觉得胸口发沉，肩膀也发紧，衬衣都让汗浸湿了。
+bed_critical_130,食堂队伍
+bed_critical_131,他说可能是吃坏了东西，接着就浑身冒汗，在食堂的队伍里坐下了。
+bed_critical_132,休息之后，上腹还是不舒服，皮肤又湿又冷。
+bed_critical_133,夜班楼梯
+bed_critical_134,他每爬一层都得歇一下。今晚就算坐着不动，他也觉得胸口发紧。
+bed_critical_135,病人静下来的时候胸痛又犯了，这一点还得跟医疗舱交代清楚。
+bed_critical_136,门岗值班员
+bed_critical_137,他门岗日志才写到一半，笔到现在还攥在手里呢。
+bed_critical_138,病人胸口一阵比一阵紧，说着话还老是走神。
+bed_critical_139,误班车
+bed_critical_140,他还能走动，就是说上车那会儿心跳老是乱。
+bed_critical_141,病人神志清楚，能说完整的句子，不过腕部搏动不齐。
+bed_critical_142,闸机旁
+bed_critical_143,他差点就晕倒在闸机边上了，还说这一整班都觉得心慌。
+bed_critical_144,病人一坐起来就发晕，腕部搏动又快又不齐。
+bed_critical_145,维修台
+bed_critical_146,他紧紧抓着维修台的边，叫我给他搬把椅子。
+bed_critical_147,腕部搏动极快，但很规则；问他话，还能勉强回答。
+bed_critical_148,长班
+bed_critical_149,他时不时就得坐下来歇歇，还说感觉心跳特别慢。
+bed_critical_150,腕部搏动缓慢，病人就算静静坐着也觉得头晕。
+bed_critical_151,午休铃
+bed_critical_152,午休铃响的时候，他还好好地写着字呢，现在左手连笔都拿不住了。
+bed_critical_153,病人微笑时嘴角不对称。目击者确认，这是这一班才刚出现的。
+bed_critical_154,未开的卷帘门
+bed_critical_155,他一醒过来，说话就成这样了。昨晚打烊以后，谁也没见过他。
+bed_critical_156,左臂抬起来以后会往下垂。上一次确认他正常，还是在前一班之前。
+bed_critical_157,档案室台阶
+bed_critical_158,他在台阶上抱住了头，这一路过来，越来越叫不醒了。
+bed_critical_159,病人头痛得厉害，嘴角不对称，而且越来越嗜睡。
+bed_critical_160,掉落的钥匙
+bed_critical_161,他把钥匙掉了两回，点名的时候，大家都听不懂他在说什么。
+bed_critical_162,病人手抖、出汗，口齿也不清楚。
+bed_critical_163,烧伤敷料
+bed_critical_164,昨天让管道烫的那一下，看着伤得不大，可今天他一直在发抖。
+bed_critical_165,烫伤周围又热又肿，看着像是感染了。
+bed_critical_166,宿舍咳声
+bed_critical_167,他昨晚咳得一屋子人都没睡着，今天累得连口都不想开。
+bed_critical_168,病人发烧，咳嗽有痰。右肺下部能听见湿啰音，呼吸很浅。
+bed_critical_169,锅炉值班
+bed_critical_170,烫伤是他自己包的。今早他差点连椅子边都走不到。
+bed_critical_171,烫伤的地方发热，怀疑是感染了，腕脉也很弱。
+bed_critical_172,旧刺伤
+bed_critical_173,刺口几天前就长上了，可底下的包却越来越大。
+bed_critical_174,左边袖子下面有一处又肿又压痛，按上去有波动感。
+bed_critical_175,破裂的木箱
+bed_critical_176,他把箱子往旁边踢的时候，箱板裂了。你看看他右边的靴子。
+bed_critical_177,右脚袜子还在往外渗血。
+bed_critical_178,叉车拐弯
+bed_critical_179,叉车把他挤住了一会儿，可他衣服上没见多少血。
+bed_critical_180,腹部有压痛。外衣是干净的，两只手却冰凉。
+bed_critical_181,货运缆带
+bed_critical_182,缆带抽在了他肋部，他现在每吸一口气，都比上一口更费劲。
+bed_cargo_cardiac_impact,缆带的扣子一下子砸在他胸口正中间。他捂着肋骨，当场就跪下去了。
+bed_critical_183,一侧胸廓几乎不动，病人连一句话都说不完。
+bed_critical_184,倾翻的手推车
+bed_critical_185,推车翻了，压在他腿上。我们最先看到的，是靴子上有血。
+bed_critical_186,腿上有伤。除了腿伤，腹部也有明显的压痛。
+bed_critical_187,厨房换班
+bed_critical_188,他吃了一包没标签的助眠药，吃完以后就没能回来接班。
+bed_critical_189,病人呼吸很浅，昏昏沉沉的，叫他的时候只会短暂睁一下眼。
+bed_critical_190,滤芯粉尘
+bed_critical_191,他刚抖了抖堵住的滤芯，就喘起来了。他本来就有哮喘，偏偏吸入器还落在柜子里。
+bed_critical_192,两边都能听见喘鸣，呼气时最明显。病人说几个字就得停下来喘气。
+bed_critical_193,风管冒烟
+bed_critical_194,维修风管里涌出了浓烟。他人是自己走出来的，可一直喘不过气来。
+bed_critical_195,面罩上有烟灰，胸廓起伏很小。
+bed_critical_196,供气警铃
+bed_critical_197,管廊里的供气压力警报响了，面罩也不再充气了。
+bed_critical_198,转运软管被夹住了，所以气囊几乎是瘪的。
+bed_critical_199,误了饭点
+bed_critical_200,他没赶上吃饭，现在两只手抖个不停。
+bed_critical_201,病人脸色苍白，出了很多汗，神志也模糊了。
+bed_critical_202,取水队伍
+bed_critical_203,以前的取水点关了，他又一直在吐，现在连一杯水都喝不下去。
+bed_critical_204,嘴唇很干，腕部搏动微弱，病人一坐起来就晕。
+bed_critical_205,泵房抽筋
+bed_critical_206,他这一整班都在抽筋，后来又说心跳一阵一阵地乱。
+bed_critical_207,病人手指抽紧，心跳有漏拍，不过神志是清醒的。
+bed_critical_208,夜间净化
+bed_critical_209,诊所取消了他这次透析。他说心跳老漏拍，进电梯没多久就瘫下去了。透析卡就在他左边袖口上。
+bed_critical_210,透析卡上记着有一次透析没做。穿刺口是干的。
+case_dialysis_air,我先在头部接上气囊面罩，然后再查脉搏、呼叫医疗舱。
+case_dialysis_air_booked,我先在头部接上气囊面罩，然后再摸摸手腕的脉搏。
+case_dialysis_card,查看左前臂袖口的透析卡。
+case_dialysis_chemistry,按压不能停，我同时在左前臂做床旁生化。
+bed_sample_title,采血化验
+bed_sample_contact_hint,把取样器拖到标记的位置；也可以先点取样器，再点标记。
+bed_sample_analyzer_hint,把装好样本的取样器拖进分析槽；也可以先后点一下这两处。
+bed_sample_sampler,取样器
+bed_sample_contact,采样标记
+bed_sample_analyzer,分析槽
+case_dialysis_electrolytes,电解质紊乱了。我选前臂用补液包，同时按压不能停。
+case_dialysis_pack,补液包 · 电解质纠正
+case_dialysis_given,补液包已经用上了。我接着按压，同时留意心律。
+case_dialysis_response,补液包还在起效。我接着按压，同时留意脉搏。
+case_dialysis_crew,请转运队接手抢救
+pleural_supported_takeover,请医疗舱接手呼吸支持
+pleural_supported_takeover_thought,医疗舱的人到了。处理胸部损伤时，他们能继续辅助呼吸。
+case_dialysis_support,我继续辅助通气和按压，一直撑到转运队来接手。
+case_dialysis_takeover,医疗舱的转运队已经到床边接手抢救了。
+bed_critical_211,食堂试吃
+bed_critical_212,他尝了新供应商给的试吃包，还没吃完呢，身上就起了疹子。
+bed_critical_213,病人皮肤起了疹子，嗓音嘶哑，腕部搏动也很微弱。
+bed_critical_214,高温甲板
+bed_critical_215,他在屋顶值班的时候风扇坏了，后来下楼的时候都站不稳了。
+bed_critical_216,病人皮肤灼热，意识混乱，一见光就眯眼。
+bed_critical_217,冷藏库
+bed_critical_218,冷库的门闩卡住了。我们是在最后一排货架后面找到他的。
+bed_critical_219,病人在发抖，回答得很慢，袖子又湿又冷。
+bed_critical_220,密封胶作业
+bed_critical_221,密封胶溅到了他右手的手套上，还冒起了泡沫。等他走到门口，已经连一句完整的话都说不出来了。
+bed_critical_222,呼吸很浅，能听到明显的喘鸣。凸起的红疹已经蔓延到胸口。
+case_sealant_chest,他喘不上气来，所以我得先检查胸部。
+case_sealant_welts,凸起的红疹已经蔓延到手套口外面了，不过皮肤没破。
+case_sealant_other_welts,密封胶没溅到这边，可这里也起了红疹。
+case_sealant_voice,病人声音沙哑，嘴唇也肿起来了。
+case_sealant_medicine,又起红疹又有喘鸣，我得从任意一侧前臂给循环支持包。
+case_sealant_no_response,循环支持包没起效。我继续通气，同时呼叫医疗舱。
+case_sealant_response,循环支持包正在起效。我继续通气，然后再测一次血压。
+case_sealant_vented,呼吸机送气的时候，胸廓能抬起来，不过红疹还没退。
+case_sealant_improving,呼吸机送气的时候，胸廓起伏很均匀，红疹也在慢慢消退了。
+case_sealant_goto_chest,转到胸部
+case_sealant_goto_forearm,查看前臂，用循环支持包
+bed_critical_223,检修接口
+bed_critical_224,他肩部的接口上周才检修过，现在衣领都粘在上面了。
+bed_critical_225,植入体的边缘发烫，敷料还有异味。
+bed_critical_226,移植物接缝
+bed_critical_227,抬箱子的时候，他觉得旧移植物底下猛地扯了一下。
+bed_critical_228,接缝表面是干的，可腹部又肿又有压痛。
+bed_critical_229,端口复位
+bed_critical_230,他胸口的端口响了两声，之后他就一阵一阵地发晕。
+bed_critical_231,衣领下面的接口发烫，还一阵一阵地出现又快又规则的搏动。
+bed_critical_232,发声植入件
+bed_critical_233,他每次想吸气的时候，那个旧的发声植入件就会响。
+bed_critical_234,气道植入件带着哨音；一次次呼吸下来，胸廓的起伏越来越小。
+bed_critical_235,货仓求援
+bed_critical_236,货班刚把压在底下的装卸工救出来。他靴子都湿透了，还一个劲儿地要水喝。
+bed_critical_237,外衣是干净的，可腹部发硬，右边靴子还在往外渗血。
+bed_critical_238,站台求援
+bed_critical_239,站台主管头一回倒下以后，自己又站起来了。可现在他一直捂着胸口。
+bed_critical_240,病人胸口反反复复地发紧，回答的话也越来越短。
+bed_critical_241,维修区求援
+bed_critical_242,维修区的供气断了。有个人肩部的接口在渗液，说话声音小得像耳语。
+bed_critical_243,植入体周围发烫、渗液，胸口几乎没有起伏。
+bed_critical_244,断路器柜
+bed_critical_245,电柜闪了一下，人就倒在护栏旁边了，怎么叫都没反应。他右前臂靠近手腕的地方有个印子。
+bed_critical_246,腕部有一小处接触伤，患者没有反应。
+bed_critical_247,破裂的装货托盘
+bed_critical_248,有一片断掉的金属条扎进了他的侧腹。外衣上的破口不大，周围的颜色却发暗。
+bed_critical_249,侧腹的伤口虽然小，可深处的压痛很明显。
+bed_critical_250,借来的注射器
+bed_critical_251,他工具包里有一支空的奥克西莫注射器。大伙儿发现他的时候，他喘气就已经很慢了。
+bed_critical_252,针管上标着奥克西莫。病人呼吸很浅，隔很久才喘一口。
+bed_critical_253,屏蔽货舱门
+bed_critical_254,装货的时候屏蔽警报响了。工友给他换了件外套，还把照射剂量牌带来了。
+bed_critical_255,剂量牌已经变色了，衣领下面的皮肤发热，还有压痛。
+bed_critical_256,得核对一下剂量牌和暴露史。
+bed_critical_257,暴露过的物品已经封存了，剂量牌会跟着患者一起转交。
+bed_critical_258,先把暴露过的物品隔离起来，再把剂量牌交给医疗队。
+bed_critical_259,封存暴露物品
+bed_critical_260,无标签药瓶
+bed_critical_261,我亲眼看见他们用了那瓶梦尘。别的就不知道了。
+bed_critical_262,同伴亲眼看见他们用了梦尘。病人呼吸很浅。
+bed_critical_263,没有人报告说接触过带电的东西。
+bed_critical_264,得先检查伤口，然后再决定碎片怎么处理。
+bed_critical_265,暴露的线索已经记在病历里了。
+bed_critical_266,得先确认是不是用了阿片类药物，然后再检查循环。
+clinic_naloxgone_already,纳洛通已经用了，再看看病人呼吸得怎么样。
+fentanyl_case_title,借来的贴片
+fentanyl_case_history,他肩膀疼，就从别人柜子里拿了张贴片。等休息完，我怎么叫都叫不醒他了。贴片的包装我带来了。
+fentanyl_case_finding,喊他名字，几乎没有反应。呼吸很浅，两口气之间隔得很久。
+fentanyl_case_label,包装上写着芬太尼。
+fentanyl_case_before,包装上写着芬太尼。病人的呼吸还是又慢又浅。
+fentanyl_case_after,包装上写着芬太尼。用了纳洛通以后，呼吸好转了。
+fentanyl_case_diagnosis,疑似阿片类药物过量
+fentanyl_case_diagnosis_hint,把包装标签和呼吸变慢的表现放在一起，重新看看诊断。
+bed_critical_267,电源已经隔离了，现在可以靠近患者了。
+bed_critical_268,碎片已经固定好了，方便转运。我再复查一下腹部。
+bed_critical_269,已经确认注射器上标的是奥克西莫。先维持呼吸，可以用纳洛通注射器。
+bed_critical_270,梦尘暴露已经记下来了。继续支持呼吸，瓶子也要一起交给医疗队。
+bed_critical_271,药包上没有标签。继续支持呼吸，把药包也一起交给医疗队。
+bed_critical_272,纳洛通注射器已经用上了，呼吸有改善，我继续观察。
+bed_critical_273,得先把损坏的电源接头隔离开，然后才能碰患者。
+bed_critical_274,先把露在外面的碎片固定好，再准备转运。
+bed_critical_275,看看药品包装的标签上写了什么。
+bed_critical_276,核对暴露标签
+bed_critical_277,纳洛通注射器
+bed_critical_278,固定异物
+procedure_foreign_body,把两块固定垫拖进轮廓里；也可以先点垫块，再点它对应的轮廓。
+bed_critical_279,隔离电源
+bed_critical_280,复查的心电图上，下壁导联的 ST 段还是抬高的。
+bed_critical_281,上次记录 · {0} 秒
+bed_critical_282,同步 · R 波标记
+bed_critical_283,非同步
+bed_critical_284,先选一条前臂通路。
+bed_critical_285,前臂通路
+bed_critical_286,上层区瘢痕预约
+bed_critical_287,我前臂上这道旧疤，老是蹭着制服。之前约好的修整，我能跟您聊聊吗？
+bed_critical_288,左前臂有一道颜色很淡的旧疤，已经长好了；周围皮肤完整，也没有发热。
+bed_critical_289,得先查体，然后再跟患者聊这道旧疤。
+bed_critical_290,得先确认患者同意，再选左前臂。
+bed_critical_291,修整已经开始。
+bed_critical_292,得先确认患者同意、记下血压，再把旧疤的轮廓标出来。
+bed_critical_293,我明白了。就只修整左前臂上凸起来的这道疤，谢谢。
+bed_critical_294,把患者同意修整的范围标出来。
+bed_critical_295,已经跟患者商量好了，修整先缓一缓，这次不收费。
+bed_critical_296,先检查左前臂上的旧疤。
+bed_critical_297,得先跟患者聊聊打算怎么修整。
+bed_critical_298,把跟患者商量好的轮廓标出来。
+bed_critical_299,先确认血压，再启动表面修整。
+bed_critical_300,已经按患者的意愿修整了旧疤；离开之前，还复查了皮肤和血运。
+bed_critical_301,修整的轮廓已经录进手术机了。
+bed_critical_302,征询患者意愿
+bed_critical_303,标出瘢痕轮廓
+bed_critical_304,暂缓修整
+bed_critical_305,表面修整
+bed_critical_306,办理离诊
+bed_critical_307,从第一个方框开始，沿着轮廓一个点一个点地拖，拖到最后一个点再松开。
+clinic_market_tray_quote,本次 {0}  ·  耗材小计 {1}  ·  预算 {2}
+bed_critical_308,瘢痕修整
+story_patient_extra_001,诊所生物凝胶的使用情况已经记下来了，所以观察时长调整为45秒。
+story_patient_extra_003,伦警官把手松开了。不过包扎以后的末梢循环，我还得检查一下。
+story_patient_extra_005,没开封的舒痛片已经没有了。
+story_patient_extra_011,诊所生物凝胶
+story_patient_extra_016,给予舒痛片
+story_patient_extra_017,使用诊所生物凝胶
+story_patient_extra_018,诊所自己做的辅助制剂，用在有计划的血管恢复观察上。
+story_patient_extra_019,四级执照 · 罗非鱼植皮片
+story_patient_extra_020,独立密封的舒痛片。伤口护理时如果适合镇痛，就可以用。
+story_patient_extra_021,查体的结果和复查的末梢循环都已经记下来了。
+story_patient_extra_023,血管观察结束了，切口一直是干的。
+story_patient_extra_024,舒痛片
+clinic_take_home_phagimycin,噬菌霉素片
+clinic_prescribe_packed,药我已经给你装好了，你走的时候记得带上。
+clinic_prescribe_take_home,带回家用 · {0}
+clinic_prescribe_absent,{0} · 缺货
+clinic_prescribe_quote,开{0} · {1} 信用点
+doctor_immune_regulator_label,免疫调节模块
+doctor_immune_regulator_info,用来校准哨兵病病人身上的植入装置。
+s17_budget,病房预算 {0} 信用点 · 诊金 200，耗材另外算，病房最多付到签约的预算为止。
+s17_budget_tiered,病房预算 {0} 信用点 · 诊金 {1}，耗材另外算。加起来病房最多只付到约定的金额。
+s17_purse,病房限额 {0} · 已用耗材 {1}
+s17_bill,病房已付 {0} 信用点 · 耗材费用 {1} · 预算 {2}
+clinic_pure_lot,循环支持包 · 纯度至少 90%
+clinic_pure_graft,四级 · 纯度至少 90% 的循环支持包
+clinic_score_receipt,诊疗记录 · 满意度 {0}/100
+story_water_test,检测龙头水样
+story_water_filed,水样试纸已归档
+story_water_result,水样测完了，用过的那张试纸我也夹进病历里了。
+story_water_shelf,要测水样，得先在店铺货架上放一张没用过的水质试纸。
+story_water_handover,医疗舱已经收到病历，还有随病历一起送去的水质试纸。
+payer_east,东货闸互助金
+payer_ward,夜班病房
+payer_voucher,医疗舱代付
+payer_private,就诊方自付
+payer_relief,平民救济基金
+payer_blue,病区自带蓝血
+payer_short,诊所承担 {0}
+late_visit,加号 · 关
+late_visit_on,加号 · 开
+quote_east,货运互助金给批了 {0} 信用点，耗材的钱也得从这里头出。
+quote_ward,这趟转运的钱，病区那边一共能出 {0} 信用点。
+quote_patrol,巡逻队给的这张券能报 {0} 信用点，耗材也算在里头。大夫，这些够不够啊？
+quote_neighbor,我身上带了 {0} 信用点。大夫，把药钱也算上，这些够吗？
+quote_serp,我身上有 {0} 信用点，药钱也得算在这里头。在你这儿能看吗？
+quote_rev,革命军在单子上批了 {0} 信用点，药钱也算在这里头了。
+quote_shift,我们班组凑了 {0} 信用点，大伙儿说了，敷料和诊费都从这里头出。
+quote_lun,这事你可别往外说啊。我带了 {0} 信用点，绷带钱也算在里面了。
+quote_eleanor,我留了 {0} 信用点。给我胳膊用的药，也得从这笔钱里头算。
+eleanor_scrap,我右胳膊让废铁给划了，就先拿袖子裹了一下。可你看，血又渗出来了。
+eleanor_hot,我右前臂上那道口子，昨天就开始发红了。到今天早上，我连工具都握不住了，最后还是工友替我拎回去的。
+lun_worker_word,上回我挨了埋伏，是你给我包的，所以我就让码头的人把这位工友送到你这儿来了。他是让叉车给挤了。你摸摸看，他的手有多凉。
+joint_witness,叉车把人挤在柱子上了。到电梯口的时候，他还能跟我说话呢。可后来，我得凑到跟前才听得清他说什么。
+freight_clerk,货运登记员
+porter_night,病房搬运员
+scar_recall_defer,大夫，我是来拿那天的就诊单的。那天您让我自己拿主意，我一直想谢谢您。
+scar_recall_small,我穿着制服试了一整天。当初只修中间那一小段，现在看刚刚好。
+scar_recall_full,现在袖口不会再钩着那道疤了。所以我想专门过来一趟，亲口跟您说一声。
+freight_recall,有缺口的那枚工牌，已经归到那位装卸工的档案里了。这样一来，他的工钱也能照常发了。
+ward_recall,人已经送到了，你刚量的那组血压也一起交到夜班护士手上了。她签字的时候，我就在旁边看着呢。
+field_shift_one,{0} · 早班
+field_shift_two,{0} · 晚班
+s17_paper_mark,我得先把两张单子上的时间都标出来，这样才好对照。
+s17_share,可以给杰克逊看啊，只要把我的名字遮住就行。
+s17_private,这一张，我想自己带回家。谢谢你还先问我一声。
+s17_chest_back,气囊一压，胸口就跟着抬起来了。我再看看两边抬得是不是一样高。
+s17_wrist_here,能摸到腕脉。
+s17_clip_loose,指夹歪了。
+s17_chest,观察胸廓起伏
+s17_cuff,袖带测压
+s17_first_ack,确认转运检查
+s17_repeat_ack,签收复查结果
+s17_bedside_sites,把人移到床上以后，我得再摸一次腕脉，还要看看指夹夹没夹好、胸廓有没有起伏。
+s17_bedside_recheck,人到了恢复床上，我得重新看一遍呼吸，然后再量一次血压。
+s17_archive_copy,杰克逊留存 · 次晨记录，姓名已隐去
+s17_morning,昨晚我一觉就睡到了天亮。给，这是他们今天早上给我测的。
+s17_ask_permission,我把你的名字遮住，再给杰克逊留一份，可以吗？
+s17_offer_private,这一张，你想不想自己留着？
+scar_withdraw,大夫，我想好了，今天还是先不做了。麻烦您把器械收起来吧。
+scar_show,您先画出来给我看看吧。其实我在意的，就是袖口老磨着的这一小段。
+scar_narrow,画到这儿就行了，因为袖子只会钩住中间这一截。您能重新画短一点吗？
+field_send_badge,随车送交装卸工的工牌
+field_send_spare,随车送交备用工牌
+field_named,确认用过奥克西莫
+field_unknown,无法确认使用情况
+field_stamp,他最后一张没写错的标签，是十二点十分我给盖的章，上面的字也是他自己写的。
+field_notch,我自己那枚夹子边上有个缺口，备用的那枚边上是平的。不信你摸摸看。
+field_cuff,交接单上的血压是在楼上量的。我把病房的转运担架推来了，大夫，需要我搭把手吗？
+field_owned,这支注射器是我工友的，我亲眼看见他用过。至于那包梦尘，那是我的，不是他的。
+field_mixed,我俩的名字是写在同一张单子上的。我没看见他用过什么，所以也说不准哪一袋是他的。
+field_drift,血糖已经回升了。可是让病人两臂平举的时候，左臂还是会往下掉。
+field_grip,现在不管换哪只手，病人都能把笔握稳了。
+field_chest,辅助呼吸的时候，两侧胸廓都能抬起来。不过转运的路上，还是得有人一直看着。
+field_deepshin,小腿上有压痕。等我再碰到他腹部的时候，他疼得缩了一下。
+field_shin,小腿按着会疼，腹部摸上去是软的。
+field_coldhand,袖子底下那块还是一碰就疼，而且手又凉下去了。
+field_warmhand,手已经暖过来了，红肿也没有再往外扩。
+field_loose,指夹夹歪了，不过手腕上还是能摸到脉的。
+field_flatclip,探头是紧紧贴着手指的，没有松。
+field_poorbreath,胸口几乎看不到起伏，可指夹还牢牢夹着，没松。
+field_goodbreath,两侧胸廓起伏一致。
+field_hands,等复测完血糖，我再让患者两只手各握一次，比一比力气。
+sorting_grip,检查握力
+sorting_left_hand,查看左手
+sorting_right_hand,查看右手
+sorting_left_check,血糖已经回到正常范围了，接下来我该查查左手的握力。
+sorting_right_check,血糖已经回到正常范围了，接下来我该查查右手的握力。
+sorting_left_weak,左手还是握不住笔。
+sorting_left_recovered,现在左手能握稳笔了。
+sorting_right_normal,右手能握稳笔。
+sorting_more_alert,血糖升上来以后，患者比刚才清醒了一些。
+sorting_stroke_diagnosis,血糖已经恢复，左手还是握不稳笔。诊断先记为疑似卒中。
+sorting_glucose_diagnosis,血糖回升后，两只手都能握稳笔了。诊断记为低血糖。
+sorting_medbay_scan,医疗舱那边还要再做进一步的影像检查。所以转运的时候，得把血糖和握力的记录一起带上。
+field_clock,得问清楚，上一张标签是什么时候写的。
+field_breaker_diagnosis,我得把心电图和摸脉的结果放在一起看，再核对一遍诊断对不对。
+field_wrist,心电图记完以后，还得再摸一次腕脉。
+field_locker_first_exam,我先选头部，看看病人有没有反应，再看看呼吸怎么样。
+field_locker_labels,查看两张标签
+field_compare,我先到头部那儿看看两张标签，然后再问问送诊的人，他亲眼看见了什么。
+field_record,到「床旁仪器」的「病灶与转运」页，按目击者的说法记录用药情况。
+field_look,再看一次胸廓的起伏吧。
+field_sleeve,药用上以后，再看看袖子底下，摸摸手温。
+field_pin,得查一查被升降台压到的那条腿。
+field_match,得先核对清楚，这枚工牌是谁的。
+field_when,得问清楚，转运单上的血压是在哪儿量的。
+field_probe,先摸摸腕脉，再看看指夹。
+field_beforefile,先看看随身物品，然后再问送诊的人。
+field_handclip,要点戴着指夹的那只手才行。
+field_beforewrap,先看看伤口，再量一次血压。
+field_reseat,指夹重新夹好了，我看看脉搏波回来了没有。
+field_mismatch,这个跟物品单和证词对不上啊，我得再核对一遍。
+field_sent,有缺口的那枚工牌，我已经夹在转运单上了。
+field_confirmed,目击者亲眼看见的用药情况，我已经记进病历里了。
+field_unconfirmed,病人到底用过什么，现在还没法确认，所以两张标签我都交给医疗舱。
+field_labels,两张标签，一张写着奥克西莫，一张写着梦尘。光看标签分不出来，我得问问送诊的人亲眼看到了什么。
+field_ask,问送诊人
+field_refit,重新夹好指夹
+LunchPlain_title,分拣台
+LunchPlain_arrival,他标签才写了一半，笔就从手里掉了。那会儿饭盒都还没打开呢。那张标签我也一起带来了。
+LunchPlain_exam,额头上全是汗，问话要过一会儿才答。想去拿笔的时候，左手没握住。
+BreakerPulse_title,配电间
+BreakerPulse_arrival,我先是听见开关跳了一声。刚出事那会儿，他还能告诉我该拉哪个闸呢。那边的电现在已经断了。
+BreakerPulse_exam,喊他，他还会应一声，可手腕上的脉又快又弱。
+LockerOwned_title,门岗储物柜
+LockerOwned_arrival,我工友是在门岗储物柜旁边滑坐下去的。我喊他，他几乎没反应，胸口也看不出什么起伏。对了，门卫把我们俩的袋子都送上来了。
+LockerOwned_exam,喊他名字，他几乎没有反应，呼吸也又慢又浅。
+PalletSurface_title,托盘坡道
+PalletSurface_arrival,托盘裂开了，裂口正顶在他腰侧上。外边那层纱布看着倒是干的，可他只要一坐起来就喊疼。
+PalletSurface_exam,腰侧露着一小截碎片。外面那层敷料是干的。
+RanchLocal_title,饲料间
+RanchLocal_arrival,昨天那道门闩他还能自己拉开，今天就得我帮着拉了。而且这一早上，我都没见他挽过袖子。
+RanchLocal_exam,把右边袖子掀开一看，抓痕周围又肿又烫。
+EastSurface_title,东货闸
+EastSurface_arrival,升降台卡住他小腿的时候，屏蔽警报也跟着响了。当时挂钩上掉下来两枚工牌，好在装卸工还记得哪枚是谁的。
+EastSurface_exam,左小腿上有一道压痕。另外，担架上还放着两枚工牌。
+NightProbe_title,夜班病房电梯
+NightProbe_arrival,电梯断电了。转运单上的那次血压，还是在楼上、灯还亮着的时候量的。
+NightProbe_exam,单子上写的血压是 114/74。不过看时间，这是还在楼上的时候量的。
+grate_history,是格栅塌了。我把他拉上来的时候，看见梯子上蹭了一道印子。你看，他左脚的靴子都湿透了，右手到现在还一直攥着不肯松。
+grate_heel,把脚后跟擦干以后，伤口那儿又渗出血来了。
+grate_water,把靴子脱下来，倒出来的全是清水，没有血。脚上也没有破皮。
+grate_palm,他手指刚一松开，掌心那道口子里就冒出一颗血珠。
+grate_palm_dry,手指张开了。掌心上有擦痕，不过没有出血。
+grate_dry,敷料上没有再渗出血来。
+grate_exam,我先看看那只湿透的靴子，然后再让他把攥着的手张开。
+grate_first,得先看清楚，这儿到底有没有伤口。
+grate_location,鱼池扶梯
+grate_a,鱼池扶梯 · 早班
+grate_b,鱼池扶梯 · 晚班
+loss_witness,我得去跟外头等着的人说一声。……先让我缓一缓，然后再叫下一位吧。
+loss_reply,好的。你慢慢来，不着急。
+loss_crew,医疗舱接诊员
+lun_takeover,伦警官现在还能说话。人就交给我们吧，路上我会一直陪着他。
+elective_counter,谢谢您耐心听我把话说完。那今天就先到这儿吧。
+grate_counter,谢谢大夫，我这就陪他去医疗舱。那只靴子先放您这儿，回头我再叫人来拿。
+lun_thanks,谢了，大夫。病历他们已经拿到了。那咱们刚才说到哪儿了？
+serpico_thanks,我现在能站稳了。谢谢你啊，大夫，还特意替我把卷帘门拉了下来。
+eleanor_thanks,外套给我吧，这回我的手拿得住了。谢了啊，大夫。
+scar_speaker,就诊人
+grate_name,工人和同事
+smoke_compare,我先看看胸口的起伏，再跟呼气的波形对照着看。
+smoke_next,我得先看完一次完整的呼吸，然后再复查胸口。
+smoke_refit,调好面罩
+smoke_site,得到头那一侧去，检查一下面罩。
+smoke_seal,面罩的边缘在漏气，没有贴紧。
+smoke_leak,呼吸机明明还在送气，胸口却几乎不动。
+smoke_refitted,现在面罩的边缘已经贴紧脸颊了。
+smoke_rise,现在每送一次气，两侧胸口都能一起抬起来了。
+care_abdomen_scan,我得做个腹部超声，看看肚子里有没有内出血。
+care_blood_pressure,得先用袖带或者动脉导管把血压测出来。
+care_blood_forearm,腹腔里有积液，血压又偏低，所以我得选前臂，给病人输上常规血。
+care_blood_running,血正在输着，我得留意血压有没有变化。
+care_blood_given,这次输血已经记下来了。
+care_blood_no_low,目前血压还不算低。先复测一次，再决定要不要输血。
+care_blood_no_pulse,输血之前，得先重新看看循环怎么样。
+care_fragment_baseline,我得先量一次血压，然后再去固定扎在里面的异物。
+care_fragment_repeat,异物固定好以后，我还得再量一次血压。
+care_capture_repeat,金属杆取出来以后，我得再复查一次血压。
+care_abdomen_goto,查看腹部
+care_blood_cuff,打开上臂血压袖带
+care_blood_goto,查看前臂，准备输血
+care_smoke_start,胸廓的起伏很小，光靠病人自己喘不够，我得把呼吸机开起来。
+care_smoke_refit,胸口起伏小，呼气 CO₂ 也低。选头部，把面罩重新贴紧。
+care_smoke_observe,我先观察几次呼吸，把胸廓的起伏和 CO₂ 波形对照着看。
+care_smoke_recheck,已经过了一次完整的呼吸了，我可以再检查一下胸廓的起伏。
+ward_move,移上转运担架
+ward_move_reason,我得跟搬运员一起，把病人移到转运担架上。
+ward_move_monitor,得先接上心电导联、夹好血氧探头，然后才能挪病人。
+care_ward_examine,我先检查一下胸部，再看看转运单上都记了什么。
+care_ward_ask_porter,我得问问搬运员，上一组血压是在哪儿量的。
+care_ward_probe,换到转运床后，指夹读不到脉搏了。摸摸右侧腕脉，再看看指夹松没松。
+care_ward_vent,移床以后，胸口几乎看不到起伏了。我得马上把呼吸机开起来。
+care_ward_cuff,病人换到担架上了，我得再量一次血压。
+clinic_graft_item,罗非鱼植皮片
+clinic_graft_button,鱼皮敷料
+clinic_graft_not_indicated,这处伤口用不着鱼皮敷料。
+clinic_graft_missing,我手边没有罗非鱼植皮片了。
+clinic_graft_in_progress,正在包扎鱼皮敷料。
+clinic_graft_secured,鱼皮敷料已固定。
+ward_move_done,搬运员踩下了担架的脚刹。我再看看病人怎么样。
+ward_cot_pressure,担架上测得的血压 {0}/{1} · {2:00}:{3:00}
+ward_porter_sign,这个我来签收。谢了，大夫，夜班护士等的就是这次换床以后量的血压。
+ward_overflow_title,病房转诊
+ward_overflow_no_match,暂时没有合适的转诊
+ward_overflow_payer,站内病房转诊专款
+ward_overflow_quote,站内的病房已经住满了，所以才送到你这儿来。我们最多能付 {0} 信用点，耗材也算在里头。
+upper_clinic_voucher,楼里给我开了一张 {0} 信用点的单子。大夫，拿这张单子在您这儿就能结清吗？
+payer_patrol_voucher,巡逻队诊疗凭证
+payer_building_voucher,楼内诊疗凭证
+solo_clinic_budget,我今天带了 {0} 信用点，耗材的钱也算在里面了。
+solo_clinic_reply,谢了啊，医生。那这张单子我就带走了。
+breaker_forearm,得看看右前臂上的那道印子。
+breaker_fit_mask,我得到头部那儿，把床旁的呼吸囊和面罩接上。
+breaker_mask_progress,戴面罩的时候，我得留意胸口有没有跟着起伏。
+breaker_wrist,先摸一下腕脉吧。
+breaker_wrist_progress,手先别移开，再多摸一会儿。
+breaker_start_cpr,脉搏没摸到。我得马上到胸部开始按压。
+breaker_ecg,得在胸部接上心电导联。
+breaker_aed,我用 AED 分析一下现在是什么心律。
+ecg_artifact_short,按压干扰
+s17_sign_cuff_timer,这次量的血压读数，还能用来签字 {0} 秒。
+breaker_manual_compare,我得先把心电和腕脉对照着看一看，再决定要不要电击。
+clinic_optional_archive,想把生命体征存进档案的话，得先装上抢救站控制器才行。
+s17_repeat_practice,再做一次杰克逊的练习
+s17_transfer_body_sites,我先点右手，查查腕脉和指夹，然后再点胸部，看看起伏。
+dx_select,记录诊断
+dx_working,初步诊断
+dx_required,得先选好初步诊断，然后才能交接。
+dx_arrest,心脏骤停
+dx_coronary,急性冠脉综合征
+dx_fast,快速心律失常
+dx_slow,缓慢心律失常
+dx_electric,电击伤
+dx_dehydration,脱水
+dx_glucose,低血糖
+dx_stroke,疑似脑卒中
+stroke_review_button,请医疗舱复核影像
+stroke_review_glucose,医疗舱要一份最新的血糖读数，得先把低血糖排除掉。
+stroke_review_pending,医疗舱那边正在看站内扫描出来的影像，我先等他们回话。
+stroke_review_cleared,医疗舱回话了：他们在影像上看到了新出现的堵塞。
+stroke_review_late,到底是什么时候发病的，现在说不准。所以得先把人送去医疗舱，让那边评估以后再处理。
+stroke_review_bleed,医疗舱说影像上可能有出血。这样的话，我得把病人转到医疗舱去。
+stroke_review_mimic,医疗舱回话了：他们在影像上没有看到堵塞。
+stroke_blueblood_record,蓝血用上了，也记下来了。我再查一次说话和手臂的活动，看看有没有好转。
+stroke_blueblood_improved,一只手臂还是会往下掉，但说话比刚才清楚了。
+stroke_blueblood_used,这次就诊已经用过蓝血了。
+stroke_blueblood_glucose,得先测个血糖，把低血糖排除掉。
+stroke_blueblood_ineligible,照目前的检查结果看，这位病人还不适合用蓝血。
+stroke_blueblood_shortcut,转到前臂使用蓝血
+stroke_blueblood_missing,这一步得有一袋没开封的蓝血才行。
+stroke_blueblood_handover,医疗舱已经收到蓝血的用药记录，还有神经检查的结果。
+dx_drug,药物反应
+dx_joint,关节脱位
+dx_wound,外伤伤口
+dx_fracture,骨折
+dx_internal,内伤
+dx_cart_injury,腹部损伤伴大腿骨折
+dx_cart_both,腹部的伤和大腿的骨折，这两样我都得记进诊断里。
+dx_penetrating_abdomen,腹部穿透伤
+trauma_service_rail,检修轨旁摔伤
+trauma_service_rail_history,脚卡在检修轨下面了，人就重重地摔了一跤。从那以后，那条腿一直踩不了地，摔的时候撑地的那只手腕也肿起来了。
+trauma_service_rail_finding,左小腿肿起来了，而且有明显的变形。不过皮肤上没有破口。
+trauma_maintenance_cart,检修车撞伤
+trauma_maintenance_cart_history,检修车往后倒滑，正好撞在腰腹上。人想站起来，可那条腿只要一用力就撑不住。
+trauma_maintenance_cart_finding,腹部有一大片淤青，不过皮肤没有破。两只手都发冷，手腕上的脉搏也很弱。
+trauma_gate_crossfire,外闸枪伤
+trauma_gate_crossfire_history,外闸那边一连响了好几枪。我们先把人拖到卷闸门后面，这才看见他袖子上和两条裤腿上都沾了血。
+trauma_gate_crossfire_finding,右边的袖子已经让血浸透了。伤员脸色发白，眼睛都快睁不开了。
+trauma_fallen_rod,装卸道钢杆刺伤
+trauma_fallen_rod_history,装卸道上头的支架掉下来了，有一根钢杆扎进了他的侧腹。那根杆子我们没敢动，就这么直接把人抬过来了。
+trauma_fallen_rod_finding,有一根钢杆还露在腹部外面，杆子周围的皮肤已经发暗了。
+trauma_diagnosis_mismatch,现在的初步诊断跟伤情对不上，我得照着查到的伤情改一下。
+dx_aftercare,伤口复查
+dx_breathing,呼吸衰竭
+dx_inhalation,吸入性损伤
+dx_allergy,过敏反应
+dx_burn,烧伤
+dx_local_infection,局部感染
+dx_systemic_infection,全身性感染
+dx_implant,植入体并发症
+dx_cold,低温暴露
+dx_heat,热损伤
+dx_radiation,辐射暴露
+dx_electrolytes,电解质紊乱
+dx_probe,探头故障
+dx_scar,已愈合的瘢痕
+care_low_oxygen,得盯着呼吸，等血氧恢复过来。
+care_infection_breathing_complication,病人说几个字就得换气。查一下血氧。
+care_infection_breathing_finding,病人说几个字就得换气。
+care_glucose_decline_complication,病人答到一半就闭上眼。再测一次血糖。
+care_dehydration_complication,病人躺着也觉得头晕。量一下血压。
+care_dehydration_finding,病人口干，躺着也觉得头晕。
+care_joint_stable,关节已经复位了，现在情况稳定。
+care_dressing_dry,敷料一直保持着干燥。
+care_record_delivered,医疗舱已经收到救治记录了。
+care_assessment_recorded,检查结果我已经记下来了。
+care_elective_recovered,已经按照和病人商量好的方案修整了瘢痕，术后的恢复观察也结束了。
+silva_debrief_strip_observation,对，这一张留下来的，就是电击之前的那一段。
+silva_debrief_strip_handover,交接的时候，你把这张图交给转运队，再跟他们说说，电击以后是怎么变的。
+silva_debrief_strip_ack,我会把这张图收进病历里的。老师，您路上慢点。
+silva_debrief_pressure_observation,你先是看见动脉压在往下掉。到后来，袖带量出来的数也跟着低了。
+silva_debrief_pressure_handover,等把病人交出去的时候，你要记得说清楚，是哪个读数先掉的。
+silva_debrief_pressure_ack,好，我会把它写进病历里。
+sync_enable,开启同步
+defib_unsync_rhythm,这种心律要用非同步电击，不能开同步。
+defib_shock_failed,电击过了，可心律还是没有恢复。我得再查一遍心电和脉搏。
+defib_manual_rhythm_persists,电击后心律仍未转复。
+ecg_regular_svt,心律快而规则，QRS 波群窄，看不清 P 波。
+sync_disable,关闭同步
+sync_blocker,同步 · {0}
+sync_capture,先做十二导联心电图。
+sync_followup_wrist,做完心电图，再摸一次腕脉。
+sync_cuff_wait,等袖带血压读数出来。
+sync_cuff_use,先量上臂血压。
+sync_bp_ok,目前血压不低。
+sync_recheck_rhythm,再核对一次心律。
+sync_recharge,先开启同步，再重新充电。
+sync_before_charge,得先把同步打开，然后再充电。
+sync_charge_joules,同步待充电 · {0} J
+sick_lower_history,大夫，我从昨晚起就开始发冷、打颤。刚才走过来才这么几步路，我就喘不上气了。
+sick_lower_exam,呼吸很浅。而且每次呼气快要结束的时候，都能听见喘鸣音。
+sick_lower_handover,病人的呼吸已经好转了。检查和救治的记录，医疗舱也都收到了。
+sick_lower_admit,来，我先听听你的呼吸。
+sick_lower_trade,那先说说吧，你想买什么药？
+sick_lower_thanks,现在总算能好好喘口气了。谢谢您啊，大夫。
+clinic_glucose_referral,无法测血糖，转诊
+clinic_glucose_medbay,血糖等人到了医疗舱，那边会补测。在那之前，我先继续观察病人。
+clinic_glucose_transfer,病人情况稳定，可以转运了。血糖这儿没测成，医疗舱那边会补测。
+clinic_glucose_crew_check,血糖等接诊人员来测。
+local_discharge_ready,现在可以给病人办理离诊了。
+local_discharge_done,诊治结束，患者已离诊。
+local_discharge_here,这位病人可以留在店里治。
+local_discharge_homed,该处理的都处理完了，患者已经自己回家了。
+clinic_sick_rest_prompt,让病人坐下来歇一会儿，喝点水吧。
+clinic_sick_rest_action,让病人喝水休息
+clinic_sick_rest_result,他坐下来喝了几口水，慢慢地把气缓过来了。
+clinic_sick_rest_discharge,休息了一会儿，呼吸好转了，患者已经回家。
+clinic_sick_resp_dx,呼吸道不适
+clinic_wound_exam,右前臂上有一道浅浅的伤口。手是暖的，活动起来也正常。
+clinic_burn_home,烧伤已经包扎好了，寒战也跟着缓下来了。
+clinic_local_thanks,谢谢您啊，大夫。那我们这就回去好好歇着。
+story_wounded_man_history,子弹擦着我的右小臂过去了。这一路上，我一直拿袖子压着伤口。
+story_wounded_man_budget,能在这儿帮我包一下吗？我身上就带了 {0} 信用点，绷带钱也得算进去。
+story_wounded_man_unavailable,行吧，看不了就算了。那我还能在你这儿买点药吗？
+story_wounded_man_thanks,血止住了。谢了啊，大夫。剩下的路，我自己能走回去。
+story_wounded_man_faction,黑市
+coronary_grade,这一步得有四级医生执照才能做。
+license_grade_two_required,这一步得有二级医生执照才能做。
+license_grade_three_required,这一步得有三级医生执照才能做。
+coronary_circ,得先把循环恢复过来。
+coronary_exam,得先给病人做检查。
+coronary_dx_gate,得先把冠脉方面的诊断记下来。
+coronary_heparin_given,肝素已经给过，也记进病历了。
+coronary_site,这一步要先选胸部。
+coronary_heparin_gate,得到前臂那儿，把肝素准备好。
+coronary_defib_gate,恢复血流后可能出现心律失常。先把除颤器装好。
+coronary_interrupt,恢复血流的程序中断了。我得赶紧看看病人，再查查器材是哪儿出了问题。
+coronary_flow,冠脉的血流已经恢复了。不过我还得继续盯着心电。
+coronary_work,机器正在恢复冠脉血流，这期间心电导联得一直接着，不能断。
+coronary_support,先辅助呼吸，同时看着病情有没有恢复。
+coronary_observe,血流恢复以后，得留意心律有没有变化。
+coronary_repeat,血流恢复以后，得再做一次十二导联心电图。
+coronary_stable,得继续监护，一直到病情稳定下来。
+coronary_receipt,血流已经恢复。复查的心电图已经归档，随访也安排好了。
+coronary_mi,心肌梗死
+coronary_start,开始恢复血流
+coronary_confirm,确认恢复血流
+heparin_pack,肝素
+heparin_pack_desc,密封的抗凝药包，符合条件的心脏处置才用得上。
+heparin_bench_input,四级 · 循环支持包纯度至少 95%
+coronary_ecg_shock_artifact,电击才刚结束，得等心电波形清楚了再采集。
+coronary_ecg_st_recovered,恢复血流后，ST 段抬高减轻了。
+coronary_ecg_no_new_st,恢复血流后，未见新发 ST 段抬高。
+host_pneumothorax,气胸
+host_hemothorax,血胸
+host_chest_wall_injury,胸壁损伤
+host_compare_the_chest_scan_with_your_working_diagnosis,请对照胸部超声的结果，核对一下初步诊断。
+host_fluid_pools_above_the_diaphragm_on_the_injured_side,受伤那一侧，膈肌上方能看到积液。
+host_on_the_injured_side_lung_sliding_stops_abruptly_no_fluid_is_visible_there,受伤那一侧，肺滑动到某个位置就突然没有了，但是没看到积液。
+host_one_side_of_the_chest_moves_less_their_lips_have_gone_pale,有一侧胸廓的起伏比另一侧小，嘴唇也发白了。
+host_support_breathing_and_treat_the_infection,得先把呼吸维持住，然后再处理感染。
+clinic_chestwall_title,货运升降台
+clinic_chestwall_dx,胸壁拉伤
+clinic_chestwall_history,货卸到一半的时候，他突然捂住了胸口。从那以后，他连箱子都不敢再搬了。
+clinic_chestwall_exam,按到胸口的某一处，或者让病人抬胳膊的时候，病人就会疼。呼吸的时候，两侧胸廓的起伏是一致的。
+clinic_chestwall_recheck,歇了一会儿以后，疼痛缓解了。不过按到原来那一处，还是会疼。
+clinic_chestwall_rest,休息后复查
+clinic_chestwall_rest_prompt,先让病人休息一会儿，然后再复查胸部。
+clinic_chestwall_rest_result,病人在床上躺了一会儿，疼痛开始缓解。
+clinic_chestwall_discharge,休息以后胸痛缓解了，病人已经离诊。
+coronary_persistent_pressure,心电图上没有看到局部 ST 段抬高。可是胸口的压迫感还在，所以这事还得接着处理。
+clinic_abdominal_intake,大夫，我吃完午饭肚子就一直疼，疼得这班都没撑完。
+clinic_abdominal_title,食堂值班
+clinic_abdominal_upset,胃肠不适
+clinic_abdominal_appendicitis,疑似阑尾炎
+clinic_abdominal_unclear,腹痛，原因未明
+clinic_abdominal_history_focal,一开始是肚脐周围疼，现在变成右下腹疼了，而且一走路就疼得更厉害。
+clinic_abdominal_history_diffuse,肚子一阵一阵地绞着疼，我已经吐了两次了，吃完午饭以后还一直拉肚子。
+clinic_abdominal_exam_focal,右下腹有一处，一按就明显地疼。病人在床上只要一动，就疼得更厉害。
+clinic_abdominal_repeat_focal,右下腹按着还是疼，而且一按，那儿的腹肌就绷紧了。
+clinic_abdominal_exam_diffuse,整个腹部按着都有点疼，但找不到哪一处特别疼。另外，病人嘴里发干。
+clinic_abdominal_repeat_recovered,绞痛已经缓解了，腹部摸上去是软的，喝了水以后也没有再吐。
+clinic_abdominal_scan_limited,右下腹的超声图像不够清楚，所以暂时还看不出是什么引起的疼痛。
+clinic_abdominal_scan_clear,这处超声切面未见游离液体。
+clinic_abdominal_water_result,病人喝了几口水，在床上躺下歇息。
+clinic_abdominal_exam_prompt,得先检查一下腹部。
+clinic_abdominal_call,复查的时候，右下腹还是疼，这就不能再等了。我得叫医疗舱来。
+clinic_abdominal_urgent_dx,我把按着疼的位置记下来，交给医疗舱，他们就知道该查哪儿了。
+clinic_abdominal_call_first,疼的地方在右下腹，这种情况我得叫医疗舱来。
+clinic_flank_prompt_left,左边腰上按着会疼。我可以先问问还有什么症状，也可以直接叫医疗舱。
+clinic_flank_prompt_right,右边腰上按着会疼。我可以先问问还有什么症状，也可以直接叫医疗舱。
+thought_flank_prompt_left,我一按左边肋骨下面，病人就喊疼。那我再问问，还有哪儿不舒服。
+thought_flank_prompt_right,我一按右边肋骨下面，病人就喊疼。那我再问问，还有哪儿不舒服。
+thought_flank_history,病人说小便的时候会疼。这件事，我得跟腰疼一起告诉医疗舱。
+thought_abdominal_call_first,病人只要一动，右下腹就疼得更厉害了。这可不行，我得叫医疗舱来。
+thought_abdominal_call_repeat,我又按了一次，右下腹还是疼。看来得叫医疗舱来了。
+thought_abdominal_record,我把按着疼的地方记下来吧，这样接手的人一看就知道该查哪儿了。
+thought_chest_onset,我得问问，胸口是从什么时候开始疼的。
+thought_chest_call,病人一吸气就疼。还有，腿上戴着支具这件事，我也得一起告诉医疗舱。
+thought_chest_record,我得记下来两件事：病人现在呼吸有多快，还有胸痛是从什么时候开始的。
+thought_headache_onset,我得问问，这头痛是一下子疼起来的，还是慢慢疼起来的。
+clinic_abdominal_water_prompt,让病人喝点水，休息一会儿吧。
+clinic_abdominal_recheck,办理离诊之前，得再检查一次腹部。
+clinic_abdominal_update_dx,得照着腹部复查的结果，把初步诊断更新一下。
+clinic_abdominal_receipt_urgent,医疗舱已经接手了，他们会继续检查，把腹痛的原因查清楚。
+clinic_abdominal_receipt_first,医疗舱已经接手了，他们会继续检查右下腹痛的原因。
+clinic_abdominal_receipt_local,腹部的绞痛已经缓解，病人也能喝下水了，现在已经离诊。
+complaint_headache_intake,医生，我头疼得一跳一跳的，这班都上不下去了。
+complaint_headache_title,半途离岗
+complaint_headache_recurrent,复发性头痛
+complaint_headache_provisional,头痛待查
+complaint_headache_bleed,疑似颅内出血
+complaint_headache_check_ok,病人说话清楚，笑起来两边嘴角是对称的，两只胳膊也都能平举。
+complaint_headache_check_focal,左臂抬起来以后，慢慢地就落下去了。回答问题的时候，话说到一半就停住了。
+complaint_headache_history_sudden,我刚走上档案室的台阶，头就猛地疼起来。还没迈几步，就疼得受不了了。
+complaint_headache_history_gradual,班上到一半的时候，头开始慢慢地疼起来。我以前也这样疼过，而且一见亮光就疼得更厉害。
+complaint_headache_repeat,两只胳膊还是能平举。病人自己也说，头疼已经缓了不少。
+complaint_headache_rest,病人在床上躺下，闭眼歇了会儿。
+complaint_headache_onset_prompt,得问问，这头痛是怎么开始的。
+complaint_headache_rest_prompt,先让病人在安静的地方歇一会儿吧。
+complaint_headache_repeat_prompt,再查一遍说话和手脚活动，然后问问头还疼不疼。
+complaint_headache_diagnosis_prompt,得照着复查的结果，把初步诊断调整一下。
+complaint_headache_report_sudden,突发剧烈头痛的记录，医疗舱已经收到了。
+complaint_headache_report_focal,说话和上肢活动的检查结果，医疗舱已经收到了。
+complaint_headache_discharge,休息以后又复查了一次，头痛已经缓解了。
+complaint_ask_symptoms,问问发病经过
+complaint_examine_abdomen,检查腹部
+complaint_quiet_rest,安静休息
+complaint_finish_visit,结束诊治
+complaint_solo_invite,进来吧，我给你看看。
+complaint_medbay_loss,病历交给我来收吧。大夫，你先歇口气，然后再叫下一位。
+complaint_admitted,病人已经接进来了。我先问问是怎么发病的。
+thermometer_name,水银体温计
+thermometer_description,玻璃体温计，用于手动测量体温。
+thermometer_digital_name,电子体温计
+thermometer_digital_description,手持电子体温计，读数更快。
+thermal_monitor_name,连续体温监测仪
+thermal_monitor_description,接入有电的 M4，可连续监测体温。
+thermometer_action,量体温
+thermometer_missing,要量体温，得先在床旁器材架上装一支体温计。
+thermometer_result,体温 · {0:0.0} °C
+thermometer_recorded,已记录体温。
+thermometer_measuring,正在测量体温。
+thermometer_wait,测量中 · {0} 秒
+thermal_monitor_connect,接上体温探头
+thermal_monitor_disconnect,拔下体温探头
+quiet_purchase_no_stock,奥克西莫我现在没货了，所以没法卖给你。
+clinic_dx_native_cause_unclear,病因待查
+thermal_monitor_hold,上次体温 · {0:0.0} °C
+thermal_monitor_empty,体温 · —
+accessory_open_cuff,打开血压袖带
+accessory_wrap_cuff,绑上袖带
+accessory_cuff_wrapped,袖带已绑好
+accessory_open_thermometer,打开体温计
+bed_defib_open_aed,打开 AED
+bed_defib_open_manual,打开除颤器
+bed_defib_attach_pads,贴上胸部电极片
+bed_defib_pads_off,电极片未接
+bed_defib_connecting_pads,正在贴电极片…
+bed_defib_place_pads,把两片电极分别贴到各自对应的轮廓里。
+bed_defib_pad_one,1 号电极片
+bed_defib_pad_two,2 号电极片
+bed_defib_outline_one,1 号电极片位置
+bed_defib_outline_two,2 号电极片位置
+bed_silva_open_defib,来，先把除颤器的面板打开。
+bed_silva_attach_pads,把两片电极都贴到假人的胸口上，然后等一等，等导线接稳了再说。
+bed_silva_wait_pads,你看着啊，两片电极正在往胸口上贴呢。
+bed_silva_pads_chest,你点一下假人的胸口，再选贴电极片。不着急，我等你贴好。
+bed_silva_pads_guide,先拿一片，对准它对应的那个框贴好，然后再贴另一片。
+clinic_chest_walk_intake,大夫，我在来的路上胸口就开始疼了。能帮我看看吗？
+clinic_chest_walk_title,从升降机走来
+clinic_dx_reflux,胃食管反流
+clinic_dx_pe,疑似肺栓塞
+clinic_dx_chest_unclear,胸痛，原因未明
+clinic_dx_asthma,哮喘急性发作
+clinic_dx_pneumonia,肺炎
+clinic_dx_gastroenteritis,胃肠炎
+clinic_dx_kidney,疑似肾盂肾炎
+clinic_chest_history_pe,我腿上这个支具已经戴了好几天了。胸口是一下子疼起来的，尤其是吸气的时候，疼得特别厉害。
+clinic_chest_history_reflux,我吃完东西，胸口就开始烧得慌。以前躺下的时候也有过这样，嘴里还会发酸。不过走路的时候倒是不疼。
+clinic_chest_exam_pe,病人安静躺着，呼吸还是很急。两侧都听得到呼吸音，没有听见喘鸣。
+clinic_chest_exam_reflux,呼吸是平稳的。按压胸壁的时候，胸口的烧灼感也没有加重。
+clinic_chest_repeat_reflux,坐了一会儿以后，胸口的烧灼感缓解了，呼吸也一直是平稳的。
+clinic_chest_rest_result,病人坐直歇了一会儿，等胸口的烧灼感过去。
+clinic_chest_history_prompt,得问问，这胸痛是怎么开始的。
+clinic_chest_call_pe,病人近期活动受限，现在又突然一吸气就胸痛，得呼叫医疗舱。
+clinic_chest_record_pe,得把突发胸痛和呼吸急促记下来，交给医疗舱。
+clinic_chest_rest_prompt,先让病人坐直了歇一会儿。
+clinic_chest_recheck_prompt,办理离诊之前，得再复查一次胸部。
+clinic_chest_dx_prompt,得照着复查的结果，把初步诊断调整一下。
+clinic_chest_receipt_pe,检查结果医疗舱已经收到了，他们会接着排查是不是肺栓塞。
+clinic_chest_receipt_reflux,观察了一阵，烧灼感缓解了。什么情况要回来复诊也跟病人交代过了，病人已经离诊。
+clinic_kidney_history,我上班的时候就冷得直发抖。小便的时候火辣辣地疼，现在有一边腰也跟着疼起来了，连水都喝不下去。
+clinic_kidney_exam,有一侧腰上，肋骨边缘下面按着会疼。下腹摸上去是软的。
+clinic_kidney_scan,这个位置的超声没有看到明显的梗阻。不过是不是感染，还得进一步检查才知道。
+clinic_kidney_call,腰上按着疼，再加上小便的症状，这两样我都得告诉医疗舱。
+clinic_kidney_receipt_pack,腰部的检查结果和第一次用药的记录，医疗舱都已经收到了。
+clinic_kidney_receipt,医疗舱会接着检查，确认到底是不是肾盂肾炎。
+clinic_kidney_receipt_exam,腰部按着疼的检查记录，医疗舱已经收到了。
+clinic_chest_examine_action,检查胸部
+clinic_chest_rest_action,坐直休息
+clinic_third_shift,{0} · 加班
+clinic_converter_off,电流转换器还关着，得先把它打开。
+clinic_converter_blackout,现在停电了，电流转换器在停电的时候是供不了电的。
+clinic_converter_credit,信用点不够了，所以电流转换器没法供电。
+clinic_converter_night,夜里要用电流转换器，得先开通它的夜间供电服务。
+clinic_converter_grid,电网供电
+clinic_converter_unavailable,电网未供电
+clinic_power_hub_indicator,总站供电
+clinic_power_hub_meter,器材架供电 · {0}
+clinic_converter_sent_reserve,开始之前，得先把电流转换器和助手要用的信用点留出来。
+rack_power_reserve,开始之前，得先给这次手术留足电量和信用点。
+rack_power_hub,医疗电源总站
+rack_power_hub_description,总站有四个插槽，能给同一个架子上的设备供电。每次用电只要没超过额定输出，就优先用超科技能源单元。要是超过了额定值，就由还有电的普通电池一起分摊。另外也可以装一个电流转换器备用。
+rack_hypertech_output,{0} kJ/周期
+rack_hypertech_shared,总站 · {0} kJ/周期
+rack_hypertech_detail,超科技能源单元每个周期能输出 {0} kJ，不过它自己不存电。
+rack_hypertech_limit,这次要用的电，超过了超科技能源单元一个周期的额定输出。
+compressor_item_name,胸外按压机
+compressor_item_description,装好以后，就能让机器在胸部代替人手做按压。它得有能量电池，或者同一个架子上有电的医疗电源总站，才能用。
+clinic_drill_retry,再练一次
+clinic_drill_ended,得先把演练做完，才能预约这项出诊。
+silva_rev_recording,"席尔瓦的提示卡"
+silva_rev_file,"归档练习病历"
+silva_rev_archive_ecg,"档案 · 心电练习"
+silva_rev_archive_pressure,"档案 · 血压练习"
+silva_rev_archive_title,"练习档案"
+silva_rev_archive_ecg_finish,"把这张心电图归档吧。前面那张也要留着，这样交接的时候，人家才看得出前后有什么变化。"
+silva_rev_archive_pressure_finish,"把两次的读数都存好。你看，是动脉压先降下来的，后来袖带复测的时候，也量到它低了。"
+silva_rev_support_late,"到了这一步，就算再用循环支持药，也帮不了他了。"
+silva_rev_support_used,"刚才已经给他用过一包循环支持药了。"
+silva_rev_support_exam,先摸摸他手腕上的脉，然后再用袖带给他量个血压。
+silva_rev_support_effect,"他手腕上的脉搏比刚才有力了一点。再给他量一次血压吧。"
+silva_rev_support_miss,"他手腕上的脉搏还是很弱。你可以就在他身边坐一会儿，陪陪他。"
+silva_rev_support_note,我好受些了。对了，诊所那沓文件里，我给你夹了张字条。
+silva_rev_note,诊所的那沓文件里，我夹了一张字条。你等有空了再看吧。
+silva_rev_breath,"等我喘口气。"
+silva_rev_counter_stay,"留在他身边。"
+silva_rev_counter_stool,"你把凳子拉过来，在席尔瓦身边坐下。"
+silva_rev_pressure_slip,以前我也像这样，拿着一张血压单，把人送上楼。可送上去以后，复测的血压到底是多少，我一直都没能见着。
+silva_rev_jackson_repeat,杰克逊：席尔瓦要找的，就是这一次复查。那晚跟着她走的记录仪，我接到假人上了。移床以后，你也照着复查一遍。
+clinic_charity_return,"大夫，还记得我胳膊上的伤吗？我现在已经回去上班了。上回的诊费是救济基金付的，所以我这个月的房租也交上了。下回见着埃莉诺，帮我谢谢她啊。"
+clinic_manual_shock_review,确认电击风险
+clinic_manual_shock_confirm,仍然电击
+clinic_manual_shock_warning,病人现在的心律用不着电击。要是硬要电击，反而可能导致心脏骤停。
+defib_manual_discharge_warning,放电可能导致心脏骤停。
+clinic_manual_shock_rhythm,心律已经变了。我得再查一遍心电和脉搏。
+clinic_manual_shock_arrest,电击以后，脉搏摸不到了！我得马上复查。
+defib_manual_pulse_lost,电击后脉搏消失。
+clinic_unsafe_shock,病人当时的心律并不适合电击，却还是手动放了电。
+clinic_shock_no_help,这次电击没能让心律好转。我得马上复查病人。
+clinic_unsafe_compressions,病人明明还有脉搏，这时候做胸外按压，反而把人按伤了。
+clinic_unsafe_compressions_feedback,病人还有脉搏呢，不能再按了，我得马上停下。
+doctor.story.spacer_history,我在卸货台上让箱子撞了肋骨。现在右手只要往上一够，右边肋骨就疼。
+doctor.story.spacer_quote,"我身上还剩 {0} 信用点。走之前，您能不能帮我看看？"
+doctor.story.spacer_thanks,"这下活动起来没那么疼了。谢谢您啊，大夫。"
+coronary_blue_grade,得有三级医生执照，才能用蓝血。
+coronary_blue_print,请先做十二导联心电图，确认确实有区域性 ST 段抬高。
+coronary_blue_effect,蓝血正在帮病人维持循环。趁这段时间，我得接着处理心梗。
+pulselift_bridge_note,循环支持包已经用上了。我得复测一次血压，然后接着处理病因。
+circulation_bridge_measure,我得先量出血压，再决定需不需要用循环支持。
+circulation_bridge_adequate,照目前的血压看，还用不着额外的循环支持。
+kidney_clearflow_note,补液包已经用上了。我得复测一次血压，再把检查结果交给医疗舱。
+pleural_drain,胸腔引流
+pleural_drain_kit,要做胸腔引流，得先有一套无菌处置包。
+pleural_drain_scan,引流之前，我得先给受伤的那一侧做个胸部超声。
+pleural_drain_guide,顺着导向架，把胸腔引流装置接好。
+pleural_drain_move,把引流针拖进标出的导向架。
+pleural_drain_open,把引流开关拉到滑轨尽头。
+pleural_drain_air,胸腔里的气已经排出来了。我先看看胸廓的起伏，然后再测一次血压。
+pleural_drain_blood,引流装置里已经引出积血了。不过出血的地方还在，那个还得另外处理。
+pleural_drain_instead,胸腔里的积气，可以用引流装置来处理。
+pleural_drain_call,胸部的伤情，得呼叫医疗舱来接手。
+pleural_drain_transfer,引流装置和复查的记录，已经一起交给医疗舱了。
+clinic_drain_no_collection,这一管下去，既没有引出积液，也没有引出积气。病人的呼吸反而变差了。
+clinic_drain_warning,先核对胸部影像。没有可引流的积气或积血，下管会伤到肺。
+clinic_unsafe_drain,胸腔里其实没有需要引流的积液或积气，所以这次下管反而伤到了肺。
+pleural_drain_chest_recovery,受伤那一侧的胸廓，开始跟着呼吸一起起伏了。
+pleural_drain_chest_blood,现在胸廓两侧都有起伏了，可是腕脉还是很弱。
+pleural_drain_chest_air,现在胸廓两侧起伏得很均匀，呼吸也比刚才顺畅了一些。
+body_exam_action,全身检查
+body_exam_hint,提示
+body_exam_report,检查结果
+body_exam_limited,无法完整检查
+body_exam_notable,有检查结果
+body_exam_normal,未见异常。
+body_exam_running,正在做全身检查。
+body_exam_complete,全身检查已记录。
+body_exam_check_site,正在检查 · {0}
+body_exam_empty,床上没人。
+body_exam_empty_tip,床上现在没有人。得先到窗口那儿接诊。
+body_exam_admit,得先把病人接进来才行。
+body_exam_close_panel,先把现在开着的面板关掉，就能做检查了。
+body_exam_silva_step,还是先照席尔瓦说的做吧。
+body_exam_unavailable,现在这个情况，还没法做检查。
+body_exam_power,得先把电源线断开，才能碰病人。
+body_exam_use,先点「全身检查」，把各个部位都看一遍。
+body_exam_compressor,按压架挡在胸口上，胸部现在看不到。
+body_exam_dummy_still,假人的胸板没有起伏。
+body_exam_dummy_lifts,挤压气囊时，假人的胸板会跟着起伏。
+body_exam_unresponsive,患者没法按我说的做出回应。
+body_exam_drowsy,叫了一声，病人才睁开眼，可没一会儿又闭上了。
+body_exam_s17_phase,得先把手术现在这一步做完。
+body_exam_s17_airway,我先做全身检查，然后再单独摸一次腕脉。
+body_exam_s17_reassess,我先把全身再查一遍，然后重新量一次血压。
+body_exam_lesson_watch,你看假人身上那圈亮边。它亮到哪儿，就说明查到哪儿了。
+body_exam_lesson_intro,你先点底下的「全身检查」。要是一时拿不准，就看看左下角，想一想下一步该做什么。
+body_exam_dialysis_read,查看透析卡
+body_exam_dialysis_visible,袖口上夹着一张透析卡。
+body_exam_sorting,血糖已经回到正常范围了。我再做一次全身检查，把两只手的握力对比一下。
+body_exam_left_arm_drift,左臂慢慢垂下来了。
+body_exam_right_arm_steady,右臂抬得很稳。
+body_exam_arm_shakes,患者一抬胳膊就发抖。
+body_exam_arm_steady,患者能稳稳举住胳膊。
+body_exam_general_hint,我翻翻病历，看看下一步该做什么。
+body_exam_age,检查记录于 {0} 秒前
+silva_crew_takeover,医疗舱的人已经接手了，现在由他们照看席尔瓦。
+silva_ward_pending,正在等病房那边的消息。
+silva_crew_reply,医生，人就先交给我们吧。等病房那边签了报告，我再过来告诉您。
+silva_crew_goodbye,我会把这家诊所一直开下去的。
+silva_ward_report,这是病房签好的报告。席尔瓦医生送到楼上以后，还是没能挺过来。我们一直都陪着他。他让我们到了楼上再量一回血压，我给您写在报告背面了。
+quick_medicines,药品
+quick_action,急用 · {0}
+quick_pin,设置急用操作
+quick_no_wound,目前查出来的伤口，手边没有能用的绷带。
+quick_choose_wound,选择伤处
+quick_select_batch,选择批次
+quick_batch,批次 {0}/{1}
+quick_give,给药 · {0}
+quick_recheck,库存或者病情有了变化，这剂药得重新确认一遍。
+quick_batch_again,这批药的情况变了，得重新选一批。
+quick_purity_price,纯度 {0}% · {1} 信用点
+quick_purity_chance,纯度 {0}% · 起效概率 {1}%
+quick_price,{0} 信用点
+quick_pulselift_uses,心跳慢、过敏、气道痉挛
+quick_pulselift_bridge,治疗感染时血压低
+compound_pressor,升压桥接剂
+compound_buffer,稳律缓冲剂
+compound_epi,肾上腺素
+compound_epi_item_desc,四级抢救用药。病人循环严重失常的时候，它能短时间帮着维持血流。
+compound_epi_active,上一包肾上腺素的药效还没过，现在先不用再给。
+compound_epi_indication,肾上腺素要留给循环严重失常的病人，这位还用不上。
+compound_epi_pressure_fresh,脉搏回来了，得再量一次血压。
+compound_epi_pressure_persistent,得是脉搏恢复以后、血压还一直偏低，才考虑用这包药。
+compound_epi_pressure_trend,得再看看，血压是不是一直偏低。
+compound_epi_given,肾上腺素用上了。按压不能停，我一边按，一边看循环有没有恢复。
+compound_epi_given_perfusion,肾上腺素用上了。我得盯住血压，过一会儿再查一次循环。
+compound_epi_sugarpod,精制糖荚馏分
+compound_cartridge,无菌药筒
+compound_pressor_desc,能暂时把偏低的血压托住。给药以后，要记得复查血压和心电。
+compound_buffer_desc,用在已经有记录的、反复发作的心律问题上。用了以后，血压可能会往下降。
+compound_cartridge_desc,从医疗用品中取出的密封无菌药筒。
+compound_cartridge_source,未拆封的医疗用品 · IV 级
+compound_vine,精制脉藤馏分
+compound_kelp,稳定霜藻馏分
+compound_moss,精制月苔馏分
+compound_clarifier,满瓶无菌澄清液
+compound_stabilizer,满瓶脉稳载液
+compound_limit,这种复方药已经用到上限了，不能再给了。
+compound_read_episodes,得先看看转诊记录上记的心律发作。
+compound_missed,这一剂没有起效。我先复查一下，再决定要不要补一剂。
+compound_pressor_given,升压桥接剂已经给了。我得复查血压，然后再看看心电波形。
+compound_buffer_given,稳律缓冲剂已经给了。我得盯住心电，然后再量一次血压。
+compound_review_given,{0} · 已给药
+compound_review_missed,{0} · 未起效
+compound_review_help,复查时，升压桥接剂让收缩压抬高了 {0} mmHg。
+compound_review_pressure,复查时，稳律缓冲剂让收缩压降低了 {0} mmHg。
+native_buyer_child,孩子还在家里呢。我带的这些钱，能买多少？
+native_buyer_nurse,夜班那边还缺物资呢。大夫，您能匀一点给我们吗？
+native_buyer_clinic,我们病房的柜子都快空了。您先把自己夜里要用的留好，剩下的让我看看吧。
+native_buyer_doctor,我们诊所花的是捐来的钱，所以得挑一批靠得住的货。大夫，您今天有什么货？
+native_buyer_hospital,您店里自己要用的，就先留着。剩下的，我照着总医院的单子来验货。
+native_buyer_shortage,大夫，您这儿要是有货的话，就先让我看看，哪几样是我买得起的。
+native_buyer_barter,大夫，我就要那一支针。这两袋血要是换不了，您就直说吧。
+native_buyer_shift,我还有一班得顶，顶完了才能睡。大夫，您这儿有什么能给我的？
+native_buyer_cart,推车上还放得下呢。我们订的血袋到了没有？
+native_sale_private,谢了，大夫，我自己装进包里就行。
+native_sale_child,我先把药带回家。孩子要是还不见好，我就带过来让您看看。
+native_sale_clinic,多谢了，我得赶在换班之前把这些送回去。
+native_sale_hospital,这一批，我跟订单记在一块儿。多谢了，大夫。
+native_sale_privacy,行，就要这些。我自己拿走就行，谢了。
+native_sale_security,等我回到岗上，就把这些都登记入库。
+native_sale_relief,我把这些放到诊所的推车上。今天晚上肯定有人用得上。
+native_sale_barter,大夫，多亏您肯跟我换啊。
+native_sale_patient,行，那我就带走了。谢了啊，大夫。
+native_sale_stock,多谢了，这下柜子里总算能补上点货了。
+native_sale_wound,这下我能少跑一家了。谢了啊，大夫。
+native_sale_tools,谢了，我回去以后再把器材点一遍。
+native_sale_general,谢了，大夫，我正缺这个呢。
+native_oxymore,奥克西莫注射器
+native_nomore,奥克莫吸注射器
+native_salve,南丁格尔软膏
+native_alcohol,医用酒精
+native_shallow,得先检查伤处，因为这个只能给浅表伤口用。
+native_dress,这一处得换上干净的敷料才行。
+native_alcohol_gate,这个伤处用不着拿酒精清理。
+native_infection_gate,得先确认这是病情平稳的局部感染。
+native_pain_repeat,刚才已经给过止痛药了，不能接着再给。
+native_pain_gate,得先检查受伤的部位，确认确实疼，再给药。
+native_monitor_gate,先接好心电导联和血氧指夹；给药的时候，得一直盯着呼吸。
+native_nonresponse,这一剂没有起效。我得再看看病人现在的情况。
+native_salve_given,药膏涂好了。等下次查体的时候，我再看看这处擦伤怎么样了。
+native_salve_recheck,病人说这处擦伤没刚才那么刺痛了。
+native_alcohol_given,伤口周围的皮肤已经清理干净了，现在可以选敷料了。
+native_phag_given,噬菌霉素已经给了。我再观察一阵，看病人有没有好转。
+native_relief_given,病人比刚才放松了一些。我问问还疼不疼，同时得留意着呼吸。
+native_meds_prev,上一组药品
+native_meds_more,更多药品
+native_synaprest,赛纳普斯注射器
+native_syn_gate,先和病人商量好怎么戒，再决定用不用赛纳普斯。
+native_syn_given,赛纳普斯已经给了。我陪病人坐一会儿，然后再看看手还抖不抖。
+native_kettle,食堂的最后一壶水
+native_kettle_history,食堂就剩最后一壶热水了。我吃了点东西，本来想着能撑完夜班，结果手却抖成了这样。大夫，您给我看看吧。
+native_kettle_exam,两只手在发抖，不过回答问题很清楚，呼吸也平稳。
+native_kettle_low_exam,两只手在发抖，身上出了汗，回答问题的时候还会走神。
+native_locker,封起来的储物柜
+native_locker_history,管事的说，要先把柜子封了再叫人。我顺手把这包东西带出来了。大夫，您快看看他吧，他眼睛都快睁不开了。
+native_locker_exam,叫他名字，他会醒一下。可是他两次呼吸之间，要隔上好一阵。
+native_half,半个班
+native_half_history,大夫，这事您能别往外说吗？我今天一直忍着，忍到午饭都没补针，可现在手又抖起来了。
+native_half_exam,人是清醒的，呼吸也平稳。只是两只手就算放着不动，也会抖。
+native_kettle_zero,包装上写的是零嚼。我昨晚吃过一顿饭，从那以后到现在，就没再吃过别的东西。
+native_kettle_caffeine,我是吃了两片咖啡因药片，想提提神。结果过了大概二十分钟，心就跳得厉害，两只手也开始抖了。
+native_kettle_hand_shake,手一伸出来就有点抖。
+native_kettle_hand_clammy,这只手又湿又冷，一伸出来就发抖。
+native_kettle_hand_steady,伸手时已经不抖了。
+native_kettle_head_focus,问题才听到一半，病人就跟不上了。
+native_kettle_head_clear,能清楚回答问题。
+native_kettle_breathing,不用辅助，病人自己也能平稳地呼吸。
+native_kettle_diagnosis,我得把吃药的经过和血糖的结果放在一起看，然后再记诊断。
+doctor_thought_kettle_diagnosis,血糖正常，手是吃了药片以后才抖起来的。我去病历里点「记录诊断」。
+native_locker_account,封柜子之前，我看见他们吃了点什么东西。那个包装，我揣在外兜里带来了。
+native_half_account,我就是想试试，有没有哪一班能不打针就撑过去。可要是再抖成这样，大夫，您说我该怎么办啊？
+native_expose_mixed,同伴确认他们用了梦尘。旁边还有撕开的芬太片包装，是否也用过还不清楚。
+native_expose_phanta,芬太片的锡纸包装已经空了。工友也说不清，这是什么时候打开的。
+native_expose_nightmare,标签上写的是梦魇尘。病人猛地抽动了一下，惊醒过来，可没一会儿又睡过去了。
+native_expose_zyanide,空包装上写着山奈德。可工友也不知道里面原先装的是什么。所以交接的时候，我得把这个包装一起带上。
+native_recovery_discuss,商量戒断安排
+native_recovery_consent,那行，我就听您的，在这儿试试看。大夫，要是回头手又抖起来了，我还能再回来找您吗？
+native_expose_question,问工友看见了什么
+native_expose_question_cue,得先问工友看见了什么。
+native_symptoms_cue,得先问问发病经过。
+native_expose_packet,先看看工友带来的包装吧。
+native_expose_support,得先辅助呼吸，然后再复查病人。
+native_expose_glucose,我得先测个指尖血糖，然后才能判断是哪一种情况。
+native_glucose_repeat,先给补糖包，等血糖回升了再测一次。
+native_shaking_recheck,先让病人歇一会儿，同时留意症状有没有变化。
+native_shaking_wait,先让病人安静坐一会儿，再问问还有哪儿难受。
+native_dependence,药物依赖
+native_glucose_transfer,可以再试一份补糖包，也可以直接呼叫医疗舱。
+one_ride_options,选择转运方式
+one_ride_flare,病人胸口又发紧了。我得再做一次心电图，跟刚才那一份对照着看。
+one_ride_thought_repeat_tracing,胸口又开始发紧了。我得再做一份十二导联，跟上一份比一比。
+one_ride_changed,这种情况路上得有人监护，可接驳车上没法监护。所以我得叫心内科的转运队来。
+one_ride_enroute,转运已经安排好了，来接的人正在路上。
+one_ride_print,得先拿两份近期的心电图对照一下，再确认接驳车。
+one_ride_cuff,得先量一次现在的血压，再确认接驳车。
+one_ride_ward_sending,心内科已经派转运队过来了。
+one_ride_approved_sent,获批的接驳车正在赶过来。在它到之前，心电导联先别拆，一直接着。
+one_ride_approved_going,获批的接驳车已经在路上了。
+one_ride_recheck,接驳车走之前，得再核对一遍现在的心电和血压。
+one_ride_complete_shuttle,获批的接驳车已经把病人接走了，两份心电图也都带上了。
+one_ride_complete_ward,心内科的转运队已经把病人接走了，床旁记录也一起带走了。
+one_ride_ward,心内科转运队 · 途中可监护
+one_ride_urgent,要是路上还需要有人监护，那现在就该叫转运队了。
+one_ride_shuttle,楼里派的接驳车 · 送往东区心内科
+one_ride_intake,东区心内科那边可以接诊。不过要注意，接驳车在路上是没法监护的。
+one_ride_book,预约获批接驳车
+one_ride_consent,病人可以同意开一张有限额的凭证，也可以选择自己付钱。
+one_ride_cant_consent,病人现在这个样子，还没法跟我商量费用的事。
+one_ride_voucher,楼宇医疗凭证 · {0} 信用点
+one_ride_private,自行付费 · {0} 信用点
+one_ride_leave,账单虽然还没定下来，不过也可以先把人送走。
+one_ride_timeline_tradeoff,胸口又发紧的时候用了升压桥接剂，结果心脏的负担也跟着加重了。
+one_ride_timeline_cancel,因为胸部症状又出现了，原先安排的接驳车也就跟着取消了。
+one_ride_timeline_swap,接驳车取消了，改成由心内科转运队来接手。
+wound_review_pressure,按压止血 · {0}
+wound_review_debris,取出一片碎屑 · {0}
+wound_review_dressing,已包扎 · {0}
+limb_spare_title,备用印章
+limb_boot_title,检修梯上的空靴
+limb_spare_history,伤的是右胳膊，就在肘下面。裁纸机还没停稳，胳膊就给卷进去了。大夫，能先帮我把血止住吗？
+limb_boot_history,伤的是左腿，从膝盖下面断了。我们只顾着先把人抬出来，断掉的那截腿到现在还没找到。大夫，医疗舱的人会从哪儿过来啊？
+limb_spare_exam,右前臂在肘下面断离了，血还在从敷料里往外渗。
+limb_boot_exam,左小腿在膝盖下面断离了，敷料已经让血浸透了。
+limb_spare_absent,右手缺失。
+limb_boot_absent,左脚缺失。
+limb_spare_secured,右前臂的敷料现在没有再渗血了。
+limb_boot_secured,左小腿的敷料现在没有再渗血了。
+limb_thigh_bleeding,左膝上方还有一道切口，现在还在出血。
+limb_thigh_secured,左膝上方的那道切口已经包扎好了。
+limb_diagnosis,外伤性肢体离断
+limb_missing_site,这个部位已经缺失，无法在这里操作。
+limb_intact_arm,这一侧用不了，请改用没受伤的左臂。
+limb_cuff_after_dressing,等包扎固定好了，我得再测一次血压。
+limb_replacement_cue,血压还是低。我得选一侧完好的前臂，给病人输血。
+limb_custody_unconfirmed,离断的那截肢体到底找到了没有，目前还不清楚。
+limb_custody_missing,听搬运工说，离断的那截肢体到现在还没找到。
+limb_custody_sealed,印刷间的同事把离断的那截肢体装进密封盒，一起带过来了。
+limb_custody_crew,密封盒已经让医疗舱的接应人员带走了。
+limb_goto_bleeding,查看出血处 · {0}
+limb_worker_name,印刷工
+limb_porter_name,升降机搬运工
+limb_worker_fund,印刷间医疗券
+limb_porter_fund,升降机班组筹款
+limb_worker_budget,主管给我开了张 {0} 信用点的券。可职工诊所在楼上，我这个样子，哪撑得住爬那么远啊。
+limb_porter_budget,我们班一起凑了 {0} 信用点。您要是能收治，现在就可以把账结了。
+limb_worker_reply,印刷机的钥匙还在我外套里呢。大夫，能帮我交给主管吗？
+limb_worker_answer,行，我托接应的人带给他。
+limb_porter_reply,我这就去告诉班组，人已经送进医疗舱了。那个楼梯口啊，我还从没见它这么安静过。
+limb_porter_answer,也给医疗舱留个联系号码吧。
+limb_worker_followup,医疗舱留我住了一晚。主管说，这阵子先让我去理样张，那活儿我用左手也能干。
+limb_porter_followup,医疗舱来过电话了，家里人总算见着人了。班里那边也有人替着上工。
+core_capture,用手术机取出异物
+core_seal,用手术机封合
+core_replant,在显微托架上接合断指
+core_consent,检查组织盒并征求同意
+core_digit_flow,检查指尖血流
+core_finger_diagnosis,左手食指离断
+core_rod_captured,金属杆已取出，伤口仍在出血。
+core_rod_sealed,封合做完了。我再测一次血压，看看怎么样。
+core_finger_seated,断指已经接上了。接下来我得检查一下指尖的血流。
+core_flow_present,这次检查的时候，指尖的颜色已经恢复过来了。
+core_flow_poor,指尖的血流还是比较弱。交接的时候，我得记着把这一点告诉医疗舱的人。
+core_flow_later,先等托架稳定下来，然后我再查一次指尖的血流。
+core_support_first,先维持循环和呼吸，再用手术机。
+core_low_pressure,循环还不稳。得先把循环稳住，然后才能用手术机。
+core_capture_gate,得先用超声确认金属杆的位置，再把血输完，然后才能取。
+core_seal_gate,现在没有取物留下的伤口，所以用不着封合。
+core_finger_gate,得先检查组织盒，再问问患者同不同意。
+core_tissue_expired,组织盒的活性指示已经失效了。先包扎，然后再安排转运。
+core_stock_changed,刚才选中的那份手术耗材，现在已经用不了了。
+core_digit_seat_first,得先把断指接合好，然后才能检查局部的血流。
+core_flow_pending,正在检查指尖血流。
+core_capture_entry,可以在腹部用密封取物盒把金属杆取出来；要是不取，也可以先固定好再转运。
+core_exam_hand_first,得先检查一下左手。
+core_consent_result,组织盒的指示是正常的。患者愿意用托架试一试，不过接完以后，还想请医疗舱再复查一下。
+core_cradle_gate,得先在手术机旁边装上显微托架。
+core_capture_stock,这一步需要一个密封取物盒。
+core_coupler_stock,这一步需要一套无菌接合件。
+core_seal_stock,要封合的话，还需要一套无菌包。
+core_lock_capture,按下锁定键，就能把异物取出来。不过取出来以后，还得接着止血。
+core_lock_seat,按下锁定键，把断指接合上。接好以后，指尖的血流还得另外单独检查。
+core_lock_seal,按下锁定键，封合就完成了。
+core_dock_cassette,把密封取物盒装进框架。
+core_dock_tissue,把组织盒装进显微托架。
+core_dock_seal,把封合头滑进框线内的接口。
+core_align_coupler,把接合件对准发亮的卡槽。
+core_align_finger,把断指轮廓和托架里的框线对齐。
+core_align_frame,把取物盒的导轨对准框线。
+core_move_actuator,沿导轨把滑块拖到尽头。
+core_lock_label,锁定
+core_tool_label,操作件
+core_target_label,对准位置
+core_cassette_name,密封取物盒
+core_cassette_desc,这是手术机专用的耗材，只能用一次。要先确认异物的位置，然后再用。
+core_coupler_name,无菌断指接合件
+core_coupler_desc,显微托架专用的一次性接合件。
+core_device_name,显微托架
+core_device_desc,要和通了电的手术机一起装在架上，再配上无菌接合件才能操作。
+core_glove_title,没拿回来的手套
+core_glove_history,伤的是左手食指。手套还卡在机器里呢。断掉的那截，同事给装进盒子带来了……大夫，还能接上吗？
+core_glove_finding,左手食指离断。同事从机修间把密封的组织盒一起带来了。
+core_consent_report,已经征得患者同意，可以使用显微托架了。
+core_machinist_name,机修工
+core_machinist_reply,能帮我跟同事说一声吗？就说盒子会跟着我一起走。来的这一路上，他就一直怕把它弄丢了。
+core_machinist_answer,好，我这就去告诉他。盒子接应的人已经拿上了。
+core_machinist_followup_seated,医疗舱那边还在盯着这根手指呢。以后到底能使上多少劲儿，现在谁也说不准。同事给我腾了个台子，我就先在那儿分分零件。
+core_machinist_followup_ward,医疗舱把盒子收下了。我叫同事把工具箱给我送过来，总得找点一只手也能干的活儿吧。
+core_rod_fallback,准备转运的时候，得先把伤口包扎好。交接的时候还要告诉他们，金属杆已经取出来了。
+core_transfer_dress_first,转运前先包扎伤口。
+core_transfer_rod_out,交接时告诉接诊人员，金属杆已取出。
+core_transfer_fragment_out,交接时告诉接诊人员，金属片已取出。
+core_source_dressed,伤口已包扎，仍需封合止血。
+core_finger_fallback,准备转运的时候，得先把左手包扎好，再把组织盒交给接应人员。
+work_order_air_diagnosis,右侧气胸并左大腿出血
+work_order_blood_diagnosis,右侧血胸并左大腿出血
+work_order_pending_diagnosis,胸部与左大腿创伤，出血来源待查
+work_order_jacket_cue,先把外套解开，我得检查一下右边胸口。
+work_order_thigh_cue,那条裤腿都湿了，我得看一下左大腿。
+work_order_pressure_cue,血氧只是其中一项，光看它还不够。我得再测一次血压。
+work_order_report_cue,打开交接记录，选择要随患者一起交给医疗舱的内容。
+work_order_local_pressure,得先把左大腿的出血处理好。
+work_order_brace_cue,左大腿里的异物得先固定住；要是影像确认过了，也可以用手术机把它取出来。
+work_order_ask_clerk,问文员经过
+work_order_open_jacket,解开外套
+work_order_compare,对照血氧和血压
+work_order_clinical_only,只交医疗记录
+work_order_sign_copy,在单位的报告上签字
+work_order_clerk_statement,人是我搭了把手，一起抬出来的。领班在表上写的是「工人失足」。可东西砸下来的那一下，是学徒看见的，我自己并没有看见。
+work_order_crease,外套右边被压出了一道很深的褶子。得把外套解开，看看胸口怎么样。
+work_order_chest_recheck,右边胸口的起伏比刚才匀了一些。接下来再查一下循环。
+work_order_chest_bruise,外套底下有一块新的淤青。呼吸的时候，右边胸口的起伏也比较小。
+work_order_braced,左大腿上的支架已经把异物固定住了。
+work_order_thigh_fragment,左大腿上插着一片金属，腿底下已经积了一摊血。
+work_order_thigh_held,左大腿的敷料现在没有再渗血了。
+work_order_thigh_after_capture,金属片已经取出来了，可左大腿还在出血。
+work_order_thigh_cut,左大腿上有一道很深的口子，一直在往外出血。
+work_order_chest_blood,右侧的肺滑动减弱了，而且右下方能看到积液。
+work_order_chest_air,右胸淤伤那里的肺滑动消失了，不过下方没有看到积液。
+work_order_thigh_after_scan,金属片已经取出来了。我再检查一下周围的伤口。
+work_order_thigh_scan,影像已经把左大腿里的异物标出来了，手术机也有一条能用的取出路径。
+work_order_thigh_scan_clear,影像里没有看到左大腿有异物。
+work_order_breathe,得先帮病人辅助呼吸，然后再检查受伤的胸部。
+work_order_pick_chest,外套还扣着的时候，得先选中胸部。
+work_order_clerk_done,文员说的那些事，已经记下来了。
+work_order_check_both,先夹上指夹探头，然后再测一次血压。
+work_order_ask_first,签字之前，得先问清楚文员亲眼看到了什么。
+work_order_filed,交接记录已经交上去了。
+work_order_both_exams,得先把两处伤都检查一遍，然后再测一次血压。
+work_order_confirm_diagnosis,得先选一个初步诊断，要跟胸部和大腿看到的情况对得上。
+work_order_oxygen_pressure_diverge,血氧是稳住了，可血压还是低。
+work_order_both_readings,两项读数都已经记进交接记录里了。
+work_order_employer_signed,已经在单位的那份报告上签了字。
+work_order_clinical_filed,只把医疗记录交给了接应人员。
+work_order_diagnosis_scan,得对照着胸部影像，把胸部和左大腿的诊断再复核一遍。
+work_order_brace_held,支架已经固定好了。接下来把左大腿出血的地方包扎上。
+work_order_captured_transfer,准备转运的时候，得先把左大腿包扎好。交接的时候还要说清楚，金属片已经取出来了。
+work_order_left_thigh,查看左大腿
+work_order_open_report,打开维修事故交接记录
+work_order_choose_report,选择要随患者一起交给医疗舱的内容。
+work_order_compare_event,对照读数：血氧 {0}% · 收缩压 {1}
+desk_title,夜班交接站
+desk_tab_shelf,现货
+desk_tab_reserve,预留
+desk_tab_ward,病房
+desk_tab_referrals,转诊
+desk_tab_mutual_aid,互助
+desk_intro_card,夜班交接站引荐
+desk_reserve_card,夜间药品预留
+desk_community_card,社区诊所联络
+desk_correspondence_card,病房回访联络
+desk_mutual_card,医疗互助协议
+desk_intro_about,打烊以后，可以从交通图前往夜班交接站，不过得有医生执照才行。另外，开通「复杂病例转诊」的时候，也会顺带拿到这项引荐。
+desk_reserve_about,交接站可以替你留一件稀缺物资。需要先拿到夜班交接站引荐。
+desk_community_about,附近诊所送来的患者，可以在交接站预约。不过得有引荐，还要有二级医生执照。
+desk_correspondence_about,患者授权过的签字回访单，可以在这儿申请查阅。不过得有引荐，还要有二级医生执照。
+desk_mutual_about,可接由救济基金付费的转诊，部分病例会预付一份耗材。需要先付清店款、拿到四级医生执照，再开通夜班病房转诊。
+desk_maintenance,货梯检修
+desk_maintenance_about,货梯今晚停用了。等检修结束，交接站还是照常开放。
+desk_greet,夜班的林荻从一摞转诊单上抬起头。
+desk_talk,和值班员聊聊
+desk_orientation,病人交到了谁手里，这个我可以帮你查。可人现在怎么样了，那就得等病房回话了。
+desk_reserve_dress,预留绷带
+desk_reserve_abx,预留原封抗感染药
+desk_hold_reply,下回开门的时候，我给你留一份。等你来取的时候再付钱就行。
+desk_pickup,购买并取走
+desk_waiting,物资我给你留着呢，下次开门的时候就可以来取了。
+desk_empty,货架上已经没东西了。
+desk_unavailable,这份物资现在已经取不了了。
+desk_changed,价格变了，您先看看新的报价，再决定吧。
+desk_short,这份物资，您的信用点还差一些。
+desk_full,包和口袋都装满了，放不下了。
+desk_bought,收好啊，单子上我已经记上已付款了。
+desk_failed,这次取货没办成，您可以再试一次。
+desk_busy,夜班交接站 · 请先完成诊疗
+desk_quote_reserved,{0} · {1} 信用点 · 还可取 {2} 晚
+desk_read,查看交接回执
+desk_comm_book,确认社区转诊
+desk_comm_held,码头诊所转来了一个工人。你看你什么时候能接，我就给他留那个时段。
+desk_comm_intro,码头诊所已经满了，所以夜班的值班员让我们来您这儿看。
+desk_ward_request,申请查阅病房回访单
+desk_ward_read,能给你看的签字记录里，最近的就是这一份了。
+desk_ward_pending,接应罗鸣的人已经签收了病历，不过病房那边还没有回话。
+desk_sponsor_terms,夜班交接站救济基金 · 上限 550 信用点，另供一袋未开封的血袋。
+desk_sponsor_book,预约救济转诊
+desk_sponsor_held,等你接诊的时候，接应的人会带一袋没开封的血袋过来。
+desk_sponsor_no_slot,今晚没有适合您诊所的救济名额。
+desk_sponsor_quote,夜班交接站的救济基金最多付 {0} 信用点。这袋血是为这位病人带的。
+desk_sponsor_billed,血袋由夜班交接站救济基金提供
+desk_sponsor_payer,夜班交接站救济基金
+doctor_thought_speaker,"我"
+doctor_thought_fallback,"下一步该做什么呢？我还是先看看病历吧。"
+doctor_thought_other,"我看看手册上怎么写的：“{0}”"
+doctor_thought_intake,"我先看看接诊记录，再给病人做检查。"
+doctor_thought_death_review,"我先缓一缓吧，等会儿再回头看这份病历。"
+doctor_thought_counter_review,这边忙完了，我该回柜台了。
+doctor_thought_silva_second_check,我又摸了一回。第二回，还是没有。
+doctor_thought_silva_pillow_morning,枕头还是我给老师垫的那个高度。
+doctor_thought_silva_counter_review,练完假人，老师总在柜台等我讲。往后没人等了，那就都写进病历吧。
+doctor_thought_jackson_slip,02:25 是杰克逊签的。下楼的只有头一张，他的调节器就这么搁下了。她后来是自己走出病房的。这些，没人告诉过老师。
+doctor_thought_chase_compressions,"还是没摸到脉搏，那我就继续按压。"
+doctor_thought_chase_pulse,"上次摸到的脉搏已经不能作数了，我得再摸一次。"
+doctor_thought_chase_pressure,"血压低了，那我再摸一下脉搏看看。"
+doctor_thought_chase_oxygen,"血氧有点偏低。我得看看，病人现在是怎么呼吸的。"
+doctor_thought_thigh_exam,"我先做个全身检查，重点看看左大腿。"
+doctor_thought_thigh_diagnosis,出血在左大腿，我去病历里点「记录诊断」改一下。
+doctor_thought_thigh_pressure,"左大腿已经处理好了。我再量一次血压吧。"
+doctor_thought_brace,"我得先把碎片固定住，免得它在路上移位。"
+doctor_thought_packs,我去给药托盘找找，看有没有对症的药包。
+doctor_thought_lunch_tin,"我来看看，他同事带来的那个饭盒里都装了些什么。"
+doctor_thought_low_readings,"这个读数不太对劲啊。我得再去看看病人。"
+doctor_thought_vacant,"床现在空着呢，我去柜台看看有没有病人吧。"
+doctor_thought_power,"我得先把电源线拔掉，然后才能碰病人。"
+doctor_thought_cpr_power,我先恢复按压机的供电，再启动。
+doctor_thought_exam_running,"查到这儿了：{0}。"
+doctor_thought_sorting,"血糖已经上来了。我再做一次全身检查，比一比两只手的握力。"
+doctor_thought_discharge,"病情已经稳住了，可以让病人回去了。"
+doctor_thought_transfer,"医疗舱的人可以接手了，那我把病历也一起交过去。"
+doctor_thought_exam,"我先做个全身检查，看看到底是哪儿出了问题。"
+doctor_thought_lesson_exam,"我先给假人做个全身检查吧。"
+doctor_thought_lesson,"我先观察一会儿，等有了变化，再做下一步。"
+doctor_thought_lesson_save_strip,这一段已经录够了，我先把它存下来。
+doctor_thought_lesson_open_defib,"我先把除颤器打开。"
+doctor_thought_lesson_pads,"我把两片电极都贴到假人的胸口上。"
+doctor_thought_lesson_energy,"这次是演练，我把能量调到 300 J 吧。"
+doctor_thought_lesson_zero,我先在 M4 上给动脉压调个零。
+doctor_thought_lesson_stop_cuff,"我先把自动测压停掉，好对一下这两个读数。"
+doctor_thought_lesson_start_cuff,"我来把袖带的自动测压打开。"
+doctor_thought_lesson_flag,"两个读数都低，我得在病历上把这一点标出来。"
+doctor_thought_lesson_file,"我把这份练习病历归档吧。"
+doctor_thought_lesson_report,我去柜台找席尔瓦，跟他说说刚才都看到了什么。
+doctor_thought_lesson_admit,"我先给假人开一张接诊单吧。"
+doctor_thought_lesson_charge_manual,"我来给手动除颤器充电。"
+doctor_thought_lesson_handover,"读数都齐了，我这就把病历交给席尔瓦。"
+doctor_thought_lesson_compressions,"按三下空格，节奏尽量稳一点。"
+doctor_thought_limb_pressure,"伤口都已经包好了，那我再量一次血压吧。"
+doctor_thought_limb_blood,"血压还是低啊。我得找一侧没受伤的前臂，把血袋接上。"
+doctor_thought_circulation_first,"我先摸摸脉搏，看看循环还撑不撑得住。"
+doctor_thought_coworker,"我去问问他同事，刚才到底看见了什么。"
+doctor_thought_symptoms,"我来问问病人哪儿不舒服，是从什么时候开始的。"
+doctor_thought_glucose_then_recheck,"我先给病人补糖，等药起效了，再测一次血糖。"
+doctor_thought_retry_or_medbay,"我可以再用一包药试试，要不然就叫医疗舱来接手。"
+doctor_thought_rest_shaking,"先让病人歇一会儿吧，过会儿我再看看手还抖不抖。"
+doctor_thought_rest_recovery,"先让病人静一静，等会儿我再问问感觉怎么样。"
+doctor_thought_scan_wait,"我先等扫描做完吧。"
+doctor_thought_pressure_holding,"血压暂时还撑得住。我再测一次，然后再决定要不要输血。"
+doctor_thought_blood_recorded,"输血的事我已经记下了，接下来我继续盯着血压。"
+doctor_thought_drill,"我得先把演练做完，然后才能接这一单。"
+doctor_thought_practice_start,我先翻一翻病历，看一眼送诊记录，然后再接诊。
+doctor_thought_practice_start_legacy,等我看完人体图旁边的来诊经过，就可以接诊了。
+doctor_thought_urgent_practice_start,我现在就接诊，看看胸口有没有起伏，再摸脉搏。
+doctor_thought_urgent_practice_breathing,我看看胸口有没有起伏，再摸手腕的脉搏。
+doctor_thought_practice_end,我再看看这份病历。想练下一例，就回主菜单选。
+doctor_thought_first_look,"我先看看病人有没有呼吸，然后再摸一下脉搏。"
+doctor_thought_silva,我还能帮老师再撑一会儿。要不，我也可以就在这儿陪陪他。
+doctor_thought_silva_pillow,"我给老师把头垫高了一点。我就在这儿陪着他吧。"
+doctor_thought_silva_crew,"医疗舱的人到了，可以让他们接手了。"
+doctor_thought_s17_airway,"我先做个全身检查，然后再摸一下腕脉。"
+doctor_thought_s17_reassess,"我再做一次全身检查，然后重新量一下血压。"
+doctor_thought_s17_pressure,"这次的血压读数，还能再用 {0} 秒。"
+doctor_thought_task,"我先把手头这一步做完再说。"
+doctor_thought_diagnosis,交接前，我先在病历里点「记录诊断」。
+bed_ward_chart,病例
+doctor_thought_new_diagnosis,复查有新发现，我去病历里点「记录诊断」，把诊断改一下。
+doctor_thought_pulse,"我先摸一下腕脉吧。"
+doctor_thought_rhythm_pulse,"我再摸一次腕脉，跟心电图对照着看。"
+doctor_thought_mode,"我先把腕脉、心电和血压对照一下，然后再选模式。"
+doctor_thought_pulse_work,"手指先别挪开，我再多摸一会儿。"
+doctor_thought_start_cpr,"摸不到脉搏了，我得马上开始胸外按压。"
+doctor_thought_stop_cpr,"按压可以先停一停了，我重新评估一下。"
+doctor_thought_breathing_pulse,"我先确认一下呼吸，然后再摸一下脉搏。"
+doctor_thought_bag,"我先到头部那边，把气囊面罩装上。"
+doctor_thought_bag_pulse,"我先到头部那边装上气囊面罩，然后再摸腕脉。"
+doctor_thought_bag_call,"我先装上气囊面罩，再摸一下脉搏。对了，还得叫医疗舱。"
+doctor_thought_mask_fit,"把面罩装上去的时候，我得盯着胸口，看它有没有起伏。"
+doctor_thought_ecg,"我先到胸口那边，把心电导联接上。"
+doctor_thought_aed_clear,"AED 正在分析心律呢，这会儿先别碰病人。"
+doctor_thought_aed_analyze,"我用 AED 看一下，现在是什么心律。"
+doctor_thought_charge,"AED 提示可以电击了，那我先充电。"
+doctor_thought_charging,"现在正在充电，我先盯着病人的情况。"
+doctor_thought_shock,"电充好了。大家都别碰病人。我现在放电。"
+doctor_thought_shock_stop,"电充好了。不过我得先把手动按压停下来，然后再让大家松手。"
+doctor_thought_call,"现在该叫医疗舱来了。"
+doctor_thought_crew_wait,"医疗舱的人已经在路上了。在他们到之前，我得继续盯着病人。"
+doctor_thought_observe,"我再观察一会儿吧，看看情况能不能稳得住。"
+chest_triage_breathing,呼吸很费劲。我先给病人戴上面罩。
+chest_triage_call,我先呼叫医疗舱，等人到的这段时间继续处理。
+chest_triage_ecg_wait,等心电图采集完。
+chest_triage_cuff,先在上臂量一下血压。
+chest_triage_history,我问问胸口是什么时候开始不舒服的，当时在做什么。
+chest_triage_marker_draw,我选个前臂，点「生化检验」查一下心肌标志物。
+chest_triage_marker_wait,等化验结果出来，这段时间继续监护。
+doctor_thought_observe_oxygen,"我得盯着病人的呼吸，等血氧慢慢回升。"
+doctor_thought_bleeding,"我得先把血止住才行。"
+doctor_thought_splint,"病人走之前，我得先把受伤的那条肢体固定好。"
+doctor_thought_joint,"我得先把脱臼的关节复位。"
+doctor_thought_fresh_bleed,"我得盯一下绷带，看看还会不会往外渗血。"
+doctor_thought_arm_rest,"先让这条胳膊歇一会儿吧。"
+doctor_thought_exam_report,"我先做个全身检查，重点看看他们说的那个部位。"
+doctor_thought_exam_arm,"我来做个全身检查，重点看看右边袖子底下。"
+doctor_thought_speech,"我来做个全身检查，看看病人说话和动作有没有什么异常。"
+doctor_thought_glucose,"我先在指尖上扎一下，测个血糖。"
+doctor_thought_glucose_referral,"我这儿测不了血糖，所以得从手部菜单叫医疗舱来接。"
+doctor_thought_stroke_repeat,"蓝血已经用上了。我再看看病人说话和胳膊的情况。"
+doctor_thought_stroke_scan,"医疗舱还在看片子呢，我这边继续盯着病人。"
+doctor_thought_stroke_scan_reply,"医疗舱回消息了，我来看看他们发现了什么。"
+doctor_thought_cuff,"我得量一下现在的血压。"
+doctor_thought_cuff_running,"我先等袖带把血压量完吧。"
+doctor_thought_probe,"我先给病人夹上指夹，然后等读数稳下来。"
+doctor_thought_faint_pressure,我来量一下血压，看看病人现在怎么样了。
+doctor_thought_faint_recheck,先让他坐一会儿吧。等一下我再问问，他还晕不晕。
+doctor_thought_strip,"我得打一份十二导联心电图出来。"
+doctor_thought_vent,"我先把呼吸机打开，然后看看胸口有没有起伏。"
+doctor_thought_mask_refit,"这口气没能送进去，所以我得把头部的面罩重新扣一下。"
+doctor_thought_vent_exam,"这一次胸口起来了。那我再做一次全身检查。"
+doctor_thought_abdomen_scan,"我先扫一下腹部，看看里面有没有出血。"
+doctor_thought_blood,"腹部扫到了积液，血压也低。我得到前臂那边，把配好的血接上。"
+doctor_thought_blood_running,"血已经输上了，现在我得盯着血压。"
+doctor_thought_burn,"我先把右前臂的烧伤盖好。"
+doctor_thought_filtration,"我看看左前臂袖口上的透析卡。"
+doctor_thought_chem_cpr,"按压不能停。同时，我到左前臂那边采个样，做生化。"
+doctor_thought_clearflow,"生化结果不对劲。得用补液包，不过按压可不能停。"
+doctor_thought_clearflow_wait,"补液包已经用上了。我继续按压，同时留意脉搏能不能回来。"
+doctor_thought_exam_chest,"我先做个全身检查，再仔细看看胸口。"
+doctor_thought_chest_recheck,"我再做一次全身检查，看看胸口还疼不疼。"
+doctor_thought_exam_abdomen,"我先做个全身检查，重点看看腹部。"
+doctor_thought_exam_mouth,"我来做个全身检查，看看脸上和嘴里有没有什么异常。"
+doctor_thought_exam_limb,"我先做个全身检查，看看被升降机夹到的那一边。"
+doctor_thought_cuff_repeat,"交接之前，我再用袖带量一次血压。"
+doctor_thought_cuff_cot,"病人已经换到转运床上了，所以我得再用袖带量一次血压。"
+doctor_thought_cuff_baseline,"我先用袖带量个血压，然后再去固定碎片。"
+doctor_thought_cuff_braced,"碎片已经固定好了，我再用袖带量一次血压。"
+doctor_thought_cuff_capture,"金属杆已经取出来了，我再量一次血压看看。"
+doctor_thought_cuff_pump,"我先量血压，然后再看看输液泵能用什么。"
+doctor_thought_chest_compare,"我再多看几次呼吸，把胸口的起伏跟二氧化碳的读数放在一起对照。"
+doctor_thought_ward_slip,"我先看看胸口，然后再读一下转运单。"
+doctor_thought_ward_porter,"我得问问搬运员，刚才那次血压是在哪儿量的。"
+doctor_thought_ward_probe,"一搬床，信号就没了。我得去看看右手上的指夹。"
+desk_clerk_orientation_resident,这些章你都认得了，那就先看看这个托盘吧。至于病房的记录，还是归他们自己管。
+desk_lin_silva,席尔瓦医生上礼拜还来过，就站你这位置，把那摞旧单子从头翻到尾。
+desk_clerk_orientation_intern,你是头一回来吧？这个章，是接送队收病历的时候盖的。等人到了病房，才会盖上病房的章。
+desk_comm_choice_dock,码头诊所 · 搬货时伤到胸口
+desk_comm_choice_canteen,食堂护士 · 工人肚子疼
+desk_comm_choice_relief,互助站 · 想私下处理的外伤
+desk_comm_held_any,单子就先搁在我这儿吧。等你那边腾出地方了，我再叫人过去。
+desk_comm_dock_coworker,码头诊所里挤满了人。夜班那位说，来您这儿就能给看看。
+desk_comm_canteen_worker,食堂护士给了我这个地址。我这会儿要是再往别的楼层跑，工钱就得扣了。
+desk_comm_relief_sister,互助站的人说，您这儿能看伤，而且用不着给他工头打电话。
+desk_sponsor_gate_title,最后一道闸
+desk_sponsor_gate_intake,撤人的时候，闸门得有人顶着才行。他刚靠上去，闸杆就扎进了他肚子侧边。大夫，别人都撤出来了，就他一个人走在最后。
+desk_sponsor_gate_reply,病房已经签收了，闸门也装回去了。他那组人说了，下一班他们等得起。
+desk_sponsor_gate_porter,疏散搬运工
+desk_ward_signed_luo,病房已经签收了罗鸣的交接单，两张心电图也都复印留档了。要是有新消息，病房会先通知他妹妹。
+desk_recheck_confirm,确认明天的复诊
+desk_recheck_history,大夫，又是我啊。昨天肚子倒是没怎么绞了，可今早一吃完饭，又开始疼了。夜班那位说，我的单子就在您这儿。
+desk_recheck_ask,您能给夜班那位留张单子吗？我这肚子要是再疼起来，还想回来找您看。
+desk_recheck_file,行，我给你留一张复诊单。
+desk_ward_signed_luo_incessant,病房已经签收了罗鸣的交接单，转诊诊所的记录也一起留了档。要是有消息，病房会打电话给他妹妹。
+desk_ward_luo_scope,罗鸣说了，签过字的接收单您可以留一份。病房要是有他的消息，就直接打给我。
+chase_review_referring,查看了转诊诊所的心电记录。
+chase_review_recurrence,实时心电图上又出现了宽波群。
+doctor_thought_locker_exam,我先看看病人有没有反应，再看看呼吸怎么样。
+doctor_thought_locker_labels,我先到头部那边看看那两张标签，然后再问问目击者都看到了什么。
+doctor_thought_locker_report,我得打开「床旁仪器」，在「病灶与转运」里记下他到底看见了什么。
+doctor_thought_label_time,我得问问病人，最后一次还能写标签是在什么时候。
+doctor_thought_grip_stroke,左手还是使不上劲。那我就先记一个疑似卒中。
+doctor_thought_grip_sugar,血糖上来以后，两只手就都有劲了。那我就先记一个低血糖。
+chase_driver_chemistry,病房本来想查一下生化的。可还没来得及采样，升降机就停运了。
+chase_driver_prior_care,病房早些时候已经处理过心脏供血不足的问题了。要是症状又回来，就再打一份心电图送上去。
+chase_print_comparison,这份心电图上的节律是规整的。之前那几次宽波群的记录，还留在病历里。
+story_cut_infected_exam,右前臂的伤口又热又肿。她只要一握右手，伤口就扯着疼。
+story_cut_infected_recheck,右前臂的伤口还红着。不过埃莉诺把手张开的时候，这回没有再皱眉了。
+story_scratch_infected_exam,右前臂上有几道并排的抓痕，抓痕周围的皮肤又红又热。
+story_scratch_infected_recheck,抓痕还是红的，不过饲养员已经没有刚才抖得那么厉害了。
+story_cover_infected,包扎感染伤口
+story_cover_infected_hint,包扎右前臂的伤口。
+story_cover_infected_clean,这个伤口用一卷干净的普通绷带就行。
+story_cover_infected_wrong,得给这个伤口挑一种合适的敷料。
+story_cover_infected_drug,得从前臂给广谱抗菌剂。要是手头没有药，就联系医疗舱来接手。
+story_cover_infected_transfer,伤口已经包扎好了。医疗舱收到了记录，接下来会由他们接着处理感染。
+story_cover_infected_record,接送队已经收到了伤情和治疗记录。
+story_cover_infected_release,伤口已经包扎好了，寒战也减轻了。
+story_staff_death_reply,病历交给我吧。你先缓口气，然后再叫下一位。
+story_companion_death_reply,能让我缓一会儿吗？等会儿我还得给托我送人过来的那几位捎个信。
+story_fish_transfer_reply,谢了，大夫。我这就给鱼池那边打个电话，告诉他们人已经交给医疗舱了。
+story_lun_worker_reply,人已经上担架了。我去告诉码头那几个人，往后该往哪个病房打电话。
+story_companion_transfer_reply,人已经让接送队接走了。接下来我就等病房的消息了。
+story_staff_discharge_reply,离院记录已经归档了，病人也把自己的那一份拿走了。
+story_ranch_discharge_reply,人我来送回家吧。今晚的鼠栏，就让别的伙计去管吧。
+story_shared_local_reply,谢了啊，大夫。交代的那些事，我们都记下了。
+story_serpico_local_reply,我的手不抖了。谢谢你啊，大夫，还肯让我在这儿安安静静坐一会儿。
+story_eleanor_local_reply,手能握上了。不过今天我就不碰工具了，谁来催我也不干。
+story_lun_aftercare_reply,行，那我跟值班护士说一声，就说伤口已经让你看过了。谢了，大夫。
+story_eleanor_ward_return,今天早上，医疗舱让我回来了。箱子我总算是拿得住了，不过得先挑轻的搬。喏，他们让我把这张单子带给你。
+story_serpico_ward_return,医疗舱让我回来了。我是走下层楼梯过来的。走到半道上，我特意停了停，想看看自己还晕不晕。这回没晕。
+story_serpico_rest_hint,先让他歇一会儿吧。
+story_serpico_rest_recheck,他说话比刚才顺了一些，不过一坐起来还是头晕。
+story_spacer_rib_exam,只要一按右边肋骨，或者一抬右臂，原来那个地方就疼。不过两侧胸廓的起伏是一样的。
+story_spacer_rib_repeat,歇过以后没那么疼了。不过右边肋骨下沿，还有一处一按就疼。
+nightmare_red_tag,"一箱贴了红签的货"
+nightmare_red_tag_intake,"两个班之前，她的右胳膊让货箱的搭扣给划破了。到昨晚，伤口那儿就红了一片。今天早上从厨房走到电梯，她喘得连路都走不动了。"
+nightmare_red_tag_intake_wash,"她一开始还以为是洗托盘的药水弄的。可后来，右胳膊伤口周围红了一大片，都红到袖口外头了。能让她先坐一会儿吗？她现在喘得连话都说不出来。"
+nightmare_red_tag_exam,"右前臂的伤口摸着发热，还有渗液。红肿已经漫过袖口了。"
+nightmare_red_tag_witness,"厨房领班"
+nightmare_red_tag_consent,"她在转运单上写的是厨房的呼号。病房要是想找人，就呼我，我能联系上她姐姐。"
+nightmare_red_tag_receipt,"病房已经接手了，呼吸支持和伤口处理都由他们接着做。"
+nightmare_red_tag_reply,"她让我把自己的名字留给病房。我回去以后会一直开着厨房的对讲机，免得把消息漏掉。"
+nightmare_red_tag_player,"伤口和呼吸的记录，我都已经交给他们了。"
+nightmare_red_tag_followup,"病房已经把她收下了。我先把明天的餐停了。等病房那边来了消息，她姐姐就可以上去了。"
+nightmare_red_tag_arrival,"接诊护士已经签收了送餐员的病历，不过病房暂时还没有回信。"
+nightmare_red_tag_status,"病房正在处理她胳膊上的伤和呼吸的问题。送餐员本人已经同意了：要是有消息，病房会联系厨房领班。"
+desk_sponsor_fund_cap,夜班交接站救济基金 · 最多支付 550 信用点。货运求援和红签另有随队物资。
+desk_sponsor_rod_title,货运区救援 · 血袋一袋
+desk_sponsor_red_tag,红签转诊 · 预充广谱抗菌剂一支（99%）
+desk_sponsor_red_tag_held,接送队到时候会带一支预充好的广谱抗菌剂过去。不过你那边得先把注射托盘装好。
+desk_sponsor_red_tag_intake,夜班交接站的救济基金最多出 {0} 信用点。我给她带了一支预充广谱抗菌剂，还没拆封。
+desk_sponsor_red_tag_billing,夜班交接站救济基金提供的广谱抗菌剂
+desk_sponsor_chest_offer,胸痛转诊
+desk_sponsor_chest_booked,我明天把这位胸痛患者转到你们诊所。
+desk_sponsor_chest_quote,夜班交接站的救济基金最多出 {0} 信用点，耗材也算在里头。
+nightmare_second_order,"第二本维修单"
+nightmare_second_order_intake,"轨道还没清完呢，货梯就动了。支架砸到了她的肋骨，她左边裤腿也全湿透了。这是我徒弟亲眼看见的，他人现在还在楼上。"
+nightmare_second_order_exam,"右边胸口的起伏比左边小。外套在右下肋的位置被撕开了一道口子。"
+nightmare_one_name,"名单上少了一个人"
+nightmare_one_name_intake,"屏蔽警报刚响，我就在楼梯上找到了他。他说摔的时候是右胯先着的地。还有，值班表上只写了十一个人，可里面明明有十二个人。"
+nightmare_one_name_exam,"右髋有淤青，一动就疼。而且他只要一开口说话，呼吸就变得很浅。"
+nightmare_one_ride,"只批了一趟车"
+nightmare_one_ride_intake,"楼里派了辆车送我回去。可我刚要上车，胸口又压得慌了。这附近有没有能看心脏的病房啊？"
+nightmare_one_ride_exam,"病人用手捂着胸口，发际线那儿全是汗。"
+missing_name_witness,除污区值班员
+missing_name_ask_witness,警报响的时候，我人还在检修通道里。等我赶到楼梯口，他已经倒在那儿了。所以剂量牌上的读数，我没有看见。
+missing_name_hypovent,右侧肋骨一碰就疼，而且右边胸口几乎抬不起来。
+missing_name_supported,上了呼吸支持以后，右胸比刚才抬得高了一些。不过右侧肋骨按着还是疼。
+missing_name_chest_even,两侧胸廓的起伏是一样的，按肋骨也没有压痛。
+missing_name_hip,右髋有一片新的淤青。只要一动右腿，就会牵着这儿疼。
+missing_name_badge_read,读取剂量牌
+missing_name_badge_done,剂量牌的情况已经记进病历了。
+missing_name_badge_failed,剂量牌的屏幕裂了，所以暴露情况没法核实。把剂量牌和目击记录一起交过去吧。
+missing_name_badge_alarm,剂量牌在他摔倒之前记下过一次警报，不过实际剂量还没有核实。得把这条记录交给接送队。
+missing_name_support_hint,得先给病人上呼吸支持，让胸廓能抬起来，然后才能转运。
+missing_name_transfer_unread,病房已经把病人接收了。暴露情况还没核实这件事，也跟他们交代清楚了。
+missing_name_transfer_damaged,损坏的剂量牌和伤情记录，病房都已经收到了。
+missing_name_transfer_read,剂量牌上的记录和伤情记录，病房都已经收到了。
+missing_name_consent_private,接诊。家里那边先不传消息。
+missing_name_consent_household,接诊。要是他姐姐来问，就只告诉她在哪个病房。
+missing_name_return_household,他姐来找过他了。我只告诉了她人在哪个病房，别的事她可以自己去问。
+missing_name_return_private,病房已经签收了。排班表我没动过，也没往他家里捎话。
+missing_name_crew,病房已经签收了转运单，不过排班表还在值班员手上。
+missing_name_ward_household,病房已经收到伤情和暴露记录。家属这边，只告诉了他姐姐在哪个病房。
+missing_name_ward_private,病房已经收到伤情和暴露记录。没有给家属发任何消息。
+missing_name_tradeoff,通气后 · 血氧升高 {0:0}% · 袖带收缩压下降 {1:0}
+red_tag_fluid_tradeoff,补液后 · 袖带收缩压升高 {0:0} mmHg · 血氧饱和度下降 {1:0} 个百分点
+chase_practice_alternate,另一份转诊记录
+missing_name_loss_escort,我就在门边等着。要是用得上他的剂量牌，叫我一声就行。
+missing_name_loss_answer,把剂量牌和病历放在一块儿吧。
+missing_name_transfer_escort,人已经交到病房了。我这就把排班表送回站务室。
+missing_name_transfer_answer,剂量牌和病历都一起留在病房了。
+nightmare_work_order_apprentice,"货运学徒"
+nightmare_work_order_signed,"领班已经拿到你签的那份了。可我是亲眼看着的，货梯没等放行就动了。我能不能单独再交一份证词？"
+nightmare_work_order_clinical,"谢谢你，没把我的名字写到车间那份上。我把自己看到的事写进第二份维修单了，第一份现在还在领班手里。"
+nightmare_work_order_unsigned,"他们说医护已经把她接上楼了。货梯那边我看到的事，我全都记下来了。这份东西该交给谁呢？"
+nightmare_ride_billing,"病房结算员"
+nightmare_ride_shuttle_receipt,"接驳车把两份心电图都带到了，心脏病房也已经签收了。"
+nightmare_ride_crew_receipt,"医护车已经把人送到了，病房也签了字。所以楼里派的那辆车就空着回去了。"
+nightmare_ride_voucher_receipt,"楼里认这张券，所以额度以内的费用已经结清了。"
+nightmare_ride_private_receipt,"他选的是自己付钱，所以账单上没有写楼里的名字。"
+nightmare_ride_overflow_receipt,"这笔还是挂在病房的分流账上。"
+review_monitor_notice,监护仪 · {0}
+review_all_events,全部记录
+review_turning_points,关键节点
+desk_sponsor_decline,婉拒这次互助转诊。
+story_infected_dress_thought,我先拿一卷干净绷带，把右前臂包扎起来。
+missing_name_chest_support_thought,转运之前，我得先确认胸廓能抬得起来。
+doctor_thought_breathing_first,"我得先帮病人把气喘上来，然后再看别的情况。"
+doctor_thought_medicine_packet,"我先看看，他同事带来的药袋上都写了些什么。"
+doctor_thought_staffed_ride,"这个变化，接驳车是应付不了的。我得叫一辆有医护跟着的车来。"
+doctor_thought_shuttle_options,"两份心电图和血压我都看过了。接下来，该看看怎么转运了。"
+doctor_thought_shuttle_wait,"接驳车已经在路上了。我先让心电继续跑着，别停。"
+doctor_thought_shuttle_arrived,"接驳车到了。我把这两份心电图也一起交过去。"
+doctor_thought_shuttle_recheck,"病人上接驳车之前，我得再确认一次心电图和血压。"
+doctor_thought_jacket,"我先把外套解开，看看右边胸口怎么样了。"
+doctor_thought_soaked_thigh,"裤腿都已经湿透了，我得看看左大腿。"
+doctor_thought_pressure_compare,"光看血氧是不够的，所以我再量一次血压。"
+doctor_thought_file_transfer,"我先打开交接记录，再决定把哪些资料交给医疗舱。"
+doctor_thought_ward_file_transfer,我到交接记录的「病史」页，选好要交给医疗舱的资料。
+doctor_thought_work_order_diagnosis,我先点「记录诊断」，把胸部和大腿查到的情况记下来。
+doctor_thought_left_thigh_bleed,"我得先把左大腿的血止住。"
+doctor_thought_silva_pause,我再坐一会儿吧。病历等一下再签。
+doctor_thought_silva_wait_sign,我先把病历签了，然后再等病房那边的消息。
+native_roe,未受精的植皮罗非鱼卵
+native_roe_gate,鱼卵只能用在检查过的浅表擦伤上。
+native_roe_used,鱼卵已经敷好了，接下来再用干净绷带包一下。
+s17_ward_dose,用玛拉带来的免疫宁
+s17_ward_dose_reply,玛拉：手没有刚才抖得那么厉害了。上回打完针也是这样。
+s17_ward_dose_arrival,病房让我来装调节器。护士还让我带上了一支备用的免疫宁。你看，我这手又开始抖了。
+s17_ward_dose_return,病房又让我来装调节器了。上回那一针，让我撑了几天。我的病历在你这儿吗？
+s17_mara_slip,夜班护士让我把这张单子送回来。血压旁边，她要你亲手写上是几点量的。
+s17_mara_slip_time,补上时间。
+s17_mara_slip_before_move,注明“转运前测”。
+s17_mara_slip_reply,行。她说席尔瓦带出来的人，单子上都有两个时间。我叫玛拉，夜班的床都归我推。
+s17_mara_slip_ack,收好单子。
+s17_mara_log_page,夜班病房让我把这页观察簿送下来。借阅章盖过了。
+s17_mara_log_page_named,我是夜班病房的玛拉。病房让我把这页观察簿送下来，借阅章盖过了。
+s17_mara_log_take,你接稳了，我这手今天不听使唤。
+s17_mara_log_no_room,你这儿没地方放。先在档案箱或者桌上腾个位置，这页病房先替你收着。
+s17_mara_log_silva,席尔瓦医生以前上来要过三回。回回都说，退了休的调不了。
+s17_mara_log_line,他想看的是 02:25 那一行。
+s17_mara_log_thanks,谢谢你跑这一趟。
+s17_mara_log_reply_line,那一行我路上看了。那个调节器要是还有人装，把我的名字记上。
+s17_mara_log_reply_thanks,顺路。那个调节器要是还有人装，把我的名字记上。
+s17_mara_silva_recall,席尔瓦医生以前常说，楼下有个大夫，肯等第二次读数。
+s17_mara_return_two,他们不让我抬重的那头了，现在只推空床。调节器有信儿了吗？
+s17_mara_return_three,又是我。还没弄好？那我明天照样上工，手抖就抖着吧。
+s17_mara_return_four,这回电梯是护士替我按的。大夫，我不是催你，就是来问一声。
+s17_mara_thanks,那天你一直陪我等到复测，我记得。谢谢你，大夫。
+s17_mara_last_number,席尔瓦医生以前也排我们那一队，总拿最后一个号。
+s17_mara_closing,有人值班，你就放心睡。
+s17_mara_lift_two_goes,脚刹我踩了两回才踩住。大夫，你量你的，床我扶着。
+s17_mara_lift_first_time,这回一脚就踩住了。换床以后的血压你来量，我来签。现在夜班护士只收写了两个时间的单子。
+native_unlicensed_lot_marked,这包的铝箔上印的是太空人。这可是无证货，您看清楚了再决定啊。
+native_unlicensed_lot_unknown,这批无证货上，连厂家都没写。您要不要看看别的？
+native_unlicensed_bought,这就是无证的那一包吧？行，包装我留着。
+native_oxymore_addict_open,大夫，能不能就在窗口办啊？我还得赶回去顶半班呢。
+native_oxymore_addict_bought,谢了。我拿上就走，不多耽误你。
+native_oxymore_return_title,下班又来了
+native_oxymore_return_intro,我上回在您这儿买过奥克西莫，您还记得吗？空针管我带来了。现在我的手只要一抖，我就想再打一针。
+native_oxymore_return_history,大夫，我这样打针已经打了好几周了。旧伤是没那么疼了，可手还是抖。我想试一试，明天不靠这一针，看能不能撑完一个班。
+native_oxymore_return_decline,我这一班实在是腾不出手来了。
+native_lunch_tin,饭盒
+native_lunch_intake,我们当时在柜子旁边吃饭。他吃了一口自己带的东西，先是说地板在晃，接着整个人就从长凳上滑下去了。
+native_lunch_exam,叫他一声他会睁眼，可过一会儿又闭上了。答话的间隙，他的呼吸也慢了下来。
+native_lunch_witness,饭盒就在我包里。我看见他吃了一块褐色的东西。饭是他自己带的，所以里面还放了什么，我就不知道了。
+native_lunch_evidence,饭盒里有一块干蘑菇，撕开的标签上写着梦魇帽菇。剩下的饭还在。
+native_lunch_request,得查一下同事带来的那个饭盒。
+native_lunch_action,查看饭盒
+doctor_thought_grate_exam,靴子湿透了，手还一直攥着。我得先做个全身检查。
+revolution_companion_title,货运工和姐姐
+revolution_companion_history,货箱从升降台上滑了下来，把我弟的左大腿给划开了。抬他过来的这一路上，我一直拿布压着伤口。刚出来的时候，他还能跟我说话呢，可现在得叫上两遍，他才应一声。
+revolution_companion_finding,左大腿上有一道很深的口子，血正从布里往外渗。
+revolution_companion_diagnosis,左大腿失血
+revolution_companion_pressure,等左大腿的伤处理完了，我得再测一次血压。
+revolution_companion_cool,手指摸起来发凉。
+revolution_companion_exam,得先检查左大腿出血的地方。
+revolution_companion_recheck,左大腿的敷料没有再渗血了。接下来再测一次血压。
+revolution_companion_revise,得根据左大腿的伤情，重新选一个诊断。
+revolution_companion_permission,钱是工友们凑的。大夫，要是非得送我上楼的话，就让医疗舱给我姐打个电话吧。
+revolution_companion_notice,我会把治疗记录和你的号码，一起交给医疗舱。不过他们那边登记的时候，可能还会再问他的资料。
+revolution_companion_budget,我们凑了 {0} 信用点。大夫，先给我弟看看吧。
+revolution_companion_transfer,他们已经把我弟抬上担架了。我要是想问消息的话，该给谁打电话？
+revolution_companion_contact,你就打给医疗舱的接诊台。他们那边也留了你的号码。
+revolution_companion_pending,护士说，他们还在盯着他的血压。我的电台一直开着，一有消息，他们就会叫我。
+revolution_companion_recovered,他一醒过来就问：「我那班谁顶？」我跟他说，你就睡你的吧，货又不会自己长腿跑了。大夫，谢谢你一直陪着他，等到有人来接。
+revolution_companion_recovery_ack,醒了就好啊。
+revolution_companion_pending_ack,谢谢你还特地过来跟我说一声。
+revolution_companion_death_notice,他没能挺过来，刚刚走了。
+revolution_companion_grief,我弟早上还跟我说，让我给他留口饭呢。……大夫，我能在这儿待一会儿吗？
+revolution_companion_stay,当然可以。我陪你一块儿待一会儿。
+review_charge,除颤充电
+review_shock_delivery,放电
+review_sync_delivery,同步放电
+review_blocked,{0} · 未能执行
+review_sync_wait,请求同步放电 · {0} 焦耳
+review_sync_interrupted,同步放电已取消，未放电。
+review_interrupted,{0} · 已中断
+review_no_dose,{0} · 未给药
+review_brace,固定碎片
+review_apply_graft,贴敷植皮片
+review_chest_drainage,胸腔引流
+review_case_ended,操作还在进行的时候，这次救治就已经结束了。
+review_procedure_closed,操作还没做完，窗口就被关掉了。
+review_interrupted_circulation,操作期间，病人的循环状态发生了变化。
+review_why_stopped,为什么没能完成
+review_treatment_response,用药后反应
+review_helped,哪些措施起了作用
+review_harder,哪些情况让病情变重
+review_dose_nonresponse,已经用了一份药，可病人并没有出现预期的反应。
+review_handover,交接时
+review_shock_harm,这次放电让病人失去了自主循环。
+review_unsafe_standing,处置不当的话，结算的时候可能会扣声望。
+pressure_injury_recheck,刚刚出现了口齿不清或者嘴角歪斜，得再做一次全身检查。
+review_dressing_help,这个部位的敷料已经固定好了。
+review_wrist_window,当时其实还有时间，可以再复查一次腕部脉搏。
+review_next_time,下次可以先查什么
+review_wrist_suggestion,袖带测出血压低以后，要是手上有空，可以再摸一次腕部脉搏。
+review_rhythm_strips,心电记录 · {0}
+review_saved_ecg,床旁保存的心电图
+review_ecg_scale_12,每导联 5 秒 · 相对振幅
+review_ecg_scale_1,6 秒 · 相对振幅
+review_ecg_scale_250,{0} Hz · 25 mm/s · 10 mm/mV
+review_ecg_first_window,0–2.5 秒
+review_ecg_later_window,2.5–5 秒
+review_ecg_enlarge_lead,放大 {0} 导联
+review_ecg_all_leads,全部十二导联
+review_ecg_machine,机器判读
+review_printed_ecg,已打印的十二导联心电图
+review_referring_strip,转诊诊所心电图 {0}
+review_pre_shock,放电前的心电图
+review_legacy_strip,以往存档的心电图
+review_strip_referring_time,{0} 查阅 · 转诊前记录
+review_strip_local_time,{0} 存档
+review_previous_strip,上一张心电图
+review_next_strip,下一张心电图
+review_legacy_day,以前的病历 · 第 {0} 天
+review_legacy_cuff,{0} 留档的袖带血压 · {1}/{2}
+desk_ward_legacy,这张旧交接单已经归档了，可是找不到病房签过字的回信。
+desk_ward_luo_crew,来接罗鸣的人已经签收了病历。这一张，是接应那边给的回执。
+desk_ward_courier_crew,接应的人已经签收了厨房送来的那位病人。这一张，是他们给的交接回执。
+desk_ward_exposure_crew,接应的人已经签收了病历。不过，工班名册还在护送员手里。
+desk_ward_crew_generic,接应的人签收了病历。
+desk_ward_luo_intake,病房已经接收了罗鸣，病历也签收了。病情要是有了新消息，病房会联系他妹妹。
+desk_ward_courier_intake,接诊护士已经签收了那位送餐员，还有她的病历。入院单上留的是厨房的电台频道。
+desk_ward_exposure_intake,接诊病房已经签收了伤情和接触记录，不过档案里没有工班名册。
+desk_ward_intake_generic,接诊病房签收了病历。
+desk_ward_luo_recalled,病房来电话了，说我哥已经到了。救济站的调度员也把他的值班本给送过去了。
+desk_ward_luo_awaiting,我哥的病历在接应的人手里呢。我手机一直开着，就等病房来电话了。
+desk_ward_courier_recalled,病房用电台联系过厨房了，说她已经到了。明天的餐就先不做了。
+desk_ward_courier_awaiting,明天的餐先不做了。厨房的电台我一直开着，就等病房来消息。
+desk_ward_exposure_awaiting,工班名册还在我手里。他家里那边，我也还没捎话过去。
+desk_ward_exposure_household,他姐姐来找过他了。我只告诉了她，他被送去了哪间病房，剩下的让她自己去问。
+desk_ward_exposure_private,病房已经签收了他的病历。工班名册还在我这儿，我也没往他家里传过消息。
+desk_ward_previous_slip,上一张
+desk_ward_next_slip,下一张
+desk_ward_older_slip,旧交接单
+desk_ward_slip_index,交接单 {0}/{1} · 第 {2} 天
+desk_ward_courier_scope,她说了，入院回执您可以留一份。厨房用的电台频道，我已经写在单子上了。病房要是想找她姐姐，可以先来找我。
+desk_ward_exposure_scope,工牌交给病房就行。大夫，入院回执您留着，不过工班名册上别写我的名字。我姐姐要是找过来，告诉她我被送去哪儿了就行。
+desk_ward_exposure_pickup,接应的人已经把他接走了。我这就把工班名册带回站务室。
+native_faint_title,摊主搭了把手
+native_faint_open,我在摊子前面一站起来，眼前就黑了，还好摊主一把扶住了我。还没开始往您这儿走呢，我就又能听见他说话了。
+native_faint_exam,病人回答得很清楚，头皮上也没有外伤。
+native_faint_history,我站了一上午，才刚坐下歇了一会儿。结果再一站起来，眼前一下子就黑了。
+native_faint_ask_aid,问现场急救
+native_faint_aid,摊主给我开了一瓶嗅盐。不过那会儿，我其实已经能说话了。
+native_faint_diagnosis,短暂晕厥
+native_faint_cuff,病人刚才晕过，所以得量一下血压。
+native_faint_recheck,先让病人坐一会儿，然后再问问还有没有头晕。
+native_faint_ask_recheck,复查头晕
+native_faint_clear,现在好多了。自从到了这儿以后，眼前就没有再发黑过。
+native_faint_go_home,头已经不晕了。我先去谢谢摊主，然后就回家。
+native_faint_go_note,把这张单子带上吧。
+native_salts_sale,谢了啊，大夫。这个我就放进急救包里了。
+native_tool_cleanup,用外科手术工具清理碎片。
+native_tool_cleanup_unavailable,工具套装，或者选好的无菌耗材，现在已经不在库存里了。
+native_tool_cleanup_finished,擦伤里的碎片都清干净了。包好以后，再看看绷带还渗不渗血。
+native_tool_missing,得先在店里备一套外科手术工具。
+native_tool_kit_needed,要用这套工具，还得有一包无菌耗材。
+native_tool_quote,手术工具 · {0} 信用点
+native_tool_use,使用手术工具
+native_tool_clear_chips,清理碎屑
+native_tool_revision,工具准备 · 8秒
+named_meds_lun_duty,要是巡逻的时候还疼的话，等你下了班，咱们再好好聊聊。
+named_meds_lun_time,下了班就过来坐坐吧。
+named_meds_lun_stock,那你先看看店里有什么吧。
+named_meds_lun_accept,行，那我下了班就过来。大夫，这事就咱们俩知道啊。
+named_meds_lun_in,大夫，我刚下班。我这右胳膊，只要一提巡逻包就疼。昨晚我打了一针止疼的，可才走了半圈，药劲就过去了。
+named_meds_lun_ask_meds,你巡逻之前，用的是什么药？
+named_meds_lun_meds_history,就打了一针止疼的。空针管还在我柜子里放着呢。昨晚还没走到货梯那儿，我就差点开口跟搭档再讨一针了。
+named_meds_lun_meds_advice,你回去看看，针管上写的是什么。巡逻的时候要是又疼起来了，就先叫你搭档接手。
+named_meds_lun_meds_reply,行，那我去找他换个值班岗。其实上周他就问过我了，只是我那会儿还嘴硬。
+named_meds_lun_ask_arm,你的右胳膊，是怎么动的时候会疼？
+named_meds_lun_arm_history,只要一拎包，就会扯到缝针的地方。昨晚我连袖口都扣不上，最后还是搭档帮我扣的。
+named_meds_lun_arm_advice,你跟搭档说一声，包就让他来提吧。等伤口复查过了，你再回去跑外勤。
+named_meds_lun_arm_reply,好，我这就去跟他说，请他替我跑一趟。谢了啊，大夫。
+extra_med_notice,额外给药 · 不计费
+extra_med_confirm,仍然给药
+extra_med_review,核对给药
+extra_med_warning,额外用药可能会伤到病人。确认之后才会给药。
+extra_med_given,额外的药已经给了。再看看病人现在的情况。
+extra_med_pressor_harm,用了升压药以后，病人的血压高到了危险的程度。
+extra_med_sedation_harm,打了止痛针以后，病人的呼吸变慢了。
+extra_med_heparin_harm,用了肝素以后，伤口出的血更多了。
+extra_med_pressure_injury,血压一下子飙高以后，病人的嘴角歪了，说话也含糊起来。
+extra_med_recheck,得先复查一下病人用药以后的反应。
+named_meds_volunteer,我会留一点在床边应急用。你要是听说哪家诊所也快用完了，就来跟我说一声。
+named_meds_li_prototype,我先看看标签吧。要是价钱合适，我这儿能收几支样品。
+named_meds_li_supplies,我看看柜子。要是还有「化学用品（普通）」或「化学用品（管制）」，我就摆到柜台上。
+named_meds_li_finale,真的做出来了啊？那这些样品我得单独收着。
+native_privacy_quote,麻烦帮我装进袋子里，上面别写药名。
+quiet_purchase_title,这单想低调点
+quiet_purchase_counter,大夫，有奥克西莫吗？我左胳膊只要一抬，左肩前头就疼，可我今晚还得去搬货呢。
+quiet_purchase_exam,抬左臂的时候，左肩前侧会疼。手指是暖的，握力也稳定。
+quiet_purchase_known,能卖我一支奥克西莫吗？我只要一搬箱子，左肩就疼得要命。搭班的叫我先来找您看看，甭急着回去。
+quiet_purchase_ask,要不你进来吧，我单独给你看看左肩。
+quiet_purchase_trade,那咱们就只谈买药的事。
+quiet_purchase_decline,这一回，我实在是帮不上忙了。
+quiet_purchase_offer,我就要奥克西莫。只要价钱我出得起，我就拿一支。
+quiet_purchase_runner,跑货的
+quiet_purchase_history,昨天吊起来的箱子晃了一下，我伸左手去挡，左肩当时就给抻了一下。
+quiet_purchase_disclosed,上回那一针，才到半个班就没劲了。我搭档还说，药劲没过的时候，我站在升降台上都快睡着了。这样已经有好几个星期了。
+quiet_purchase_wait,得先检查左肩，然后让病人歇一会儿。
+quiet_purchase_recheck,复查左肩
+quiet_purchase_wait_recheck,病人休息后，复查左肩。
+quiet_purchase_response,坐了一会儿，好多了。就是一抬胳膊，肩膀那儿还是有点扯着疼。
+quiet_purchase_strain,肩部拉伤
+quiet_purchase_before_relief,得先把症状问清楚，然后再选怎么止痛。
+quiet_purchase_drug_warning,病人说，上一针打完让他一直犯困。所以这回得换个办法止痛。
+quiet_purchase_thanks,今晚我就让搭档去开升降台。谢了啊，大夫，还特地把我叫进来说这些。
+quiet_purchase_goodbye,这几天小心点，别再把左肩抻着了。
+quiet_purchase_return_offer,我下了班以后，能再来一趟吗？那一针的事，我想跟您好好聊聊。
+quiet_purchase_book,行，你下了班就过来吧。
+quiet_purchase_return_title,今天换了班
+quiet_purchase_return_arrives,今晚我跟人换了班。可现在身上只要有一点不舒服，我就想去摸那支针。这事能跟您说说吗？
+quiet_purchase_return_history,已经有好几个星期了。就算肩膀没那么疼，我的手也老是抖，非得再打一针才能停下来。
+quiet_purchase_breathing,病人离开之前，得再检查一下呼吸。
+patrol_blackout_title,报告上的两个人
+patrol_blackout_alternate,报告上的两个人 · 另一份记录
+patrol_blackout_intake,闸口突然断电了。他刚才还用右手抓着栏杆呢，可现在连通行证都拿不稳了。报告我还没交上去。大夫，能先给他看看吗？
+patrol_blackout_breathing,病人是醒着的，呼吸也平稳。
+patrol_blackout_wrist_dx,手腕扭伤
+patrol_blackout_speech_focal,右侧嘴角往下垂，说话也含糊。
+patrol_blackout_speech_clear,笑起来的时候两侧嘴角是对称的，说话也清楚。
+patrol_blackout_wrist,按右手腕的时候会疼；弯手腕的时候，也是同一个地方疼。
+patrol_blackout_grip_focal,右手并不疼，可就是握不住通行证。
+patrol_blackout_grip_local,右手能用力握紧，不过手腕一疼就松开了。
+patrol_blackout_grip_left,左手握力正常。
+patrol_blackout_witness,断电之前，我们还在查通行证。他把证上的名字念给我听，那会儿他说话还很清楚。
+patrol_blackout_witness_prompt,得问问巡逻搭档：最后一次听见伤员说话清楚，是在什么时候。
+patrol_blackout_witness_thought,我得问问他搭档：最后一次听见他说话清楚，是在什么时候。
+patrol_blackout_compare,得结合右手的检查和说话的情况，把初步诊断再核对一遍。
+patrol_blackout_compare_thought,我去病历里点「记录诊断」，把右手和说话的检查结果一起考虑进去。
+patrol_blackout_receipt,巡逻队凭据 · 仅列就诊日期和实收费用
+patrol_blackout_receipt_private,凭据仅在诊所留档
+patrol_blackout_copy,这是给巡逻队的凭据，你拿好。上面写的是第 {0} 天就诊，实收 {1} 信用点。
+patrol_blackout_copy_private,凭据就留在我诊所里了。
+patrol_blackout_discharge,闸口这一班我替他顶着。至于这件事，等他什么时候想说了，再自己去跟队长说吧。谢了，大夫。
+patrol_blackout_rest,今天先别让他那只手使劲了。
+patrol_blackout_transfer,闸口我替他守着。对了，他最后一次说话清楚是什么时候，医疗舱的人知道吧？
+patrol_blackout_transfer_answer,你刚才说的那些，我都记在病历上了，病历也已经交给他们了。
+patrol_blackout_record,据巡逻搭档回忆，断电之前伤员说话还是清楚的。
+laundry_title,排不完的队
+laundry_alternate,排不完的队 · 另一份记录
+laundry_speaker,洗衣房工人
+laundry_window,我歇工就那么一点时间，全都耗在义诊门口排队了。现在队伍还排到电梯那儿呢。我咳了一整宿，只要一深吸气，右边肋骨下面就疼。
+laundry_capped,我身上就带了 {0} 信用点。要是回不去上工，这点钱我还得留着吃饭呢。
+laundry_decline,这一班，我实在是腾不出时间给你看了。
+laundry_chest_dx,咳嗽引起的胸壁痛
+laundry_history_control,问问怎么咳的
+laundry_history_urgent,从昨天起就开始咳黄痰了，痰还黏得很。刚才从电梯走过来就这么几步路，我都喘上了。
+laundry_history_local,就是干咳。我之前抖了几床积了灰的被单，抖完就开始咳了。走路倒是没事，只有咳的时候，还有往右边拧身子的时候才疼。
+laundry_finding_urgent,病人静卧时呼吸也很急促。右肺下方能听到粗糙的呼吸音。按压肋骨的时候，并没有引出同样的疼痛。
+laundry_finding_local,两侧呼吸是均匀的。按住右侧肋骨的某一处时，病人说就是那儿疼。
+laundry_history_cue,得问问病人，咳嗽有多久了，走路的时候会不会喘。
+laundry_history_thought,我得问问这咳嗽是怎么回事，再问问走两步路会不会喘。
+laundry_temperature_cue,放病人回家之前，得先量一下体温。
+laundry_temperature_thought,病人走之前，我得再给量个体温。
+laundry_diagnosis_cue,得结合咳嗽和呼吸的检查结果，把初步诊断再核对一遍。
+laundry_diagnosis_thought,我去病历里点「记录诊断」，把咳嗽和呼吸检查的判断写下来。
+laundry_ward_cue,病人呼吸急促，右肺下方还有异常的呼吸音。得呼叫医疗舱来做进一步检查。
+laundry_ward_thought,人喘得很快，右边肺底听着也不对劲。所以我得叫医疗舱来。
+laundry_discharge,谢了，大夫，多亏你这儿还肯给我看。今天那些湿被单，我就找别人搭把手吧。
+laundry_return_if_breathing,要是喘得比现在更厉害了，就赶紧回来找我。
+laundry_transfer,我去跟领班说一声，就说我得上楼看病。谢谢你帮我叫人来。
+laundry_transfer_answer,胸口检查的结果，我已经交给他们了。
+laundry_work_return,赶上了，工钱没扣。我换去干分拣了，湿被单交给别人弄了。对了，你这儿有基础绷带吗？我想给洗衣房的急救箱补上一卷。
+laundry_work_missed,为了上楼看病，那一班还是耽误了，还好有人替我顶上。对了，洗衣房急救箱里的绷带用完了，你这儿有基础绷带吗？
+building_opinion_title,拿着凭证下楼
+building_opinion_history,楼里的医生说我就是太紧张了。可我每次一走到电梯那儿，胸口就发紧。您能再帮我看一看吗？
+building_opinion_muscle_history,是下楼搬完箱子以后才开始疼的，就疼在胸骨左边这一点上。只要一转身，或者一伸手够东西，就能觉出来。
+building_opinion_coronary_history,以前只要停下来缓口气，胸口就能松一点。可今天都坐下了，还是压得慌。刚才在电梯口的时候，我的汗还一直往外冒。
+building_opinion_exam_acs,按压肋骨的时候，没有引出同样的胸口压迫感。病人的皮肤又湿又冷。
+building_opinion_exam_wall,按压胸骨左侧时，能引出同样的疼痛。呼吸是平稳的。
+building_opinion_exam_followup,静下来休息的时候疼痛减轻了，不过原来的位置按着还是疼。
+building_opinion_ask,问问怎么疼的
+building_opinion_ask_first,得先问清楚，胸口发紧到底是怎么回事。
+building_opinion_read,得先做一次十二导联心电图。
+building_opinion_quote,这张凭证最多能报 {0}。不过要是用它，楼里的财务会要一张单子，上面只写日期和花了多少钱。要是单子就留在您这儿，那我自己能出 {1}。
+building_opinion_voucher,用凭证结账，我会交一张收费单。
+building_opinion_tradeoff,用这张 {0} 点的凭证，楼里的财务会收到日期和金额，知道你今天下来过。自费最多 {1} 点，收据只留在我这儿。
+building_opinion_self,那就自费吧，记录只留在诊所里。
+building_opinion_discharge,谢谢您还肯再帮我看看。起码我现在知道了，是哪个动作一做就会疼。
+building_opinion_take_note,把就诊单带上吧。
+building_opinion_transfer,谢谢您肯听我把话说完。您查到的这些情况，能帮我跟他们说一声吗？
+building_opinion_chart_copy,放心吧，我查到的这些，会一起交给他们的。
+building_opinion_copy,这是楼里的报销联，给你。上面写着第 {0} 天就诊，实收 {1} 信用点。
+building_opinion_no_trace,十二导联现在用不了。先把检查结果记下来，然后呼叫医疗舱。
+building_opinion_provisional,先把胸痛记录下来，病因还有待查明。
+building_opinion_no_trace_settled,检查结果已经交接过去了，不过十二导联没能做成。
+thought_building_history,我来问问，胸口是什么时候发紧的，又是怎么做才能缓过来一点。
+thought_building_ecg,我先把胸前的导联接好，然后做一次十二导联心电图。
+thought_building_no_trace,十二导联现在用不了。那我先打给医疗舱，把已经查到的情况跟他们说清楚。
+thought_building_provisional,原因暂时查不清，我先在病历里点「记录诊断」，把胸痛记下来。
+thought_shoulder_exam,我先做个全身检查，看看左肩，然后让病人歇一会儿。
+thought_shoulder_recheck,我可以再做一次全身检查，也可以问问病人，抬左臂还疼不疼。
+thought_shoulder_breathing,让病人走之前，我得再看看呼吸稳不稳。
+thought_shoulder_medicine_history,我得先问清楚左肩是怎么伤的，然后再决定用什么药。
+thought_shoulder_oxymore,病人说上一针就让他直犯困，所以这回先不用奥克西莫了。
+relief_ledger_resume_actor,我今天是替救济点跑这一趟的。这个病人上次的单子，还在您这儿放着呢。
+relief_ledger_resume,上回咱们说好的钱数，病历上都记着呢。大夫，咱们接着看吧？
+relief_ledger_resume_choice,接着检查。
+relief_ledger_civilian_quote,平民救济基金的单子，我已经签过了，最多能报 {0} 信用点，药钱也算在这里头。不过，收据要是只留在您这儿的话，我自己最多能出 {1}。
+relief_ledger_revolution_quote,革命军救济款的单子，我已经签过了，最多能报 {0} 信用点，药钱也算在这里头。不过，收据要是只留在您这儿的话，我自己最多能出 {1}。
+relief_ledger_funded,成，那费用就走你签的那张单子。
+relief_ledger_private,那咱们就在这儿结账吧。收据只留在诊所里。
+relief_ledger_staffing,下一趟有工友替着呢。我去把要注意的事跟他们交代一下，好让病人踏踏实实歇一会儿。
+relief_ledger_return_neutral,上回是救济点帮我出的诊费，所以我的房租总算是凑齐了。您要是见着他们，就替我说声谢谢啊。
+relief_ledger_return_named,上回是基金帮我出的诊费，所以我的房租总算是凑齐了。您下回见着埃莉诺，就替我谢谢她啊。
+relief_ledger_return_private,一直到现在，单位里也没人问过我看病的事。谢了啊，大夫，您是真的替我把这事保密了。
+relief_ledger_civilian_slip,这是救济点开的单子，最多能报 {0} 信用点，药钱也算在这里头了。
+relief_ledger_check_history,我右小臂上的那道口子已经长好了。不过待会儿我还得去救济点搬箱子，您能再给我看看吗？
+relief_ledger_check_quote,来，我给你看看。这次是复查，就不收你钱了。
+relief_ledger_check,来，让我看看你的胳膊。
+relief_ledger_defer,那你下次再来复查吧。
+relief_ledger_unavailable,行，那等床空出来了，我再过来。
+relief_ledger_check_finding,右小臂的伤口已经长好了，握拳的时候也不疼了。
+relief_ledger_check_no_fee,免费复查
+relief_ledger_check_reply,那我就先搬点轻的吧。谢了啊，大夫。
+relief_ledger_return_unrecorded,上回您特意抽空给我看胳膊，我一直想过来跟您道声谢。
+relief_ledger_runner,救济点帮工
+clinic_exam_earlier_at,上次检查 · 接诊后 {0:0.#} 秒
+clinic_exam_report_latest,本次
+clinic_exam_report_earlier,上次
+clinic_exam_report_previous_sites,上方部位
+clinic_exam_report_more_sites,更多部位
+clinic_exam_checking_site,正在检查{0}
+clinic_exam_normal_compact,未查见异常
+red_tag_patient_speaker,送餐员
+red_tag_patient_permission,大夫，您给我看看胳膊吧。要是非得上楼的话，入舱单您就留一份。再请医疗舱用对讲机呼一下厨房。还有，我姐要是来问，您告诉她我在哪个病区就行了。
+red_tag_sponsored_cover,我还没出门呢，林就已经把那包药备好了。我又找了个人替我发餐，这才走得开，能陪着她过来。
+red_tag_reply_sponsored_used,餐都已经发出去了。救济点早就把那包捐来的药留好了，我临出门的时候，也来得及找了个人顶班。
+red_tag_reply_sponsored_unused,餐都已经发出去了。我出门之前，找了个人来顶班。那包药没用上，已经送回救济点了。
+red_tag_reply_clinic_stock,我那一班的发餐先停了。回头我会跟办公室说清楚，那包药用的是您店里的库存。
+red_tag_reply_unsupplied,我陪着她的那会儿，餐就先停着没发。等到下一班接了手，厨房才重新开的门。
+red_tag_old_signed,接诊护士签收了送餐员和她的病历。
+red_tag_signed_contact,护士已经把她接进去了。她姐要是呼厨房的话，我就把病区号告诉她。
+red_tag_signed_no_channel,医疗舱那边已经签收了。至于别的消息，我还没听到。
+red_tag_custody_pending,来接人的班组把病历带走了。医疗舱还没回话，我就再等等吧。
+red_tag_handoff_unknown,我是过来问问，医疗舱那边有消息了没有？
+red_tag_departure_wait,人已经交给接送班组了。至于她最后会进哪个病区，我还得等消息。
+ride_copy_intake,要是得上楼，我可以签个字，让病区把消息捎给您。不过消息只留在病区也行。
+ride_copy_accept,进来吧。以后医疗舱有了消息，可以告诉我。
+ride_copy_tradeoff,只要您签了字，病区就可以把消息发给诊所，之后也有可能给您约一次复查。要是您想保密的话，那消息就只留在病区里。
+ride_copy_decline,进来吧。后面的消息，就只留在病区里。
+ride_billing_scope,交给楼里的那份单子上，只会写接诊日期和费用。病人也可以选择自己付钱。
+ride_shuttle_handoff,楼里派来的车，把人和诊所的病历一块儿接走了。
+ride_staffed_handoff,医疗班组把人和病历都接走了。这张单子上记的，就是这次交接。
+ride_discharge,心脏病区的出院单已经签好了，医生也同意他回家了。
+ride_shuttle_intake,东区已经签收了人和病历。楼里派的那趟车，就是往东区开的。
+ride_staffed_intake,有随车医护的那一班车，已经把人送到了。心脏病区也签了入舱单。
+ride_intake_unknown_route,心脏病区签收了人和病历。
+ride_unknown_receipt,我是来核对一下，这张收据记的到底是哪一趟转运。
+ride_private_ward,他交代过，就算有了消息，也只留在病区里。不过账单的事，倒是可以跟您核对。
+ride_cardiac_doctor,心脏病区医生
+ride_billing_confirmed,楼里已经照着单子把钱付清了。他们收到的信息就两样：日期和金额。
+ride_billing_no_charge,这次没有收费，所以用不着给楼里送单子。
+work_order_place_statement,那你另外写一份吧，把你亲眼看见的写下来，交给站里的安监。
+work_order_seal_statement,那就先封起来吧。等你哪天想交了，咱们再说。
+work_order_reply_find_source,我想打听一下：货梯出事那一回，到底该看哪份单子啊？
+work_order_reply_foreman,领班那份上写的是她脚滑了。可我是亲眼看见的，放行信号还没发，货梯就动了。我能不能另外写一份？
+work_order_reply_clinical,医疗舱已经把病历接过去了。可我是亲眼看见的，放行信号还没发，货梯就动了。我要是想把这事说清楚，是不是也得签领班那张表？
+work_order_reply_without_form,放行信号还没发呢，货梯就动了。我想把这事写下来，可是能不能不签领班那份？
+work_order_correction_sealed,学徒把他那份证词封好了，还托我留了一份货梯日志。剩下的，等他拿定主意再说吧。
+work_order_correction_dispute,安监已经收下了学徒的证词，还在领班那份上写了「有争议」。不过您原先签的字还在上面。
+work_order_correction_filed,安监另外开了一张工单。学徒讲的货梯那件事，现在已经单独留档了。
+missing_name_intake_scope,剂量牌可以交给医疗舱。大夫，入舱单您留一份。排班表上别写我的名字。
+missing_name_resume_private,我的病历还在您这儿吧？我还是想先瞒着家里人。
+missing_name_resume_ward_only,我的病历还在您这儿吧？我姐要是来问，您告诉她病区就行了，别的就不用说了。
+missing_name_resume_care,来，咱们接着往下看。
+missing_name_handoff_no_badge,医疗组已经接手了。至于他有没有受到照射，现在还没有查实。
+missing_name_handoff_cracked,裂开的剂量牌和伤情记录，医疗组都带走了。
+missing_name_handoff_alarm,剂量牌上的记录和伤情记录，医疗组都带走了。
+missing_name_departure,医疗组已经把他接走了。不过排班表还在我手里。
+missing_name_departure_chart,诊所的记录，医疗组已经带走了。
+missing_name_intake_unread,病区已经签收了他的病历。病历上写的是：照射情况还没有查实。
+missing_name_intake_cracked,病区签收了他的病历，还有那块裂开的剂量牌。牌子上已经看不出剂量是多少了。
+missing_name_intake_alarm,病区签收了他的病历，还有报警记录。不过剂量牌上，没有给出能确认的剂量。
+missing_name_intake_legacy,病区已经签收了他的病历。不过这张单子上，没写剂量牌的事。
+missing_name_waiting,他的病历，医疗组带着呢。我这边还在等病区签收。
+missing_name_legacy_reply,我是来查那张旧交接单的。那一回转运以后，病区一直没给过我消息。
+missing_name_no_household_reply,排班表上不写他的名字。他家里那边，我也没有联系。
+missing_name_household_awaiting,他姐姐要是过来问，我可以告诉她人在哪个病区。
+missing_name_sister_reply,值班员已经告诉我该给哪个病区打电话了。知道这个就够了，至于什么时候能见到我弟，我自己去问。
+missing_name_sister_fallback,那我自己去问医疗舱的接诊台吧。打扰您了。
+missing_name_timeline_cracked,已查看剂量牌 · 屏幕损坏，读不出数据
+missing_name_timeline_alarm,已查看剂量牌 · 有报警记录，剂量未确认
+missing_name_timeline_unread,交接前未查看剂量牌 · 照射情况未确认
+chase_history_paper_only,楼上诊所让我带了两张心电图过来。一张是十点刚过的时候打的，另一张是午饭前打的。大夫，您给看看吧？
+chase_sister_shift_log,他说等到了家，再跟我讲今天值班的事。他的值班本，还有那几张心电图，现在都在我包里。
+chase_luo_consent_question,信封在我妹那儿呢，大夫，您找她拿吧。不过挪我之前，咱们得先说好：病区要是有了消息，该告诉谁？
+chase_luo_consent_public,病区要是有消息，就跟我妹说吧。大夫，您这儿也留一份。
+chase_luo_consent_private,后面的消息，就都留在病区吧，不用往外说了。
+chase_luo_resume_public,还是照上回说的办吧。病区有了消息，就告诉我妹。
+chase_luo_resume_private,还是照上回说的办吧。消息就留在病区，不往外说。
+chase_transfer_log,人已经交给他们了。那我先去一趟调度室，把值班本还回去。
+chase_transfer_filed,楼上诊所带来的那几张心电图，我都记进他的病历里了。
+chase_death_notice,罗鸣没能挺过来，刚刚走了。请节哀。
+chase_death_strips,他还说，等回来了再跟我讲值班的事呢。……大夫，信封里那两张心电图，我能留着吗？
+chase_death_chart,这两张心电图，你就留着吧。上面的内容，病历里也都记下来了。
+chase_death_log,他一下班，总是先给我打电话。今天我还一直等着呢。……他的值班本还在我这儿。
+chase_ward_private,他交代过，后面的消息就只留在病区里。那我先去调度室，把值班本还了。
+chase_ward_waiting,我哥的病历，还在接送班组手里呢。我还在等病区那边的消息。
+chase_ward_signed,病区已经签了单子，把我哥接进去了，病历也收下了。可再往后，我就没听到什么消息了。
+chase_sister_called_strips,他自己给我打电话了！开口第一句就问我，值班本交了没有。大夫，多亏您把那几张心电图都记进了病历里。
+chase_sister_called,他自己给我打电话了！开口第一句就问我，值班本交了没有。您听听，这就是我哥啊。
+desk_restricted_item,医疗用品（管制）
+desk_stock_shortage,货让病区领走了一大半。不过，我给你们诊所留了一包基础绷带。
+desk_stock_surplus,夜班货梯多送来了一批货。你回店之前，可以去架子那儿挑一挑。
+desk_stock_arrived,你要的东西到了。我在上面写了你的名字，就留在柜台后头呢。
+desk_reserve_restricted,预留管制医疗用品
+desk_reserve_cancel,取消预留
+desk_reserve_canceled,单子我已经帮你撤了，不收你钱。
+desk_reserve_pending,等货一到，我就给你留一份。钱等你来拿的时候再付就行。
+desk_reserve_closed,今晚交接站不开门。不过给你留的东西还在。
+desk_reserve_delayed,货还没到。要等货到了才开始算时间，之后有两个开门的晚上可以来取。
+desk_reserve_waitlist,我记下了。等下一批货一到，就给你留一份。
+desk_shelf_claimed,今晚架子上的那一份，你已经领过了。
+desk_service_unlock,到王尔德人脉网的「基础」里找「医生」分组，花 {1} 点开通「{0}」。
+desk_service_unlock_grade_two,拿到二级执照后，到王尔德人脉网的「基础」里找「医生」分组，花 {1} 点开通「{0}」。
+desk_ward_empty,这里还没有你们诊所的转运单。
+desk_source_freight,夜班货运 · 站内诊所配货
+desk_source_allocation,病区调拨 · IV 级封装物资
+desk_source_reserve,药房预留 · 诊所封装用品
+desk_reserve_unready,你的单子还在我这儿呢。等可以取货了，你再来吧。
+desk_reserve_free,选一件稀缺物资，取货时再付钱。
+desk_reserve_cooldown,再开 {0} 次店，就能预留下一批了。
+desk_reserve_cooldown_one,再开一次店，就能预留下一批了。
+desk_reserve_last,{0} · {1} 信用点 · 今晚是最后取货时间
+native_buyer_child_alt,孩子还在家里呢。大夫，能让我看看您这儿都有什么吗？
+native_buyer_nurse_minor_alt,马上就要换班了。大夫，您手头能匀点什么给我们？
+native_buyer_clinic_alt,我是来给病房补货的。您这边能匀出点什么来？
+native_buyer_doctor_alt,大家凑的钱我带来了。您帮我看看，我能给诊所带点什么回去？
+native_buyer_hospital_alt,病房的单子在这儿呢。您诊所自己用得上的，就先留着，剩下的让我看看。
+native_buyer_shortage_alt,楼上今天什么东西都贵得吓人。我就带了这么些钱，能买多少？
+native_buyer_barter_blood_alt,我带了两袋血来，能换一支针吗？
+native_oxymore_barter_title,换一支奥克西莫注射器
+native_buyer_desperate_alt,大夫，一针要多少钱？我还得赶回去上工呢。
+native_buyer_worn_out_alt,我还得再熬一班呢。大夫，您这儿有什么能给我的？
+native_buyer_procure_alt,我是来取病房订的货的。血袋都到齐了吗？
+native_quote_wound,我急救包里正好缺这个。这个要多少钱？
+native_quote_wound_alt,包扎用的这个，您能先给我报个价吗？
+native_quote_bulk,这份医疗物资要是单独算，得多少钱？我回去还得记账。
+native_quote_bulk_alt,医疗物资这一份，先单独算一下吧。
+native_quote_diagnostic,诊所里用的这一件，您能先报个价吗？
+native_quote_diagnostic_alt,这件器材是怎么卖的？
+native_quote_exposure,我就要这一包，多少钱？
+native_quote_exposure_alt,这个要是单买的话，怎么算？
+native_quote_relief,还是先看药吧。这一份要多少钱？
+native_quote_relief_alt,我要是光买这一份药，得花多少钱？
+native_privacy_quote_alt,您能把药名遮住吗？
+native_caregiver_quote,我要是还有事想问，能自己再来一趟吗？孩子就不用跟着来了吧？
+native_caregiver_book,等下次开门的时候你再来吧，到时候咱们慢慢说。
+native_caregiver_shop_only,今天就先买药吧。
+native_caregiver_return,我照着咱们说好的时间过来了。孩子还在家里。我打算去站里的诊所问一问，什么时候才能给看上。
+native_caregiver_return_purchased,大夫，上回买的东西我已经带回家了。今天就我一个人来的，想跟您打听打听，站里那家诊所该怎么挂号。
+care_review_alarm_played,响过警报 · {0}
+care_review_signed_update,病区签署的回执
+care_review_attention,需要查看病人情况
+limb_old_slip_neutral,这儿有一张旧的交接单。至于后来的消息，我还没有核实过。
+limb_lift_witness,我亲眼看见医疗舱的人把人接走了。我先回升降梯那边去。要是有了别的消息，我会先问问本人，看能不能说。
+limb_cassette_signed,接诊组已经签收了病历和密封盒。单子上写的就只有这些。
+limb_chart_signed,接诊组已经签收了病历。不过病房那边，还没有我能转告您的消息。
+limb_finger_cassette_observed,机修间送来的密封盒在这里。
+limb_finger_handoff_question,我这根手指在这儿都做过什么处理，接诊的人会知道吗？
+limb_finger_handoff_answer,会的。做过的处理，我都写在交接单上了。
+limb_lift_handoff_witness,我去跟升降梯那一班的人说一声，告诉他们已经有人接手了。那段台阶啊，我从来没见它那么安静过。
+limb_lift_handoff_answer,至于病情的消息，就留给病房那边去说吧。
+ride_recheck_request,他还留了句话：「下回坐电梯上楼以后，我想再来跟您说说那一路怎么样。您方便吗？」
+ride_recheck_book,约个时间再问问
+ride_recheck_scheduled,我会告诉他的，等下回你开门了，他就过来。就聊上几句，不收钱。
+ride_recheck_arrival,林说您今天有空。我就照着纸条上写的，今天早上又坐了一趟电梯上楼。
+ride_recheck_question,你上楼的时候，胸口还会发紧吗？有没有出汗？
+review_working_diagnosis,初步诊断 · {0}
+review_splint_secured,夹板已固定
+review_joint_reduced,关节已复位
+review_scar_outline,已记录瘢痕修整范围
+review_surface_revision,瘢痕修整完成
+review_fragment_braced,异物已固定
+review_chest_drain,已放置胸腔引流管
+review_chemistry_sample,已采集生化样本
+review_joint_reduced_effect,脱位的关节已复位。
+review_splint_secured_effect,夹板托住了受伤的肢体。
+bed_exam_finding_hint,点选身体部位，或打开「{0}」。
+ride_recheck_answer,这一回没有了。我特意早走了几分钟，所以没再去赶电梯。要是又不舒服了，我手里也有病房的号码。
+local_care_freight,货运调度把货梯停了。所以那边让我们先把人送到这儿来，等维修队把通道打通再说。
+local_care_ward_lift,担架梯刚刚断电了。能先借你这儿的床用一下吗？医疗舱的人得从维修楼梯绕过来。
+local_care_crossfire,医疗舱门口正在查证件，要是让巡逻队看见，那就完了。大夫，先在你这儿帮忙把血止住吧。
+local_care_dialysis,透析室把人退回来了。调度知道我们在你这儿，可来接的人还没到。大夫，你先救救他吧。
+local_care_red_tag,接诊处说担架一时还腾不出来。大夫，你先给她看看吧，我开着对讲机，在这儿等消息。
+local_care_work_order,货梯停了，那边还在清轨道。大夫，你先给她处理一下吧。我去跟医疗舱说一声，让他们知道该到哪儿接人。
+local_care_one_name,出警报那层的楼梯封了。等他能挪动，除污组会来这儿接人。
+local_care_one_ride,楼里就派了个司机来，车上连个医护都没有。大夫，能不能先在你这儿看看，也让我缓口气？
+local_care_severance_self,调度说了，离得最近、又能止血的地方，就是你这儿。大夫，现在能给看吗？
+local_care_service_steps,要是等他们把担架抬下那段楼梯，那就来不及了。我们一路找过来，最近的也就你这儿有大夫了。
+local_care_self,调度让我先来你这儿。等你看过了，知道路上得准备些什么，那边才会派人过来。
+local_care_busy_docks,调度说，唯一的一班人现在还在码头忙着呢。这附近有病床的，就只有你这儿了。
+local_care_bring_crew,医疗舱在问得带什么设备过来。大夫，你这边先接诊，我去给他们回个话。
+local_care_door_pickup,医疗舱让我们先到你这儿来看看。要是真得上楼，他们会到你门口来接人。
+local_care_decline,这一班我实在是接不了了。
+local_care_restore,得先把循环恢复过来，然后才能转运。
+local_care_restore_thought,照这个样子，可上不了担架。我得先把脉搏救回来才行。
+local_care_seal_kit,转运之前，得先把工装包封起来。
+local_care_seal_kit_thought,工装包得先封好，然后才能交给医疗舱的人。
+local_care_ride_rest_working,先让患者在诊察床上缓口气吧。
+local_care_ride_rest_done,患者正在诊察床上休息。
+organ_chest_rise_right,右侧胸口几乎不动。话说不到半句，就得停下来喘口气。
+organ_chest_rise_left,左侧胸口几乎不动。话说不到半句，就得停下来喘口气。
+organ_fluid_right,右肺底部可见积液。
+organ_fluid_left,左肺底部可见积液。
+organ_sliding_right,右侧看不到肺滑动征，未见积液。
+organ_sliding_left,左侧看不到肺滑动征，未见积液。
+organ_kidney_history_right,这个班才上到一半，我就开始打哆嗦了。小便的时候火辣辣地疼，右边肋骨底下也疼，连喝口水都会吐出来。
+organ_kidney_history_left,这个班才上到一半，我就开始打哆嗦了。小便的时候火辣辣地疼，左边肋骨底下也疼，连喝口水都会吐出来。
+organ_kidney_exam_right,右侧肋骨下方按着疼，下腹部是软的。
+organ_kidney_exam_left,左侧肋骨下方按着疼，下腹部是软的。
+organ_chemistry_kidney,电解质在正常范围内，肾功能指标偏高。
+organ_chemistry_liver,电解质在正常范围内，肝功能指标偏高。
+organ_chemistry_both,电解质在正常范围内，肝肾功能指标均偏高。
+capnogram_slow_rise,呼气时二氧化碳的波形升得很慢。得看一下胸廓的起伏，再听听呼吸音。
+capnogram_low_complete,呼气的波形是完整的，可二氧化碳还是偏低。得摸摸脉搏，再听听呼吸音。
+capnogram_fit_line,接上 CO₂ 采样管
+capnogram_slow_rate,两次呼吸之间隔得很久。得再看看患者的呼吸。
+capnogram_fast_rate,从波形上看，呼吸偏快了。得再看看胸廓的起伏。
+capnogram_mask_dropouts,呼气的波形很低。得看看面罩是不是漏气了。
+capnogram_short_breath,每次呼气的波形都很短。得对比一下两侧胸廓的起伏。
+counter_cartel_buy_quote,大夫，我中枪的事，您可别往外说啊。我手头就这么点钱，先让我看看这批货吧。
+counter_cartel_buy_ask,你是现在就要用呢，还是留着备用？
+counter_cartel_buy_reply,我现在就要用。你别喊人，开个价就行，我拿了东西就走。
+counter_aug_buy_quote,这批货，能不能先让我看一眼？
+counter_aug_buy_ask,你想要的是哪一种？
+counter_aug_buy_reply,我只买医疗物资。我先看看标签，合适的话咱们再谈价。
+counter_buyer_quote_price,那就先谈谈这一批的价钱吧。
+counter_security_procurement_quote,药品这一笔，我是得登记的。大夫，您先给这个报个价吧。
+counter_revolution_procurement_quote,这一份，是给我们医疗点备的。大夫，怎么卖？
+counter_thief_medicine_quote,这一份单独算。大夫，价钱咱们就在这儿说吧。
+counter_thief_medicine_reply,这一份我收下了。上层那边的事，咱们就不用再提了。
+counter_mercenary_medicine_quote,这一份我也得备上。大夫，怎么卖？
+counter_mercenary_medicine_reply,这一份我带上了。这样出发之前，就又备齐了一样。
+counter_lover_medicine_quote,我得去找她。大夫，这一份怎么卖？
+counter_lover_medicine_reply,这一份我带上了。等真用得着的时候，手边总得有才行。
+counter_flexible_medicine_quote,大夫，我先看看这一份。要是单买这个，得多少钱？
+counter_flexible_medicine_reply,行，那我就先拿这些吧。谢了啊，大夫。
+counter_pharmacist_medicine_quote,我是来给药房补货的。大夫，这一份怎么卖？
+counter_pharmacist_medicine_reply,这一批我拿回药房去。大夫，谢了啊。
+case_receipt_satisfaction,满意度 {0}/100
+clinic_network_status_requirements,尚未满足条件
+clinic_network_status_active,已开通
+clinic_network_status_available,可开通
+clinic_network_status_funds,可用点数不足
+clinic_network_overflow_access,在空床旁打开「病房转诊」。完成诊疗后病房另付 150 信用点，诊费和耗材合计最多报销 550 信用点。
+desk_intro_access,打烊后，从交通图前往夜班交接站。
+desk_reserve_access,到夜班交接站选「预留」。三级执照可以取血袋，四级执照可以预订专用物资。
+desk_community_access,到夜班交接站选「转诊」，预约患者来店里就诊。
+desk_correspondence_access,到夜班交接站选「病房」。等病房签了字，就可以申请查阅回访单。
+desk_mutual_access,到夜班交接站选「互助」，查看今晚有哪些救济转诊。
+desk_service_buy_advanced,到王尔德的人脉网络，在「高级」页花 {1} 点开通「{0}」。
+desk_service_requirement_next,还需要 {0}
+desk_community_state_held,已为您的诊所预留一位社区转诊患者。
+desk_community_state_equipment,有些转诊暂时还接不了。先去看看器材架和药品库存够不够。
+desk_sponsor_state_booked,您的诊所已经在调度名单上约了一位病人。
+desk_ward_state_no_consent,这张单子没有授权，所以病房的回访记录还不能给您看。
+desk_ward_state_unsigned,病房还没给这张单子签回访记录。
+desk_ward_state_read_again,点「查看交接回执」，可以再看一遍签字记录。
+desk_ward_state_request_wait,病房回函是有次数限制的。等店里再开几天门，您再过来问吧。
+rack_native_fitted_count,器材架 · 已装 {0} 件
+supplier_tablet_empty,把要买的东西从我的货架拖到你面前的柜台上，再用这台平板结账。
+supplier_tablet_buy_one,购买1件物品
+supplier_tablet_medical_shortage,医疗用品短缺 ({0}%)
+rack_fit_needs_power,待供电
+rack_fit_hub_power,总站供电
+rack_fit_local_power,本机供电
+rack_m4_short_title,M4 监护仪
+rack_native_starter_powered,入门器材已经装齐了，通上电就可以用。
+rack_native_power_shared,由医用电源总站供电
+rack_native_power_local,本机电源可用
+rack_native_return_bedside,回到床旁
+ward_chart_history,病史
+ward_chart_exposures,暴露记录
+ward_chart_care_log,诊疗记录
+ward_chart_medical_history,就诊病史
+chart_interview_patient,询问患者
+chart_interview_cannot_speak,患者目前无法回答
+chart_interview_companion,询问陪同人员
+chart_interview_doctor,医生检查
+chart_interview_previous_page,{0} · 上一页
+chart_interview_next_page,{0} · 下一页
+ward_chart_drug_exposure,用药及暴露情况
+ward_chart_no_exposure,尚无暴露检查结果。
+ward_chart_no_diagnosis,尚未记录初步诊断。
+ward_chart_no_care,尚未记录诊疗操作。
+ward_chart_no_exam,尚未记录检查结果。
+ward_chart_earlier_events,较早记录
+ward_chart_later_events,较晚记录
+ward_chart_previous_page,上一页
+ward_chart_next_page,下一页
+ward_handbook_open,手册
+ward_handbook_close,合上手册
+ward_handbook_contents,目录
+ward_device_ventilator,呼吸机
+ward_hover_chart,可以在这里翻看病史和检查结果，也可以在这里记下诊断。
+ward_hover_medicines,先选好药，核对过批次以后再给药。
+ward_hover_diagnostics,选择这次检查或处置要用的器材。
+ward_hover_pads,把两片电极贴到病人胸前。
+ward_hover_manual,先调好能量，充电以后再放电。
+ward_hover_aed,打开 AED，分析当前心律。
+ward_hover_ventilator,开始辅助通气，或检查呼吸管路。
+ward_hover_blood,选择血袋，确认后开始输血。
+ward_hover_pump,选择前臂通路，准备输液。
+ward_hover_compressor,打开按压机面板，控制胸外按压。
+ward_hover_rack,查看架上装了哪些器材。
+ward_hover_monitor,打开监护仪面板，连接探头或测量读数。
+dispatch_stock_shop,请到店里查看诊所库存。
+dispatch_stock_item,请补充{0}。
+dispatch_stock_syringe,每一剂药都要配一支无菌注射器，请把数量补齐。
+dispatch_stock_course,请多备几包{0}，或者换成纯度更高的一批。
+dispatch_stock_dressing_one,还差一条绷带。
+dispatch_stock_dressing_two,还差两条绷带。
+dispatch_ready_grade,需要更高等级的诊所执照。
+dispatch_ready_power,检查{0}的供电。
+dispatch_ready_ward,按现在的配置，已经可以预约病区转诊了。
+dispatch_ready_basic,可先为基础转诊做准备。{0}
+dispatch_ready_reserve,这次转诊需要更多的电。请检查一下电池电量，还有够不够付电费的信用点。
+dispatch_ready_gear,器材和耗材都已经备齐了。
+dispatch_ready_booked,已预约，自第 {0} 天起生效。{1}
+dispatch_ready_plate,要接诊的话，请先把医生执照牌放进展示柜。
+dispatch_ready_expired,夜班交接站预留的物资已过期。
+rack_triage_basics,重症转诊还缺器材。{0}
+rack_triage_mask,要接重症，得先把呼吸囊和面罩装上架。要是弄丢了，就找器材商补一套。
+rack_triage_stock,转诊能用的耗材
+rack_triage_tray,要接需要打针的病人，得先把注射盘装上。
+referral_board_basic,想接复杂病例，就用店里的电话找王尔德的助手。「复杂病例转诊」在「基础」的「医生」分组里。
+referral_board_advanced,想接病房转来的病人，就用店里的电话找王尔德的助手。「夜班病房转诊」在「基础」的「医生」分组里。
+procedure_wrap_layers,已缠 {0}/{1} 层
+procedure_wrap_stock,已缠 {0}/{1} 层 · 本卷剩 {2}/{3}
+silva_l2_writes_dates,要紧的日子，写在执照牌背面，别光靠脑子记。
+silva_l3_ask_hands,先让我看看您的手。
+silva_l3_decline_exam,今天躺床上的是假人。练吧。
+silva_debrief_ask_what_happened,那个人后来怎么样了？
+silva_debrief_never_heard,我要是知道，就不跟你提了。
+s17_self_two_charts,无菌包只有一套，病历有两份。先开谁的？
+s17_self_cured_chart,这张病历，病人栏和医生栏是同一个名字。
+s17_self_cured_morning,昨晚一觉到天亮。头一回。
+desk_silva_intern,你就是席尔瓦医生最后带的那个吧。为了第二张单子，他在这托盘里翻了好些年。
+desk_silva_resident,他以前也站你这个位置，问的是楼上后来怎么样了。我每回只能告诉他，是谁签收的。放那张单子的抽屉，我给你留着。
+desk_clinic_slip_count,这托盘里，你们诊所的单子有 {0} 张了。
+laundry_decline_voice,行，那我回去接着排。
+voucher_decline_voice,没事。楼里的医生下午还有号，我再上去一趟。
+laundry_declined_return,那天我又回去排了，班也误了，扣了半天的钱。洗衣房急救箱里的绷带还没补上，你这儿有基础绷带吗？
+laundry_address_question,义诊门口还有几个，比我更等不起。你这儿的地址，我能给他们吗？他们凑不出几个钱。
+laundry_address_allow,给吧。带多少算多少。
+laundry_address_defer,先别给。我一天也就看得了一两个。
+laundry_address_yes_reply,行，我照原话传。
+laundry_address_no_reply,明白。那我先不往外说。
+clinic_shift_foreman,当班领班
+clinic_shift_foreman_question,我是三号货台的领班。我班上有个人瘸着来上工，有人看见他从你这儿出去。给我开张条子，我好记他的工。
+clinic_shift_foreman_refuse,病历只给病人。条子让他自己来要。
+clinic_shift_foreman_share,给你开一张，只写日期和收了多少。
+clinic_shift_foreman_refused,那我只能记他缺半班。
+clinic_shift_foreman_shared,日期，金额。够我记工了。
+clinic_shift_foreman_privacy,领班什么也没问出来。扣了他半班的钱，工号没记上。谢了，大夫。
+clinic_shift_foreman_compromise,有你那张条子，半班的钱保住了。可他来过你这儿，这下领班手里有凭据了。
+clinic_counter_patrol_officer,巡逻员
+chase_officer_question,有个调度，姓罗。他的腕环这几天一直没在医疗舱门口扫到。有人说他是往你这层来的。
+chase_officer_refuse,我这儿的病历，只交给病人和接诊的病房。
+chase_officer_disclose,来过。是自己走出去的。
+chase_officer_ack,记下了。
+chase_sister_refused,治安部去值班诊所问过了，没人说得出他去过哪儿。六点的复查，他去了。
+chase_sister_disclosed,治安部找到值班诊所去了。六点的复查，他没敢去。
+chase_sister_lift_request,我叫罗晴。他路上还交代我，别在电梯口干站着等。让我跟进去吧。
+chase_overflow_referral,今晚调度台是罗鸣当班，他说这一位得送到你这儿。病房满了，最多能付 {0} 信用点，耗材也算在里头。
+chase_solo_referral,罗鸣在调度台说，离得最近、又能止血的，就是你这儿。大夫，现在能给看吗？
+clinic_quote_shortage,医疗舱这礼拜绷带限量，一人一卷。我们凑了 {0} 信用点，耗材也算在里头。您这儿能看吗？
+clinic_quote_blackout,电梯停了，人是我们走楼梯抬下来的。大伙凑了 {0} 信用点，耗材也算在里头。您这儿能看吗？
+serpico_sponsor_yes_reply,那我在单子上填革命军。
+serpico_sponsor_no_reply,行。我只给他们地址。
+eleanor_terms_yes_reply,我跟他们说，可以过来。
+eleanor_terms_no_reply,明白。那我跟他们说，带够了再来。
+silva_note_plain,"S-17 是一份档案，是我以前照看过的一位女病人的。病历只记到她转去留观的那一刻，可是记录仪跟着她一起走了。后来那段记录，有人留了一份。等推器材车的师傅来了，你托他找找 S-17 的复写件吧。"
+silva_note_recalled,"还记得我说的那次一直没见着的复测吗？那是一位女病人的。我以前照看过她，档案号是 S-17。她转去留观时，记录仪也带过去了。后来那段记录，有人留了一份。等推器材车的师傅来了，你托他找找 S-17 的复写件吧。"
+clinic_memory_plate,展示柜里的牌子换成二级了？那我往后不上楼排了。
+clinic_memory_freight,上回码头抬来的那位没留住，这事大伙儿都知道。可这一层带床的大夫，就你一个。
+clinic_memory_private,听说你这儿的收据不往单位送。您给看看吧。
+clinic_memory_shared,队里说，你开的条子财务认。先看看我搭档。
+eleanor_self_payer,埃莉诺说你这儿得带够钱。我带了，就这些。先看看他的胳膊吧？
+nurse_charity_followup,我们那队里有一位去了您那儿。交接单病房收到了吗？我那边一直没等到回话。
+nurse_charity_signed,收到了，签收的是夜班护士。
+nurse_charity_waiting,我也还在等。
+nurse_charity_wait,那咱俩等的是同一张单子。
+cheng_memorial_fund,程大爷纪念基金
+cheng_memorial_pay,钱是程大爷留下的那笔善款出的。他自己不肯治，说留给后头的人。
+cheng_memorial_basic_quote,这张单子有纪念基金签字，出 {0} 信用点，药钱也算在里头。
+cheng_memorial_voucher_quote,这笔善款最多出 {0} 信用点，药钱也算在里头。要是凭条留在这儿，我自己最多出 {1} 点。
+case_review_symptoms,症状
+case_review_symptom_timings,症状起止时间
+case_review_symptom_timing_unavailable,此病例未记录症状起止时间。
+case_review_no_symptoms,没有记录到症状。
+case_review_corrected,已纠正
+case_review_changed,已转变
+case_review_unresolved,仍未纠正
+case_review_previous_rows,上一组症状
+case_review_next_rows,下一组症状
+case_review_satisfaction_unavailable,此病例未记录扣分原因。
+case_review_vt,室速（VT）
+case_review_vf,室颤（VF）
+case_review_af,房颤（AF）
+case_review_svt,室上速（SVT）
+case_review_asystole,心搏停止
+case_review_escape_rhythm,逸搏心律
+case_review_pea,无脉性电活动（PEA）
+case_review_absent_pulse,无脉搏
+case_review_no_spontaneous_breathing,无自主呼吸
+case_review_hypoxic_bradycardia,缺氧性心动过缓
+case_review_bleeding,活动性出血
+case_review_chest_pressure,胸部压迫感
+case_review_medication_reaction,药物不良反应
+case_review_abdominal_pain,腹痛
+case_review_headache,头痛
+case_review_chest_discomfort,胸部不适
+case_review_satisfaction_pulse_unchecked,未检查脉搏。
+case_review_satisfaction_pulse_delayed,脉搏检查较晚。
+case_review_satisfaction_unsupported_circulation,无循环支持的时间导致扣分。
+case_review_satisfaction_active_bleeding,持续出血的时间导致扣分。
+case_review_satisfaction_recovery_delayed,患者恢复较晚。
+case_review_satisfaction_exam_delayed,检查较晚。
+case_review_satisfaction_transfer_request_delayed,较晚才申请转运。
+case_review_satisfaction_local_care_delayed,休息和治疗开始较晚。
+case_review_satisfaction_urgent_referral_maximum,这类转诊的满意度上限为 95 分。
+case_review_satisfaction_fixed_discharge,本地观察后离诊按 90 分计。
+case_review_satisfaction_supported_ward_transfer,此次在生命支持下转入病房，按 87 分计。
+case_review_satisfaction_exposure_transfer,此次暴露病例转运按 84 分计。
+case_review_satisfaction_approved_shuttle,此次按核准的接驳方案转运。
+case_review_satisfaction_changed_transfer,转运方案变更后，由有医护值守的病房接手。
+case_review_satisfaction_assessment_missing,接手时没有床边评估记录。
+case_review_satisfaction_support_missing,接手时缺少必要的生命支持。
+case_review_satisfaction_deferred,本次问诊被推迟。
+case_review_satisfaction_unsuccessful_resuscitation,复苏未成功。
+case_review_satisfaction_failed_treatment,主要治疗未起效。
+doctor_thought_transport_air_rack,转运气瓶已经空了。我得先在床旁架上装好气囊和面罩。
+doctor_thought_transport_air_close,我先关掉器材面板，再点「头部」，选「辅助通气」。
+doctor_thought_transport_air_head,转运气瓶已经空了。我先点「头部」，再选「辅助通气」。
+doctor_thought_pump_room_airway,我先点「头部」，再选「辅助通气」。
+doctor_clinic_bench_maker,诊所自制（无菌配制台）
+doctor_ecg_inferior_easing,再灌注后，下壁导联抬高的 ST 段正在回落。
+doctor_ecg_inferior_t_inversion,下壁导联的 ST 段已回落。Ⅱ、Ⅲ、aVF 导联可见 T 波倒置。
+doctor_ecg_st_unreadable,无法从这份心电图判断 ST 段变化。
+doctor_high_risk_caseload_name,高危病患
+doctor_high_risk_caseload_desc,来诊患者因原有疾病出现并发症的概率翻倍。
+doctor_ecmo_label,ECMO 主机
+doctor_ecmo_info,装在床旁器材架上，可为患者提供体外氧合和循环支持。
+ecmo_clamped,ECMO 已断开
+ecmo_va,VA 循环支持
+ecmo_vv,VV 氧合支持
+ecmo_wean,撤除 ECMO
+ecmo_power_lost,ECMO 供电中断
+ecmo_install,把 ECMO 主机装上器材架，接通电源。
+ecmo_vv_pulse,患者须有自主循环才能使用 VV 模式。
+ecmo_wean_no_pulse,还没有自主脉搏，需要继续维持循环。
+ecmo_wean_shock,肺栓塞引起的休克还没缓解。
+ecmo_wean_flow,病人自身的循环还不能维持灌注。
+ecmo_wean_oxygen,离开 ECMO 支持，血氧仍然过低。
+ecmo_wean_ready,病人可以撤机了。
+ecmo_handover,交接前，先打开 ECMO 主机面板撤机。
+ecmo_circuit_oxygen,回路血氧 · {0:0}%
+pe_long_ride,长途车程之后
+pe_echo_shock,右心室扩张，室间隔变平并向左偏移。
+pe_echo_recovery,这次扫查可见右心室扩张较前减轻。
+pe_echo_strain,右心室轻度增大。
+pe_scan_result,转诊带来的 CT 显示肺动脉内有充盈缺损。
+pe_no_bleeding,转运记录未见活动性出血，近期也无大出血。
+pe_active_bleeding,转运记录写着患者今天有便血。暂缓使用肝素，通知肺栓塞救治组。
+pe_shock_onset,血压下降，患者皮肤湿冷，呼吸仍然急促。
+pe_catheter_pending,肺栓塞救治组正在准备导管取栓。
+pe_catheter_done,救治组已取出血栓。复查循环和呼吸。
+pe_rechecked,已复查呼吸和循环，准备监护转运。
+pe_diagnosis_needed,查看转诊 CT，记下初步诊断。
+pe_screen_needed,用肝素前，先确认患者现在有没有出血。
+pe_team_needed,梗阻性休克仍未纠正。请联系肺栓塞介入组。
+pe_anticoag_needed,尚未给予抗凝治疗。
+pe_recheck_needed,监护转运前，复查呼吸和循环。
+pe_transfer_needed,联系医疗舱安排监护转运。
+pe_transfer_receipt,医疗舱已收到肺栓塞病历，接手后将继续监护。
+pe_read_scan,查看转诊 CT
+pe_check_bleeding,查阅出血记录
+pe_call_team,呼叫肺栓塞介入组
+pe_confirmed,肺栓塞（CT 已证实）
+pe_arrival,我一吸气就疼。转运的人把我的片子放在病历里了。
+pe_no_stock_record,诊所缺肝素，已安排由医疗舱接手抗凝治疗。
+pe_exam_shock,双手发凉，桡动脉搏动微弱，双肺均可闻及呼吸音。
+pe_exam_recovery,呼吸较前平稳，桡动脉搏动也增强了。
+pe_exam_stable,双肺均可闻及呼吸音。患者神志清楚，桡动脉搏动平稳。
+pe_refer_no_heparin,暂缓肝素并转诊
+doctor_maker_ashvins,阿什文医疗
+pe_shock_interval,梗阻性休克
+pe_ride_history,一路上我的腿都戴着支具。刚下接驳车，一吸气就疼得厉害。
+ecmo_support_weaned,已撤离 ECMO 支持
+local_care_ride_chest_check,转运前再查一次胸部。
+local_care_ride_chest_thought,接人的还没走，我再查一次胸部。
+practice_resume_case,继续当前病例
+s17_dose_today,今天已用针 · 下次用针第 {1} 天 · 损伤 {2}
+s17_dose_yesterday,上次用针在昨天 · 下次用针第 {1} 天 · 损伤 {2}
+practice_index,病例索引
+practice_lookup,搜索病例名
+practice_range,按病例名称查找
+practice_no_matches,没有找到这个病例
+practice_replace_title,更换练习病例？
+practice_current_name,当前病例：{0}
+practice_incoming_name,新病例：{0}
+practice_progress_discard,开始新病例后，当前这次练习的进度会丢失。
+practice_clear,清除
+quick_critical_pressor,用于已测出低血压的危重转诊患者。
+quick_chase_buffer,用于 CHASE 转诊中已记录的反复心律失常。
+pe_scan_chart_issue,先问病史，再检查胸部，即可查看 CT。
+pe_scan_chart_exam_only,检查胸部后，可查看转运 CT。
+pe_chart_read_thought,我到病历的「病史」页，点「查看转诊 CT」。
+pe_chest_scan_thought,我选中胸部，点「查看转诊 CT」。
+pe_chart_dx_thought,我点「记录诊断」，选「肺栓塞（CT 已证实）」。
+pe_chart_bleeding_thought,我选中胸部，点「查阅出血记录」。
+desk_tab_shelf_help,现货按件出售，每种物资旁都标着今晚还剩几件。
+desk_tab_reserve_help,这里能预留一件稀缺物资。常用物资在右边药柜里。
+desk_tab_ward_help,这里能查到病房签收的交接单。想接收满员病房转来的患者，就在空床旁打开「病房转诊」。
+desk_tab_local_help,这些患者来自附近的诊所。在这里选好转诊，之后到店里柜台接待送人来的人。
+desk_tab_aid_help,货运求援随队带血，红签随队带预充广谱抗菌剂。胸痛转诊的器材和耗材由诊所自备。救济基金按限额付费。
+referral_ward_origin,病房转诊 · 站内病房床位已满，委托本诊所接诊。诊金和耗材由病房按约定限额支付。
+referral_emergency_origin,现场求援 · 班组请诊所接收受伤或发病的工人。救治器材由诊所准备。
+referral_aid_blood_origin,互助求援 · 救济基金按约定限额支付费用，随队带来一袋血。
+referral_red_origin,红签转诊 · 红签是食堂货箱上的标签，送货员是这次的患者。
+referral_aid_red_origin,互助红签转诊 · 患者是食堂送货员。救济基金按限额付费，随队带来一支预充广谱抗菌剂。
+referral_aid_chest_origin,互助胸痛转诊 · 救济基金按限额付费，器材和耗材由诊所自备。
+referral_local_origin,社区转诊 · 附近诊所通过夜班交接站预约了这次接诊。
+referral_scheduled_origin,预约转诊 · 为之后的营业日预约指定病例，送诊人员到店前请备好器材和耗材。
+area_dispatch_origin,区域转诊 · 站内其他区域需要支援时会送病人过来。器材和耗材由本诊所提供。
+area_dispatch_no_offer,今天没有区域转诊请求。
+area_dispatch_offer,有一位区域转诊患者可以预约。
+area_dispatch_network_about,区域转诊在四级开放，无需付费。到空床旁点「区域转诊」，看看有没有患者可接。记得备齐器材和耗材。
+area_dispatch_arrived,区域转诊患者已到诊所。
+desk_shelf_count,{0} · 剩 {1} 件
+desk_shelf_single_price,买 1 件 · {0} 信用点
+desk_shelf_unavailable,暂无法购买
+desk_shelf_sold_out,售罄
+desk_shelf_short_delivery,病区拿走了大半批货。架上每样只剩一件。
+wound_heavy_needs_direct_pressure,伤口出血很急。先在这里按住敷垫，等进度环满了再包扎。
+ecmo_staffed_handover,带 ECMO 转交
+ecmo_staffed_chest_note,医疗舱接手时 ECMO 仍在运行。胸部损伤还需治疗。
+ecmo_dependent_stop_record,患者仍需支持，ECMO 已撤除
+ecmo_crew_vv,接诊人员接手 VV ECMO 支持
+ecmo_crew_va,接诊人员接手 VA ECMO 支持
+ecmo_vv_circulation_needed,VV 只能帮助供氧，患者的循环仍需支持。
+ecmo_confirm_disconnect,确认撤机
+ecmo_keep_running,继续 ECMO 支持
+wound_wrap_after_pressure,按压后包扎
+desk_checkout_tablet,打开交易平板
+desk_available_funds,余额 {0}
+desk_shop_greeting,从右侧货架把想买的物资放到柜台上，再打开交易平板结账。
+desk_vendor_name,夜班员林
+desk_short_delivery,今天到的货大半拨给了病房，架上各样东西都比平时少。
+desk_unpaid_stock,请检查柜台上的物品。这里只能结算从本货架拿取、尚未付款的物资。
+desk_market_cabinet,医疗物资
+desk_market_tray,结账柜台
+desk_advance_blood,血袋 · 三级执照可取
+desk_advance_blood_filed,血袋给你登记好了。拿到三级执照后才能取。
+desk_shelf_first_aid,敷料与器械
+desk_shelf_resus,复苏与补液
+clinic_walk_in_sign,诊所接诊霓虹招牌
+clinic_walk_in_sign_desc,把招牌和执照牌一起放在店面展示柜，每天最多多来一位患者。
+bed_finding_dyspnea,呼吸困难
+bed_finding_stroke,卒中
+bed_finding_pe,肺栓塞
+bed_finding_fast_ventricular_rate,心室率过快
+bed_finding_more,另有 {0} 项发现
+clinic_assess_transfer_fee,评估与转诊费
+bed_ecg_lbbb,左束支传导阻滞。ST 段改变难以判读。
+bed_ecg_rv_strain,I 导联 S 波加深，III 导联有 Q 波和倒置 T 波（S1Q3T3）。提示右心负荷可能升高。
+clinic_cardio_consult_bill,心内科会诊 · 18 信用点
+bed_finding_pea,无脉性电活动
+bed_finding_apnea,呼吸暂停
+doctor.cardiovascular.001,闸口前的心悸
+doctor.cardiovascular.002,电车上的漏跳
+doctor.cardiovascular.003,夜里的三只枕头
+doctor.cardiovascular.004,上层通道突发疼痛
+doctor.cardiovascular.005,去电梯的最后几步
+doctor.cardiovascular.006,天桥上倒下的人
+doctor.cardiovascular.007,规则窄QRS波心动过速（室上速）
+doctor.cardiovascular.008,心房颤动伴快速心室率
+doctor.cardiovascular.009,急性失代偿性心力衰竭
+doctor.cardiovascular.010,急性升主动脉夹层
+doctor.cardiovascular.011,泵衰竭所致心源性休克
+doctor.cardiovascular.012,升主动脉夹层破裂
+doctor.cardiovascular.013,心血管病因待查
+doctor.cardiovascular.014,疑似急性主动脉综合征
+doctor.cardiovascular.015,疑似心脏泵衰竭
+doctor.cardiovascular.016,左心室几乎不收缩，双侧肺野布满B线。
+doctor.cardiovascular.017,左心室收缩无力，两侧肺野从肺底向上都能看见B线。
+doctor.cardiovascular.018,CT显示升主动脉撕裂，血液已渗出管壁。
+doctor.cardiovascular.019,CT显示升主动脉内膜片。
+doctor.cardiovascular.020,胸口和后背之间突然疼起来，一下子就疼得厉害。
+doctor.cardiovascular.021,最近得坐着才能睡，今天连走到屋子另一头都费劲。
+doctor.cardiovascular.022,心跳忽快忽慢，还会漏一下。我也说不准从什么时候开始的。
+doctor.cardiovascular.023,我站着没动，心突然就跳得特别快。
+doctor.cardiovascular.024,两侧腕部脉搏强弱不同。患者面色苍白，疼痛明显。
+doctor.cardiovascular.025,双肺底可闻及湿啰音。双手冰凉，脚踝水肿。
+doctor.cardiovascular.026,腕脉不齐，强弱不一。
+doctor.cardiovascular.027,脉搏规律，较前减慢。患者说话不再费力。
+doctor.cardiovascular.028,脉搏快而规则。患者神志清楚，能正常说话。
+doctor.cardiovascular.029,我胸口和后背都疼。这是转诊时给我的资料。
+doctor.cardiovascular.030,我一躺下就喘不过气来。
+doctor.cardiovascular.031,我的心一直扑通扑通地跳，怎么也缓不下来。
+doctor.cardiovascular.032,完成指导动作后恢复窦性心律。
+doctor.cardiovascular.033,心室率已减慢，仍为心房颤动。
+doctor.cardiovascular.034,指导迷走神经刺激动作
+doctor.cardiovascular.035,预约心律会诊 · 18信用点
+doctor.cardiovascular.036,按医嘱控制心室率
+doctor.cardiovascular.037,安排房颤随访
+doctor.cardiovascular.038,先询问病史，再检查胸部。
+doctor.cardiovascular.039,处理心律问题前，先重新评估患者。
+doctor.cardiovascular.040,血压不稳，请联系监护转运。
+doctor.cardiovascular.041,医疗舱正在查看心电图和本次血压。
+doctor.cardiovascular.042,在病历中记录实测心律。
+doctor.cardiovascular.043,医疗舱已收到心电图和血压。心律会诊费为18信用点。
+doctor.cardiovascular.044,医疗舱将评估卒中风险并核实起病时间，暂缓复律。
+doctor.cardiovascular.045,窦性心律持续，复测血压平稳。
+doctor.cardiovascular.046,复测血压平稳。脉率已受控，节律仍不齐。
+doctor.cardiovascular.047,联系医疗舱，紧急转至主动脉外科。
+doctor.cardiovascular.048,进行心脏超声检查，或联系监护转运。
+doctor.cardiovascular.049,处理心律问题后，复测血压并重新查体。
+doctor.cardiovascular.050,记录初步诊断，以便监护转运。
+doctor.cardiovascular.051,继续辅助呼吸，等待重症转运组接手。
+doctor.cardiovascular.052,医疗舱已将患者直接送往主动脉外科。
+doctor.cardiovascular.053,重症转运组已接管VA ECMO，继续支持衰竭的心脏。
+doctor.cardiovascular.054,重症转运组已接手，为泵衰竭患者继续提供呼吸支持。
+doctor.cardiovascular.055,医疗舱已接收患者并继续心电监护。
+doctor.cardiovascular.056,稳定房颤起病时间不明，择期复律前应先评估卒中风险。
+bed_finding_aortic_dissection,主动脉夹层
+bed_finding_aortic_rupture,主动脉破裂
+bed_finding_pump_failure,心力衰竭
+doctor.hypoxia.001,呼吸太弱，血氧撑不住了。得马上辅助呼吸，再查原因。
+doctor.hypoxia.002,缺氧太久，情况在恶化。得重新确认脉搏，叫医疗舱来接人。
+doctor.dream_dust.001,病人脸色发红，皮肤比刚来的时候烫得多。
+doctor.dream_dust.002,病人捂住胸口，脸色突然发白。
+doctor.dream_dust.003,房间并不热，病人却脸色发白，直冒汗。
+doctor.dream_dust.004,病人的左侧嘴角开始下垂。
+doctor.dream_dust.005,病人想把左臂抬住，胳膊却落下去了。
+doctor.dream_dust.006,我得叫医疗舱，把刚查到的情况也交代给他们。
+doctor.dream_dust.007,病人脸都红了，身上越来越烫。我得重新检查。
+doctor.dream_dust.008,病人脸色发白，还捂着胸口。我得再检查一次。
+doctor.dream_dust.009,病人脸色发白，开始出汗。我得再检查一次。
+doctor.dream_dust.010,病人一边嘴角垂下来了。我得复查，把变化时间记下来。
+doctor.dream_dust.011,交接前，先复查刚出现的症状。
+doctor.dream_dust.012,我亲眼看见他们用了那瓶梦尘。旁边还有个撕开的芬太片包装，但我没看见他们吃。
+doctor.dream_dust.013,高体温
+doctor.infarct.001,超声显示心包内有积血，压迫心脏，影响心室充盈。
+doctor.infarct.002,血压在掉。用超声查一下胸部，看看是不是心梗引起了新的问题。
+doctor.infarct.003,在胸部使用手术核心，引流心包积血并修补破口。
+doctor.infarct.004,叫医疗舱来接人，病人需要紧急心脏手术。
+doctor.infarct.005,修补心壁
+doctor.infarct.006,正在修补心壁，继续维持通气。
+doctor.infarct.007,破口已修补，心脏可以重新充盈了。再量一次血压。
+doctor.infarct.008,叫医疗舱来接人，病人需要心脏起搏和进一步治疗。
+doctor.infarct.009,心房信号又能规律地传到心室了。
+doctor.infarct.010,心房和心室各跳各的。
+doctor.infarct.011,有些心房波后面没跟着心室波。
+doctor.infarct.012,高度房室传导阻滞。心房波与缓慢的心室节律各自独立。
+doctor.infarct.013,间歇性房室传导阻滞。部分心房波后未见心室波群。
+doctor.infarct.014,把这段慢心律做成十二导联心电图，交给医疗舱。
+doctor.infarct.015,心包填塞
+doctor.infarct.016,房室传导阻滞
+doctor.infarct.017,胸部超声
+doctor.infarct.018,下壁导联 ST 段抬高，伴高度房室传导阻滞。
+doctor.infarct.019,下壁导联 ST 段抬高，伴间歇性房室传导阻滞。
+doctor_ecg_de_winter,V2–V5 导联的 ST 段上斜型压低，T 波高而对称。怀疑冠脉急性闭塞。
+doctor_ecg_wellens,胸痛缓解后，V2–V3 导联出现双相或深倒置 T 波。请冠脉团队紧急评估。
+doctor_ecg_anterior_st,V2–V5 导联 ST 段抬高。结合胸痛病史判断。
+doctor_wellens_pain,胸口发紧是在休息时开始的，到诊前已经缓解。
+doctor_wellens_capture,采集十二导联心电图，交冠脉团队紧急评估。
+doctor_pe_rv_exam,颈静脉明显隆起，腕部脉搏变弱。双肺仍有呼吸音。
+doctor_pe_rv_scan,右心室扩大，收缩明显减弱。
+doctor_pe_rv_after_clot,血栓已清除，右心室收缩仍偏弱。
+doctor_pe_rv_worsening,患者的腕部脉搏越来越弱。复查胸部和循环。
+doctor_pe_rv_team,右心功能衰竭。呼叫肺栓塞介入团队。
+doctor_transfer_breathing_support,先辅助呼吸，再安排监护转运。
+doctor_pneumonia_worsening,患者呼吸越来越费力，血氧正在下降。
+doctor_wellens_companion,我们坐着的时候，患者说胸口发紧。来的路上已经缓解了。
+doctor_anterior_st_settling,血流恢复后，前壁 ST 段正在回落。
+doctor_anterior_t_inversion,前壁 ST 段改变已缓解。V2–V5 导联 T 波倒置。
+sync_unsafe_discharge,无适应证的同步放电。
+sync_af_followup,心律恢复后，医疗舱会评估卒中风险。
+calendar_prep_food,没吃上饭、头晕或晕厥
+calendar_prep_water,胃肠不适和晕厥
+calendar_prep_ice,受冻和手部疼痛
+calendar_prep_mining,呼吸不适和拉伤
+calendar_prep_medical,延误就诊和呼吸不适
+calendar_prep_construction,粉尘、受热和工伤
+calendar_prep_power,受热和头晕
+calendar_prep_blackout,呼吸不适和体温异常
+calendar_prep_tourist,旅途后的胃肠不适和晕厥
+calendar_prep_tourist_advanced,旅途后恶心、晕厥、起疹或心慌
+calendar_prep_oxymore,呼吸不适和嗜睡
+calendar_prep_violence,割伤、瘀伤和呼吸不适
+calendar_prep_relief,伤口和呼吸复查
+calendar_prep_title,接诊准备
+calendar_prep_devices,器械 · {0}
+calendar_prep_supplies,耗材 · {0}
+calendar_prep_grid_down,电网停了，检查能量电池。
+calendar_prep_grid_available,店里仍有电网供电。
+calendar_prep_fit,装上{0}
+calendar_prep_get,添置{0}
+calendar_prep_ready,{0}已备好
+calendar_prep_needs_monitor,{0}需要监护仪供电
+calendar_prep_restock,补货：{0}
+calendar_witness_water,从这班开始我就一直在排队领水。
+calendar_witness_food,这周吃的比平时难弄。
+calendar_witness_ice,我刚跟采冰队回来。
+calendar_witness_mining,挖矿那班人今早刚回来。
+calendar_witness_medical,常去的那家诊所缺物资。
+calendar_witness_construction,工地这几天一直在加班。
+calendar_witness_power,我们当时在上检修班。
+calendar_witness_blackout,我们那层的灯一下子全灭了。
+calendar_witness_tourist,我们今早才下船。
+calendar_witness_oxymore,我们这班有人共用过注射器。
+calendar_witness_violence,是在下层那群人旁边出的事。
+calendar_witness_relief,救助队叫我们过来检查一下。
+hard_backup_air_title,备用气路
+hard_backup_air_history,前两次透析都没做完。回来的路上人一下就软了，备用气囊怎么捏都不鼓。
+hard_backup_air_exam,左前臂的卡上记着两次未完成的透析。呼吸管路软塌塌的。
+hard_double_shift_title,连班以后
+hard_double_shift_history,今天接着上第二班，饭也没吃。到闸口就说心跳得厉害，上电梯的时候还能答话。
+hard_double_shift_exam,腕脉又快又乱，两只手都在抖。
+hard_double_shift_return,脉搏又快又乱了，手还是抖个不停。
+extreme_east_surface_abdomen_cue,把剂量牌交给接诊人员前，先查一下腹部。
+extreme_east_deep_abdomen_cue,输完血了，再查一下腹部。
+extreme_night_cot_pulse,先摸一下担架上患者的腕脉，再重新夹好血氧探头。
+extreme_east_surface_abdomen_soft,腹部柔软，没有压痛。
+extreme_east_deep_abdomen_repaired,修补后，腹部没那么紧了。
+extreme_east_deep_abdomen_tight,输完血，腹部还是绷得很紧。
+extreme_east_surface_leg,胫骨处有压痛。
+extreme_night_refit,下一次送气前，把面罩重新戴好。
+extreme_night_head_exam,呼吸机在送气，胸口却几乎没动。到头侧看看面罩。
+extreme_chase_repeat_echo,出院前再做一次胸部超声。
+extreme_chase_echo_clear,复查超声显示，心脏已经能正常充盈。
+extreme_ride_pressure_recheck,胸口又发紧了，重新量一下血压。
+extreme_freight_repeat_scan,血压又往下掉了。我得再扫一次腹部。
+extreme_freight_more_fluid,敷料没再渗血，腹腔积液却比刚才多了。
+extreme_platform_repeat_trace,第一份心电图之后血压变了。我得再采一份。
+extreme_platform_pressure_warning,心律还有规律，动脉压却在往下掉。
+extreme_service_chest_recheck,转运前，我得对照呼吸机送气时的胸口起伏和呼出的 CO₂。
+extreme_service_shallow_chest,回路没漏气，也在送气，但胸口的起伏还是很小。
+extreme_red_tag_oxygen_fall,输液后血氧在掉，胸口还在起伏。
+extreme_red_tag_vent_recovered,呼吸机能带动胸口起伏，血氧也回来了。
+extreme_red_tag_vent_recheck_finding,输液后还得复查胸口起伏和血氧。
+extreme_red_tag_vent_recheck,血氧回升后，再查一次胸部。
+extreme_work_order_drain_exam,胸口起伏均匀了些，引流管还在出血。
+extreme_work_order_drain_scan,右侧胸底还在积血，重新量血压。
+extreme_work_order_scan_again,再查一次右胸。引流后还在失血。
+extreme_work_order_crew_exam,交接前复查胸口起伏和引流情况。
+extreme_one_name_faint_wrist,呼吸机带得动胸口，腕脉却很弱。
+extreme_one_name_weaker_wrist,胸口还有起伏，腕脉却越来越弱。
+extreme_one_name_recheck_pressure,用上呼吸机后血压掉了，转运前重新量一次。
+extreme_one_name_crew_or_bag,给接诊人员再查一次胸口起伏，或者换气囊后复测血压。
+extreme_one_name_recovered_pressure,继续辅助呼吸，确认血压已经回升。
+dispatch_east_rebleed,腹腔脏器周围的积液比刚才多了。
+dispatch_platform_new_rhythm,循环恢复了，记录一下现在的心律。
+dispatch_service_oxygen_recover,血氧又掉了，继续通气，等血氧回升。
+dispatch_service_shallow_again,呼吸机还在送气，胸口起伏却又变小了。
+dispatch_ward_one_breath,面罩贴紧，等一次完整的送气。
+dispatch_ward_cot_leak,换到担架后，胸口的起伏变小了。
+potassium_high_infusion,血钾偏高。先量血压，再用输液泵给 ClearFlow。
+potassium_low_infusion,血钾偏低。先量血压，再用输液泵给 ClearFlow。
+potassium_high_pack,血钾偏高，可以用电解质纠正包。
+potassium_slow_wide,心跳突然变慢，波形也变宽了。
+potassium_fast_wide,心跳突然又快了一阵，波形很宽。
+pe_af_onset,心律突然变得又快又乱。
+pe_af_relapse,心律又变得又快又乱了。
+pe_af_chest_shock,双侧都能听见呼吸音，脉搏又快又弱，节律也不齐。
+pe_af_chest_after_flow,呼吸轻松了些，脉也比刚才有力，但还是不齐。
+pe_af_practice,{0} · 心律不齐
+ward_red_tag_return,血氧刚回升，现在又在往下掉。
+ward_work_order_return,胸腔引流管里又有鲜血了。
+ward_work_order_pressure,引流管里又开始积血了。量一下现在的血压。
+ward_work_order_more_fluid,右侧引流管上方又积了血。
+ward_work_order_less_fluid,右侧胸腔底部的积液比刚才少了。
+ward_one_name_switch_support,呼吸机还在送气，但血压太低。改用气囊，再看血压能不能回升。
+triage_marker.title_locker,储物柜前的胸闷
+triage_marker.title_stairs,在楼梯上歇了一下
+triage_marker.nstemi,非 ST 段抬高型心肌梗死（NSTEMI）
+triage_marker.unstable_angina,不稳定型心绞痛
+triage_marker.sample_cue,从前臂取样，查心肌标志物。
+triage_marker.sample_pending,心肌标志物还在检测，继续监护。
+triage_marker.sample_recorded,心肌标志物的结果已经记进病历了。
+triage_marker.history,干活的时候，胸口跟压了块石头似的。这回坐着歇呢，又来了。
+triage_marker.exam,两侧呼吸音对称，两手脉搏一致。按压胸壁没有诱发胸闷。
+triage_marker.sample_elevated,短间隔复测显示，肌钙蛋白升高了。
+triage_marker.sample_within_range,短间隔复测显示，肌钙蛋白仍在正常范围内。
+triage_marker.handover,医疗舱收到了胸痛检查结果，会尽快做冠脉评估。
+triage_esophageal.title,食堂关门以后
+triage_esophageal.suspected,疑似食管破裂
+triage_esophageal.confirmed,食管破裂（CT 已证实）
+triage_esophageal.surgery,呼叫医疗舱，请外科紧急会诊。
+triage_esophageal.history,我吐得特别厉害。最后一次干呕时，胸口和后背一下子疼起来了。
+triage_esophageal.exam,左侧呼吸音减弱，锁骨上方的皮肤摸起来有捻发感。
+triage_esophageal.scan,转诊 CT 显示造影剂从食管下段漏了出来。
+triage_esophageal.settlement,医疗舱收到了胸部检查结果，已接走患者请外科评估。
+triage_esophageal.thought,干呕后突然胸痛。我先呼叫医疗舱，请外科来看看。
+triage_chest.rest_thought,我先选中胸部，点「坐直休息」。
+triage_marker.diagnosis_too_broad,病历里的冠脉诊断太笼统，暂不能交接。
+triage_marker.diagnosis_mismatch,病历里的诊断和心肌标志物结果对不上。
+triage_marker.revise_broad_thought,「{0}」太笼统，暂不能交接。我结合心电图和肌钙蛋白结果，在病历里点「记录诊断」。
+triage_marker.revise_mismatch_thought,肌钙蛋白结果和「{0}」对不上。我得在病历里点「记录诊断」，改好再交接。

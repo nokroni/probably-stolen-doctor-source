@@ -1,0 +1,136 @@
+{
+  "id": "jackson_slip",
+  "title": "Jackson's slip",
+  "background": "probably_stolen_doctor:doctor_guide_leaf",
+  "width": 628,
+  "height": 804,
+  "designWidth": 314,
+  "designHeight": 402,
+  "draggable": true,
+  "zoomable": true,
+  "sounds": true,
+  "locales": [
+    "en",
+    "zh",
+    "ja"
+  ],
+  "item": {
+    "id": "probably_stolen_doctor_jackson_slip",
+    "name": "Jackson's slip",
+    "nameLoc": "s17_jackson_slip_name",
+    "description": "Jackson's reply about the night in file S-17.",
+    "descriptionLoc": "s17_jackson_slip_desc",
+    "sprite": "items_misc/manual1",
+    "value": 0,
+    "important": true
+  },
+  "chrome": [
+    {
+      "type": "button",
+      "id": "close",
+      "action": "close",
+      "x": 282,
+      "y": 5,
+      "w": 22,
+      "h": 20,
+      "sprite": "probably_stolen_doctor:doctor_guide_close"
+    },
+    {
+      "type": "button",
+      "id": "zoom",
+      "action": "zoom",
+      "x": 252,
+      "y": 5,
+      "w": 22,
+      "h": 20,
+      "sprite": "probably_stolen_doctor:doctor_guide_zoom"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Jackson's slip",
+      "elements": [
+        {
+          "type": "text",
+          "id": "letterhead",
+          "x": 28,
+          "y": 27,
+          "w": 220,
+          "h": 17,
+          "style": "header",
+          "fontSize": 10,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "S-17  /  02:25",
+          "translations": {
+            "en": "S-17  /  02:25",
+            "zh": "S-17  /  02:25",
+            "ja": "S-17 / 02:25"
+          },
+          "color": "#39453d"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "x": 28,
+          "y": 51,
+          "w": 259,
+          "h": 36,
+          "style": "title",
+          "fontSize": 17,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "Jackson's slip",
+          "translations": {
+            "en": "Jackson's slip",
+            "zh": "杰克逊的回条",
+            "ja": "ジャックソン博士の伝票"
+          },
+          "color": "#2c3531"
+        },
+        {
+          "type": "text",
+          "id": "paragraph_one",
+          "x": 29,
+          "y": 96,
+          "w": 255,
+          "h": 170,
+          "style": "body",
+          "fontSize": 12,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "The regulator is mine. He signed at 01:40. I signed at 02:25. One deck and forty-five minutes apart, and those two slips never sat side by side. Only the first went downstairs, so the trial stopped there. She walked off that ward on her own. The log never left the night ward. If he'd come and asked me, I'd have told him.",
+          "translations": {
+            "en": "The regulator is mine. He signed at 01:40. I signed at 02:25. One deck and forty-five minutes apart, and those two slips never sat side by side. Only the first went downstairs, so the trial stopped there. She walked off that ward on her own. The log never left the night ward. If he'd come and asked me, I'd have told him.",
+            "zh": "调节器是我做的。01:40 是他签的，02:25 是我签的。隔着一层楼、四十五分钟，这两张单子从没放到一块儿过。下楼的只有头一张，试用就这么停了。她后来是自己走出病房的。观察簿从没出过夜班病房。他要是来问过我，我早就告诉他了。",
+            "ja": "レギュレーターは私のもの。彼は 01:40 に署名。私は 02:25 に署名。1 デック、45 分隔て、その 2 つの紙片は隣合わせにならなかった。最初のものだけが downstairs に下りたので、審判はそこで止まった。彼女はその病棟から一人で外に出た。ログは夜勤病棟から出なかった。彼が来て尋ねたなら、私は彼に言ったはずだ。"
+          },
+          "color": "#2c3531"
+        },
+        {
+          "type": "text",
+          "id": "paragraph_two",
+          "x": 29,
+          "y": 274,
+          "w": 255,
+          "h": 90,
+          "style": "body",
+          "fontSize": 12,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "The practice bed is ready. After the move, check again the way I did. — J.",
+          "translations": {
+            "en": "The practice bed is ready. After the move, check again the way I did. — J.",
+            "zh": "训练床备好了。移床以后，照我那晚的做法再查一遍。——J.",
+            "ja": "練習ベッドは準備完了。移動後、私がしたようにもう一度確認。—J"
+          },
+          "color": "#2c3531"
+        }
+      ]
+    }
+  ]
+}

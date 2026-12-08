@@ -1,0 +1,156 @@
+{
+  "id": "silva_archive_card",
+  "title": "Recovery record S-17",
+  "background": "probably_stolen_doctor:doctor_guide_leaf",
+  "width": 628,
+  "height": 804,
+  "designWidth": 314,
+  "designHeight": 402,
+  "draggable": true,
+  "zoomable": true,
+  "sounds": true,
+  "locales": [
+    "en",
+    "zh",
+    "ja"
+  ],
+  "item": {
+    "id": "probably_stolen_doctor_silva_archive_card",
+    "name": "Recovery record S-17",
+    "nameLoc": "silva_archive_card_name",
+    "description": "A worn carbon copy retrieved by the medical supplier.",
+    "descriptionLoc": "silva_archive_card_desc",
+    "sprite": "items_misc/manual1",
+    "value": 0,
+    "important": true
+  },
+  "chrome": [
+    {
+      "type": "button",
+      "id": "close",
+      "action": "close",
+      "x": 282,
+      "y": 5,
+      "w": 22,
+      "h": 20,
+      "sprite": "probably_stolen_doctor:doctor_guide_close"
+    },
+    {
+      "type": "button",
+      "id": "zoom",
+      "action": "zoom",
+      "x": 252,
+      "y": 5,
+      "w": 22,
+      "h": 20,
+      "sprite": "probably_stolen_doctor:doctor_guide_zoom"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Second carbon",
+      "elements": [
+        {
+          "type": "text",
+          "id": "letterhead",
+          "x": 28,
+          "y": 27,
+          "w": 220,
+          "h": 17,
+          "style": "header",
+          "fontSize": 10,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "MEDBAY ARCHIVE  /  S-17",
+          "translations": {
+            "en": "MEDBAY ARCHIVE  /  S-17",
+            "zh": "医疗舱档案  /  S-17",
+            "ja": "メドベイ資料室 / S-17"
+          },
+          "color": "#39453d"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "x": 28,
+          "y": 51,
+          "w": 259,
+          "h": 36,
+          "style": "title",
+          "fontSize": 17,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "Second carbon",
+          "translations": {
+            "en": "Second carbon",
+            "zh": "第二联",
+            "ja": "第 2 炭素"
+          },
+          "color": "#2c3531"
+        },
+        {
+          "type": "text",
+          "id": "paragraph_one",
+          "x": 29,
+          "y": 96,
+          "w": 255,
+          "h": 119,
+          "style": "body",
+          "fontSize": 12,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "Sentinel Collapse Disorder. Regulator trial interrupted. The bedside chart ends at transfer, 01:40. The recorder ran through the night. The trace changed again at 02:25.",
+          "translations": {
+            "en": "Sentinel Collapse Disorder. Regulator trial interrupted. The bedside chart ends at transfer, 01:40. The recorder ran through the night. The trace changed again at 02:25.",
+            "zh": "诊断：哨兵崩溃综合征。调节器试用中断。床旁记录只写到 01:40 转舱为止，不过记录仪整夜都没停。02:25，波形又变了一次。",
+            "ja": "Sentinel Collapse Disorder。レギュレーター試行中断。ベッドサイドチャートは転送 01:40 で終了。レコーダーは夜通し走った。トレースは 02:25 で再び変化した。"
+          },
+          "color": "#2c3531"
+        },
+        {
+          "type": "text",
+          "id": "paragraph_two",
+          "x": 29,
+          "y": 223,
+          "w": 255,
+          "h": 36,
+          "style": "body",
+          "fontSize": 12,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "The recovery log is missing from this file.",
+          "translations": {
+            "en": "The recovery log is missing from this file.",
+            "zh": "本档缺术后观察簿。",
+            "ja": "このファイルから回復ログが欠落している。"
+          },
+          "color": "#2c3531"
+        },
+        {
+          "type": "text",
+          "id": "margin_note",
+          "x": 40,
+          "y": 268,
+          "w": 244,
+          "h": 96,
+          "style": "body",
+          "fontSize": 12,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "01:40 · 02:25 — We signed for her transfer. Who checked on her after that?",
+          "translations": {
+            "en": "01:40 · 02:25 — We signed for her transfer. Who checked on her after that?",
+            "zh": "01:40 · 02:25 ——她转舱时，是我们签的字。后来谁去看过她？",
+            "ja": "01:40 · 02:25 — 私たちは転送を署名した。その後彼女を誰が確認した？"
+          },
+          "color": "#23408e"
+        }
+      ]
+    }
+  ]
+}

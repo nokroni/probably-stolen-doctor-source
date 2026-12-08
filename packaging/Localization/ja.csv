@@ -1,0 +1,4142 @@
+host_doctor_training,医師（研修）
+host_examine_the_patient_use_the_kit_then_hand_over_to_the_medbay_crew,患者を診察し、器材で処置したらメドベイのスタッフに引き継ぎましょう。
+host_bedside_monitor_and_aed,モニターとAED・満充電セル2個
+host_practice_supplies,練習用の物資
+counter_receipt_record_filed,今回の診療記録は保管した。
+counter_receipt_return,カウンターに戻ろう。
+bed_receipt_return_counter,カウンターに戻る
+revolution_case_job,荷役作業員
+revolution_case_sister,姉
+revolution_case_pair,荷役作業員と姉
+revolution_case_history,仕事上がりに金属の箱で兄の左ももを切っちゃって。あっちじゃ作業員番号を聞かれるんです。班長にバレたら困るって。先生、先に診てもらえませんか？
+revolution_case_crew,俺、革命の救護窓口を手伝ってるんだ。仲間が包帯代を出し合ってくれた。まず俺の分を使ってくれよ。
+revolution_case_budget,分かった。包帯代込みで {0} クレジットまでなら出せる。
+revolution_case_payer_private,患者と同僚たち
+revolution_case_payer_named,革命軍の救護所
+revolution_case_thanks,先生、ありがと。また仕事に出るとか言いだす前に連れて帰ります。
+revolution_case_aftercare,また血が出てきたら、戻ってきて。
+revolution_case_receipt_private,救護所の記載なし
+revolution_case_receipt_named,救護所の記載あり
+revolution_case_reply_private,君と仲間が出してくれた分を記録したよ。救護窓口と作業員番号は伏せておいた。
+revolution_case_reply_named,領収書には救護窓口の分も入れたよ。作業員番号は伏せておいた。
+chase_title,追い詰めろ
+chase_history_cluster_walk,看護師さんに心電図を2枚渡されました。兄は胸の上に人が座ってるみたいだって。さっきまで歩けてたのに、ここの窓口で急に膝が崩れて……。
+chase_filed_shift_one,作業区の診療所で記録できたのは単一誘導のみ。ルオの胸の圧迫感は続いていた。
+chase_filed_shift_two,作業区の診療所は発汗と胸骨の奥の圧迫感を記録。12誘導は未記録。
+chase_intake_security,前のストのあとから、兄は警備に目をつけられてるんです。メドベイは入口で腕輪をスキャンするでしょう。診てもらう前に連れていかれます。
+chase_intake_luo,兄さん、聞こえる？ ……胸が動いてない。
+chase_intake_local,ベッドに運ぶのを手伝って。
+chase_budget,配車係が {0} クレジットまで出せるって。先生、私にできることは？
+chase_transfer_locked,メドベイでは警備に拘束される。ルオはここで診よう。
+chase_observe_rhythm,帰宅させる前に、不整脈が再発しないか観察する。
+chase_diagnosis_stemi,診療録に心筋梗塞と記録する。
+chase_reperfuse_local,手術コアで冠動脈の血流を戻す。
+chase_wide_complex,幅広いQRS波形が拍ごとに変化。この記録ではST部分を判定できない。
+chase_poly_mode,幅広いQRSの形が変わり続けている。SYNCの前に再確認する。
+chase_final_pressure,帰宅前にルオの血圧を測り直す。
+chase_dose_retry,反応なし。院内の在庫でもう1本使う。
+chase_thought_watch,心電図はつないだまま。頻拍が戻ったら、観察はやり直しだ。
+chase_thought_stemi,ルオは落ち着いた。「診断を選ぶ」で心筋梗塞を記録しよう。
+chase_thought_heparin,前腕でヘパリンを準備しよう。
+chase_thought_flow,手術コアの出番だ。血流を戻そう。
+chase_thought_poly,拍ごとに波形が違う。これじゃ除細動器が同期できない。
+chase_thought_pressure,ルオが帰る前に、血圧をもう一度測ろう。
+chase_thought_repeat,波形が落ち着いた。今の12誘導を記録しておこう。
+chase_thought_reperfusion,手術コアで血流を戻す間も、心電図はつないでおこう。
+chase_settlement_local,冠動脈の血流が再開。観察中の心電図は安定。作業区の診療所で再診を手配済み。
+chase_sister_discharge,上着を取ってくれって。息継ぎなしでひと言しゃべれたの、今夜初めてです。先生、ありがとうございます。
+chase_discharge_slip,再診の用紙は持っていて。作業区の看護師は6時からだよ。
+chase_patient,ルオ・ミン
+chase_sister,ルオ・ミンの妹
+chase_history_cluster,仕事中に兄が急に胸を押さえて。看護師さんにこの心電図を2枚持っていけと言われたんです。ここに着いた途端、力が抜けて……。
+chase_history_incessant,兄は胸に石が乗ってるみたいだって。昇降機で吐いて、それっきり、いくら呼んでも返事がなくて。この心電図は看護師さんに渡されました。
+chase_finding_cluster,シャツが汗で湿っている。呼びかけに反応せず、胸が動かない。
+chase_finding_incessant,顔色が灰色で冷や汗がある。呼びかけに反応せず、胸が動かない。
+chase_breath_support,ルオは呼吸していない。換気を始める。
+chase_shock_unsync,心室性の不整脈に非同期でショックをかける。
+chase_pea,波形は変わったが、脈はない。胸骨圧迫を再開する。
+chase_epinephrine_prompt,胸骨圧迫を続ける。前腕のトレーからアドレナリンを投与する。
+chase_keep_support,循環が戻るまで換気と胸骨圧迫を続ける。
+chase_own_breathing,ルオの自発呼吸が戻った。人工呼吸器を止めて観察する。
+chase_thought_breath_support,胸が動いてない。まず息を入れよう。
+chase_thought_unsync,心室から出てる波形だ。非同期でショックをかけよう。
+chase_thought_no_pulse,心電図は変わった。けど脈はない。圧迫を再開しよう。
+chase_thought_epi,圧迫は止めない。前腕のトレーからアドレナリンだ。
+chase_thought_keep_support,波形だけじゃ分からない。換気と圧迫を続けよう。
+chase_thought_own_breathing,自分で息をし始めた。人工呼吸器を止めて、様子を見よう。
+chase_vent_motion,人工呼吸器に合わせてルオの胸が動く。
+chase_unresponsive,ルオは反応せず、胸も上がらない。
+chase_chest_spontaneous,ルオの胸が自力で上がっている。
+chase_chest_assisted,換気に合わせて胸が上がる。
+chase_arrival_cluster,紹介元の記録：10:14と11:48に発作。搬送前のカフ血圧は133/92。
+chase_arrival_incessant,紹介元の記録：頻拍が収まってすぐに再発。搬送前のカフ血圧は133/92。
+chase_rhythms_cluster,紹介元の心電図に、幅広いQRSの発作が2回。間隔を挟んで、それぞれ処置を受けている。
+chase_rhythms_incessant,紹介元の心電図では、波形が一時整ったあとに幅広いQRSが再発。
+chase_chart,紹介元の診療録
+chase_prior_strip,紹介元の心電図
+chase_followup,先生、兄は病棟に着きました。代わりに入った人が、勤務日誌も届けてくれたそうです。
+chase_death,兄はいつも仕事が終わったら電話をくれたんです。今日も、まだ待ってたのに。
+chase_transfer,兄は引き取ってもらえました。病棟からかかってくるかもしれないから、携帯は切らずにおきます。
+chase_sync_issue,同期に使えるマーカーがない。波形と循環を再確認する。
+case_review_admitted,患者入院
+case_review_pulse,脈触診
+case_review_pressure,袖圧 {0}/{1}
+case_review_sync,同期ショック・{0}J
+case_review_shock,ショック投与・{0}J
+case_review_manual,手動圧迫
+case_review_ventilation,換気
+case_review_bag_mask,バッグマスク支援
+case_review_rest,患者に休息を指示。
+case_review_crew,クルーが救急ベッドで担当を引き継ぐ。
+case_review_death,死亡を記録。
+case_review_unavailable,タイムラインが入手できない。
+case_review_title,症例の振り返り
+case_review_recent,最近の症例
+case_review_findings,患者の所見
+case_review_treatments,処置
+case_review_devices,機器・医療班
+case_review_disposition,転帰
+case_review_missing,一部の早期の詳細が入手できない。
+case_review_previous,前回の出来事
+case_review_next,次の出来事
+case_review_receipt,診療明細
+case_receipt_dispatch,第 {0} 日 · 派遣転送
+area_dispatch_receipt,第 {0} 日 · 地域転送
+case_receipt_courier,第 {0} 日 · 宅配便訪問
+case_receipt_extra,第 {0} 日 · 追加患者
+case_receipt_counter,第 {0} 日 · カウンター受診
+case_receipt_visit,第 {0} 日 · クリニック受診
+case_receipt_numbered,第 {0} 日 · クリニック受診 #{1}
+case_receipt_total,{0} クレジット
+case_receipt_missing,この受給券には、この項目が抜けている。
+case_review_event_count,{0} 件
+case_review_empty,保存された症例はありません。
+counter_porter,港の荷役作業員と同僚
+history_freight,荷さばき場で荷物の数を数えてたんです。あの人、伝票を置いたかと思ったら、そのままはかりに倒れ込んで。
+history_lift,止まった作業用昇降機から引っ張り出したんです。中の空気がひどくて、ここに運ぶ間もほとんど息をしてませんでした。
+history_bench,シフトの途中で胸が重いって。その1分後には、荷役場のベンチからずり落ちてました。
+history_flood,ポンプ室が水浸しで。水からは引き上げたんですけど、店に着く前に息が弱くなって。
+history_cart,荷役場の警報が鳴って、台車の脇で倒れてるのを見つけました。ついさっきまで話してたんです。
+history_smoke,作業通路に煙が回って。ハッチは一緒に抜けられたのに、そのあと呼んでも返事がないんです。
+counter_mechanic,ポンプ室の整備員と同僚
+counter_escort,同僚
+counter_ready,診療代はメドベイが出してくれます。診てもらえますか？
+counter_wait,診てもらえますか？ ベッドの支度ができるまで、ここで待ちますから。
+counter_accept,患者を中へ。
+counter_setup,先にベッドの支度を。
+counter_setup_ready,この患者を受け入れる準備ができた。
+counter_setup_optional_glucose,血糖測定器がなくても受け入れ可。測定はメドベイに頼める。
+counter_setup_monitor_power,ベッド脇のモニターの電源を確認する。
+counter_setup_ecg,12誘導心電計を取り付ける。
+counter_refer,メドベイへ送る。
+counter_equipment,診療機器
+counter_fit_first,紹介患者を受け入れる前に機器をそろえる。
+host_training,研修
+host_clinic_training,診療所の研修
+host_doctor_training_0_1_0,診療の練習
+counter_freight_worker,荷役作業員と同僚
+shop_bedside_sign,診察台
+role_doctor,医師
+role_doctor_dayone,かつてシルバ医師の診療所で夜勤をしていたあなたに、先生は自分の診療所を開いて患者を診てほしいと言う。診療所が軌道に乗るまでは、店の売り上げで家賃を払うしかない。
+role_stretcher,担架と救急ベッドラック
+role_clinic,クリニック
+visit_first_patient,初診患者／受け入れメモ
+visit_receipt,患者満足度 {0}/100　・　受取額 {1}クレジット
+visit_posting,精算中…
+visit_quote,引き継ぎ後、実際の支払額を領収書で確認できる。
+visit_admit_hint,来院時の情報と診療費を確認し、準備ができたら患者を受け入れます。
+visit_failed,患者が亡くなった。診療は終了。
+visit_done,メドベイに引き継いだ。領収書を閉じてカウンターへ戻る。
+visit_handover,メドベイの搬送班が到着。患者を引き継いで精算する。
+visit_observe,脈を再確認。指のセンサーを付け、呼吸を支えながら、経過観察中に血圧を測り直す。
+visit_shock,ショック適応。患者から離れ、AEDの指示に従う。
+visit_pulse,脈を確認。所見は受け入れメモで確認できる。
+visit_ecg,脈がなければ胸骨圧迫を始める。心電図をつないでリズムを確認。
+visit_airway,付き添いの話を確認。「呼吸を補助」で換気を確保する。
+visit_aed,脈がなければ圧迫を続ける。AEDで解析し、その指示に従う。
+visit_title,1日目 / 店内診療所
+visit_referral,メドベイ紹介・初診
+host_practice_patients_press_f6_to_reopen,練習患者。Ctrl+F7で開き直す。
+host_open_clinic,診療所を開く
+ui_not_measured,未測定
+ui_patient_a,患者A
+ui_patient_b,患者B
+ui_pause_p,一時停止 [P]
+ui_resume_p,再開 [P]
+ui_mute_m,消音 [M]
+ui_sound_on_m,音を出す [M]
+ui_close_f6,閉じる [Ctrl+F7]
+ui_reset_practice,練習をやり直す
+ui_admit_patient,患者を受け入れる
+ui_check_pulse,脈を確認
+ui_check_connections,接続を確認
+ui_start_selected,選んだ症例を開始
+ui_confirm_switch,別の症例を始めますか？ 今の診療は破棄されます。時計は一時停止中です。
+ui_low_oxygen_pressure,血中酸素飽和度か血圧が危険な値です。患者を再確認してください。
+audio_ready,観測型オーディオ準備完了
+audio_unavailable,ネイティブサウンド利用不可。視覚アラートは有効です。
+ui_attach_ecg,心電図を接続
+ui_attach_oximeter,血中酸素センサーを装着
+ui_measure_cuff_bp,カフで血圧測定
+ui_start_cpr,胸骨圧迫を開始
+ui_stop_cpr,胸骨圧迫を停止
+ui_disposition_stop_cpr,胸骨圧迫を止めてから診療を終えてください。
+ui_support_airway,気道を確保
+ui_aed_analyze,AEDで解析
+ui_aed_advised_shock,AED：ショック推奨
+ui_supported_handover,メドベイに引き継ぐ
+ui_reset_this_patient,この症例をやり直す
+ui_keep_treating,診療を続ける
+ui_select_an_anonymous_repeatable_practice_arrival,最初の練習症例を開く。
+ui_select_a_second_anonymous_practice_arrival,2つ目の練習症例を開く。
+ui_awaiting_admission,受け入れ待ち
+ui_supported_recovery,回復を観察中
+ui_handover_complete,引き継ぎ済み
+ui_discharge_complete,帰宅済み
+ui_consultation_complete,診察終了
+ui_crew_takeover,スタッフに引き継ぎ済み
+ui_drill_complete,研修終了
+ui_case_ended,症例終了
+ui_active_care,診療中
+ui_audio_muted_all_alerts_remain_visible,消音中・警報は画面に表示されます
+ui_observation_based_audio_pulse_clinical_technical_alerts,観察音・脈拍音と患者／機器の警報
+ui_select_patient_a_or_b_read_the_arrival_then_admit_the_care_clock,症例を選んで診療録を読みます。患者を受け入れると時計が動き出します。
+ui_recovery_is_active_care_reassess_pulse_cuff_pressure_and_oxygenat,呼吸を支えながら、引き継ぎ前に脈・血圧・血中酸素飽和度を再確認しましょう。
+ui_review_the_findings_and_feedback_select_another_anonymous_arrival,診療録を見直すか、別の練習症例を選んでください。
+ui_assess_the_patient_obtain_useful_measurements_and_support_circula,呼吸と脈を確認し、モニターを手がかりに処置します。心電図が出ていても、脈は別に確認してください。
+ui_measurement_in_progress,測定中
+ui_signal_unavailable_check_patient_sensor,信号なし・患者とセンサーを確認
+ui_uncertain_signal_reassess,信号が不安定・再確認
+ui_measured_0_s_ago,{0}秒前に測定
+ui_doctor_bedside_training,医師 / ベッド脇研修
+ui_arrival_findings,来院時の所見
+ui_ecg_electrical_activity,ECG・心臓の電気活動
+ui_pleth_peripheral_pulse_signal,PLETH・末梢の脈波
+ui_ecg_rate_min,心拍数 / 分
+ui_pulse_min,脈拍数 / 分
+ui_spo2,SpO₂ / %
+ui_cuff_bp_mmhg,カフ血圧 / mmHg
+ui_paused_the_clinical_clock_and_device_audio_are_suspended,一時停止中・診療時計と機器の音は止まっています
+ui_live_closing_this_panel_does_not_pause_an_admitted_patient,診療中・この画面を閉じても時計は進みます
+ui_reset_this_practice_patient_current_care_will_be_discarded_the_cl,この症例をやり直しますか？ 今の診療は破棄されます。時計は一時停止中です。
+ui_no_usable_measured_signal_assess_patient_and_sensor,測定に使える信号がありません。患者とセンサーを確認してください。
+ui_no_complaint_recorded,訴えの記録なし。
+ui_pulse_has_not_been_assessed,脈はまだ確認していません。
+ui_aed_not_analyzed,AED未解析
+sim_patient,患者
+sim_unresponsive_adult_breathing_is_abnormal,反応なしの成人。呼吸は異常。
+sim_bed_ready_admit_when_you_are_ready,ベッド準備完了。患者を入院して開始してください。
+sim_not_assessed,未評価
+sim_not_analyzed,未解析
+sim_not_measured,未測定
+sim_ecg,ECG
+sim_oximeter,酸素飽和度計
+sim_cuff,血圧計
+sim_this_patient_is_already_admitted,この患者はすでに入院済みです。
+sim_patient_admitted_check_breathing_and_pulse,患者は入院済みです。呼吸と脈拍を確認してください。
+sim_admit_the_patient_before_bedside_actions,ベッドサイド操作前に患者を入院してください。
+sim_this_encounter_has_ended,この対面は終了しました。
+sim_ecg_connected_check_the_patient_for_a_pulse,心電図接続済み。患者の脈拍を確認してください。
+sim_oximeter_attached_searching_for_a_pulse_signal,酸素飽和度計接続中。脈拍信号を検索中。
+sim_connections_checked_reassess_the_patient,接続確認済み。患者を再評価してください。
+sim_finish_the_current_brief_assessment_first,現在の簡易評価をまず終了してください。
+sim_assessing,評価中...
+sim_checking_pulse_and_breathing,脈拍と呼吸を確認中。
+sim_finish_the_brief_rhythm_pulse_assessment_first,簡易的なリズム・脈拍評価をまず終了してください。
+sim_pulse_confirmed_support_breathing_and_monitor,脈拍確認済み。呼吸を支援し、モニターを続行。
+sim_cpr_started,心肺蘇生開始。
+sim_compressions_stopped_reassess_the_patient,圧縮を停止。患者を再評価してください。
+sim_assisted_breathing_is_already_established,人工呼吸支援はすでに確立済み。
+sim_breathing_support_is_being_prepared,呼吸支援の準備中。
+sim_preparing_breathing_support,呼吸支援を準備中。
+sim_the_cuff_is_already_measuring,血圧計の袖は既に測定中。
+sim_measuring_previous_result_shown,測定中 - 前回の結果が表示されています。
+sim_measuring,測定中。
+sim_cuff_measuring,血圧を測定中。
+sim_analyzing_keep_clear,解析中 - 周囲を離してください。
+sim_aed_analyzing_keep_clear,AED 解析中。周囲を離してください。
+sim_stop_compressions_and_stand_clear_before_shock,電気ショック前に圧迫法を停止し、周囲を離してください。
+sim_analyze_first_shock_only_when_advised,まず解析してください。電気ショックは指示された時だけ。
+sim_shock_delivered_resume_the_care_cycle,電気ショックが投与されました。ケアサイクルを再開してください。
+sim_shock_delivered_cpr_resumed_reassess_pulse,電気ショックが投与されました。圧迫法を再開し、脈拍を再確認してください。
+sim_keep_supporting_and_observing_recheck_pulse_pressure_and_oxygen,呼吸を支援し続けてください。脈拍、血圧、酸素飽和度を再確認してください。
+sim_handover_complete_the_crew_takes_over,交代完了。患者は救急室へ移されました。
+sim_action_is_unavailable,この操作は利用できません。
+sim_earlier_pulse_finding_is_stale_reassess,以前の脈拍の情報は古くなっています - 再確認してください。
+sim_patient_deteriorating_recheck_breathing_and_pulse,患者が悪化しています。呼吸と脈拍を再確認してください。
+sim_resuscitation_unsuccessful,蘇生に失敗しました。
+sim_assisted_breathing_established,人工呼吸が確立されました。
+sim_pulse_felt_support_breathing,脈が触れる。呼吸を支援。
+sim_no_definite_pulse_felt,明確な脈を触れなかった。
+sim_measurement_complete,測定完了。
+sim_could_not_measure_previous_result_shown,測定不能 - 前回の結果が表示されています。
+sim_could_not_measure,測定不能。
+sim_cuff_measurement_complete,袖型測定完了。
+sim_cuff_could_not_measure_assess_the_patient,袖型で測定不能。患者を再評価。
+sim_shock_advised_stay_clear,ショック推奨 - 近づかないでください。
+sim_no_shock_advised_continue_cpr_if_no_pulse,ショック推奨なし - 脈がない場合は心肺蘇生を続行。
+sim_earlier_finding_is_stale_reassess_circulation,以前の所見は古くなった - 循環を再評価。
+sim_patient_response_changed_recheck_pulse_support_breathing,患者の反応が変化した。脈と呼吸を再確認し、支援を続行。
+sim_reliable_measured_pulse,信頼性の高い測定された脈。
+sim_resuscitation_unsuccessful_review_the_bedside_record,蘇生失敗。救急ベッドの記録を確認。
+sim_encounter_ended_patient_could_not_be_resuscitated,患者が死亡した。このケースは終了。
+sim_ready_for_monitored_handover,メドベイへの監視下での手渡りに準備完了。
+sim_support_breathing_recheck_pulse_pressure_and_oxygen_watch_the_tre,呼吸を支援。脈、血圧、酸素を再確認。傾向を監視。
+sim_continue_support_and_observation,支援と観察を続行。
+sim_assess_treat_then_recheck_the_response,評価し、治療し、その後反応を再確認。
+sim_no_pulse_felt_continue_cpr,脈を感じない。心肺蘇生を続ける。
+sim_unresponsive_check_breathing_and_pulse_now,反応なし。今すぐ呼吸と脈を確認せよ。
+sim_ecg_signal_lost_check_leads,心電図信号喪失 - 導線を確認せよ。
+sim_oximeter_contact_problem_check_probe,酸素飽和度計接触不良 - プローブを確認せよ。
+sim_ecg_contains_compression_artifact,心電図に圧迫アーティファクトが含まれている。
+sim_pulse_signal_unreliable_check_the_patient_and_sensor,脈信号が不安定。患者とセンサーを確認せよ。
+starter_arrival_no_rise,患者の胸はバグを絞るたびに僅かにしか動かない。
+starter_arrival_rising,患者が倒れた。バグを絞るたびに胸が上がる。
+starter_hands_busy,手が忙しすぎる。現在のタスクを終わらせよ。
+starter_airway_resume,マスクを調整中。スイッチ後心肺蘇生再開。
+starter_airway_connect,マスクを調整し、救急ベッドの空気供給を接続する。
+starter_airway_resume_done,胸が上がる。心肺蘇生再開。
+starter_airway_done,補助呼吸で胸が上がる。
+starter_doctor_clear,医師が立ち退く。
+starter_doctor_checking,医師が脈を確認する。
+starter_doctor_mask,医師がマスクを調整する。
+starter_doctor_cpr,医師が心肺蘇生を行う。
+starter_doctor_ready,医師が準備完了。
+starter_attendant_clear,AED の周りに立ち寄れ。
+starter_attendant_holding,マスクを装着中。
+starter_attendant_bedside,補助呼吸。胸が膨らんでいる。
+starter_attendant_empty,輸送空気は空。床側供給に接続。
+bed_locker_airway,輸送空気は空。[Head] を選択し、気道支援。
+bed_locker_airway_instruments,器具を閉じる。[Head] を選択し、気道支援。
+bed_locker_airway_rack,輸送空気は空。バッグとマスクを床側ラックに装着。
+starter_attendant_poor_rise,バッグで胸の膨らみが悪い。輸送空気：{0}秒。
+starter_attendant_good_rise,バッグで胸が膨らんでいる。輸送空気：{0}秒。
+bed_cold_machine_airway,[Head] を選択し、気道支援。
+bed_cold_machine_cpr,呼吸を続ける。脈が戻ってくるまで CPR を続けろ。
+bed_cold_machine_transfer,乗組員は脈が戻ってから移転する必要がある。
+guide_doctor_item_name,ドクターになる方法
+guide_doctor_item_desc,メドベイのシフトハンドブック。ファイルボックスに保管しておけ。
+kit_rack_name,床側器具ラック
+kit_rack_desc,診療所の設備を取り付ける鋼製ラック。開くと設置済みの機器を確認できる。
+kit_cabinet_name,薬品棚
+kit_cabinet_desc,薬、血液バッグ、処置用の消耗品を収納。店内のどこに置いてもベッド脇から使える。
+kit_monitor_name,M2 ベッドモニター
+kit_monitor_desc,ECG ソケットと、ベッド測定用の 2 つの入力端子を備えた中古モニター。
+kit_probe_name,指脈波プローブ
+kit_probe_desc,指に装着して脈拍と酸素飽和度を計測する。
+kit_cuff_name,血圧計
+kit_cuff_desc,上腕に巻いて血圧を測定する。
+kit_bagmask_name,バッグマスク
+kit_bagmask_desc,ベッド用空気供給に接続する、バッグ、マスクと接続器。
+kit_aed_name,携帯型 AED
+kit_aed_desc,パッド 2 枚付きの除細動器。リズム解析に従って操作する。
+kit_monitor3_name,M3 診断モニター
+kit_monitor3_desc,追加測定チャネルを備える医療モニター。
+kit_monitor4_name,M4 重症ケアモニター
+kit_monitor4_desc,重症ケアステーション用の強化型モニター。
+kit_station_name,ステーション制御モジュール
+kit_station_desc,ベッド機器を手順ステーションに接続する。
+rack_tab,機器棚
+rack_supply,備品とライセンス
+rack_functions,モニター機能
+rack_bedside,ベッドサイド
+rack_counter,ショップに戻る
+rack_ledger,医師免許 {0}/4   ·   {1} 交代数   ·   {2} クレジット
+rack_prepare,受診を承諾する前に、ベッドにショップ機器を装着してください。
+rack_loan,練習ベッドには、貸与されたスタートキットがセットされています。
+rack_need_license,免許 {0} が必要です
+rack_fitted,ベッドに装着済み
+rack_stock,ショップ在庫
+rack_empty,在庫切れ
+rack_buy,購入 · {0} クレジット
+rack_remove,在庫に戻す
+rack_mount,ベッドに装着
+rack_promotion_terms,次のライセンス：{0} 交代数と {1} クレジット。
+rack_promotion,ライセンスアップグレードを購入
+rack_promoted,ライセンスがアップグレードされました。新しい機器が利用可能です。
+rack_not_promoted,アップグレード要件を満たしていません。
+rack_replace,交換用ベッドサイドを購入 · 45 クレジット
+rack_treating,患者を入院させました。引き継ぎまでベッドに装着キットを置きます。
+rack_intake_gear,入院時に必要なもの：モニター、指プローブ、血圧計、バッグマスク、AED。
+rack_model,装着済みモニター：M{0}
+rack_m3_save,心電図を保存
+rack_ecg_stamp,保存済み ECG · {0}s
+rack_save_hint,M3 または M4 を装着し、ECG を接続して比較用トレースを保存します。
+rack_stop_cuff,自動血圧測定を停止
+rack_m4_cuff,自動血圧測定
+rack_cuff_hint,自動血圧計の測定は取得時間を維持します。
+rack_station_record,アーカイブ
+rack_observation,{0}s    ECG {1}    PR {2}    SpO₂ {3}%    NIBP {4}/{5}
+station_saved_vitals,{0}s HR {1} PR {2} SpO₂ {3}%
+station_saved_pressure,BP {0}/{1}
+rack_station_hint,ステーションモジュールは最後の 2 回の観測を比較します。
+rack_m2_details,単導 ECG とセンサー入力
+rack_probe_details,脈拍、酸素飽和度、プレソ
+rack_cuff_details,オンデマンド血圧
+rack_airway_details,補助者の支援による呼吸
+rack_aed_details,リズム解析し、ショックを指示
+rack_m3_details,6 秒の心電図を保存・比較
+rack_m4_details,ストリップ記憶と自動血圧計サイクル
+rack_station_details,2 回の救急ベッド観察を記録・比較
+rack_no_funds,クレジット不足。
+rack_no_room,まず、ショップ在庫に空きを確保。
+rack_delivered,ショップ在庫へ送付。
+rack_locked,より高い医師ライセンスが必要。
+rack_returned,ショップ在庫へ返却。
+rack_swap_monitor,モデル変更前に装着済みモニターを返却。
+rack_mounted,心肺蘇生ベッドに装着。
+rack_missing,ショップ在庫に一致する器具なし。
+rack_intake_caption,受診要約
+rack_setup_title,心肺蘇生ベッド／機材
+rack_care_title,ショップ診療所／入院患者
+rack_referral_title,メドベイ転送
+rack_gear,機材
+rack_history_porter,ドックの荷役者が荷物を運搬中に倒れた。同僚が倒れた様子を見てメドベイに通報した。
+rack_history_mechanic,換気扇故障後、ポンプ室の機械師を搬出。途中から呼吸が浅くなり始めた。
+charge_no_energy_select,エネルギー選択不可。
+charge_energy_selected,エネルギー選択完了。
+power_insufficient,バッテリー電力不足。
+charge_no_unit,デフィブラレーターが接続されていません。
+charge_check,充電前にリズムとエネルギーを確認してください。
+charge_in_progress,コンデンサー充電中。
+charge_first,デフィブラレーターを充電してから搬出してください。
+charge_delivered,ショック放電完了。
+charge_reassess,ショック放電完了。患者を再評価してください。
+charge_analysis_expired,分析期限切れ。リズムを再度確認してください。
+charge_timeout,蓄電時間が経過しました。
+charge_clear,充電完了。圧迫法を停止し、安全距離を確保してください。
+charge_advised,ショック放電を推奨。デフィブラレーターを充電してください。
+kit_manual_name,手動デフィブラレーター
+kit_manual_desc,エネルギーを選択し、ユニットを充電、患者をクリアしてから搬出してください。
+kit_module_bay,モジュール
+kit_recover_modules,古いモジュールを除去
+rack_manual_details,ショックエネルギー（ジュール）を選択
+rack_swap_defib,モデル変更前に装着した除細動器を戻してください
+service_tab,電源・メンテナンス
+rack_power_intake,受診時に必須：モニター、除細動器、指プローブ、血圧計、バッグマスク
+service_empty,電池なし
+service_cell_units,{0:0.#}/{1} ユニット
+service_short_manual,手動除細動
+charge_countdown,充電中 · {0:0.0}秒
+charge_analysis_timer,解析中 · {0:0.0}秒
+charge_stored,{0} J充電済み · 胸骨圧迫を停止
+defib_manual_stored,充電済み · {0} J
+defib_manual_energy_low,電力不足
+charge_ready,準備完了 · {0} J
+charge_ready_compressor,準備完了 · {0} J · 圧迫器作動中
+compressor_button,胸骨圧迫器
+compressor_manual_short,手動心肺蘇生
+compressor_auto_short,自動心肺蘇生
+bedside_open_compressor,圧縮機を開く
+bedside_open_ventilator,換気器を起動
+compressor_automatic_compressions,自動圧迫
+compressor_run_cue,心肺蘇生（圧迫器）
+compressor_missing,圧迫器をラックに取り付け
+compressor_missing_powered,動力付き圧迫器をラックに取り付け
+compressor_pulse_gate,脈拍あり。圧迫器は停止
+compressor_procedure_gate,現在の処置から患者を離してから
+compressor_fit_progress,圧迫器フレームの装着中
+compressor_fit_first,まず胸に圧迫器フレームを装着
+compressor_power_lost,圧迫器の電源を復旧し、再起動
+compressor_running,胸骨圧迫器が作動中。
+compressor_stop_first,先に圧迫器を止めてください。
+compressor_frame_fitted,フレーム装着済み。圧迫を開始してください。
+compressor_frame_unfitted,フレームを装着し、モーターを起動
+compressor_start,圧迫を開始
+compressor_fit,圧迫器のフレームを装着
+compressor_shock_ready,充電完了。圧迫器は継続稼働。離れろ
+compressor_shock_sent,ショック投与完了。圧迫器は稼働中
+compressor_aed_shock,ショック推奨。コンプレッサー稼動中、充電してください。
+compressor_aed_clear,ショック推奨なし。コンプレッサー稼動中。
+compressor_aed_no_shock,ショック推奨なし。
+compressor_controls,胸骨圧迫器の操作
+compressor_stop,圧迫を停止
+compressor_remove,圧迫器を外す
+compressor_removed,コンプレッサーフレーム外しました。
+compressor_only,胸圧法コンプレッサーを使用してください。
+compressor_clear_chest,胸を診るには圧迫器のフレームを外してください。
+compressor_repeat_exam,胸を確認するために、身体検査を再度行ってください。
+compressor_thought_running,コンプレッサー稼動中。患者治療を続けます。
+compressor_thought_restart,胸圧法コンプレッサーを再起動します。
+compressor_thought_fit,胸圧法コンプレッサーを装着します。
+charge_selected,設定 · {0} J
+charge_icon_prompt,充電 · {0} J
+service_cell_meter,セル {0}
+charge_analyze,心電図を解析
+charge_charge,充電
+charge_deliver,ショック
+service_defib,除細動器
+service_monitor,ベッドサイドモニター
+service_loan_aed,AEDを借りる
+service_loan_manual,手動除細動器を借りる
+service_fit_first,メンテナンス前にこの機器をラックにセット
+service_stored,蓄電: {0}
+service_cuff_usage,受け入れ時の予備電力は4。カフ測定1回に1。心電図と指のモニターは合わせて毎分1。
+service_defib_usage,受け入れ時の予備電力は8。充電は設定50 Jにつき1消費。
+service_practice,貸出機は専用セルで動く。受け入れ前に機器を選ぶ。練習患者を替えると貸出機の残量が戻る。
+service_remove_cell,バッテリーを在庫に戻す
+service_fit_cell,在庫からバッテリーをセット
+service_native_recharger,インベントリからエネルギーセルをセット。充電器で充電
+service_station_draw,観察を1回記録するとステーションの電池を1消費。
+service_station_empty,ステーションの電池切れ。観察を記録するには充電済みの電池を取り付ける。
+service_monitor_modules,性能を上げるとカフの測定が速くなる。品質を上げると、脈が戻ったとき指のプローブが早く検出できる。
+service_defib_modules,性能は充電時間に、品質はショックの適応がある波形への反応に影響する。
+service_locked,受診前または手渡後に機器をメンテナンス
+service_perf,パフォーマンスモジュール
+service_quality,品質モジュール
+service_ratio,{0:0}%
+service_unfit_performance,パフォーマンスモジュールを除去
+service_fit_performance,パフォーマンスモジュールを装着
+service_unfit_quality,品質モジュールを除去
+service_fit_quality,品質モジュールを装着
+service_success,サービス完了。
+service_space,在庫と空きスペースを確認。
+charge_manual_read,手動ユニットで心電図を読み取る。
+visit_stored_cpr,充電完了。心肺蘇生を停止し、ベッドをクリアしてから配送を選択。
+visit_charge_ready,充電完了。立ち退きし、配送を選択。
+visit_charging,充電中。コンデンサーと患者を見守れ。
+visit_charge_advice,ショック推奨。充電を選択し、Ready 待ち、その後ベッドをクリア。
+visit_manual_read,脈拍と心電図を確認。手動ユニットはエネルギー選択をあなたに委ねる。
+service_monitor_offline,モニターオフライン。ユニットとセルを確認。
+supplier_name,医療機器商
+supplier_intro,メドベイから何点か仕入れてきたよ。見ていくか？
+supplier_silva_farewell,聞いたよ。最後に会ったときは、ベッド脇に記録紙が足りてるかって聞いてた。
+supplier_s17_nudge,シルバ先生に、古い伝票を1枚探してくれってよく頼まれたもんだ。あんたに何か言い残さなかったか？
+supplier_jackson_core,ジャックソン博士に頼まれて、手術コアを取っといたよ。台車にある。値段は変えられない。俺が決めた額じゃないんだ。
+supplier_jackson_lab,またジャックソン博士からだ。今度はベッドサイド用の検査装置。値段はいつもどおりだよ。
+supplier_full_counter,窓口に置く場所がないな。箱は開けずにおくよ。
+machine_vacant,空き
+machine_empty_bed,空きベッド
+machine_bed,蘇生ベッド
+machine_practice,練習ベッド
+machine_empty_hint,入室前に装着済み機器と充電済みセルを確認すること。
+machine_ready_hint,準備完了。次の顧客をカウンターで呼ぶ。
+machine_plate_hint,左の展示ケースに医師のナンバープレートを置くこと。
+machine_held_day,今日は診療所を休む。
+machine_induction_tomorrow,明日、シルバが最初のシフトのために来る。
+machine_induction_counter,カウンターでシルバに会おう。
+machine_courier_counter,宅配便が負傷した同僚をカウンターに運んでくる。
+machine_bed_free,ベッドは空。カウンターに戻る。
+machine_kit,装着済み機器
+machine_empty_kit,機器装着なし。
+machine_rack,開いた機器棚。
+machine_close,閉じる
+machine_again,もう一人の練習患者を？
+machine_station,ステーション。
+machine_stats,P {0:+0;-0;0}%  E {1:+0;-0;0}%  Q {2:+0;-0;0}%
+machine_defib_absent,除細動器装着なし。
+machine_waiting,患者を待機中。
+clinic5_fit_monitor,ベッドサイドモニターを取り付ける。
+clinic5_fit_probe,指クリップを取り付ける。
+clinic5_fit_cuff,血圧カフを取り付ける。
+clinic5_fit_mask,バッグとマスクを取り付ける。
+clinic5_fit_defib,除細動器を取り付ける。
+clinic5_fit_cell,充電済みのエネルギーセルを入れる。
+clinic5_fit_m3,M3かM4のモニターを取り付ける。
+clinic5_fit_m4,M4モニターを取り付ける。
+clinic5_fit_station,ステーション制御装置を取り付ける。
+clinic5_attach_sensor,先にセンサーをつなぐ。
+clinic5_attach_ecg,先に心電図の電極をつなぐ。
+clinic5_channel_pleth,脈波
+clinic5_vital_hr,心拍数 / 分
+clinic5_vital_pr,脈拍数 / 分
+clinic5_vital_nibp,非観血血圧 / mmHg
+clinic5_no_signal,信号なし
+monitor_ecg_leads_off,心電図電極が外れている
+monitor_spo2_probe_off,SpO₂プローブが外れている
+monitor_power_lost,モニター電源が切れている
+monitor_ecg_unstable,心電図電極が不安定
+monitor_ecg_amplifier_recovering,心電図増幅器の復旧中
+monitor_ecg_check_rhythm,心電図リズムを確認
+monitor_hr_low,心拍数が低い
+monitor_hr_high,心拍数が高い
+monitor_spo2_weak,SpO₂信号が弱い
+monitor_spo2_awaiting_pulse,SpO₂が脈波信号を待機中
+monitor_spo2_low,SpO₂が低い
+monitor_abp_zeroing,ABPゼロ化中
+monitor_abp_disconnected,ABP 接続切れ
+monitor_abp_no_pulse,ABP 脈拍検出不可
+monitor_abp_low,動脈圧低
+monitor_abp_high,動脈圧高
+monitor_co2_disconnected,CO₂ 接続切れ
+monitor_co2_waiting,CO₂ 試料待機中
+monitor_co2_low,呼出 CO₂ 低
+monitor_co2_high,呼出 CO₂ 高
+monitor_co2_no_breath,呼吸検出不可
+monitor_co2_disconnect,CO₂ 接続解除
+monitor_co2_reconnect,CO₂ 接続再付与
+wound_hold_pressure,圧迫止血
+wound_clear_debris,傷口の破片を除去
+wound_covered_site,被覆部位を確認
+wound_brace_object,埋没異物を固定
+wound_no_debris_visible,異物確認なし
+wound_no_pressure_needed,圧迫不要
+wound_debris_finding,右手の傷に小さな破片あり
+wound_debris_cleared,傷の異物除去。ほこりや破片は取れたが、まだ出血している。
+wound_chip_to_tray,ほこりや破片をトレイに引きずり出そう。あるいは、破片とトレイを交互にタップしよう。
+wound_ready_wrap,手を離すと再び出血する。カバー用の包帯を選んで覆おう。
+wound_released_wrap,圧力を抜いたが、まだ出血している。カバー用の包帯を選んでよ。
+wound_hold_pad,リング内のパッドを押し続けてください。
+wound_pad_target,止血パッド
+wound_chip_target,破片{0}
+wound_tray_target,受け皿
+wound_wrap_basic,普通の包帯
+wound_wrap_hemostatic,止血包帯
+wound_wrap_topical,薬剤入り包帯
+clinic5_license_name,医師免許プレート
+clinic5_license_desc,プレートはシャッター左の展示ケースに直接置く。診療初日の翌日からは、開店後に出しても当日中に患者が来ることがある。紛失時の再発行は、1級なら免許係、2級以上なら医療機器商へ。
+clinic5_officer_name,医療免許係
+clinic5_officer_intro,メドベイの免許係です。診療台帳を見せてもらえますか？
+clinic5_officer_quote,引き継ぎは{0}件ですね。{1}級への昇格要件を満たしています。手数料は{2}クレジットです。
+clinic5_officer_return,来週また来てください。
+clinic5_officer_pay,手数料を払う（{0}クレジット）。
+clinic5_officer_promote,こちらが{0}級の免許です。これで医療機器商から新しい機器を買えますよ。
+clinic5_officer_intro_silva,メドベイの免許係です。シルバ医師のことは聞きました。診療台帳を見せてもらえますか？
+clinic5_officer_last_page,台帳の最後は、シルバ医師ですね。診療費の欄は空いています。急ぎませんから、落ち着いたら残りを見せてください。
+clinic5_officer_ward_pending,最後のページはまだ「病棟からの連絡待ち」のままですね。
+clinic5_officer_registration,先にひとつだけ。シルバ医師の死亡届ですが、「立会医師」の欄がまだ空いています。
+clinic5_registration_sign,私が署名します。
+clinic5_registration_stayed,あの日は、医師として診たわけじゃありません。付き添いとして記録してください。
+clinic5_registration_line,付き添いの欄もあります。ここに署名を。
+clinic5_registration_signed,用紙の最後に自分の名前を書く。
+clinic5_officer_folded_page,折った紙が挟まっていますね。うちの用紙じゃない。「当直の先生へ」とあります。あなた宛てですね。
+clinic5_officer_handwriting,折り目のところにあるのは、私の字だ。
+clinic5_officer_supervisor,このプレートは一か所だけ変わります。指導医の欄、これからはご自身で署名を。
+clinic5_officer_due,クレジットは取っておいてください。{0}日目にまた来ます。
+clinic5_plate_grade,医師免許・{0}級（全4級）
+clinic5_plate_obsolete,このプレートは旧版。
+clinic5_plate_displayed,飛び込み患者を受け入れ中。
+clinic5_plate_stored,飛び込み患者を受けるには、このプレートをシャッター左の展示ケースに直接置く。
+clinic5_plate_progress,{0}級まで・対象症例 {1}/{2}件
+clinic5_plate_gap,昇格まであと{0}件。
+clinic5_plate_qualified,昇格に必要な症例数に到達。
+clinic5_plate_max,最高等級・対象症例{0}件を完了
+clinic5_plate_supervisor,指導医：シルバ医師
+clinic5_plate_independent,独立開業・{0}日目から
+clinic5_plate_s17_closed,S-17 終結・{0}日目
+bed_silva_admit,人形を受け入れる
+bed_silva_title,シルバ医師の講習
+bed_silva_subject,シルバ医師の訓練人形
+bed_silva_loan,貸出機器
+bed_silva_return,シルバ医師のところへ戻る
+bed_silva_history_first,人形の手首のポンプを回すよ。バッグを押したら胸が上がるか、見ててくれ。
+bed_silva_history_strip,人形の心拍は設定しておいた。記録紙と手動除細動器も持ってきたよ。今日はどっちも君に任せる。
+bed_silva_history_cuff,人形の腕にカフを付けておいた。2回測って、その間にM4の何が変わるか見てごらん。
+bed_silva_admission,人形の診療録を開いてくれ。制御盤はこっちでやるよ。
+bed_silva_complete,これで練習はおしまい。カウンターに来て、何が分かったか聞かせてくれ。
+bed_silva_cycle,M4で血圧を自動測定にして。同じ腕で2回測ろう。
+bed_silva_stop_cycle,下の操作で自動測定を止めて。新しい値は動脈圧と合ってるかな？
+bed_silva_first_pressure,血圧の表示を見て。カフが膨らんでから緩む。最初の値が出るまで待とう。
+bed_silva_second_pressure,カフは自動のまま。人形のポンプを少し弱めるよ。どの数字が先に変わるか見てて。
+bed_silva_zero_line,圧ラインはつないだ。カフを動かす前に、M4でゼロ点合わせをしてくれ。
+bed_silva_wait_line,ラインが落ち着くまで、少し待とう。動脈圧の波形を見てて。
+bed_silva_flag_low,どっちの値も低いな。次の班が分かるように、引き継ぎ票に書いといてくれ。
+field_pressure_steady,血圧は安定
+field_pressure_low,低血圧を記録
+field_pressure_compare,測り直したカフ血圧と動脈圧を比べよう。
+field_pressure_rationale,また手が冷えてきた。二つの血圧を比べて、循環を確かめよう。
+field_pressure_document,また手が冷えてきた。二つの血圧を比べて、所見を引き継ぎ票に書こう。
+field_pressure_record_steady,血圧は安定
+field_pressure_record_low,低血圧を記録
+field_pressure_retry,票を出す前に、二つの測定値をもう一度見よう。
+field_pressure_low_recorded,受け入れ班への引き継ぎ票に低血圧を記載。
+field_pressure_steady_recorded,再測定で血圧が安定していることを記載。
+bed_silva_wait_aed,手を離して。AEDが終わるまで待って、指示を読んでくれ。
+bed_silva_wait_pulse,もうちょっと指を当てたまま。よく感じてみて。
+bed_silva_wait_mask,マスクをぴったり当てる。バッグをつないだら、人形の胸板が上がるか見てごらん。
+bed_silva_m3_leads,M3の電極を人形につないで。リズムを紙に残そう。
+bed_silva_six_seconds,M3で6秒間、波形を取ってくれ。途中で切れてないのを見たいんだ。
+bed_silva_strip,今の波形を印刷して。ベッド脇のファイルで見られるよ。
+bed_ecg_filed,ベッドサイドのフォルダに ECG ファイルがある。
+bed_ecg_unreadable,読み取れないトレース。胸部リードを確認せよ。
+bed_silva_energy,今度は君が設定する番だよ。この人形の訓練では、手動除細動器を300 Jにしてくれ。
+bed_silva_recover_pulse,リズムが変わったな。手首をもう一度触って。脈は戻ったか？
+bed_silva_probe,次は指クリップを付けて。さっき触れた脈を拾うか見てごらん。
+bed_silva_pressure,カフで血圧を測って。引き継ぎのとき、その値も教えてくれ。
+bed_silva_handover,脈も見た、血圧も記録した。準備ができたら俺に引き継いでくれ。
+bed_silva_settle,カフと指クリップ、もう少し待ってみよう。血圧が出たら、脈が落ち着いてるか見てくれ。
+bed_silva_deliver,みんな、人形から離れたか？ よし。訓練用のパッドで『ショック』を押してくれ。
+bed_silva_clear,下の『胸骨圧迫を停止』を押して。電気を流す前に、人形から手を離そう。
+bed_silva_charging,バーを見て。『READY』が出るまで待つんだ。
+bed_silva_charge,じゃあ充電してみよう。バーから目を離さないで。
+bed_silva_wrist,君から見て左。そこが人形の右手だ。選んで手首に触れてみて。何か感じるか？
+bed_silva_compress,脈がないか。じゃあ胸板を押して、胸骨圧迫を始めよう。
+bed_silva_ecg,圧迫はそのまま。心電図の電極をつないで、心拍のリズムを見よう。
+bed_silva_mask,バッグとマスクを付けよう。胸板が持ち上がるか見ててくれ。
+bed_silva_analyze,人形から手を離して。AEDの解析が終わったら、音声の指示を聞こう。
+bed_silva_lung,模擬肺を接続済み。バッグを押すと、胸板が持ち上がる。
+bed_silva_drill,人形での練習
+bed_silva_feeling,人形の脈を確認中…
+bed_silva_still,人形の脈が触れない。
+bed_silva_recheck,人形の脈をもう一度確認する。
+bed_silva_beating,人形の脈が触れる。
+bed_silva_quiet,息がゆっくりになり、やがて止まる。そのまま先生のそばにいる。
+bed_silva_wrist_second,さあ、もう一度。今度はどうだったか、聞かせてくれ。
+bed_silva_wrist_nothing,手首に脈は触れない。
+bed_silva_blank_line,診療録の最後の一行が空いている。あとは当直医の名前だけだ。
+bed_silva_read_chart,先生の診療録を読む
+bed_silva_quiet_counter,先生の手首に指を当てたまま。脈がゆっくりになり、やがて止まる。
+bed_silva_pillow,先生の頭の下の枕を直す。
+bed_silva_chair,シルバ先生がこちらを見上げる。息は浅い。
+bed_silva_died,シルバ医師が亡くなった。
+bed_silva_chart,先生の診療録に署名する
+bed_silva_comfort,先生が楽な姿勢にする
+bed_silva_sit,先生のそばに座る
+bed_silva_hand,シルバ先生の手を握る。
+silva_case_note_name,シルバ医師の症例メモ
+silva_case_note_desc,シルバ医師が折り畳んだメモ。店の書類とまとめておこう。
+silva_archive_card_name,回復記録 S-17
+silva_archive_card_desc,医療機器商が見つけてきた、くたびれた複写。
+silva_ask_s17,シルバ先生のメモにS-17とありました。複写はまだ残ってますか？
+silva_collect_s17,S-17の複写、見つかりました？
+silva_archive_request,S-17か。保管場所なら分かる。次に台車で来たとき、声をかけてくれ。
+silva_archive_delivered,あったぞ。時刻は2つとも先生の字だな。最後の何回かは、木箱も俺が開けてやったんだ。ほら、メモと一緒に取っとけ。
+silva_archive_no_space,ベルトの下に挟んである。ファイルボックスか机に空きを作ってくれ。また持ってくるよ。
+silva_name,シルバ医師
+silva_intro,看板に君の名前が出てたな。手を貸してくれ。うちの古い人形、相変わらず重くてね。
+silva_dummy,そこの線、気をつけてくれよ。人形の手首の小さなポンプ、ようやく直したんだ。
+silva_offer,それじゃ、人形をベッドに載せようか。
+silva_setup,先にラックへモニターとAEDを取り付けてくれ。人形が滑り落ちないよう、私が押さえておく。
+silva_day1_history,樹脂の外装と金属フレームの訓練用人形。脈拍を再現できる。シルバ医師が心停止の訓練を開始した。
+silva_start,せーの。持ち上げるぞ。
+silva_skip,今日はやめときます、先生。
+silva_skip_reply,分かった。人形は上に戻しておくよ。
+silva_debrief,もう一度、手首を確かめてたな。どうだ、2度目は脈が触れたか？
+silva_debrief_plate,医師免許のプレートは引き出しにしまわず、シャッター左の展示ケースに出しておけ。あれが見えないと、患者は窓を叩かないからな。
+mentor_intern_debrief_plate,ワイルドがよこす研修医は、この練習だけでおしまいってのが多くてな。医師免許のプレートをシャッター左の展示ケースに出してくれ。君は続けるんだって分かるから。
+silva_goodbye_i,はい。2度目は触れました。
+silva_l1_a,今、いいかい？ あの手首のポンプ、ちょっと試しておきたいんだ。
+silva_l1_b,まず脈からだ。処置が済んでも、引き継ぐ前にもう一度確かめるんだぞ。
+silva_l2_a,ほら、上着に記録紙が1本入ったままだった。夜勤のときは、いつも君が用意してくれたな。
+silva_l2_b,人形の心電図を6秒きっちり取ってから、手動除細動器を自分でセットしてみてくれ。私は手を出さずに見てるよ。
+silva_l3_a,この留め金、開けてくれるか。昇降機で何度か試したんだが、どうにも開かなくてね。
+silva_l3_b,人形の腕のカフを自動測定にしてくれ。2回測れたら、何が変わったか教えてくれ。
+silva_l4_a,ちょっと座らせてくれ。昇降機からここまでで、2度も立ち止まったよ。
+silva_l4_b,ゆっくりで。肩につかまってください。今日はケース、持ってないんですか？
+silva_l4_c,家に置いてきた。今日は君の顔を見に来ただけだよ。
+silva_visit_a_open,今日は人形なしだ。通りがかりでな。この前、上に送った患者の引き継ぎ票、控えは取ってあるか？ 見せてくれ。
+silva_visit_a_back,署名ははっきりしてる。そのあと、病棟から連絡は来たか？
+silva_visit_a_unasked,診療録には署名をもらいました。その先は聞いてません。
+silva_visit_a_returned,1枚、戻ってきました。夜勤の看護師さんから、血圧の横に時刻を、と。
+silva_visit_a_reply_unasked,私も、聞かなかったことが一度ある。一度だけだ。今も覚えてるよ。
+silva_visit_a_reply_returned,じゃあ、君のほうが一歩先だな。何年も待った伝票が1枚ある。結局、上から何も戻ってこなかった。
+silva_visit_b_open,昇降機から来る途中で、一度休んだよ。ひと言、代わりに書いてくれないか。手が震えてペンが持てなくてね。
+silva_visit_b_fold,折り目の外側に。「当番の先生へ」。
+silva_visit_b_done,書きました。
+silva_visit_b_who,誰に渡すんです？
+silva_visit_b_reply,そのときの当番に。その人のものだよ。
+silva_visit_b_leaving,引き継ぎが{0}件。40件で免許係が来る。そうなる前に、もう一度来たいもんだ。
+silva_visit_c_open,昨日、ひとり亡くしたそうだな。診療録は見返したか？
+silva_visit_c_read,見ました。最後に測ったのは私です。
+silva_visit_c_not_yet,まだです。
+silva_visit_c_reply_read,それでいい。亡くした人だって、今も君の患者だ。
+silva_visit_c_reply_not_yet,空いてるベッドの「最近の症例」にある。まず、最後に測った時刻を見ておけ。亡くした人だって、今も君の患者だ。
+silva_visit_continue,続ける。
+silva_case_arrival,シルバ先生の部屋を片づけました。人形は外の台車に載せてます。
+silva_case_tag,それと、このケース。留め金の札にここの部屋番号が書いてました。留め金には誰も触ってません。
+silva_case_open,留め金を開ける。
+silva_case_contents,留め金は一度で開いた。中には記録紙が1本と、人形の手首にあるポンプの予備のゴム球が入っている。
+silva_newcomer_name,新人研修医
+silva_newcomer_asks,ワイルドさんから、シルバ先生の人形はここにあるって聞きました。先生、どっちを持てば？
+silva_newcomer_answer,足のほうを持って。手首にポンプがあるから、脈は2度触って確かめるんだよ。
+silva_newcomer_sign,今日の引き継ぎ票に署名する。
+silva_newcomer_pockets,ポケットに手を入れたまま見守る。
+silva_newcomer_step_back,一歩下がって見守る。
+silva_l1_choice,練習しましょう。
+silva_l4_ack,ゆっくりでいいですよ、先生。
+silva_last_a,先生、今日は私が当番です。ゆっくりで。ここにいますから。
+silva_last_b,君がいてくれると心強いな。ありがとう。
+silva_recollect_a,先生の診療録の末尾に、自分の名前を書く。
+silva_thanks_a,メドベイが引き取ってくれました。先生、どうも。待ってる仲間にも知らせてきます。
+silva_thanks_b,友達はメドベイが引き取ってくれました。ここで付き添わせてくれてありがとう。ひとりで上がるのは怖かっただろうから。
+silva_thanks_c,引き継ぎ票は受け取りました。すぐ一緒にメドベイへ上がります。開けてくれて、ありがとう、先生。
+silva_thanks_d,班長には遅れるって言ってあります。待ってもらえばいい。友達を診てくれて、先生、ありがとう。
+clinic_reply_transfer_solo_ride,先生、車を呼んでくれてありがとう。メドベイに着いたら、何て言えばいいですか？
+clinic_ack_transfer_solo_ride,途中で具合が変わったら、すぐ搬送班に伝えてください。
+clinic_reply_attendant_loss,ありがとうございました。少しだけ、時間をもらえますか。
+clinic_reply_takeover,ここからは私たちが引き継ぎます。カルテも上に持っていきますね。
+clinic_reply_takeover_resident,あんたか。夜勤をやめてから、もう一度測れってせっつく人がいなくなったよ。
+clinic_reply_takeover_intern,ジョー・ワイルドの紹介で来た人？ 上でシルバ医師から聞いたよ。手つきがいいって。
+clinic_ack_takeover,最新の所見はカルテに書いてあります。
+clinic_reply_takeover_witness,先生、呼んでくれてありがとう。メドベイにもう引き継げましたか？
+clinic_ack_takeover_witness,はい。カルテも一緒に渡しました。
+clinic_ack_deferred,また話したくなったら、いつでも来てください。
+clinic_ack_discharge_note,この紙は手元に置いておいて。具合が悪くなったら、また来てください。
+clinic_reply_discharge_solo,だいぶ楽になりました。診てくれてありがとう、先生。
+clinic_ack_discharge_solo,帰ったら、しばらくゆっくり休んでください。
+clinic_ack_discharge_escort,よかった。帰ったら、無理させずに休ませてあげて。
+clinic_reply_discharge_escort,ようやく落ち着きました。時間を取って診てくれてありがとう、先生。
+clinic_ack_discharge_return,また具合が悪くなったら、すぐ連れてきてください。
+clinic_ack_transfer_solo,着いたら、メドベイの人にその紙を見せてください。
+clinic_ack_transfer_cot,簡易ベッドに移してからの測定値に印を付けておきました。看護師さんがすぐ分かるはずです。
+clinic_ack_transfer_grate,長靴はあとでいい。この引き継ぎ票だけ持っていってください。
+clinic_ack_transfer_courier,配達が済んだら、相棒の様子を見に行ってあげて。
+clinic_ack_transfer_security,引き継ぎに必要なことはメドベイに伝えてあります。
+clinic_ack_transfer_neighbor,ご家族は、搬送先の病棟で今後のことを聞けます。
+clinic_ack_transfer_news,詳しいことはメドベイに直接聞いてみてください。
+clinic_ack_transfer_company,そばにいてもらえて、あの人も心強かったと思いますよ。
+clinic_ack_transfer_slip,向こうに着いたら、担当の人にこの引き継ぎ票を渡してください。
+clinic_ack_transfer_boss,親方が何か聞いてきたら、私のところに来るよう言ってください。
+silva_last_ack,さようなら、先生。
+silva_counter_stool,腰掛けを元の場所へ戻す。今日は休診だ。
+silva_diagnosis,先生、今日の引き継ぎ、本当に私が署名するんですか？
+silva_host_stay,少し、そばにいてくれるかい？
+silva_host_admit,先生をベッドへ運ぶ。
+silva_host_sit,先生の隣に座る。
+silva_farewell_stay,シルバ医師のそばにいる。
+silva_host_plate_note,このプレートを開き、シルバ医師のメモを読む。
+silva_note_unfolded,免許係が帰り、紙を広げる。シルバ医師の筆跡だ。
+silva_note_request,頼まれたのは一つ。S-17の患者の血圧は、2度目にいくつだったのか。部品台車の男が複写を持っている。
+silva_note_request_bed,シルバ先生から頼まれたのは一つ。S-17の患者の血圧は、2度目にいくつだったのか。部品台車の男が複写を持っている。
+s17_new_file,空いてるベッドに新しいファイルが届いてる。S-17だ。
+bed_silva_stopped,先生の反応がなくなった。脈を確認しよう。
+bed_silva_bag,バッグを押すと、先生の胸が持ち上がる。
+bed_silva_personal,処置を続けるか、先生のそばに座るか。
+bed_silva_quiet_bed,シルバ先生は目を閉じたまま、静かに横たわっている。
+bed_silva_quiet_chair,もう呼びかけても返事はない。
+bed_silva_return_bed,先生のベッド脇に戻る
+silva_resident_reply,いつも通り、足からですね。こっちは持ってます、先生。
+silva_choice_clinic,君が夜勤のときは、帰って朝までよく眠れた。この用紙には君が署名してくれ。
+mentor_intern_intro,ワイルドに、ここに来れば会えると聞いてね。シルバだ。ほら、人形を運ぶのを手伝ってくれ。
+mentor_intern_lift,いいですよ。どっちを持てば？
+mentor_intern_pump,足のほうを頼む。手首の中に小さなポンプがあってね。あとでスイッチを入れるから、脈を取ってみてくれ。
+mentor_intern_sign_question,終わったら、引き継ぎには誰が署名するんです？
+mentor_intern_sign_reply,君だ。私は見てる。
+mentor_intern_water,この階の水を売ってるのは君だって、ワイルドから聞いたよ。じゃあ今月、誰がツケで買ってるかは、私より詳しいな。具合が悪くなるのも同じ連中だ。
+mentor_intern_fish,水槽で働いてるって聞いたよ。じゃあ、濡れた靴のまま、交代までどれだけ我慢するかも知ってるな。
+mentor_intern_ranch,ワイルドが、ネズミを飼ってると言ってたよ。噛まれたことは？ なら、傷の本当のところは2日目に分かるって知ってるな。
+mentor_intern_strip_paper,予備の記録紙を持ってきた。いざってときにすぐ届くよう、ベッド脇に置いておくんだよ。
+mentor_intern_grade2,引き継ぎ{0}件か。これでワイルドに一杯おごらせられるな。
+mentor_intern_grade3,引き継ぎ{0}件。もう研修医と名乗らなくていい。君は医者だ。
+mentor_intern_stay,ここにいます、先生。手を握って。
+ui_handover_manikin,シルバに交代を渡せ。
+supplier_browse,品物を見せて。
+license_reissue_visit,メドベイの免許係です。プレートの紛失届が出てますね。再発行は20クレジットです。
+license_reissue_pay,再発行を頼む（20クレジット）。
+license_reissue_defer,今は何とかします。
+license_reissue_granted,新しいプレートです。診療するときは展示ケースに入れてください。
+license_reissue_wait,置き場所と20クレジットを用意しておいてください。後日また来ます。
+ui_drill_handed_over,シルバが交代を受け取った。ドリル完了。
+clinical_freight_history,貨物ゲートで荷がずれて、胸を直撃したんです。どかしたときは、まだ息をしてました。
+clinical_freight_weak,脈が弱い。呼吸を見ておこう。
+clinical_freight_airway,バッグで息が入りやすくなった。脈と血圧をもう一度。
+referral_patrol_gate,通行証を確認してたら、相棒が手すりをつかんで、そのまま倒れた。メドベイにはゲートから連絡した。
+referral_neighbor_smoke,ダクトが燃えて、階段が煙でいっぱいに。隣の人は外に出せましたけど、息と息の間がどんどん長くなって。
+referral_neighbor_lift,上の昇降機のそばで、隣の人が座り込んで胸が痛いって。助けを呼んだときには、もう返事がなくて。
+referral_patrol_smoke,最後の一人まで煙の外に出したところで、相棒がマスクを外して、壁づたいにずり落ちた。息をしてるかも分からないくらいで。
+referral_patrol_title,警備員と巡回の相棒
+referral_neighbor_title,上階住民と近所の人
+referral_patrol_speaker,巡回の相棒
+referral_neighbor_speaker,近所の人
+referral_patrol_handover,相棒はメドベイに引き継いだって、ゲートに伝えてくる。受け入れてくれて助かったよ、先生。
+referral_neighbor_handover,どの病棟に行けばいいか、ご家族に知らせてきます。隣の人を診てくれてありがとう、先生。
+bed_site_airway,気道
+bed_site_chest,胸部
+bed_site_arm,腕と手
+bed_site_hint,患者の部位を選択。
+body_head,頭
+body_abdomen,腹部
+body_right_upper_arm,右腕上部
+body_right_forearm,右前腕
+body_right_hand,右手
+body_left_upper_arm,左上腕
+body_left_forearm,左前腕
+body_left_hand,左手
+body_right_thigh,右大腿
+body_right_lower_leg,右下肢
+body_right_foot,右脚
+body_left_thigh,左大腿
+body_left_lower_leg,左下肢
+body_left_foot,左脚
+body_body_chart,身体図
+body_practice_hint,損傷を確認するには、マークされた部位をクリックしてください。
+body_case_notes,症例ノート
+body_trauma_practice,外傷練習
+body_fracture,骨折
+body_bleeding,出血
+body_splint_in_place,固定具装着
+body_bleeding_controlled,出血を抑制
+body_no_visible_injury,外傷は見られない。
+body_apply_dressing,包帯を巻く
+dressing_choices,包帯を選ぶ
+dressing_included,備え付けの包帯
+dressing_hemostatic,止血包帯
+dressing_topical,薬剤入り包帯
+dressing_standard,切り傷ややけどに使えます。
+dressing_long_wrap,出血が多いときは多めに巻きます。
+dressing_short_wrap,最初から使うと、少ない回数で巻けます。
+dressing_quick_check,浅い切り傷は早めに再確認できます。
+dressing_topical_heavy,通常の時間に戻します。
+dressing_hemostatic_issue,大量出血には止血用バンド。
+dressing_topical_issue,火傷には清潔な包帯。
+dressing_stock_changed,選択した包帯は在庫切れです。
+dressing_name_price,{0} · {1} Cr
+dressing_two_wraps,ガイドに沿って巻いてください。1周で1層です。
+body_apply_splint,骨折を固定
+trauma_cart,荷役カートが傾いた。運転手を救出したが、担架上に血が滲んでいる。手と足が痛いと訴えた。
+trauma_dock,荷役場で同僚の腕に鋭い刃が当たった。布を当てたが、血が滲み出ている。
+trauma_no_bleed,ここには包帯は不要。
+trauma_no_fracture,ここには固定具は不要。
+trauma_dress_first,ここはまず止血から。
+trauma_dressing,包帯を装着中。
+trauma_splinting,固定具を装着中。
+trauma_dressed,包帯固定完了。出血制御済み。
+trauma_splinted,固定具固定完了。肢体を支持。
+trauma_stop_bleed,手渡す前に出血を制御。
+trauma_secure_limb,手渡す前に損傷した肢体を固定。
+trauma_spontaneous,脈拍あり。呼吸は補助なし。
+trauma_recheck,出血制御済み。脈拍と血圧を再確認。
+trauma_watch,患者は自力で呼吸している。
+trauma_soaking,血が染み出ている。損傷した肢体を確認。
+procedure_cancel,キャンセル
+procedure_wrap,ロールをガイドまで引いて、腕や脚の周りを一周させてください。
+procedure_wrap_taut,たるまないようにガイドに沿って巻きます。1周で1層です。
+procedure_wrap_pull,ロールを外側へ引いて、包帯を張ってください。
+procedure_wrap_ease,ロールを少し内側のガイドへ戻してください。
+procedure_wrap_slack,たるみが取れるまで、包帯に沿ってロールを戻してください。
+procedure_regrip,ロールをつかみ直し、包帯を張ってから続きを巻きます。
+procedure_release,手を離すと包帯を留めます。
+procedure_fastening,包帯を固定中…
+procedure_fastened,包帯を固定しました。
+procedure_wrap_refasten,ロールをつかんでから手を離すと、包帯を留められます。
+procedure_align,両方の骨の端をドラッグして枠に合わせてください。
+procedure_plate,骨の継ぎ目に固定プレートを置いてください。
+joint_practice,脱臼練習
+joint_dislocated,肩関節脱臼
+joint_done,関節を元の位置に戻しました
+joint_action,脱臼を整復
+joint_arrival,同僚が荷役の段から滑り落ちました。肩がズレているように見えます。意識あり、腕を固定しています。
+joint_wrong,ここには矯正が必要な脱臼はありません。
+joint_work,関節を合わせます。
+joint_finished,関節を元の位置に戻しました。腕を再確認します。
+joint_before_handover,手渡す前に脱臼を治す。
+joint_observation,患者は片肩を痛がっている。
+joint_followup,脈、酸素飽和度、血圧を再確認。
+joint_socket,丸い骨端を関節穴に押し込み、離す。
+joint_ready,転送準備完了。
+joint_phase,監視中
+case_loading_dock,荷役ドックの落下事故
+case_freight_cart,貨物カート事故
+case_pump_room,ポンプ室の崩壊
+case_sudden_collapse,突然の倒壊
+clinic_check_circulation,循環を確認
+clinic_bedside_equipment,ベッドサイド機器
+clinic_close_equipment,機器を閉じる
+clinic_treatment_record,治療記録
+clinic_consultation_record,相談記録
+clinic_confirm_consultation,この診療を終了する？
+clinic_discharge_wrist,退院前に手首の循環を確認。
+clinic_discharge_pressure,帰宅前にカフで血圧を測り直す。
+clinic_parcel_courier,貨物送付の配達員で、同僚です。
+clinic_courier_thanks,残りの配達は私が回ります。相棒の手当て、ありがとうございました。
+clinic_dock_wound_history,荷役場で相棒の右のブーツが箱に挟まって。靴下まで血でぐっしょりです。包帯、ありますか？
+clinic_courier_arrival,同僚が荷役場で割れた箱を踏んだんです。ブーツから血が出てて、その足に体重をかけられません。
+clinic_checking_site,ここでの循環を確認します。
+clinic_pulse_other_side,ここでの脈拍を感じました。怪我をした側を確認します。
+clinic_recheck_after_care,ここでの脈拍を感じました。治療後に再確認します。
+clinic_pulse_dry_dressing,脈拍を感じました。包帯は乾いています。
+clinic_warm_hand,手は温かいです。脈拍を感じました。
+clinic_check_right_foot,右足の循環を確認します。
+clinic_check_left_foot,左足の循環を確認します。
+clinic_check_right_hand,右手の循環を確認します。
+clinic_check_left_hand,左手の循環を確認します。
+clinic_watch_wound,新しい出血に注意します。
+clinic_rest_arm,一息つきます。
+clinic_wound_receipt,出血は止まりました。循環を確認しました。
+clinic_joint_receipt,関節を整えました。循環を確認しました。
+clinic_delayed_dressing,怪我は少し出血してから包帯を巻きました。
+clinic_repeat_observations,再観察データを受信しました。
+clinic_repeat_cuff,手渡す前に血圧を再測定してください。
+clinic_repeat_probe,指にセンサーを付け、値が落ち着くまで待つ。
+clinic_observe_longer,患者をもう少し長く観察します。
+clinic_observation_paused,観察一時停止。患者を再確認してください。
+clinic_observation_watch_paused,監視一時停止。
+clinic_observation_thought,さっきと様子が違うな。もう一度診てから観察を再開しよう。
+clinic_basic_intake,簡単な傷なら診られる。蘇生するなら、ラックに機器を付けて電源を入れておかないと。
+clinic_med_history_chest,リフトから荷物を降ろしてたら、汗をかいて座り込んだんです。胸の締めつけが治まらないって。
+clinic_med_history_neuro,仕事の途中で鍵を落として、言葉もおかしくなりました。ベルが鳴ったときは普通に話せてたんです。
+clinic_med_history_burn,昨日、蒸気の配管で右腕をやけどしたんです。今日は震えがひどくて、立ってるのもやっとです。
+clinic_med_sternal_pressure,胸骨の奥に圧迫感。勤務中に痛みが始まった。
+clinic_med_burn_chills,やけどに熱感と腫れ。震えるほどの悪寒があり、感染を疑う。
+clinic_med_burn_response,やけどの赤みは残る。震えが減り、返事もしやすくなった。
+clinic_med_neuro_clear,発話はもうクリア。両腕は引き続き上げられています。
+clinic_med_neuro_tremor,ろれつが回らず、手を持ち上げると震える。
+clinic_med_neuro_drift,笑うと口の片側が下がる。左腕を上げたまま保てない。
+clinic_med_busy,現在のタスクを先に終わらせます。
+clinic_med_nothing_new,この場所には新しいことはなかった。
+clinic_med_fit_sampler,グルコースサンプラーを装着せよ。
+clinic_med_glucose_logged,グルコースの結果を記録表に記入せよ。
+clinic_med_transport_booked,メドベイは乗組員を送る。
+clinic_med_indication,今の所見では、この薬をもう一度使う理由がない。
+clinic_med_out_of_stock,密封されたパックとシリンジが必要だ。
+clinic_med_given,パックを投与した。患者の反応を再確認せよ。
+clinic_med_check_chest,胸部を診察せよ。
+clinic_med_check_sleeve,右の袖の下を診察せよ。
+clinic_med_check_neuro,患者の発話と動きを診察せよ。
+clinic_med_record_rhythm,転送前に読み取れるリズムを記録せよ。
+clinic_med_sample_finger,指先でグルコースを測定せよ。
+clinic_med_burn_untreated,前腕からブロードガードを投与する。在庫がなければ、やけどの処置をメドベイに頼む。
+clinic_burn_examine,袖の下で右前腕を診察せよ。
+clinic_burn_lift_sleeve,右の袖を上げ、皮膚を診察せよ。
+clinic_burn_cover,火傷を覆う。
+clinic_burn_cover_hint,右前腕の火傷を覆え。
+clinic_burn_dressed,清潔な包帯が敷かれている。
+clinic_burn_referral,火傷を救急病棟へ転送
+clinic_burn_referral_pending,感染の治療はメドベイが引き継ぐ。搬送前に手首の脈を確認する。
+clinic_burn_referral_receipt,やけどは被覆済み。メドベイに所見を渡し、感染の治療を引き継いだ。
+clinic_infection_pack,両前腕のいずれかに BroadGuard を使用せよ
+clinic_broadguard_referral,使えるブロードガードがない。感染の治療をメドベイに引き継ぐ。
+clinic_broadguard_referral_thought,使えるブロードガードがないな。感染の治療はメドベイに頼もう。
+clinic_broadguard_referral_done,感染の治療はメドベイに引き継いだ。治療は引き続き必要。
+clinic_infection_hint,感染を疑う。両前腕のいずれかに BroadGuard を使用せよ
+clinic_electric_live,損傷したケーブルはまだ電気を帯びている
+clinic_electric_disconnect,電源ケーブルを切断せよ
+clinic_scav_second_opinion,もう一人に診てほしい
+clinic_scav_counter,水のことばっかり聞かれたんです。胸の音は誰も聞いてくれなくて。
+clinic_scav_budget,診てもらう分に、{0}クレジットあります。お願いできますか？
+clinic_scav_admit,その咳、診せてもらおうか。
+clinic_scav_trade,水の話に戻ろう。
+clinic_scav_history,気になるのは咳です。荷役デッキの下で通気口を掃除してから出るようになって。灰色の粉がそこら中に舞ってました。
+clinic_scav_wheeze,息の終わりに毎回喘鳴。マスクのフィルターに灰色の粉じんが付着。
+clinic_scav_mask,頭部を選び、バッグとマスクを装着する。
+clinic_scav_response,喘鳴が和らぎ、息を切らさずひと文を話せる。
+clinic_scav_receipt,呼吸が改善。通気口の粉じんについて搬送班に伝達済み。
+clinic_scav_thanks,さっきより息が楽になりました。咳を診てくれてありがとう、先生。
+clinic_med_low_result,血糖値が低い。トレイを確認しよう。
+clinic_med_recheck_glucose,パックを少し置いて、血糖値を再確認しよう。
+clinic_med_call_crew,救急班に連絡する。
+clinic_med_recheck_wrist,乗組員が去る前に、腕をもう一度確認する。
+clinic_med_crew_coming,メドベイの医療班が向かっています。
+clinic_med_receipt_coronary,胸痛と心拍異常を乗組員に報告した。
+clinic_med_receipt_neuro,ろれつ、腕の脱力、血糖値を搬送班に報告済み。
+clinic_med_receipt_sugar,再確認で血糖値が回復した。
+clinic_med_receipt_infection,やけどの所見と処置記録を搬送班に引き渡した。
+clinic_med_practice_lift,昇降台
+clinic_med_practice_keys,落とした鍵
+clinic_med_practice_roll,点名
+clinic_med_practice_steam,蒸気配管の火傷
+clinic_med_neuro_exam,発話と運動
+clinic_med_examine,診察
+clinic_med_glucose_action,血糖値を確認
+clinic_med_fit_tray,注射器トレイを装着
+clinic_med_crew_called,医療班を要請済み
+clinic_med_call_medbay,メドベイを呼ぶ
+clinic_med_crew_here,医療班が到着
+clinic_med_crew_eta,医療班到着まで · {0}秒
+clinic_med_glucose_value,血糖値 · {0:0.0} mmol/L
+clinic_med_selection,選択済み · {0}
+clinic_med_administer,選択したパックを投与
+clinic_med_first_cases,最初のケース
+clinic_med_more_cases,追加のケース
+clinic_supply_pulsevine,パルスヴィーン
+clinic_supply_moonmoss,ムーンモス
+clinic_supply_frostkelp,フロストケルプ
+clinic_supply_sugarpod,サガープッド
+clinic_supply_pulseseed,パルスヴィーン種子
+clinic_supply_mossseed,ムーンモス胞子
+clinic_supply_kelpseed,フロストケルプ胞子
+clinic_supply_sugarseed,糖豆の種
+clinic_supply_pulseraw,パルスビンの先
+clinic_supply_mossraw,月苔の葉
+clinic_supply_kelpraw,氷海藻の帯
+clinic_supply_sugarraw,糖豆の種
+clinic_supply_sow,水があれば、動力型水耕栽培ユニットで一夜で育つ。
+clinic_supply_harvest,空の計量筒と一緒にブレンダーに入れる。
+clinic_supply_tray,注射器トレイ
+clinic_supply_tray_info,ベッドサイドラックに装着して密封パックを準備する。
+clinic_supply_meter,血糖サンプラー
+clinic_supply_meter_info,ベッドサイドラックに装着して患者の血糖値を確認する。
+clinic_supply_syringe,滅菌注射器
+clinic_supply_syringe_info,治療パックに 1 本。
+clinic_supply_broad,ブロードガード
+clinic_supply_gluco,グルーコレスキュー
+clinic_supply_clear,クリアフロー
+clinic_supply_pulse,パルスリフト
+clinic_supply_broad_info,感受性感染症用の密封抗菌パック。
+clinic_supply_gluco_info,低血糖確認用密封グルコースパック。
+clinic_supply_clear_info,循環サポート用密封液体パック。
+clinic_supply_pulse_info,循環を支援する密封パック。脈拍が遅い、低血圧、アレルギー反応、気管支痙攣による喘鳴に使用。
+clinic_supply_bench,滅菌仕上げベンチ。
+clinic_supply_bench_info,仕上げ済みの抽出物を置く。レシピを選択し、2 つのパックを密封する。
+clinic_supply_hydro,水耕栽培ユニット。
+clinic_supply_tools,床側検査ツール。
+clinic_receipt_standing_loss,{0} 残高 −{1:0.##}
+clinic_receipt_security,セキュリティ
+clinic_receipt_upper,上層
+clinic_receipt_lower,下層
+clinic_med_escort_workers,作業員と同僚
+clinic_chem_finished,密封する前に、抽出物を確認する。
+clinic_joe_booking,研修医の推薦
+clinic_joe_description,ワイルドに登録料を払い、研修医になる。ジョーが不足機器の見積もりを持参する。上限は210クレジット。
+clinic_joe_subtitle,診療所への紹介
+clinic_joe_booked,ジョーの名簿に登録済み。
+clinic_joe_welcome,シルバ医師が研修医をもう一人取りたいそうです。診療所の登録は私がやります。店の営業は今までどおりで。
+clinic_joe_bedside,ベッド脇に足りない機器はこちらです。{0}
+clinic_joe_supplies,この消耗品で{0}クレジット増えます。{1}
+clinic_joe_quote,登録料は100クレジット。足りない機器を足すと、全部で{0}クレジットです。お名前を書いてよろしいですか？
+clinic_joe_prepaid,登録はワイルドの方で済んでいます。足りない機器は{0}クレジット分です。このまま進めますか？
+clinic_joe_prepaid_fitted,お支払いも済んでいますし、機器もそろっています。診療所を開きますか？
+clinic_joe_open_fitted,診療所を開く。
+clinic_joe_pay,{0}クレジットで登録する。
+clinic_joe_registered,登録できました。シルバ医師は明日来ます。機器はお店に置いていきますね。
+clinic_joe_changed,この見積もりでは通りませんね。お金はそのままお持ちください。明日また来ます。
+clinic_joe_later,分かりました。来週、書類を持ってまた伺います。
+clinic_joe_loan,診療所の貸出品・転売不可
+clinic_wild_hard,複雑な症例の紹介
+clinic_wild_hard_desc,グレード II なら、待機患者を誘うために「待機患者用」のネオン看板を表示。{0} の恩恵またはクレジットで、ワイルドが備品と備品があれば複雑なケースを送ってくれる。夜間救急台も閉店後に使える。
+clinic_wild_hard_bought,「待機患者用」のネオン看板をナンバープレートに設置。1 日あたりの患者数を 1 人増やせる。ワイルドが備品と備品があれば複雑なケースを送ってくれる。閉店後、移動マップから夜間救急台へアクセスする。
+clinic_wild_night,満床時の病棟紹介
+clinic_wild_night_desc,空の救急ベッドに転送して、満員なステーションの患者を予約します。治療完了で 150 クレジットが加算され、最大 550 クレジットまで（資材含む）がカバーされます。グレード IV、完全払い済のショップ、複雑なケア転送が必要です。
+clinic_wild_night_bought,夜間病棟の満床時紹介先に、あなたの診療所が登録されました。
+clinic_wild_require_doctor,医師免許
+clinic_wild_require_ii,グレード II 医師免許
+clinic_wild_require_iv,グレード IV 医師免許
+clinic_wild_require_shop,完全払い済のショップ
+clinic_supply_choose_recipe,レシピを選択
+clinic_supply_required_materials,必要な資材:
+clinic_supply_bench_finished_stock,完成品在庫
+clinic_supply_bench_output_full,仕上げベンチの出力が満杯です。完成品を収集してください。
+clinic_supply_craft,製造
+clinic_chem_broad,BroadGuard 抽出物
+clinic_chem_gluco,GlucoRescue 抽出物
+clinic_chem_clear,ClearFlow 抽出物
+clinic_chem_pulse,PulseLift 抽出物
+clinic_chem_sap,{0} 樹脂
+clinic_chem_active,アクティブ化された {0}
+clinic_chem_reacted,{0} は仕上げ機に準備ができました。
+clinic_chem_passed,バッチ通過。封鎖準備。
+clinic_chem_failed_dry,バッチ失敗。フロストケルプとシュガーポッドの乾き残りを処理。
+clinic_chem_failed,バッチ失敗。植物、処理工程、シリンダーの内容を確認。
+clinic_chem_clarified,シュガーポッドを澄ませた。
+clinic_chem_filter_prompt,シュガーポッドが澄んだ。清潔なコットン布を通して注ぎ出そう。
+clinic_chem_trades_locked,このバッチを封鎖するには、ワイルドのネットワークを通じて農業と化学を習得する必要がある。
+clinic_chem_filter_failed,シュガーポッドをまず加熱し、その後コットン布を通して、最後に処理する。
+clinic_chem_clarifier,滅菌澄まし剤
+clinic_chem_stabilizer,パルス安定化剤
+clinic_chem_unbound,未結合試薬。瓶を確認し、加熱前に 2 mL を計量する。
+clinic_chem_refined,{0} を精製した
+clinic_reagent_clarifier_tip,ムーンモスやシュガーポッドを加熱する前に、1 mL の抽出を 2 回加える。加熱したシュガーポッドは通常の通りろ過する。
+clinic_reagent_stabilizer_tip,パルスバインを加熱する前に 2 mL を使用するか、フロストケルプとシュガーポッドを 40–64 °C で 2 mL を加えて温め、蒸発させる。
+clinic_medbox_label1,滅菌澄まし剤の瓶
+clinic_medbox_label2,パルス安定化剤の瓶
+clinic_medbox_bottle,この試薬を臨床バッチに滴管で計量して注入する。
+clinic_medbox_tip,ダブルクリックして、2 個の 10 mL 臨床試薬瓶を開封する。
+clinic_medbox_open,1 個の箱を開け、2 個の 10 mL 試薬瓶を得る？
+clinic_medbox_room,ショップに両方のボトルの場所を確保し、箱を開け直せ。
+clinic_dose_preview,{0} · 純度 {1}% · 反応確率 {2}%
+clinic_dose_response,純度 {0}% · 反応確率 {1}%
+clinic_dose_change_batch,ロット変更 · {0}/{1}  ›
+clinic_open_instruments,診療機器
+clinic_dose_no_response,反応なし。別のパックを試すか、メドベイに引き継ぐ。
+clinic_dose_miss_finding,この投与には反応しなかった。
+clinic_no_retry_dose,次の投与分がない。メドベイを呼ぶ。
+doctor_thought_no_retry_dose,ここじゃ2回目は打てない。メドベイを呼ぼう。
+clinic_dose_transfer,パックが効果を示さなかった後、乗組員が担当を引き継いだ。
+clinic_dose_not_given,パックを投与する前に、乗組員が担当を引き継いだ。
+clinic_kelp_salts,安定化された海藻塩
+clinic_kelp_finish,海藻塩が形成された。シリンダーを蒸発器に移動せよ。
+clinic_pack_purity,密封されたパックの純度：{0}%
+clinic_compound_inputs,入力 #{0} ({1}%) と #{2} ({3}%) · キャリア #{4}
+clinic_compound_inputs_sealed,入力 #{0} ({1}%) と #{2} ({3}%) · キャリア #{4} · 密封 #{5}
+clinic_extract_purity,{0}% の純度で 2 つのパックを密封する準備が整った。
+doctor_ecg_cart_label,12 導線記録器
+doctor_ecg_cart_info,ラックにセットし、胸導線を接続。モニター電源で動作。
+doctor_art_line_label,動脈トランスデューサー
+doctor_art_line_info,カフの圧力値と一致するようにラインをゼロ設定。モニター電源で動作。
+doctor_infusion_pump_label,点滴ポンプ
+doctor_infusion_pump_info,密封された液体パックを導線を通じて計量。1 個のエネルギーセルを消費。
+doctor_ventilator_label,輸送型人工呼吸器
+doctor_ventilator_info,呼吸を支援し、M4 で呼出二酸化炭素を表示。1 個のエネルギーセルを消費。
+doctor_blood_station_label,輸血ステーション
+ui_ward_blood_guide,ベッドの足元にある輸血ステーションを使用。
+ui_ward_medication_tray,薬剤トレー
+ui_ward_bedside_monitor,ベッドサイドモニター
+doctor_blood_station_info,相性の合った輸血バッグを確認・供給。1 個のエネルギーセルを消費。
+doctor_ultrasound_label,携帯型超音波診断装置
+doctor_ultrasound_info,隠れた病源を調べる部位を超音波でスキャン。1 個のエネルギーセルを消費。
+doctor_surgery_core_label,自動手術コア
+doctor_surgery_core_info,患者を監視しながら選択された修復作業を実行。1 個のエネルギーセルを消費。
+doctor_bedside_lab_label,ベッドサイド検査室
+doctor_bedside_lab_info,ベッドで回復サンプルを確認。1 個のエネルギーセルを消費。
+doctor_second_bed_label,回復用ベット
+doctor_second_bed_info,監視下での回復を支援するスタッフを確保します。
+doctor_sterile_kit_label,無菌処置キット
+doctor_sterile_kit_info,機械支援修復用の密封済みセット
+clinic_invoice_quote,消耗品も込みで、診療に出せるのは{0}クレジットです。診てもらえますか？
+clinic_invoice_record,料金 {0} · 材料費 {1} · 処置 {2} · 予算 {3} · 支払 {4}
+clinic_invoice_satisfaction_bonus,{0} · {1} クレジット（{2} 点の患者満足度ボーナス込み）
+clinic_dispatch_practice,練習呼び出し
+clinic_dispatch_order,派遣予約
+clinic_dispatch_cancel,予約取消
+transfer_board_area,地区搬送
+transfer_board_ward,病棟搬送
+transfer_board_area_desc,他地区の診療所や医療班から患者が来ます。全地区分の機器をそろえると、まだ診ていない症例が優先されます。
+transfer_board_ward_desc,病棟が満床になると患者が来ます。診療費と消耗品代は病棟が上限まで負担します。
+transfer_board_area_book,地区搬送を予約
+transfer_board_ward_book,病棟搬送を予約
+transfer_board_area_cancel,地区予約を取り消す
+transfer_board_ward_cancel,病棟予約を取り消す
+transfer_board_ward_unlock,ワイルド・ネットワークで「満床時の病棟紹介」を解放してください。
+clinic_dispatch_defer,派遣に来週呼び出しを頼む。
+story_patient_000,荷役場で作業員がフォークリフトに挟まれた。上着に血は付いてないが、手が冷たい。輸血の準備はできてるか？
+story_patient_001,切り傷の縁が赤く熱を持ち、袖に鮮血が染み出している。
+story_patient_002,近所の人にここを教わったんです。派閥とは何の関係もありません。右の前腕を切ってます。
+story_patient_003,同僚が昨日、ネズミに右の前腕をやられまして。今日は餌のスコップすらまっすぐ持てない。囲いは次の班に任せてきました。
+story_patient_004,見回り中に蛇口が破裂して、元栓を閉めるとき右の前腕を切っちゃって。包帯と蛇口の水、持ってきました。搬送班が調べるなら、この水を使ってください。
+story_patient_005,入って。ここで診るよ。
+story_patient_006,養殖場の仲間が壊れた水槽の格子に左足を引っかけた。長靴は中までびしょびしょです。包帯は持ってきました。
+story_patient_007,また次のシフトにな。
+story_patient_008,メドベイに迎えを頼もう。
+story_patient_009,基本の包帯
+story_patient_010,輸血バッグ
+story_patient_011,ブルーブラッドの投与を記録。予定の観察時間は45秒になった。
+story_patient_012,メドベイの搬送班を呼ぶ
+story_patient_013,シャッターの内側で話せますか？ 昨日から水が切れてて。口が乾いて、足元もふらつくんです。
+story_patient_014,帰る前に、ちょっとこれを診てもらえます？
+story_patient_015,顔と口の中を確認する。
+story_patient_016,予定どおり血管の回復を観察する。
+story_patient_017,エレノアが、保険のない作業員も診てくれるって。班の積立金で包帯を持ってきました。ほら、右袖がびしょびしょで。
+story_patient_018,ここを診察
+story_patient_019,患者のこの部位を診察する。
+story_patient_020,右の前腕を診察する。
+story_patient_021,傷を見せて。
+story_patient_022,救護班の一台目だ。木箱が割れて、作業員が右腕を切った。包帯は持ってきたよ。
+story_patient_023,助かったよ、先生。見回りついでに物資なら運べる。金が足りない人も、ここに回していいかい？
+story_patient_024,診てくれてありがとう。他にも医者にかかりたいやつがいてね。紹介票に革命軍の名前、書いとこうか？
+story_patient_025,廃材で右腕を切っちまって。昨日は赤いだけだったけど、今日は工具もまともに握れないんだ。
+story_patient_026,棚を空けて、見積もり分を用意しといてくれ。次に開けたとき、また寄るよ。
+story_patient_027,住所だけ教えて。支援元の欄は空けといて。
+story_patient_028,シャッター、あまり開けないでくれ。隠れてる間に右腕のヤケドが熱を持ってな。今は寒気がする。
+story_patient_029,内緒にしてくれ。待ち伏せに遭ってから、右袖の血が止まらない。
+story_patient_030,商売の話を続けよう。
+story_patient_031,唇が乾燥。返答に時間がかかるが、現在地は把握している。
+story_patient_032,支援元に記入する（基金が補助・エレノアへの注文ごとに2クレジット引き）
+story_patient_033,メドベイで傷は閉じてもらいました。仕事に出る前に、切開したところを診てもらえます？
+story_patient_034,メドベイが引き継いだ。あとは窓口で済ませよう。
+story_patient_035,メドベイで移植部を直したよ。この患者に未開封のブルーブラッドを持ってきた。先に切開部と手を診てくれ。
+story_patient_036,止血が済む前にメドベイへ引き継いだ。
+story_patient_037,観察：残り{0}秒
+story_patient_038,うちの使い走りが壊れたドアに右袖を引っかけた。めくれば傷が見えるよ。
+story_patient_039,今は払える人だけ（物資は通常価格）
+story_patient_040,革命軍
+story_patient_041,二台目の担架だ。搬送係がハッチで右腕を擦った。清潔な包帯は持ってきたよ。
+story_patient_042,二台目の担架だ。作業員がフォークリフトの下敷きになった。超音波と輸血装置を準備してくれ。
+story_patient_043,交代勤務の作業員
+story_patient_044,診療の予約は取り消された。
+story_patient_045,ベッドが空いてない。メドベイなら受け入れられる。
+story_patient_046,民間救護基金がこの納品代を一部持ってくれる。ひとつ選んで。棚に出しておくよ。
+story_patient_047,民間救護基金の補助は、誰でも受けられる診療向けだ。物資なら、いつもの値段で届けられるよ。
+story_patient_048,搬送班に診療録を渡しました。先生、ありがとうございます。
+story_patient_049,包帯は乾いている。右手をもう一度確認する。
+story_patient_050,切開部は閉じている。右手の温かさと脈を確認する。
+story_patient_051,飼育係がネズミ小屋の掛け金で右の前腕を切りました。包帯は飼育場から持ってきました。
+story_patient_052,袖が血で濡れ切っている。布を持ち上げると血があふれる。
+story_patient_053,もう向かってるよ。待つ間に、こっちの用事を済ませよう。
+story_patient_054,支給されたブルーブラッドを使う
+story_patient_055,連れてきて（民間救護基金が補助・救護物資25％引き）
+story_patient_056,注文の品は棚に出しといたよ。あと7回開店したら、また寄るから。
+story_patient_057,{0}／{1}クレジット
+story_patient_058,店の在庫に包帯が必要。
+s17_001,心電図2枚を綴じた。ジャックソン博士から伝票が届き、練習ベッドも用意された。
+s17_002,これは最初の伝票だけだ。夜間記録にはもう1行ある。
+s17_003,夜間病棟から観察記録が明日届く。
+s17_004,ファイルボックスか机に空きを作る。
+s17_005,ジャックソン博士からモジュールが届いた。伝票には「先生ならここを探したはずだ」とだけ。手術コアの隣に取り付けよう。
+s17_006,モジュールを置けるよう店内に空きを作る。
+s17_007,処置ベッドを整えるか、本物と確認済みのイミュニバックスを確保してから予約する。
+s17_008,マラは明日また来る。今日は病棟で確認済みの薬を投与した。
+s17_009,マラ：夜通し眠れました。朝の記録、ジャックソン博士に送ってください。
+s17_010,取り置き済み。受け取り時に提示額を支払う。
+s17_011,提示額にクレジットが足りない。
+s17_012,注射薬を受け取るには店の在庫に空きが必要。
+s17_013,確認済みのイミュニバックスが店の在庫に届いた。
+s17_014,本物で使用可能なイミュニバックスが必要。
+s17_015,確認済みの薬を投与した。次回の維持投与日を更新。
+s17_016,自動手術コアには電力が4必要。
+s17_core_owned,自動手術コアをベッドサイドのラックに取り付ける。
+s17_core_supplier,医療機器商が自動手術コアを持ってくることがある。手に入れたらベッドサイドのラックに取り付ける。
+s17_ward_return_later,待つなら、病棟に戻って出直しますよ。
+s17_017,免疫調節モジュールをベッドサイドのラックに取り付ける。
+s17_018,ベッドサイド検査装置を取り付ける。
+s17_019,充電済みの検査用セルを取り付ける。
+s17_020,通電したモニター、プローブ、カフ、バッグマスクを用意する。
+s17_021,使用可能な滅菌キットを店の在庫に1つ用意する。
+s17_022,ベッドサイド助手用に160クレジットを確保する。
+s17_023,まず窓口の対応を済ませる。
+s17_024,先にシルバ医師の観察記録2件を照合する。
+s17_025,先にジャックソン博士の練習を終える。
+s17_026,この診療録に治療中のセンティネルの診断はない。
+s17_027,維持投与は可能。このビルドの根治処置は本編チェックポイントでの検証待ち。
+s17_028,患者は明日の予定。
+s17_029,維持投与が必要。投与を続け、ベッドを予約し直す。
+s17_030,S-17 / センティネル外来
+s17_031,ラックに戻る
+s17_032,手術を中止しますか？ 開封したキットとスタッフの手配は消費済みです。維持投与は続きます。
+s17_033,中止して引き継ぐ
+s17_034,病棟記録庫
+s17_035,店主の診療録
+s17_036,マラの紹介状
+s17_037,等級IV。シルバ医師のメモを手がかりに、医療機器商にS-17の複写を頼む。
+s17_copy_requested,機器商がS-17の複写を探している。次に台車を押して来たときに聞こう。
+s17_archive_grade,病棟記録の請求には等級IVが必要。
+s17_038,余白にシルバ医師の字で01:40と02:25。夜間病棟には別の観察記録がある。
+s17_039,記録の到着：{0}日目
+s17_040,夜間記録を請求
+s17_041,夜間記録を綴じる
+s17_042,夜間病棟：S-17
+s17_043,01:40｜インプラントの信号は安定。署名済み伝票にはこの測定だけ。
+s17_044,02:25｜移送後に血中酸素飽和度が低下。補助換気で回復。再測定でも血圧は維持。
+s17_045,引き継ぎには署名した。そのあと、誰が診てくれたんだ？
+s17_margin_carbon,複写の余白にシルバ医師の書き込みがある：
+s17_046,01:40以降、この伝票には誰の記録もない。
+s17_047,夜間病棟、02:25。換気を補助し、血圧を測り直した。血圧は保たれていた。
+s17_write_note,シルバ医師のメモに追記
+s17_written_note,シルバ医師のメモに追記済み
+s17_note_line_a,02:25。2度目も血圧は保たれていた。結果が出るまで、誰かがそばにいた。―当番医、{0}日目
+s17_note_line_b,先生、あの人はあの夜を乗り切ったよ。そばにいてくれた人がいた。―当番医、{0}日目
+s17_048,ジャックソン：人形を昔の記録計につないでおいた。回復室の班が確認を終えるまで待ってくれ。
+s17_049,ジャックソン博士の無料練習
+s17_050,モジュール支給済み
+s17_051,研究モジュールを受け取る
+s17_052,維持投与終了、{0}日目に署名／既存の損傷 {1}
+s17_053,観察結果に署名した。今日の処置は就寝時に保存される。
+s17_054,マラの回復報告を読む
+s17_055,あなたの診療録に治療中のセンティネルの診断はない。
+s17_056,病棟の搬送係マラがセンティネルの診療を希望。搬送前に病棟で病状を落ち着かせられる。
+s17_057,明日の診療を予約
+s17_mara_review_first,病棟記録庫を開き、シルバ医師のメモを手がかりに2件の記録を探す。
+s17_mara_booking_dose_missing,確認済みのイミュニバックスが在庫にあれば予約できる。
+s17_mara_booking_dose_ready,確認済みのイミュニバックスあり。予約できる。
+s17_mara_compare_log,夜間記録は綴じてある。病棟記録庫で2件を照合する。
+s17_mara_sign_practice,病棟記録庫からジャックソン博士の練習を終え、最後に観察票へ署名する。
+s17_058,最終投与 {0}日前／次回 {1}日目／損傷 {2}
+s17_059,次の夜：危篤
+s17_060,次の夜：重篤
+s17_061,次の夜：損傷の恐れ
+s17_062,次の夜：維持投与に注意
+s17_063,次の夜：安定
+s17_064,確認済みイミュニバックス在庫あり
+s17_065,確認済みイミュニバックス在庫なし
+s17_066,イミュニバックス {0}クレジット／納品 {1}日目／次回注文 {2}日目
+s17_067,確保済みの注射薬を受け取る
+s17_068,注射薬を取り置き
+s17_069,確認済みのイミュニバックスを使う
+s17_070,等級IV／検査装置／通電した手術コアと免疫モジュール／通電したモニター／プローブ・カフ・気道器具／滅菌キット
+s17_071,ベッドサイド担当：主治医
+s17_072,ベッドサイド担当：雇った助手（開始時に160クレジット）
+s17_073,ベッドサイド担当：回復ベッドの付き添い
+s17_074,受け入れて手術を開始
+s17_075,ベッド、検査装置、物資、電力の準備完了。
+s17_076,インプラント駆動中。搬送用モニターの波形に注意。
+s17_077,血中酸素飽和度が低下中。調整に入る前に補助換気を始める。
+s17_078,補助換気を確保。手術コアを調整中。
+s17_079,調整完了。回復中もモニターはつないだままにする。
+s17_080,搬送時の波形と、再測定した血圧と呼吸を照合する。
+s17_081,回復時の測定値は一致。観察が終わるまでベッドを無人にしない。
+s17_082,観察終了。転帰に署名して手術を精算する。
+s17_083,ジャックソン博士の練習用人形
+s17_practice_silva_manikin,シルバ医師の人形
+s17_practice_recorder,ジャックソン博士の記録計
+s17_practice_pump,手首の小さなポンプ、まだ動いてる。
+s17_practice_pump_fixed,手首の小さなポンプ、まだ動いてる。先生が直したんだ。
+s17_084,マラ：病棟搬送係
+s17_085,手術コア {0}/90秒／回復 {1}/45秒
+s17_086,バッグマスク換気を開始
+s17_087,呼吸と血圧を再確認
+s17_088,観察終了に署名
+s17_089,処置を中止
+s17_090,朝に取った記録を持ってきました。これでこのファイル、閉じられますか？
+s17_091,調整器の予約で病棟から来ました。私の診療録、届いてますか？
+s17_092,マラの診療録を開く
+s17_practice_stop_prompt,この練習を終えますか？ あとで最初からやり直せます。
+s17_practice_continue,練習を続ける
+s17_practice_stop,練習を終了
+s17_practice_stopped,練習終了。いつでもやり直せる。
+s17_log_name,S-17 夜間病棟の観察記録
+s17_log_desc,シルバ医師のS-17複写に欠けていた観察記録のページ。
+s17_jackson_slip_name,ジャックソン博士の伝票
+s17_jackson_slip_desc,S-17のあの夜について、ジャックソン博士が寄こした返事。
+bed_critical_001,認可済みの機器を取り付け、電源を入れる。
+bed_critical_002,患者の患部を選択してください。
+bed_critical_003,診断撮影中です。
+bed_critical_004,動脈線ゼロ設定完了。
+bed_critical_005,換気器がサイクルしています。
+bed_critical_006,まず気道接続を確認してください。
+bed_critical_007,換気器が停止しています。
+bed_critical_008,R 波を待機中。
+bed_critical_009,ここにはポート故障記録なし。
+bed_critical_010,ここには回路故障記録なし。
+bed_critical_011,熱治療前に皮膚を確認してください。
+bed_critical_012,出血源と低血圧を確認してから輸血する。
+bed_critical_013,ブルーブラッドは、監視下での血管の回復に使う。
+bed_critical_014,原因を確かめ、呼吸と血圧を支える。
+bed_critical_015,まず化学検査結果を確認せよ。
+bed_critical_016,適格な在庫は予約されていません。
+bed_critical_017,同期モード選択済み。脈拍と R マーカーを確認せよ。
+bed_critical_018,非同期モード選択済み。
+bed_critical_019,12誘導心電図を記録中。波形に乱れが入らないようにする。
+bed_critical_020,選択した領域をキャプチャ中。
+bed_critical_021,動脈ラインを接続しゼロ調整中。
+bed_critical_022,ポンプ作動中。点滴後に血圧を測り直す。
+bed_critical_023,検査済み輸血バッグを接続。血圧を観察する。
+bed_critical_024,ブルーブラッド投与を記録。回復までの時間が短くなる。
+bed_critical_025,手術台稼働中。サポートを維持。
+bed_critical_026,回路は作動中。胸の上がりと呼気CO₂を確認する。
+clinic_ventilator_extra,回路稼働中。患者は既に十分呼吸していた。
+bed_critical_027,電解質に異常あり。補正用パックを使用できる。
+clinic_clearflow_infusion,ClearFlow 点滴
+clinic_clearflow_infusion_running,ClearFlow 点滴が稼働中。
+clinic_clearflow_pressure_adequate,現在の血圧は点滴を要さない。
+clinic_clearflow_given,ClearFlow は既に投与済み。患者を再確認。
+clinic_clearflow_chemistry_normal,化学検査結果は電解質補正を要さない。
+clinic_clearflow_use_pump,点滴ポンプ経由で ClearFlow を投与。
+clinic_clearflow_flow_chemistry,電解質が異常。ClearFlow を投与前に血圧を確認。
+clinic_clearflow_forearm,ClearFlow を前腕に投与。
+bed_critical_028,電解質パネルは範囲内。
+bed_critical_029,気管の接続を再接続。
+bed_critical_030,ポートを遮断。インプラントサービスに連絡。
+bed_critical_031,体温が基準値に戻りつつある。
+clinic_thermal_extra,体温は基準値付近。熱治療による変化なし。
+clinic_thermal_worse,体温が基準値から遠ざかった。患者を再確認。
+clinic_unsafe_thermal,熱治療が異常な体温をさらに基準値から遠ざけた。
+bed_critical_032,修正パックを投与。リズムを再確認。
+bed_critical_033,次の圧迫前に完全にリリース。
+bed_critical_034,安定したリズム。
+bed_critical_035,拍動に合わせて再度圧迫。
+bed_critical_036,各圧迫時にスペースキーを押す。
+bed_critical_037,受け入れ時に聞いた部位を診る。
+bed_critical_038,インプラントサービスポートを点検。
+bed_critical_039,床側化学検査サンプルを採取。
+bed_critical_040,手首の脈を取り直し、心電図のリズムと照らし合わせる。
+bed_critical_041,人工呼吸を始め、胸が上がるか確認する。
+bed_critical_042,診断記録を取得。
+bed_critical_043,搬送班が来るまで、モニターを見続ける。
+bed_critical_044,モードを選ぶ前に、手首の脈・心電図・血圧を見比べる。
+bed_critical_045,患者を診察してから、保温・冷却の処置を選ぶ。
+bed_critical_046,診察結果と利用可能な治療パックを確認。
+bed_critical_047,動脈トランシーバーを接続しゼロ設定。
+bed_critical_048,血圧を測り、点滴ポンプを確認する。
+bed_critical_049,診察で痛んだ部位をスキャン。
+bed_critical_050,血圧を測り直し、輸血装置を確認する。
+bed_critical_051,確認した病変を手術装置で修復する準備をする。
+bed_critical_052,原因の処置を搬送班に引き継ぐか、手術コアを使う。
+bed_critical_053,中断をキャプチャ。再接続し再実行。
+bed_critical_054,このビューには局所的な所見なし。
+bed_critical_055,再検査画像で、修復部に異常は見られない。
+bed_critical_056,腹部の臓器周囲に遊離液を認める。
+bed_critical_057,胸の片側の画像で、胸膜の滑走が見られない。
+bed_critical_058,皮下に液体のたまりを認める。
+bed_critical_059,点滴終了。次の血圧と比べる。
+bed_critical_060,輸血終了。原因部位を再評価する。
+bed_critical_061,手術台が停止。原因の処置は完了した。患者の状態を確認する。
+bed_critical_062,同期を解除。心電図のリズムと手首の脈を再確認する。
+bed_critical_063,II・III・aVFで局所的なST上昇。aVLに対側性変化。
+bed_critical_064,局所的なST上昇なし。胸の締めつけが続くため緊急搬送が必要。
+bed_critical_065,QRSは幅が狭く不規則。一定したP波は見られない。
+bed_critical_066,速く幅広いQRS。手首の脈と照らし合わせる。
+bed_critical_067,この波形に局所的なST上昇なし。
+bed_critical_068,同期ショックを実施。手首の脈と血圧を再確認する。
+bed_critical_069,頻拍が続く。手首の脈と除細動器のモードを見直す。
+bed_critical_070,原因部位は修復済み。再評価の記録を搬送班に引き渡した。
+bed_critical_071,画像と生命維持の記録を搬送班に引き渡し、原因の治療を引き継いだ。
+bed_critical_072,循環が戻った。心停止後の観察記録を引き渡した。
+bed_critical_073,診断用心電図と再評価の記録をメドベイに引き渡した。
+bed_critical_074,所見、処置、再評価の記録をメドベイに引き渡した。
+bed_critical_075,12誘導心電図を記録
+bed_critical_076,動脈ライン接続・ゼロ調整
+bed_critical_077,点滴を開始
+bed_critical_078,人工呼吸を開始
+bed_critical_079,人工呼吸を停止
+bed_critical_080,超音波検査
+bed_critical_081,検査済み輸血用血液
+bed_critical_082,ブルーブラッド
+bed_critical_rack_device,ベッドラックに{0}を装着
+bed_critical_manual,手動除細動器を装着
+bed_critical_083,自動修復
+bed_critical_084,血液生化学検査
+bed_critical_085,電解質補給
+bed_critical_086,患者を温める
+bed_critical_087,患者を冷やす
+bed_critical_088,回路再座定
+bed_critical_089,サービスポートを遮断
+bed_critical_090,同期
+bed_critical_091,検査
+bed_critical_092,生命維持
+bed_critical_093,処置トレー
+bed_critical_094,原因・搬送
+bed_critical_095,局所所見の検査を選択
+bed_critical_096,診療機器
+bed_critical_097,経過観察 · {0}秒
+bed_critical_098,12誘導心電図を見る
+bed_critical_099,救急ベッドで選択された製品を確認。
+bed_critical_100,確認
+bed_critical_101,超音波 · {0}秒前
+bed_critical_102,機器稼働中。救急ベッドでのケアを続行できます。
+bed_critical_103,12誘導 · {0}秒
+bed_machine_seconds,{0}秒
+bed_machine_seconds_compact,{0}秒
+bed_critical_104,戻る
+bed_critical_105,ABP · {0}/{1} mmHg
+bedside_signal_abp,:[
+bedside_signal_co2,:[
+bed_critical_106,CO₂ {0} mmHg · RR {1} / {2}
+bed_critical_107,練習症例
+bed_critical_108,胸骨圧迫・スペース
+bed_critical_109,スペースキーを 3 回タップして解放。一定の拍子を保て。
+bed_critical_110,マスク調整中。スイッチ後、胸部に戻れ。
+bed_critical_111,同期には、直近の脈拍確認と低血圧、判読できる頻拍波形が必要。
+bed_critical_112,ショック実施済み。胸部に戻り、患者を再評価する。
+bed_critical_113,胸部が上昇。手動圧迫に戻れ。
+bed_critical_114,換気器サイクル。
+bed_critical_115,荷役場のはかり
+bed_critical_116,箱の重さを量ってたら、倒れたんです。ここに来るまでは、搬送係がバッグを押してくれてました。
+bed_critical_117,反応なし。バッグを押すと胸が上がる。
+bed_critical_118,整備用通路
+bed_critical_119,はしごのところで受け止めました。それから呼んでも返事がないんです。
+bed_critical_120,顔色は灰色がかり、意味のある動きは見られない。
+bed_critical_121,止まったリフト
+bed_critical_122,リフトが階の途中で止まりました。ドアをこじ開けて、上まで担いできたんです。
+bed_critical_123,搬送用バッグを押しても、胸はほとんど上がらない。
+bed_critical_124,冷えた機械室
+bed_critical_125,警報、ずっと鳴ってました。誰も部屋を見に行ってなくて。
+bed_critical_126,反応なし。マスクが外れている。
+bed_critical_127,荷積み場
+bed_critical_128,荷積み場で胸が締めつけられて、ここまで来ても治まらなかったそうです。
+bed_critical_129,強い胸の圧迫感が肩に広がる。シャツが汗で湿っている。
+bed_critical_130,食堂の列
+bed_critical_131,何か食べたものかなって言ってて。そのあと、食堂の列で汗だくになって座り込んだんです。
+bed_critical_132,安静にしていてもみぞおちの不快感が続く。皮膚は冷たく汗ばんでいる。
+bed_critical_133,夜の階段
+bed_critical_134,階段の踊り場ごとに止まってました。今夜はじっと座ってたのに、また胸が締めつけられたって。
+bed_critical_135,安静時にも痛みが再発。心電図が一見正常でも、痛みの説明はつかない。
+bed_critical_136,出入口の係員
+bed_critical_137,出入口の記録を途中まで書いてました。ペンはまだ握ったままです。
+bed_critical_138,胸の圧迫感が波のように強まる。話がたびたび途切れる。
+bed_critical_139,乗り遅れたバス
+bed_critical_140,歩けます。でも乗り込むとき、心臓が何度も飛ぶ感じがするって。
+bed_critical_141,意識あり。文で話せる。手首の脈は不規則。
+bed_critical_142,改札口
+bed_critical_143,改札にもたれて、もう少しで気を失うところでした。仕事中ずっと心臓がバクバクするって。
+bed_critical_144,座っていても気が遠くなる。手首の脈は速く、不規則。
+bed_critical_145,修理台
+bed_critical_146,作業台の端をつかんで、『椅子を持ってきてくれ』って頼まれました。
+bed_critical_147,脈は非常に速く規則的。呼びかけにはかろうじて答える。
+bed_critical_148,長い勤務
+bed_critical_149,何度も座り込むんです。脈が遅いとか、そんなことを言ってました。
+bed_critical_150,手首の脈が遅い。休んでいてもめまいがある。
+bed_critical_151,昼休みのベル
+bed_critical_152,昼のベルのときは普通に字を書いてました。今は左手からペンが落ちるんです。
+bed_critical_153,笑うと口元に左右差。同行者は今の勤務中に変化を目撃。
+bed_critical_154,開かなかったシャッター
+bed_critical_155,朝起きたときから、こんな話し方で。昨夜シャッターが閉まってから、様子を見た人はいないんです。
+bed_critical_156,左腕が保持できず下がる。最後に異常がなかったのは前の勤務より前。
+bed_critical_157,資料室の階段
+bed_critical_158,階段で頭を抱えました。ここまで来る間に、起こしてもだんだん反応しなくなって。
+bed_critical_159,強い頭痛。笑うと口元に左右差があり、傾眠が増している。
+bed_critical_160,落とした鍵
+bed_critical_161,鍵を二度落としました。点呼に答えたんだけど、誰も聞き取れなくて。
+bed_critical_162,発汗と震え。ろれつが回らない。
+bed_critical_163,やけどの包帯
+bed_critical_164,配管でやけどしたところ、昨日は小さく見えたんです。今日は寒気で震えが止まらなくて。
+bed_critical_165,やけどの周囲に熱感と腫れがあり、感染が疑われる。
+bed_critical_166,宿舎に響く咳
+bed_critical_167,あの咳で宿舎じゃ誰も眠れなかったですよ。今日は疲れ切って、しゃべれもしません。
+bed_critical_168,発熱と痰の絡む咳。右下肺に断続的な雑音があり、呼吸は浅い。
+bed_critical_169,ボイラー当番
+bed_critical_170,やけどは自分で手当てしたんです。今朝は椅子にたどり着くのがやっとで。
+bed_critical_171,やけどに熱感があり感染が疑われる。手首の脈は弱い。
+bed_critical_172,古い刺し傷
+bed_critical_173,刺し傷は何日か前にふさがったんです。でも、その下のしこりがどんどん大きくなって。
+bed_critical_174,左の袖の下に圧痛を伴う腫れ。押すとわずかに動く。
+bed_critical_175,割れた木箱
+bed_critical_176,箱を蹴ってどけたら割れたんです。右のブーツを見てもらえますか？
+bed_critical_177,右の靴下に新しい血がにじんでいる。
+bed_critical_178,フォークリフトの旋回
+bed_critical_179,フォークリフトに一瞬挟まれたんです。服にはほとんど血が付いてないんですが。
+bed_critical_180,腹部に圧痛。上着は乾いているが、手は冷たい。
+bed_critical_181,荷締めベルト
+bed_critical_182,外れたベルトが肋骨に当たったんです。息をするたび、どんどん苦しそうで。
+bed_cargo_cardiac_impact,ベルトが胸の真ん中に激突した。肋骨を掴み、膝をついた。
+bed_critical_183,胸の片側がほとんど動かない。息が続かず、ひと息で話せない。
+bed_critical_184,横倒しの台車
+bed_critical_185,台車が倒れて、脚に乗ったんです。最初に血が見えたのはブーツのところでした。
+bed_critical_186,見えている脚の傷から離れた腹部にも圧痛がある。
+bed_critical_187,厨房の休憩
+bed_critical_188,ラベルのない睡眠用パックを使ったきり、休憩から戻ってこなくて。
+bed_critical_189,傾眠があり、呼吸は浅い。呼びかけると一瞬だけ身じろぎする。
+bed_critical_190,フィルターの粉じん
+bed_critical_191,詰まったフィルターを振るってました。喘息持ちなんですが、吸入器はロッカーの中で。
+bed_critical_192,両側に喘鳴。特に息を吐くときに強い。一言話すごとに息をつぐ。
+bed_critical_193,通気口からの煙
+bed_critical_194,整備用の通気口から煙が来たんです。外には出られたけど、まだ息が整わなくて。
+bed_critical_195,マスクにすすが付着。胸の上がりが悪い。
+bed_critical_196,送気管の警報
+bed_critical_197,配管通路で圧力警報が鳴りました。それから、マスクに空気が入らなくなったんです。
+bed_critical_198,搬送用のホースが折れ曲がっている。バッグはほぼぺしゃんこだ。
+bed_critical_199,食事を逃した。
+bed_critical_200,休憩を取らなかったんです。今は手の震えが止まらなくて。
+bed_critical_201,顔面蒼白で発汗があり、受け答えが混乱している。
+bed_critical_202,水場の列
+bed_critical_203,前の水場が閉まったんです。ずっと吐いてて、水を一杯飲んでも戻しちゃうんですよ。
+bed_critical_204,唇が乾き、手首の脈は弱い。起き上がるとめまいがする。
+bed_critical_205,ポンプ室でのこむら返り
+bed_critical_206,仕事中ずっと体がつってて。そのあと、胸のドキドキが変な間隔になったって言ってました。
+bed_critical_207,指がつり、脈が飛ぶ。意識は保たれている。
+bed_critical_208,夜間透析
+bed_critical_209,診療所で透析が中止になって。心臓が飛ぶって言ったあと、リフトでぐったりしました。治療カードは左腕に貼ってあります。
+bed_critical_210,カードには透析を一回受けられなかった記録。アクセス部に浸出なし。
+case_dialysis_air,頭部にバッグを装着。脈を腕で確認する。
+case_dialysis_air_booked,左前腕の透析カードを読み取る。
+case_dialysis_card,心肺蘇生を続けたまま、左前腕の化学検査を確認する。
+case_dialysis_chemistry,サンプル採取
+bed_sample_title,サンプラーを印にドラッグするか、順次タップする。
+bed_sample_contact_hint,サンプルをスロットにドラッグするか、順次タップする。
+bed_sample_analyzer_hint,化学検査サンプルを採取
+bed_sample_sampler,[ベッドサンプルサンプラー] サンプラー
+bed_sample_contact,[ベッドサンプルコンタクト] 印付け済みコンタクト
+bed_sample_analyzer,[ベッドサンプルアナライザー] アナライザースロット
+case_dialysis_electrolytes,[ケース透析電解質] 電解質バランス異常。前腕に ClearFlow を使用。CPR を継続。
+case_dialysis_pack,[ケース透析パック] ClearFlow · 電解質
+case_dialysis_given,[ケース透析投与] ClearFlow を投与。圧迫を続け、リズムを再確認。
+case_dialysis_response,[ケース透析反応] ClearFlow が効き始めている。圧迫を続け、脈を監視。
+case_dialysis_crew,[ケース透析クルー] クルーに交代を依頼
+pleural_supported_takeover,[胸膜支持交代] 呼吸支援の交代を Medbay に依頼
+pleural_supported_takeover_thought,[胸膜支持交代思考] Medbay が来た。呼吸支援を続けながら胸を治療する。
+case_dialysis_support,[ケース透析支援] 呼吸支援を続け、クルーの CPR を継続。
+case_dialysis_takeover,[ケース透析交代] Medbay がベッドサイドで蘇生を交代。
+bed_critical_211,食堂の試供品
+bed_critical_212,新しい業者のパックを試したんです。使い切る前に、発疹が出てきて。
+bed_critical_213,盛り上がった発疹。声がかすれ、手首の脈は弱い。
+bed_critical_214,暑いデッキ
+bed_critical_215,屋上の勤務中にファンが止まって。階段を下りるとき、足がもつれたんです。
+bed_critical_216,皮膚が非常に熱い。受け答えが混乱し、光に目を細める。
+bed_critical_217,冷蔵庫の奥
+bed_critical_218,冷蔵庫の掛け金がかんでたんです。一番奥の棚の裏で見つけました。
+bed_critical_219,震えがあり、返答が遅い。袖が冷たく濡れている。
+bed_critical_220,シール剤の作業番
+bed_critical_221,右の手袋にシール剤が飛んで、泡を吹いたんです。門に着く頃には、ほとんど声も出なくて。
+bed_critical_222,呼吸が浅く、喘鳴がある。胸に膨疹。
+case_sealant_chest,[シール剤・胸] 胸を確認せよ。息苦しそうだ。
+case_sealant_welts,[シール剤・腫れ物] 腫れ物がグローブを超えている。皮膚は intact（ intact として保持）
+case_sealant_other_welts,[シール剤・他の腫れ物] ここにも腫れ物がある。シール剤が当たった場所からは離れている。
+case_sealant_voice,[シール剤・声] 声は粗く、唇が腫れている。
+case_sealant_medicine,[シール剤・薬] 腫れ物と喘鳴。前腕に PulseLift を使用せよ。
+case_sealant_no_response,[シール剤・反応なし] PulseLift が機能しなかった。換気を続けよ。Medbay に連絡せよ。
+case_sealant_response,[シール剤・反応あり] PulseLift が機能している。換気を続けよ。血圧を再確認せよ。
+case_sealant_vented,[シール剤・換気済み] 換気器で胸が膨らんでいる。腫れ物はまだある。
+case_sealant_improving,[シール剤・改善] 胸の膨らみが均等になっている。腫れ物が薄くなっている。
+case_sealant_goto_chest,[シール剤・胸へ] 胸へ行け
+case_sealant_goto_forearm,[シール剤・前腕へ] PulseLift を前腕で行け
+bed_critical_223,肩の接続口
+bed_critical_224,先週、肩のソケットを整備したそうです。今は襟がそこに張り付いていて。
+bed_critical_225,インプラントの縁に熱感。敷料に悪臭。
+bed_critical_226,移植部の縫い目
+bed_critical_227,箱を持ち上げたとき、古い移植部の下がぐっと引っ張られたらしいです。
+bed_critical_228,移植部の縫合線は乾いている。腹部には腫れと圧痛がある。
+bed_critical_229,ポートの再起動
+bed_critical_230,胸のポートがカチッと二度鳴ったんです。めまいが出始めたのは、そのすぐあとです。
+bed_critical_231,襟の下のポートに熱感。速く規則的な脈が発作的に出る。
+bed_critical_232,発声インプラント
+bed_critical_233,息をしようとするたび、古い発声インプラントがカタカタ鳴るんです。
+bed_critical_234,気道インプラントから笛のような音。息の合間に胸の上がりが弱まる。
+bed_critical_235,貨物区画からの通報
+bed_critical_236,荷役班が、挟まった作業員を切り出しました。ブーツはぐっしょりで、しきりに水を欲しがってます。
+bed_critical_237,上着は乾いているが腹部は硬い。右のブーツには血がにじみ続けている。
+bed_critical_238,作業台からの通報
+bed_critical_239,台長は一度倒れてから立ち上がったんです。今は何度も胸を押さえてて。
+bed_critical_240,胸の圧迫感が繰り返す。返事がだんだん短くなる。
+bed_critical_241,整備病棟からの通報
+bed_critical_242,病棟に空気が来なくなりました。肩のソケットから漏れがある患者が一人、ささやく声しか出ないんです。
+bed_critical_243,インプラントの縁に熱感と排液。胸はほとんど上がらない。
+bed_critical_244,ブレーカー盤
+bed_critical_245,盤が光って、手すりに倒れ込んだきり目を覚まさないんです。右の前腕、手首の近くに跡があります。
+bed_critical_246,手首の脇に小さな接触痕。呼びかけへの反応なし。
+bed_critical_247,割れた荷役パレット
+bed_critical_248,折れた金属板が脇腹に引っかかったんです。上着の小さな裂け目のまわりが黒ずんでます。
+bed_critical_249,脇腹の傷は小さいが、腹部の奥に圧痛がある。
+bed_critical_250,借りた注射器
+bed_critical_251,仕事用のかばんに、空のオキシモア注射器が入ってました。気づいたときには、もう息が遅くなってて。
+bed_critical_252,注射器のラベルはオキシモア。呼吸は浅く、間隔が長い。
+bed_critical_253,遮蔽貨物ハッチ
+bed_critical_254,荷積み中に遮蔽警報が鳴りました。班で上着を替えさせて、被曝バッジも持ってきています。
+bed_critical_255,被曝バッジが変色。襟の下の皮膚に熱感と圧痛がある。
+bed_critical_256,被曝計と被曝履歴を確認する。
+bed_critical_257,曝露キットを密封済み。被曝バッジは患者と一緒に搬送。
+bed_critical_258,曝露したキットを隔離し、被曝バッジを搬送班に渡す。
+bed_critical_259,被曝キットを密封する
+bed_critical_260,ラベルのない小瓶
+bed_critical_261,あの小瓶のドリームダストを使ったのは見ました。他にも何かやったかは分かりません。
+bed_critical_262,同行者がドリームダストの使用を目撃。呼吸は浅い。
+bed_critical_263,電流接触は報告されていない。
+bed_critical_264,片断ケアを選ぶ前に、傷を確認せよ。
+bed_critical_265,曝露の所見はチャートにある。
+bed_critical_266,オピオイド曝露を確認し、循環を点検せよ。
+clinic_naloxgone_already,ナロキソゴーンは投与済み。呼吸をもう一度確認する。
+fentanyl_case_title,予備のパッチ
+fentanyl_case_history,肩が痛かったので、誰かのロッカーからパッチを使っていた。中断後には目覚めさせられなかった。小包を持参した。
+fentanyl_case_finding,呼びかけるとほとんど動かない。浅い呼吸の間隔に長い間隔がある。
+fentanyl_case_label,小包にはフェンタニルと書かれている。
+fentanyl_case_before,小包にはフェンタニルと書かれている。呼吸は依然として遅く浅い。
+fentanyl_case_after,小包にはフェンタニルと書かれている。ナロキソネン後、呼吸が戻ってきた。
+fentanyl_case_diagnosis,オピオイド過量と疑われる
+fentanyl_case_diagnosis_hint,小包のラベルと浅い呼吸を、作業診断と比較せよ。
+bed_critical_267,電源遮断。患者に接近可能。
+bed_critical_268,搬送に備えて異物を固定済み。腹部をもう一度診る。
+bed_critical_269,ラベルでオキシモアを確認。呼吸補助を続ける。ナロキソゴーンが使用可能。
+bed_critical_270,ドリームダスト使用を記録済み。呼吸補助を続け、小瓶を搬送班に渡す。
+bed_critical_271,ラベルのないパック。呼吸補助を続け、パックを搬送班に渡す。
+bed_critical_272,ナロキソゴーン投与済み。呼吸は改善傾向。観察を続ける。
+bed_critical_273,損傷した電源接続を切断。患者に触れる前に。
+bed_critical_274,突出部を固定。搬送準備。
+bed_critical_275,製品ラベルを確認。
+bed_critical_276,暴露ラベルを確認。
+bed_critical_277,ナロキソゴーン
+bed_critical_278,刺さった破片を固定
+procedure_foreign_body,両方のブラケットを枠線にドラッグ。ブラケットを選択し、枠線にタップも可能。
+bed_critical_279,電源切断
+bed_critical_280,再描出で下壁 ST 上昇持続。
+bed_critical_281,前 · {0}秒
+bed_critical_282,同期 · R 波
+bed_critical_283,非同期
+bed_critical_284,前腕アクセスポートを選択。
+bed_critical_285,前腕ポート
+bed_critical_286,上層区からの瘢痕処置予約
+bed_critical_287,前腕の古い傷あとが制服に引っかかるんです。予約した、表面を整える処置の相談をしてもいいですか？
+bed_critical_288,左前腕に白っぽく閉じた瘢痕。周囲の皮膚は冷たく、破損なし。
+bed_critical_289,診察した傷あとについて患者と話す。
+bed_critical_290,同意を確かめて、左前腕を選ぶ。
+bed_critical_291,処置はすでに進行中。
+bed_critical_292,同意を確認し、血圧を記録して傷あとに印を付ける。
+bed_critical_293,分かりました。左の前腕の、盛り上がってる線だけお願いします。
+bed_critical_294,患者と合意した範囲をマーキングする。
+bed_critical_295,患者と相談のうえ処置を見送り。請求なし。
+bed_critical_296,左前腕の傷あとを診る。
+bed_critical_297,予定している瘢痕の処置を患者に説明する。
+bed_critical_298,患者が同意した範囲に印を付ける。
+bed_critical_299,血圧を確認し、瘢痕表面の処置を行う。
+bed_critical_300,同意した瘢痕を処置済み。帰宅前に皮膚と循環を再確認。
+bed_critical_301,手術台に処置範囲を記録済み。
+bed_critical_302,処置の同意を確認
+bed_critical_303,傷あとに印を付ける
+bed_critical_304,処置を見送る
+bed_critical_305,傷あとの表面処置
+bed_critical_306,患者を帰宅させる
+bed_critical_307,四角を順になぞり、最後の四角で離す。
+clinic_market_tray_quote,[市場トレイ] このアイテム {0} · 資材 {1} · 予算 {2}
+bed_critical_308,傷あとの処置
+story_patient_extra_001,院内製バイオジェルの使用を記録。予定の観察時間は45秒になった。
+story_patient_extra_003,ルンの手から力が抜けた。包帯をした側の循環はまだ確認が必要。
+story_patient_extra_005,未開封のペインイーズがない。
+story_patient_extra_011,院内製バイオジェル
+story_patient_extra_016,ペインイーズを渡す
+story_patient_extra_017,院内製バイオジェルを使う
+story_patient_extra_018,予定された血管回復の補助剤。院内で製造。
+story_patient_extra_019,等級IV／ティラピアの皮の移植
+story_patient_extra_020,適応のある創傷処置に使う、未開封の鎮痛剤。
+story_patient_extra_021,診察と循環の再確認を記録した。
+story_patient_extra_023,血管の観察終了。切開部から出血はなかった。
+story_patient_extra_024,ペインイーズ
+clinic_take_home_phagimycin,ファギミシン錠
+clinic_prescribe_packed,患者に持ち帰るための処方
+clinic_prescribe_take_home,持ち帰り処方：{0}
+clinic_prescribe_absent,{0} · 在庫切れ
+clinic_prescribe_quote,{0} 処方：{1} クレジット
+doctor_immune_regulator_label,免疫調節モジュール
+doctor_immune_regulator_info,セネタルインプラントの調整
+s17_budget,病棟予算 {0}クレジット。診療費200＋使用物資。署名済み予算が上限。
+s17_budget_tiered,病棟予算 {0}クレジット。診療費 {1}＋使用物資。署名済み予算が上限。
+s17_purse,病棟上限 {0}／使用物資 {1}
+s17_bill,病棟支払 {0}クレジット／経費 {1}／予算 {2}
+clinic_pure_lot,パルスリフト · 純度 90%+
+clinic_pure_graft,グレード IV · パルスリフト 90%+
+clinic_score_receipt,治療記録 · 患者満足度 {0}/100
+story_water_test,水道水の試料を検査
+story_water_filed,水道水の試験紙を綴じた
+story_water_result,水道水を検査した。使用した試験紙は診療録に留めてある。
+story_water_shelf,未使用の水質試験紙を店の棚に置く。
+story_water_handover,メドベイは診療録と水質試験紙を受け取った。
+payer_east,東部貨物基金
+payer_ward,夜勤病棟
+payer_voucher,診察室の領収書
+payer_private,患者と護衛
+payer_relief,市民救済基金
+payer_blue,青血病棟（供給済み）
+payer_short,診察室が {0} を負担する。
+late_visit,遅延患者・オフ
+late_visit_on,遅延患者・オン
+quote_east,荷役基金から、物資代込みで {0} まで出る。署名もあるよ。
+quote_ward,搬送から処置まで、病棟が {0} クレジットまで負担します。
+quote_patrol,巡回班の支払票は、キット込みで {0} クレジットだ。足りるか？
+quote_neighbor,{0} クレジット持ってきました。診察と薬代、これで足りますか？
+quote_serp,手持ちは {0} です。薬代もそこからで。ここで診てもらえます？
+quote_rev,革命軍の署名入りだ。薬代込みで {0} クレジットまで出せる。
+quote_shift,班の積立から {0} 預かってきた。包帯と先生の手間賃にって。
+quote_lun,ここだけの話にしてくれ。包帯代込みで {0} クレジット持ってきた。
+quote_eleanor,腕に使う物も入れて、{0} は取ってあるよ。
+eleanor_scrap,スクラップに腕を引っかけたんだ。右の袖を巻いといたけど、ほら、また血がにじんできた。
+eleanor_hot,昨日は右腕の傷が赤かっただけ。今朝は工具を握れなくて、仲間に持って帰ってもらったよ。
+lun_worker_word,襲撃のあと世話になったな。港の連中に、仲間をここへ運べって言ったんだ。フォークリフトに挟まれてな。手を触ってみてくれ。こんなに冷えてる。
+joint_witness,[目撃者]「フォークリフトが彼らを柱に挟んだ。エレベーターまで話しかけていた。その後、耳に近づいて聞き取らなければならなかった。」
+freight_clerk,[貨物係]「貨物係」
+porter_night,[夜勤搬运工]「夜勤搬运工」
+scar_recall_defer,[傷跡回想・延期]「相談用紙を取りに来た。自分で決めることを許してくれてありがとう。」
+scar_recall_small,[傷跡回想・小]「一日中制服を着た。その短いパッチはちょうどよかった。」
+scar_recall_full,[傷跡回想・全]「袖が傷跡を滑り過ぎるようになった。自分で伝えたいと思っていた。」
+freight_recall,切り欠きのあるバッジは荷役員本人の記録に戻った。給与係も勤務の保留を解除したよ。
+ward_recall,測り直した血圧も患者さんと一緒に届いたよ。夜勤の看護師がどっちも受領にサインしてた。
+field_shift_one,{0} · 早番
+field_shift_two,{0} · 遅番
+s17_paper_mark,まず両方の伝票に時刻を書く。
+s17_share,記録はジャックソン博士に見せていいです。名前だけ伏せてください。
+s17_private,この記録は持って帰ります。聞いてくれて、ありがとう。
+s17_chest_back,バッグを押すと胸が上がる。左右とも確認する。
+s17_wrist_here,ここで脈が触れる。
+s17_clip_loose,指のクリップがずれて外れかけている。
+s17_chest,胸の上がりを確認
+s17_cuff,カフで血圧測定
+s17_first_ack,搬送時の確認を記録
+s17_repeat_ack,回復時の確認を綴じる
+s17_bedside_sites,移動後に手首の脈、指のクリップ、胸を確認する。
+s17_bedside_recheck,回復ベッドで胸の上がりを確認し、カフ血圧を測り直す。
+s17_archive_copy,ジャックソン博士の控え：朝の記録、匿名
+s17_morning,夜通し眠れました。これ、今朝取った記録です。
+s17_ask_permission,名前を伏せて、ジャックソン博士に控えを渡してもいい？
+s17_offer_private,この記録は自分で持って帰る？
+scar_withdraw,今日は触らないで。キットを片付けろ。
+scar_show,まず、輪郭を見せて。袖が擦る部分だけ。
+scar_narrow,ここだけ。袖が引っかかる中央部分。短い線だけ。
+field_send_badge,本人の作業員証を渡す
+field_send_spare,予備の作業員証を渡す
+field_named,オキシモアの使用を確認
+field_unknown,使用は未確認
+field_stamp,最後にまともなラベルに判を押したのは12時10分です。字は本人が書きました。
+field_notch,俺のはクリップの横が欠けてる。予備はつるっとしてるよ。ほら、縁を触ってみて。
+field_cuff,その血圧、上の病棟で測ったんです。搬送用のベッドを持ってきました。何を手伝えばいいですか？
+field_owned,その注射器は同僚のです。使ってるところを見ました。ドリームダストの袋は私のです。
+field_mixed,一枚の票に二人の名前があるんです。何か使ったところは見てなくて。どっちの袋があの人のかは分かりません。
+field_drift,血糖は上がったが、両腕を上げるとまだ左が下がる。
+field_grip,今は左右どちらの手でもペンをしっかり握れる。
+field_chest,呼吸補助で胸が左右とも上がる。搬送中も呼吸の観察が必要。
+field_deepshin,すねにあざ。腹部に触れても顔をしかめる。
+field_shin,すねに圧痛。腹部は軟らかい。
+field_coldhand,袖の下はまだ圧痛がある。手はまた冷たくなった。
+field_warmhand,手は温かい。赤みは広がっていない。
+field_loose,指のセンサーがねじれて緩んでいる。手首の脈は触れる。
+field_flatclip,センサーは指にぴったり当たっている。
+field_poorbreath,胸がほとんど上がらない。指のセンサーは外れていない。
+field_goodbreath,胸は左右で同じように上がる。
+field_hands,血糖を測り直したら、左右の手の力を比べよう。
+sorting_grip,握る力を確認
+sorting_left_hand,左手へ移動
+sorting_right_hand,右手へ移動
+sorting_left_check,血糖は正常に戻った。左手の握る力を確認。
+sorting_right_check,血糖は正常に戻った。右手の握る力を確認。
+sorting_left_weak,左手はまだペンを握れない。
+sorting_left_recovered,左手でしっかりペンを握れるようになった。
+sorting_right_normal,右手でしっかりペンを握れる。
+sorting_more_alert,血糖が戻ってから、受け答えがはっきりしてきた。
+sorting_stroke_diagnosis,血糖は戻ったが左手の握力が弱いまま。脳卒中の疑いを記録。
+sorting_glucose_diagnosis,血糖が戻ると両手の握力も戻った。低血糖と記録。
+sorting_medbay_scan,メドベイで追加の画像検査が必要。血糖と握力の結果も患者に添える。
+field_clock,最後のラベルをいつ書いたか聞こう。
+field_breaker_diagnosis,心電図と手首の所見を照らし合わせて、診断を見直そう。
+field_wrist,心電図を記録したら、手首の脈を確かめよう。
+field_locker_first_exam,頭部を選んで反応を確かめよう。呼吸も見ておく。
+field_locker_labels,両方のラベルを読む
+field_compare,頭部で両方のラベルを読んで、付き添いに何を見たか聞こう。
+field_record,『診療機器』の『原因・搬送』に、目撃した内容を書いておこう。
+field_look,胸の上がり方をもう一度見よう。
+field_sleeve,薬を使ったら、もう一度袖の下を診て手の温かさを確かめよう。
+field_pin,リフトに挟まれた手足を診よう。
+field_match,誰の作業員証か確かめよう。
+field_when,搬送票の血圧がどこで測られたか確かめよう。
+field_probe,手首の脈と指のセンサーを見比べよう。
+field_beforefile,先に持ち物を見て、付き添いから話を聞こう。
+field_handclip,指のセンサーを付けたほうの手を選ぶ。
+field_beforewrap,傷を診て、まず基準の血圧を取っておこう。
+field_reseat,センサーを付け直した。脈波が戻るか見よう。
+field_mismatch,目撃した話とラベルが合わないな。もう一度確かめよう。
+field_sent,欠けのある作業員証を搬送票に留めた。
+field_confirmed,使用を確認した薬を診療録に記入した。
+field_unconfirmed,何を使ったかは未確認。両方のラベルを搬送班に渡そう。
+field_labels,ラベルはオキシモアとドリームダスト。付き添いが実際に見たことを聞こう。
+field_ask,付き添いに聞く
+field_refit,指のセンサーを付け直す
+LunchPlain_title,仕分けライン
+LunchPlain_arrival,ラベルを書いてる途中でペンを落としたんだ。弁当箱はまだ開けてない。ほら、そのラベルも持ってきたよ。
+LunchPlain_exam,発汗あり、返答が遅い。ペンを持とうとすると左手から滑り落ちる。
+BreakerPulse_title,配電室
+BreakerPulse_arrival,ブレーカーが落ちる音がした。ついさっきまで、どのスイッチを切るか教えてくれてたのに。今は電源を落としてある。
+BreakerPulse_exam,呼びかけに反応する。手首の脈は速く、弱い。
+LockerOwned_title,ゲート脇のロッカー
+LockerOwned_arrival,同僚がゲートのロッカー脇で座り込んで、声をかけてもほとんど返事がない。息もろくにしてなくて。警備員が二人の荷物も持たせてくれた。
+LockerOwned_exam,名前を呼んでも反応はかすか。呼吸は遅く浅い。
+PalletSurface_title,パレット搬入口のスロープ
+PalletSurface_arrival,パレットが脇腹に当たって割れたんだ。包帯は乾いて見えるけど、起き上がると痛がる。
+PalletSurface_exam,脇腹から板の破片が突き出ている。包帯の表は乾いている。
+RanchLocal_title,飼料置き場
+RanchLocal_arrival,昨日は自分で留め金を開けられたのに、今日は私が開けたんだ。朝からずっと袖を下ろしたままでさ。
+RanchLocal_exam,右の袖の下に擦り傷。周囲が腫れ、熱を持っている。
+EastSurface_title,東貨物区画のゲート
+EastSurface_arrival,昇降機に足を挟まれてる間に、遮蔽の警報が鳴った。フックからバッジが二つ落ちたんだ。どっちが本人のかは荷役員に聞いてくれ。
+EastSurface_exam,左すねに昇降機で挟まれた痕。担架にはバッジが二つ添えられている。
+NightProbe_title,夜間病棟の昇降機
+NightProbe_arrival,昇降機の電源が落ちたんだ。この搬送票の血圧は、停電の前に上で測ったものだよ。
+NightProbe_exam,搬送票は114/74。病棟で、移動前に測った時刻が記されている。
+grate_history,床の格子が抜けたんだ。引き上げるとき、はしごに何かこすった跡が見えた。左の靴は水でいっぱいで、右手はまだ握りしめてる。
+grate_heel,かかとを拭くと、また血がにじむ。
+grate_water,澄んだ水が流れ出る。下の皮膚に傷はない。
+grate_palm,手を開くと、切り傷に新しい血の玉ができる。
+grate_palm_dry,手を開く。手のひらに擦り傷はあるが、出血はない。
+grate_dry,包帯は乾いている。
+grate_exam,水が入った靴と、握ったままの手を確認。
+grate_first,まずここから皮膚を確認せよ。
+grate_location,タンク梯子
+grate_a,タンク梯子・1 番シフト
+grate_b,タンク梯子・2 番シフト
+loss_witness,他の人に知らせる。次の人が入ってくる前に少し時間が必要だ。
+loss_reply,必要以上に時間を取っていい。
+loss_crew,メディベイの担当者
+lun_takeover,ルン警部はこちらで引き受けた。まだ話せてる。向こうに着くまでそばにいるよ。
+elective_counter,話を聞いてくれてありがとう。今日はここで終わりにしよう。
+grate_counter,ありがとな、先生。相棒には私が付き添う。靴はあとで誰かに取りに行ってもらうよ。
+lun_thanks,助かったよ、先生。診療録は向こうに渡った。で、どこまで話したっけ？
+serpico_thanks,足が安定した。シャッターを下げてくれてありがとう、ドクター。
+eleanor_thanks,もうコートを持てるよ。先生、ありがと。あとは自分でやれる。
+scar_speaker,患者
+grate_name,シフトワーカーと同僚
+smoke_compare,胸の動きと呼吸の跡を比較する。
+smoke_next,一呼吸を見守り、その後再び胸部を診る。
+smoke_refit,マスクを再装着する。
+smoke_site,マスクの頭部を確認する。
+smoke_seal,マスクの縁から空気が漏れている。
+smoke_leak,換気器がサイクルを切り替える。胸の動きはほとんどない。
+smoke_refitted,マスクは頬に平らにフィットしている。
+smoke_rise,機械の呼吸に合わせて胸が均等に膨らむ。
+care_abdomen_scan,腹部に超音波を当てて、内出血がないか見よう。
+care_blood_pressure,カフか動脈ラインで血圧を測ろう。
+care_blood_forearm,腹腔に液体があり、血圧も低い。前腕を選び、検査済みの血液を輸血しよう。
+care_blood_running,輸血中だ。血圧の変化に気を付けよう。
+care_blood_given,輸血はすでに記録済み。
+care_blood_no_low,まだ低血圧ではない。輸血する前に測り直そう。
+care_blood_no_pulse,輸血の前に、もう一度循環を確かめよう。
+care_fragment_baseline,異物を固定する前に、基準の血圧を取ろう。
+care_fragment_repeat,異物を固定した。血圧を測り直そう。
+care_capture_repeat,金属棒を抜いたら血圧を測り直そう。
+care_abdomen_goto,腹部を診る
+care_blood_cuff,上腕の血圧カフを開く
+care_blood_goto,前腕を選んで輸血の準備
+care_smoke_start,胸がほとんど上がらない。人工呼吸器を動かそう。
+care_smoke_refit,胸の上がりが悪く、呼気CO₂も低い。頭部を選んでマスクを付け直そう。
+care_smoke_observe,何回か呼吸を見て、胸の上がり方とCO₂の波形を比べよう。
+care_smoke_recheck,一呼吸分は見られた。胸を診直そう。
+ward_move,搬送用担架へ
+ward_move_reason,搬送係の担架に患者を移そう。
+ward_move_monitor,先に心電図をつないで、血中酸素センサーを指に付けよう。
+care_ward_examine,胸を診て、搬送票も確認しよう。
+care_ward_ask_porter,搬送係に、その血圧をどこで測ったか聞こう。
+care_ward_probe,移し替えたあとで脈波が消えた。右手首の脈と指のセンサーを見よう。
+care_ward_vent,担架に移してから胸がほとんど上がらない。すぐ人工呼吸器を動かそう。
+care_ward_cuff,担架の上で、カフでもう一度血圧を測ろう。
+clinic_graft_item,チリマユウの皮膚移植
+clinic_graft_button,魚の皮
+clinic_graft_not_indicated,この部位には移植不要。
+clinic_graft_missing,チリマユウの皮膚移植が必要。
+clinic_graft_in_progress,皮膚移植を施行中。
+clinic_graft_secured,皮膚移植固定完了。
+ward_move_done,搬送係が担架のブレーキをかけた。ここでもう一度患者を診よう。
+ward_cot_pressure,担架上の血圧 {0}/{1} · {2:00}:{3:00}
+ward_porter_sign,受け取りは俺がサインするよ。ありがとう、先生。夜勤の看護師が、移したあとの血圧を待ってる。
+ward_overflow_title,満床時の病棟紹介
+ward_overflow_no_match,該当する紹介なし
+ward_overflow_payer,ステーション病棟の紹介費
+ward_overflow_quote,ステーションの病棟が満床でして。こちらでの費用は消耗品込みで、{0}クレジットまで負担します。
+upper_clinic_voucher,私のビルが {0} クレジットのクーポンを発行した。ここで全額決済できるか？
+payer_patrol_voucher,巡査券
+payer_building_voucher,建物医療券
+solo_clinic_budget,今日、{0} クレジットを予算に充てています（備品込み）。
+solo_clinic_reply,ありがとう、ドクター。メモは持ち帰ります。
+breaker_forearm,右前腕の傷を確認。
+breaker_fit_mask,救急バッグとマスクを頭部に取り付け。
+breaker_mask_progress,マスク装着中は胸の起伏に注意。
+breaker_wrist,脈を触るために腕を確認。
+breaker_wrist_progress,腕のチェックに少し時間ください。
+breaker_start_cpr,脈を感じない。胸に心肺蘇生を。
+breaker_ecg,胸に心電図を接続。
+breaker_aed,AED でリズムを確認。
+ecg_artifact_short,圧迫によるノイズ
+s17_sign_cuff_timer,カフ血圧はあと {0}秒有効。
+breaker_manual_compare,ショックを選択する前に、心電図と腕の脈を比較。
+clinic_optional_archive,生命体征をアーカイブするにはステーションコントローラーが必要です。
+s17_repeat_practice,ジャックソン博士の練習をやり直す
+s17_transfer_body_sites,右手を選んで手首の脈とクリップを確認。胸の上がりは胸を選んで確認する。
+dx_select,診断を選ぶ
+dx_working,暫定診断
+dx_required,手引きのために診断を選択してください。
+dx_arrest,心停止
+dx_coronary,冠動脈症候群
+dx_fast,不整脈（速い）
+dx_slow,不整脈（遅い）
+dx_electric,電気的傷害
+dx_dehydration,脱水
+dx_glucose,低血糖
+dx_stroke,脳卒中（疑わしい）
+stroke_review_button,メドベイのスキャンレビュー
+stroke_review_glucose,メドベイは、低値範囲外での最新血糖値が必要です。
+stroke_review_pending,メドベイはステーションスキャンをレビュー中です。
+stroke_review_cleared,メドベイは最近の塞栓を確認しました。
+stroke_review_late,発作の開始は不明確です。治療前にメドベイが評価します。
+stroke_review_bleed,スキャンには出血が見える可能性があります。患者をメドベイに送ってください。
+stroke_review_mimic,メドベイのスキャンには塞栓は見当たりません。
+stroke_blueblood_record,青血の記録が完了しました。発話と上肢の検査を繰り返してください。
+stroke_blueblood_improved,片方の腕はまだ漂っているが、患者の回答はより明確になっている。
+stroke_blueblood_used,青血はすでに投与済み。
+stroke_blueblood_glucose,血糖値を確認し、低血糖を除外してください。
+stroke_blueblood_ineligible,これらの所見は青血の使用を支持しない。
+stroke_blueblood_shortcut,青血のために前腕へ移動してください。
+stroke_blueblood_missing,密封された青血のバッグが必要です。
+stroke_blueblood_handover,メドベイは青血の記録と神経学的所見を受け取りました。
+dx_drug,薬物反応。
+dx_joint,脱臼した関節。
+dx_wound,外傷。
+dx_fracture,骨折
+dx_internal,内臓損傷。
+dx_cart_injury,腹部外傷と大腿骨折。
+dx_cart_both,腹部外傷と大腿骨折の両方を記録してください。
+dx_penetrating_abdomen,貫通腹部外傷。
+trauma_service_rail,サービスレールからの落下。
+trauma_service_rail_history,足がサービスレールの下に挟まり、硬い衝撃を受けました。以来、その脛に体重をかけられず、腕も腫れ上がっています。
+trauma_service_rail_finding,左脛は腫れ、角度を変えています。皮膚は裂けていません。
+trauma_maintenance_cart,メンテナンスカート衝突
+trauma_maintenance_cart_history,メンテナンスカートが後方へ転がり、二人を胸の真ん中にぶつけた。立ち上がろうとしたが、その脚は体重を耐えきれなかった。
+trauma_maintenance_cart_finding,腹部に広範囲の青あざがある。皮膚は閉じているが、手は冷たく、脈は弱く打つ。
+trauma_gate_crossfire,外ゲートへの銃撃
+trauma_gate_crossfire_history,外ゲートで複数の銃撃音が聞こえた。シャッターの裏に逃げ込んだ。袖と両方のズボンに血が滲んでいる。
+trauma_gate_crossfire_finding,右の袖が血で透けている。顔色は白く、目を閉じようとするのに必死だ。
+trauma_fallen_rod,倒れた支持棒
+trauma_fallen_rod_history,荷役の上部から支持ラックが外れた。片方の棒が腹に突き刺さった。その場に残し、そのままここへ運んだ。
+trauma_fallen_rod_finding,腹部から鋼鉄の棒が突き出ている。周囲の皮膚は黒ずんでいる。
+trauma_diagnosis_mismatch,診断を怪我に合わせるように更新する。
+dx_aftercare,傷後のケア
+dx_breathing,呼吸不全
+dx_inhalation,吸入損傷
+dx_allergy,アレルギー反応
+dx_burn,火傷
+dx_local_infection,局所感染
+dx_systemic_infection,全身性感染
+dx_implant,インプラント合併症
+dx_cold,冷気暴露
+dx_heat,熱中症
+dx_radiation,放射線被曝
+dx_electrolytes,電解質バランス異常
+dx_probe,プローブ故障
+dx_scar,治癒した傷跡
+care_low_oxygen,血中酸素が戻るまで呼吸を見守ろう。
+care_infection_breathing_complication,言葉の途中で息継ぎが必要になっている。血中酸素を測ろう。
+care_infection_breathing_finding,言葉の途中で息継ぎが必要。
+care_glucose_decline_complication,返事の途中で目を閉じてしまう。血糖を測り直そう。
+care_dehydration_complication,横になっていてもめまいがするそうだ。血圧を測ろう。
+care_dehydration_finding,口が渇いており、横になっていてもめまいがする。
+care_joint_stable,関節は整復済みで安定。
+care_dressing_dry,包帯に血はにじんでいない。
+care_record_delivered,メドベイが処置記録を受領。
+care_assessment_recorded,診察所見を記録した。
+care_elective_recovered,本人と相談したとおりに傷あとを整え、回復観察を終えた。
+silva_debrief_strip_observation,そうだ。ショックの前に取った心電図だな。
+silva_debrief_strip_handover,引き継ぎのとき、搬送班にその記録を渡せ。ショックのあと、何が変わったかも伝えるんだぞ。
+silva_debrief_strip_ack,心電図は診療録に入れておきます。先生、道中はゆっくり。
+silva_debrief_pressure_observation,先に下がったのは動脈圧だな。そのあと、カフで測っても低かった。
+silva_debrief_pressure_handover,引き継ぐときは、どっちが先に下がったかまで伝えてくれ。
+silva_debrief_pressure_ack,診療録にそう書いておきます。
+sync_enable,SYNC を有効にする
+defib_unsync_rhythm,このリズムには同期なしのショックを使用する。
+defib_shock_failed,ショック後もリズムは続いている。ECG と脈を再評価する。
+defib_manual_rhythm_persists,ショック後もリズムは続いている。
+ecg_regular_svt,明らかな P 波なしの、速い規則正しい狭小複合体。
+sync_disable,SYNC を無効にする
+sync_blocker,SYNC · {0}
+sync_capture,12 導連 ECG を取得する。
+sync_followup_wrist,ECG 後、腕を再確認する。
+sync_cuff_wait,血圧計の読み待ち。
+sync_cuff_use,上腕血圧を測定する。
+sync_bp_ok,血圧は低くない。
+sync_recheck_rhythm,ECG のリズムを再確認する。
+sync_recharge,シンクを有効にして充電を開始。
+sync_before_charge,充電前にシンクを有効化。
+sync_charge_joules,シンク充電中 · {0} J
+sick_lower_history,昨夜から震え始めた。ここへ歩くだけでも息切れする。
+sick_lower_exam,呼吸が浅い。息を吐くたびに喘鳴が響く。
+sick_lower_handover,呼吸が改善した。診療室には検査と治療の記録がある。
+sick_lower_admit,息を吐くのを確認しよう。
+sick_lower_trade,薬について話そう。
+sick_lower_thanks,今は深呼吸ができるようになった。診てくれてありがとう、ドクター。
+clinic_glucose_referral,血糖値検査なしで転送。
+clinic_glucose_medbay,血糖値は到着後にメドベイが確認する。それまで患者を観察する。
+clinic_glucose_transfer,転送可能。診療室で血糖値を確認する。
+clinic_glucose_crew_check,クルーに血糖値を確認。
+local_discharge_ready,もう帰宅してもらってよさそうだ。
+local_discharge_done,診察室から帰宅。
+local_discharge_here,この患者はここで診られる。
+local_discharge_homed,処置は終わった。患者は自分で帰宅した。
+clinic_sick_rest_prompt,水を勧め、少し休んでもらう。
+clinic_sick_rest_action,水を渡して休ませる
+clinic_sick_rest_result,座って水を飲み、息を整えている。
+clinic_sick_rest_discharge,休息で呼吸が改善し、患者は帰宅。
+clinic_sick_resp_dx,呼吸器疾患
+clinic_wound_exam,右前腕に浅い傷。手は温かく、動きに問題なし。
+clinic_burn_home,火傷を包帯で覆い、寒気が和らぐ。
+clinic_local_thanks,ありがとう、先生。家に帰って、ゆっくり休みます。
+story_wounded_man_history,右の前腕に弾を食らった。ここまで袖で押さえてきたんだ。
+story_wounded_man_budget,ここで手当てしてもらえないか？ 包帯代込みで{0}クレジットならある。
+story_wounded_man_unavailable,分かった。薬だけでも買っていいか？
+story_wounded_man_thanks,血、止まったな。手当てしてくれてありがとよ、先生。ここからなら帰れる。
+story_wounded_man_faction,ブラックマーケット
+coronary_grade,グレード IV ライセンス必要。
+license_grade_two_required,グレード II ライセンス必要。
+license_grade_three_required,グレード III ライセンス必要。
+coronary_circ,循環を先に回復させる。
+coronary_exam,患者を先に診る。
+coronary_dx_gate,まず冠動脈診断を記録する。
+coronary_heparin_given,ヘパリン記録済み。
+coronary_site,胸を選択。
+coronary_heparin_gate,前腕でヘパリンを準備。
+coronary_defib_gate,再灌流前に除細動器を装着。
+coronary_interrupt,再灌流中断。患者と機器を確認。
+coronary_flow,血流回復。心電図観察を継続。
+coronary_work,再灌流開始。心電図接続を維持。
+coronary_support,呼吸を支援し、回復を監視。
+coronary_observe,再灌流後のリズム変化を監視。
+coronary_repeat,再灌流後に再 12 導線 ECG を実施。
+coronary_stable,患者が安定するまで監視を継続。
+coronary_receipt,血流回復。再 ECG は記録され、フォローアップが安排された。
+coronary_mi,心筋梗塞
+coronary_start,再灌流開始
+coronary_confirm,再灌流確認
+heparin_pack,ヘパリン
+heparin_pack_desc,適格な心臓手術用の密封抗凝固剤パック。
+heparin_bench_input,グレード IV · PulseLift 純度 95%+
+coronary_ecg_shock_artifact,ショック後の心電図がクリアになるのを待つ。
+coronary_ecg_st_recovered,再灌流後、ST波の高さが低下した。
+coronary_ecg_no_new_st,再灌流後、新しいST波の高さはない。
+host_pneumothorax,気胸
+host_hemothorax,血胸
+host_chest_wall_injury,胸部外傷
+host_compare_the_chest_scan_with_your_working_diagnosis,胸部スキャンを現在の診断と比較する。
+host_fluid_pools_above_the_diaphragm_on_the_injured_side,受傷側の膈上には液が溜まっている。
+host_on_the_injured_side_lung_sliding_stops_abruptly_no_fluid_is_visible_there,受傷側では肺の滑動が突然止まり、液は見えない。
+host_one_side_of_the_chest_moves_less_their_lips_have_gone_pale,胸部の片側が動きにくく、唇が蒼白になっている。
+host_support_breathing_and_treat_the_infection,呼吸を支援し、感染症を治療する。
+clinic_chestwall_title,貨物リフト
+clinic_chestwall_dx,胸壁の筋損傷
+clinic_chestwall_history,リフトから荷物を降ろしてたら、急に胸を押さえたんです。それっきり、もう箱を持とうとしなくて。
+clinic_chestwall_exam,一点を押すか腕を動かすと、同じ痛みが出る。胸の上がりに左右差なし。
+clinic_chestwall_recheck,安静にすると痛みが和らぐ。一点に圧痛が残る。
+clinic_chestwall_rest,休んでもらい再診察
+clinic_chestwall_rest_prompt,少し休んでもらったあと、胸をもう一度診る。
+clinic_chestwall_rest_result,ベッドで落ち着くと、痛みが和らぎ始める。
+clinic_chestwall_discharge,休息で胸痛が和らぎ、患者は帰宅。
+coronary_persistent_pressure,局所的な上昇なし。持続する圧迫感は治療が必要。
+clinic_abdominal_intake,昼からお腹が痛いんです。仕事、最後までできませんでした。
+clinic_abdominal_title,厨房当番
+clinic_abdominal_upset,胃の不快感
+clinic_abdominal_appendicitis,盲腸炎を疑う
+clinic_abdominal_unclear,腹痛の原因は不明
+clinic_abdominal_history_focal,最初はへそのあたりでした。今は右下が痛くて、歩くと特に響くんです。
+clinic_abdominal_history_diffuse,お腹がきゅっと痛くなったり治まったり。二回吐いたし、昼から便もゆるくて。
+clinic_abdominal_exam_focal,右下腹部に痛みが集中。ベッドで体を動かすと悪化する。
+clinic_abdominal_repeat_focal,右下腹部に圧痛が残る。押すと腹に力が入る。
+clinic_abdominal_exam_diffuse,腹部全体に軽い痛み。限局した圧痛はなく、口が乾いている。
+clinic_abdominal_repeat_recovered,腹痛は和らぎ、腹部は軟らかい。水を飲んでも吐かなかった。
+clinic_abdominal_scan_limited,右下腹部は十分に映らず、痛みの原因は分からない。
+clinic_abdominal_scan_clear,この画像で腹腔内の遊離液は見られない。
+clinic_abdominal_water_result,水を数口飲み、ベッドで休んでいる。
+clinic_abdominal_exam_prompt,腹部を診る。
+clinic_abdominal_call,右下の痛みがまだ残っている。メドベイを呼ぶ。
+clinic_abdominal_urgent_dx,圧痛の部位を記録し、メドベイに伝える。
+clinic_abdominal_call_first,右下腹部に痛み。メドベイを呼ぶ。
+clinic_flank_prompt_left,左の脇腹に圧痛。症状を聞くか、メドベイを呼ぶ。
+clinic_flank_prompt_right,右の脇腹に圧痛。症状を聞くか、メドベイを呼ぶ。
+thought_flank_prompt_left,肋骨の下が痛い。他に何か気づいているか聞いてみる。
+thought_flank_prompt_right,肋骨の下が痛い。他に何か気づいているか聞いてみる。
+thought_flank_history,排尿時に燃えるような痛みがある。メドベイにそのことと、側腹の痛みを伝える。
+thought_abdominal_call_first,動きをさせると右下腹部の痛みが悪化する。メドベイに連絡。
+thought_abdominal_call_repeat,右下腹部はまだ痛い。メドベイに連絡。
+thought_abdominal_record,どこが痛かったかマークして、乗組員に確認場所を知らせる。
+thought_chest_onset,胸の痛みがいつ始まったか聞いてみる。
+thought_chest_call,呼吸時に痛みがある。メドベイにそのことと、脚の固定具も伝える。
+thought_chest_record,呼吸の速さと痛みの開始時刻を記録。
+thought_headache_onset,頭痛がいつ始まったか聞いてみる。
+clinic_abdominal_water_prompt,水を勧め、休んでもらう。
+clinic_abdominal_recheck,帰宅前に腹部をもう一度診る。
+clinic_abdominal_update_dx,腹部の再診察を踏まえて、暫定診断を書き直す。
+clinic_abdominal_receipt_urgent,長引く腹痛の精査をメドベイに引き継いだ。
+clinic_abdominal_receipt_first,右下腹部痛の評価をメドベイに引き継いだ。
+clinic_abdominal_receipt_local,腹痛が和らぎ、水も飲めるようになったため帰宅。
+complaint_headache_intake,頭痛：ドクター、頭が激痛だ。交代を中断せざるを得なかった。
+complaint_headache_title,交代中断
+complaint_headache_recurrent,再発性頭痛
+complaint_headache_provisional,頭痛（評価中）
+complaint_headache_bleed,脳内出血を疑う
+complaint_headache_check_ok,正常：発話明瞭。笑顔も整い、両腕も安定している。
+complaint_headache_check_focal,局所性：左腕が漂う。回答の途中に一旦止まる。
+complaint_headache_history_sudden,突然発作：アーカイブの階段で突然襲った。次の階段では最悪の状態だった。
+complaint_headache_history_gradual,漸進的発作：交代が進むにつれて徐々に襲った。以前も同じ痛みがあった。照明が激しくなる。
+complaint_headache_repeat,改善：両腕は安定している。患者は激痛が落ち着いていると述べる。
+complaint_headache_rest,：患者は目を閉じ、ベットで落ち着く。
+complaint_headache_onset_prompt,発作の開始時刻を尋ねる。
+complaint_headache_rest_prompt,安静な場所での休息を提案する。
+complaint_headache_repeat_prompt,発作の再評価：発話、運動、頭痛を再確認する。
+complaint_headache_diagnosis_prompt,診断の再確認：再評価結果と仮説診断を整合させる。
+complaint_headache_report_sudden,急な激しい頭痛の報告がメドベイに届いた。
+complaint_headache_report_focal,メドベイに、発作と腕の異常についての報告が届いた。
+complaint_headache_discharge,休憩と再評価後、頭痛が和らぎ、退院した。
+complaint_ask_symptoms,症状を尋ねる。
+complaint_examine_abdomen,腹部を診察する。
+complaint_quiet_rest,静かに休ませる。
+complaint_finish_visit,診療を終了する。
+complaint_solo_invite,入ってこい。見てみる。
+complaint_medbay_loss,カルテを預かる。次の患者を呼ぶ前に少し待って。
+complaint_admitted,患者を入院させる。何が起きたか尋ねる。
+thermometer_name,水銀体温計
+thermometer_description,手動で体温を測るガラス製体温計。
+thermometer_digital_name,デジタル体温計
+thermometer_digital_description,即座に体温を測る手持ち型体温計。
+thermal_monitor_name,熱画像モニター
+thermal_monitor_description,電源付き M4 に接続すると、連続して体温を追跡する。
+thermometer_action,体温を測る。
+thermometer_missing,救急ベッドのラックに体温計を装着する。
+thermometer_result,体温 · {0:0.0} °C
+thermometer_recorded,体温記録済み。
+thermometer_measuring,体温測定中。
+thermometer_wait,測定中 · {0}s
+thermal_monitor_connect,温度プローブを接続
+thermal_monitor_disconnect,温度プローブを外す
+quiet_purchase_no_stock,今は売れるオキシモアがないんだ。
+clinic_dx_native_cause_unclear,原因はまだ不明。
+thermal_monitor_hold,直前の体温 · {0:0.0} °C
+thermal_monitor_empty,体温 · —
+accessory_open_cuff,血圧計を開く
+accessory_wrap_cuff,カフを巻く
+accessory_cuff_wrapped,カフ装着済み
+accessory_open_thermometer,体温計を開く
+bed_defib_open_aed,AEDを開く
+bed_defib_open_manual,除細動器を開く
+bed_defib_attach_pads,胸にパッドを貼る
+bed_defib_pads_off,パッド未接続
+bed_defib_connecting_pads,パッドを接続中…
+bed_defib_place_pads,枠に合わせてパッドを2枚貼ってください。
+bed_defib_pad_one,パッド1
+bed_defib_pad_two,パッド2
+bed_defib_outline_one,[パッド 1 の配置ガイド]
+bed_defib_outline_two,[パッド 2 の配置ガイド]
+bed_silva_open_defib,除細動器を開いて、操作できるようにしよう。
+bed_silva_attach_pads,人形の胸にパッドを2枚貼って。リード線が落ち着くまで見ていよう。
+bed_silva_wait_pads,パッドが胸にしっかり付くか見ててくれ。
+bed_silva_pads_chest,人形の胸を選んで、パッドを付けてみよう。こっちは待ってるから。
+bed_silva_pads_guide,片方を輪郭に合わせて付けて。もう片方も同じように。
+clinic_chest_walk_intake,ここへ来る途中で胸が痛くなって。先生、診てもらえます？
+clinic_chest_walk_title,リフトから歩いて
+clinic_dx_reflux,[胃酸逆流（GERD）]
+clinic_dx_pe,[肺塞栓症の疑い]
+clinic_dx_chest_unclear,[胸痛、原因不明]
+clinic_dx_asthma,[喘息発作]
+clinic_dx_pneumonia,[肺炎]
+clinic_dx_gastroenteritis,胃腸炎
+clinic_dx_kidney,腎臓感染の疑い
+clinic_chest_history_pe,何日も脚を固定したままでした。痛みは急に始まって、息を吸うとズキッとするんです。
+clinic_chest_history_reflux,食べたあとや横になったときに、焼ける感じがして。口も酸っぱいです。歩いても痛くはなりません。
+clinic_chest_exam_pe,安静時も呼吸が速い。両側に呼吸音があり、喘鳴なし。
+clinic_chest_exam_reflux,呼吸は楽で左右差なし。胸を押しても灼熱感は再現しない。
+clinic_chest_repeat_reflux,座っている間に胸の灼熱感が和らいだ。呼吸は楽なまま。
+clinic_chest_rest_result,上体を起こして座り、胸の灼熱感が落ち着くのを待っている。
+clinic_chest_history_prompt,胸の痛みが始まった時刻を聞く。
+clinic_chest_call_pe,最近は脚を動かせず、急に吸気時痛が出た。メドベイを呼ぶ。
+clinic_chest_record_pe,突然の胸痛と頻呼吸を記録し、メドベイに伝える。
+clinic_chest_rest_prompt,上体を起こして休んでもらう。
+clinic_chest_recheck_prompt,帰宅前に胸をもう一度診る。
+clinic_chest_dx_prompt,再診察に合わせて暫定診断を書き直す。
+clinic_chest_receipt_pe,メドベイに所見を引き継ぎ。肺塞栓を確認中。
+clinic_chest_receipt_reflux,経過観察で胸の灼熱感が治まり、その後の注意点を伝えて帰宅。
+clinic_kidney_history,仕事中に寒気がして。おしっこするとヒリヒリするし、今度は脇腹まで痛くなってきました。水を飲んでも吐いちゃうんです。
+clinic_kidney_exam,肋骨の下の脇腹に圧痛。下腹部は軟らかい。
+clinic_kidney_scan,この画像では明らかな閉塞なし。感染の有無は確認できない。
+clinic_kidney_call,脇腹と排尿の所見をメドベイに報告する。
+clinic_kidney_receipt_pack,脇腹の所見と初回投薬の記録をメドベイに引き渡した。
+clinic_kidney_receipt,メドベイが腎臓の感染を調べ、治療を続ける。
+clinic_kidney_receipt_exam,脇腹の圧痛について、診察所見をメドベイに引き渡した。
+clinic_chest_examine_action,胸部を診察せよ
+clinic_chest_rest_action,座って休む
+clinic_third_shift,{0} · 3 番シフト
+clinic_converter_off,現在のコンバーターをオンにする。
+clinic_converter_blackout,停電中にコンバーターの電源が切れた。
+clinic_converter_credit,現在のコンバーターにクレジットが不足している。
+clinic_converter_night,現在のコンバーターのナイトサービスをオンにする。
+clinic_converter_grid,グリッドオン
+clinic_converter_unavailable,グリッドオフ
+clinic_power_hub_indicator,ハブ
+clinic_power_hub_meter,ラック電源 · {0}
+clinic_converter_sent_reserve,開始前に現在のコンバーターとアシスタントのためにクレジットを確保せよ。
+rack_power_reserve,手順のために十分なラック電源とクレジットを確保せよ。
+rack_power_hub,医療用パワーハブ
+rack_power_hub_description,4 つのソケットからハブを電源供給します。Hypertech セルが出力制限内であれば、セルがカバーします。大きな負荷の場合は、ハブが充電されたセル間で負荷を分担するか、1 つの Current Converter を使用します。
+rack_hypertech_output,Hypertech 出力：{0} kJ/cycle
+rack_hypertech_shared,ハブ · {0} kJ/cycle
+rack_hypertech_detail,Hypertech 出力：{0} kJ/cycle。蓄電なし。
+rack_hypertech_limit,この負荷は Hypertech セルの 1 サイクルあたりの出力を超えています。
+compressor_item_name,チェストコンプレッサー
+compressor_item_description,胸に装着して電源による圧迫を行います。ラックに Energy Cell または稼働中の電源ハブを確保してください。
+clinic_drill_retry,ドリル再試行
+clinic_drill_ended,ドリルを完了してこの派遣をロック解除します。
+silva_rev_recording,シルバ医師の指示カード
+silva_rev_file,練習の診療録を綴じる
+silva_rev_archive_ecg,記録：心電図の研修
+silva_rev_archive_pressure,記録：血圧の研修
+silva_rev_archive_title,研修記録
+silva_rev_archive_ecg_finish,心電図を綴じる。変化が伝わるよう、先に取った記録も残す。
+silva_rev_archive_pressure_finish,測定値を2つとも綴じる。先に動脈圧が変わり、カフ血圧で確認できた。
+silva_rev_support_late,循環補助パックでは、もう助けられない。
+silva_rev_support_used,循環補助パックは投与済み。
+silva_rev_support_exam,手首で脈を確かめ、カフで血圧を測る。
+silva_rev_support_effect,手首の脈が強くなった。血圧を測り直す。
+silva_rev_support_miss,手首の脈はまだ弱い。そばについていられる。
+silva_rev_support_note,少し楽になったよ。診療所の書類の山に、メモを挟んでおいた。
+silva_rev_note,診療所の書類の山に、メモを挟んでおいた。時間ができたら読んでくれ。
+silva_rev_breath,ちょっと、息が整うまで待ってくれるか。
+silva_rev_counter_stay,先生のそばにいる。
+silva_rev_counter_stool,腰掛けを寄せて、シルバ医師の隣に座る。
+silva_rev_pressure_slip,前に、こんな血圧の伝票を持たせて、患者を上へ送ったことがある。次に測った数字は、とうとう見られなかった。
+silva_rev_jackson_repeat,ジャックソン：2度目の測定をシルバ先生は探してたんだ。あの夜、患者と一緒に運ばれた記録計を人形につないだ。移動させたあと、測り直してくれ。
+clinic_charity_return,腕を診てもらった者です。仕事に戻れました。店の分は救済基金が払ってくれて、家賃も払えました。エレノアにお礼を伝えてください。
+clinic_manual_shock_review,ショックを再確認してください。
+clinic_manual_shock_confirm,ショックを適用します。
+clinic_manual_shock_warning,ショックは不要です。これにより心停止を引き起こす可能性があります。
+defib_manual_discharge_warning,除細動により心停止を引き起こす可能性があります。
+clinic_manual_shock_rhythm,リズムが変わりました。心電図と脈を再確認してください。
+clinic_manual_shock_arrest,ショック後、脈が失われました。直ちに再評価してください。
+defib_manual_pulse_lost,ショック後、脈が消失した。
+clinic_unsafe_shock,ショック可能なリズムではないのに手動ショックを投与した。
+clinic_shock_no_help,ショックはリズムを改善しなかった。患者を再評価せよ。
+clinic_unsafe_compressions,脈がある患者に胸圧迫を施し、傷害を負わせた。
+clinic_unsafe_compressions_feedback,脈が確認できる。胸圧迫を中止せよ。
+doctor.story.spacer_history,荷役デッキで箱が肋骨に当たっちゃって。右腕を上に伸ばすと、そっちの肋骨が痛むんです。
+doctor.story.spacer_quote,手持ちはあと{0}クレジットなんですけど、行く前にちょっと診てもらえますか？
+doctor.story.spacer_thanks,もう動いても顔をしかめずに済みます。診てくれてありがとう、先生。
+coronary_blue_grade,青い血はグレード III のライセンスが必要。
+coronary_blue_print,青い血には、局所的 ST 上昇を記録する必要がある。
+coronary_blue_effect,青い血は循環を支援している。冠動脈ケアを継続せよ。
+pulselift_bridge_note,パルスリフト投与済み。血圧を再確認し、原因を治療せよ。
+circulation_bridge_measure,循環支援を投与する前に血圧を確認せよ。
+circulation_bridge_adequate,現在の血圧にはこの支援が必要ではない。
+kidney_clearflow_note,クリアフロー投与済み。血圧を再確認し、結果をメドベイに送れ。
+pleural_drain,胸腔を引流せよ。
+pleural_drain_kit,胸腔引流には滅菌器具キットが必要。
+pleural_drain_scan,引流前に患部をスキャンせよ。
+pleural_drain_guide,胸管をガイドに装着する。
+pleural_drain_move,導入器を印字されたガイドに引き込む。
+pleural_drain_open,レバーを軌道の端までスライドする。
+pleural_drain_air,空気が放出された。胸の動きを確認し、圧力を再確認する。
+pleural_drain_blood,血が収集された。患者はまだ出血制御が必要。
+pleural_drain_instead,胸管で胸膜空気を扱う。
+pleural_drain_call,Medbay に胸のケアを依頼する。
+pleural_drain_transfer,Medbay が胸管を受け取り、観察を繰り返す。
+clinic_drain_no_collection,収集されなかった。患者の呼吸は悪化している。
+clinic_drain_warning,スキャンを再確認してから抜ける。管は肺を傷つける可能性がある。
+clinic_unsafe_drain,治療可能な収集なしで肺を傷つけた。
+pleural_drain_chest_recovery,傷ついた側が上昇し始めている。
+pleural_drain_chest_blood,両側が上昇している。脈はまだ弱い。
+pleural_drain_chest_air,胸が均等に上昇し、呼吸が楽になった。
+body_exam_action,身体診察
+body_exam_hint,ヒント
+body_exam_report,診察所見
+body_exam_limited,制限あり
+body_exam_notable,異常を記録しました。
+body_exam_normal,異常所見なし。
+body_exam_running,診察中…
+body_exam_complete,診察所見を記録しました。
+body_exam_check_site,診察中 · {0}
+body_exam_empty,診察台に患者はいません。
+body_exam_empty_tip,ベッドは空です。カウンターで患者を入院させましょう。
+body_exam_admit,先に患者を受け入れてください。
+body_exam_close_panel,画面を閉じてから診察してください。
+body_exam_silva_step,シルバの指示に従ってください。
+body_exam_unavailable,現在この操作は利用できません。
+body_exam_power,まず電源ケーブルを抜いてください。
+body_exam_use,「身体診察」で全身を確認できます。
+body_exam_compressor,胸は圧縮フレームで覆われています。
+body_exam_dummy_still,胸プレートは動いていません。
+body_exam_dummy_lifts,胸プレートはバッグと共に持ち上げられます。
+body_exam_unresponsive,患者は命令に従えません。
+body_exam_drowsy,呼びかけると目を覚ますが、すぐに眠ってしまいます。
+body_exam_s17_phase,現在の操作フェーズを完了する。
+body_exam_s17_airway,身体検査を使用。腕を個別に確認する。
+body_exam_s17_reassess,身体診察をやり直し、カフで血圧を測り直す。
+body_exam_lesson_watch,マニキンの一部から別の部分へ移動する様子を注意深く観察する。
+body_exam_lesson_intro,下部から「身体検査」を選択する。次の手順が不明な場合は、左下を確認する。
+body_exam_dialysis_read,ろ過カードを確認
+body_exam_dialysis_visible,濾過カードは袖にクリップされている。
+body_exam_sorting,血糖値は正常範囲に戻った。両方の手を比較するため、身体検査を繰り返す。
+body_exam_left_arm_drift,左腕が下へ垂れ下がる。
+body_exam_right_arm_steady,右腕は安定している。
+body_exam_arm_shakes,腕を持ち上げる際に震える。
+body_exam_arm_steady,腕を安定させている。
+body_exam_general_hint,次の手順を確認するためにチャートを見る。
+body_exam_age,診察記録 · {0}秒前
+silva_crew_takeover,搬送班がシルバ医師を引き継いだ。
+silva_ward_pending,病棟からの報告待ち。
+silva_crew_reply,ここからは私たちが引き受けます、先生。病棟が報告書に署名したら、戻ってきます。
+silva_crew_goodbye,診療所を開けて待っています。
+silva_ward_report,病棟の署名入り報告書です。シルバ先生は上に着いてから亡くなりました。最後までそばにいました。先生たっての頼みで、あちらでもう一度血圧を測って、報告書の裏に書いておきました。
+quick_medicines,速効薬
+quick_action,速効アクション · {0}
+quick_pin,応急処置を固定
+quick_no_wound,観察された傷に使用可能な包帯がありません。
+quick_choose_wound,傷を選択
+quick_select_batch,バッチを選択
+quick_batch,バッチ {0}/{1}
+quick_give,{0} を投与
+quick_recheck,在庫やケア状態が変更されました。用量を再確認してください。
+quick_batch_again,投与前に現在のバッチを選択してください。
+quick_purity_price,純度 {0}% · {1} クレジット
+quick_purity_chance,純度 {0}% · 確率 {1}%
+quick_price,{0} クレジット
+quick_pulselift_uses,脈が遅い、アレルギー、気道痙攣
+quick_pulselift_bridge,感染症ケア中の低血圧
+compound_pressor,昇圧剤ブリッジ
+compound_buffer,抗不整脈剤
+compound_epi,アドレナリン
+compound_epi_item_desc,重い循環不全を短時間支える等級IVの救急薬。
+compound_epi_active,前に使ったアドレナリンがまだ効いている。追加は待とう。
+compound_epi_indication,アドレナリンは重い循環不全に取っておこう。今は必要ない。
+compound_epi_pressure_fresh,脈が戻った。血圧を測り直そう。
+compound_epi_pressure_persistent,脈が戻っても血圧が低いままなら、この薬を使おう。
+compound_epi_pressure_trend,血圧が低いままか、もう少し見ておこう。
+compound_epi_given,アドレナリンを入れた。胸骨圧迫を続けながら、循環を見直そう。
+compound_epi_given_perfusion,アドレナリンを入れた。血圧を見ながら、また循環を確かめよう。
+compound_epi_sugarpod,精製シュガーポッド画分
+compound_cartridge,滅菌カートリッジ
+compound_pressor_desc,低血圧を一時的に支える院内調合薬。投与後に血圧と心電図を確認。
+compound_buffer_desc,記録のある不整脈再発に使う院内調合薬。血圧が下がることがある。
+compound_cartridge_desc,医療用品の箱から取り出した密封済みの無菌カートリッジ。
+compound_cartridge_source,密封医療用品・グレードIV
+compound_vine,精製パルスヴァイン画分
+compound_kelp,安定化フロッストケルプ分画
+compound_moss,精製ムーンモス分画
+compound_clarifier,無菌清澄剤（満量）
+compound_stabilizer,脈安定剤（満量）
+compound_limit,この調合薬はもう投与上限だ。
+compound_read_episodes,先に記録に残ってる不整脈の発作を確認しよう。
+compound_missed,効かなかったか。次を使う前に、もう一度診よう。
+compound_pressor_given,昇圧剤ブリッジを入れた。血圧を測り直して、心電図も見よう。
+compound_buffer_given,抗不整脈剤を入れた。心電図を見ながら、血圧を測り直そう。
+compound_review_given,{0} · 投与済み
+compound_review_missed,{0} · 反応なし
+compound_review_help,再測定で昇圧剤ブリッジが収縮期血圧を{0} mmHg押し上げた。
+compound_review_pressure,再測定時、抗不整脈剤で収縮期血圧が{0} mmHg低下。
+native_buyer_child,子どもは家にいるんです。これだけ持ってきたんですけど、どのくらい買えますか？
+native_buyer_nurse,夜勤の物資が足りなくて。先生、少し分けてもらえませんか？
+native_buyer_clinic,病棟の棚が空きかけてましてね。今夜そちらで使う分は取っておいて、残りを見せてもらえますか？
+native_buyer_doctor,うちの診療所は寄付で回してるんです。買うなら確かな品を選ばないと。先生、今日は何があります？
+native_buyer_hospital,店で使う分はよけておいてください。残りは総合病院の注文書と照らし合わせます。
+native_buyer_shortage,先生、いくつかあるなら、まず手が届くものから見せてもらえます？
+native_buyer_barter,先生、あの注射が一本欲しいんです。血液バッグ二つじゃ足りないなら、そう言ってください。
+native_buyer_shift,あと一勤務こなさないと寝られなくてね。先生、何かある？
+native_buyer_cart,台車はまだ載せられます。頼んでた血液バッグ、入ってますか？
+native_sale_private,どうも、先生。袋には自分で入れますね。
+native_sale_child,いったん持って帰ります。子どもの具合が戻らなかったら、診てもらいに連れてきますね。
+native_sale_clinic,助かります。交代までには病棟に届けます。
+native_sale_hospital,この分は注文票と一緒に帳簿に付けておきます。助かりました、先生。
+native_sale_privacy,これでいいです。自分で持っていきます、どうも。
+native_sale_security,持ち場に戻り次第、受け取りを記録します。
+native_sale_relief,診療所の台車に載せておきます。今夜、使う人がいるでしょうし。
+native_sale_barter,先生、交換に応じてくれて助かりました。
+native_sale_patient,じゃあ、これをもらいます。ありがとう、先生。
+native_sale_stock,助かります。これで棚に少し補充できますよ。
+native_sale_wound,これで余計に一軒回らずに済むよ。ありがと、先生。
+native_sale_tools,戻ったら中身を点検しておきます。どうも。
+native_sale_general,ありがとう、先生。ちょうどこれが欲しかったんです。
+native_oxymore,オキシモア注射器
+native_nomore,ノモア注射器
+native_salve,ナイチンゲールの軟膏
+native_alcohol,消毒用アルコール
+native_shallow,診察で浅い傷と確認してから使う。
+native_dress,ここは清潔な包帯で覆おう。
+native_alcohol_gate,この傷にはアルコール消毒は要らない。
+native_infection_gate,局所の感染で、容体が安定していると確認してから使う。
+native_pain_repeat,この部位にはもう鎮痛剤を使っている。
+native_pain_gate,傷を診て、痛みを確認してから使う。
+native_monitor_gate,鎮痛中の呼吸を見られるよう、心電図と指のセンサーを接続しよう。
+native_nonresponse,この一回じゃ効かなかったか。もう一度診よう。
+native_salve_given,軟膏を塗った。次に身体診察をするとき、擦り傷を見直そう。
+native_salve_recheck,擦り傷がさっきほどヒリヒリしないそうだ。
+native_alcohol_given,傷のまわりはきれいになった。包帯を選べる。
+native_phag_given,ファギミシンを投与した。効いてくるか少し様子を見よう。
+native_relief_given,少し力が抜けたな。痛みを聞き直しながら、呼吸も見ておこう。
+native_meds_prev,前の薬品
+native_meds_more,次の薬品
+native_synaprest,シナプレスト注射器
+native_syn_gate,シナプレストを使う前に、薬を断つ段取りを本人と話そう。
+native_syn_given,シナプレストを投与した。そばで少し待って、手の震えを見直そう。
+native_kettle,食堂の最後のやかん
+native_kettle_history,食堂にはお湯がやかん一杯しか残ってなくて。夜勤を乗り切ろうと何か口に入れたんですけど、この手ですよ。先生、診てもらえませんか？
+native_kettle_exam,両手に震え。受け答えははっきりしていて、呼吸は安定。
+native_kettle_low_exam,両手に震えと発汗。話の途中で気がそれる。
+native_locker,封じられたロッカー
+native_locker_history,班長に、人を呼ぶ前にロッカーを封じろって言われて。出がけにこの包みを持ってきました。先生、目もろくに開けられないんです。
+native_locker_exam,呼びかけに一瞬目を開ける。呼吸の間隔が長い。
+native_half,あと半勤務
+native_half_history,先生、ここだけの話にしてくれますか？ 昼までは注射を足さずに持ちこたえたんですけど、また手が震えてきて。
+native_half_exam,意識は清明で呼吸は安定。じっとしていても両手が震える。
+native_kettle_zero,袋には『ZeroChew』って書いてました。昨日の晩飯から、何も食べてないです。
+native_kettle_caffeine,眠気覚ましにカフェイン錠を二つ飲みました。二十分くらいしたら、心臓がバクバクして両手が震え出して。
+native_kettle_hand_shake,手を差し出すと細かく震える。
+native_kettle_hand_clammy,手は冷たく湿っている。差し出すと震える。
+native_kettle_hand_steady,手を差し出しても震えない。
+native_kettle_head_focus,質問の途中で話についてこられなくなる。
+native_kettle_head_clear,質問にはっきり答えられる。
+native_kettle_breathing,補助なしで呼吸は安定。
+native_kettle_diagnosis,飲んだ錠剤の話と血糖値を照らし合わせてから、診断を記録しよう。
+doctor_thought_kettle_diagnosis,血糖は正常で、震えはあの錠剤を飲んでからだ。「診断を選ぶ」に進もう。
+native_locker_account,ロッカーを封じる直前に、何か口にするのを見ました。その包み、外ポケットに入ってます。
+native_half_account,一勤務くらい、注射なしで乗り切りたいんです。また手が震え出したらどうすればいいか、聞いてもいいですか？
+native_expose_mixed,同僚がドリームダストの使用を目撃。破れたファンタの包みもあり、併用の可能性がある。
+native_expose_phanta,ファンタの空のアルミ包み。いつ開けたかは同僚にも分からない。
+native_expose_nightmare,ラベルにはナイトメアダスト。びくっと目を覚ますが、すぐ意識が落ちる。
+native_expose_zyanide,空の包みにザヤナイドとある。中身は目撃者にも分からない。搬送時に包みも渡そう。
+native_recovery_discuss,薬を断つ段取りを相談
+native_recovery_consent,分かりました、先生。ここでやってみます。また手が震えたら、来てもいいですか？
+native_expose_question,同僚に目撃したことを聞く
+native_expose_question_cue,まず同僚に、何を見たか聞こう。
+native_symptoms_cue,どんなふうに具合が悪くなったか聞こう。
+native_expose_packet,同僚が持ってきた包みを確認しよう。
+native_expose_support,呼吸を助けてから、もう一度診よう。
+native_expose_glucose,判断する前に指先で血糖を測ろう。
+native_glucose_repeat,補糖パックを使い、血糖が上がってから測り直す。
+native_shaking_recheck,少し休んでもらって、症状が変わらないか見ておこう。
+native_shaking_wait,しばらく静かに座ってもらおう。それから具合を聞く。
+native_dependence,薬物依存
+native_glucose_transfer,補糖パックをもう一つ試すか、メドベイを呼ぶか。
+one_ride_options,移送オプション
+one_ride_flare,胸の圧迫が戻ってきた。新しい描出と比較しよう。
+one_ride_thought_repeat_tracing,胸がまた締め付けられている。最新の 12 導線描出と最後のものを比較する。
+one_ride_changed,シャトルはこの変化を監視できない。スタッフ付き病棟に連絡しよう。
+one_ride_enroute,すでに移送が途中だ。
+one_ride_print,シャトルを確認する前に、現在の 2 つの描出を比較しよう。
+one_ride_cuff,シャトルを確認する前に、現在の血圧を測ろう。
+one_ride_ward_sending,スタッフ付き心臓病棟がクルーを送り出している。
+one_ride_approved_sent,承認されたシャトルが到着する。心電図を接続したままにしよう。
+one_ride_approved_going,承認されたシャトルが出発する。
+one_ride_recheck,シャトル出発前に、現在の描出と血圧を再確認しよう。
+one_ride_complete_shuttle,承認されたシャトルに患者と両方の描出が乗っている。
+one_ride_complete_ward,スタッフ付き病棟に患者と診療所の所見が到着した。
+one_ride_ward,スタッフ付き病棟・心臓ケアが途中
+one_ride_urgent,移動中もモニタリングが必要なら今すぐ連絡してください。
+one_ride_shuttle,シャトルを建設中…東部心臓受入線。
+one_ride_intake,東部受入線は受け入れられますが、シャトルにはモニタがありません。
+one_ride_book,承認されたシャトルを予約しました。
+one_ride_consent,患者は限定的な請求注釈を承認するか、私的に支払うことができます。
+one_ride_cant_consent,現在、患者は支払いについて話し合えません。
+one_ride_voucher,施設券…{0} クレジット
+one_ride_private,私的に支払う…{0} クレジット
+one_ride_leave,請求処理が完了するまで、乗組員は去ることができます。
+one_ride_timeline_tradeoff,圧力橋は胸の圧力が戻ったことで、負担を強めました。
+one_ride_timeline_cancel,新しい胸の症状により、シャトル計画が変更されました。
+one_ride_timeline_swap,人員配置された病室がシャトル予約を置き換えました。
+wound_review_pressure,圧力が抑えられた…{0}
+wound_review_debris,緩いチップを除去…{0}
+wound_review_dressing,包帯を固定…{0}
+limb_spare_title,予備の印鑑
+limb_boot_title,作業用階段に残った長靴
+limb_spare_history,右腕、肘から先だ。止まる前に裁断機に巻き込まれて。先生、先に血を止めてくれないか？
+limb_boot_history,左脚、膝から下です。先に本人だけ運び出しました。切れた先はまだ見つかってなくて。先生、メドベイの班はどこから来ますか？
+limb_spare_exam,右前腕は肘の下で途切れている。パッドから血が染み出している。
+limb_boot_exam,左下腿は膝の下で途切れている。包帯は血で濡れ切っている。
+limb_spare_absent,右手は切断により欠損。
+limb_boot_absent,左足は切断により欠損。
+limb_spare_secured,右前腕の包帯が固定されている。
+limb_boot_secured,左下腿の包帯が固定されている。
+limb_thigh_bleeding,左膝上の別の切り傷がまだ出血している。
+limb_thigh_secured,左膝上の別の切り傷を包帯で覆った。
+limb_diagnosis,外傷による四肢欠失
+limb_missing_site,その部分の四肢は欠落している。
+limb_intact_arm,怪我のない左腕を使う。
+limb_cuff_after_dressing,包帯を固定したら、血圧を測り直す。
+limb_replacement_cue,血圧はまだ低い。無傷の前腕から検査済みの血液を入れる。
+limb_custody_unconfirmed,切断された部位の回収は未確認。
+limb_custody_missing,搬送係によると、切断された部位は未発見。
+limb_custody_sealed,印刷室の班が密封済みの組織カセットを持参した。
+limb_custody_crew,密封済みの組織カセットはメドベイの搬送班に渡した。
+limb_goto_bleeding,出血箇所へ · {0}
+limb_worker_name,印刷室の作業員
+limb_porter_name,昇降機の搬送係
+limb_worker_fund,印刷室の支払票
+limb_porter_fund,昇降機班の積立金
+limb_worker_budget,班長の支払票、{0} クレジット分ある。職員の診療所はずっと上だろ。あそこまでは、もたなかったよ。
+limb_porter_budget,昇降機の班で {0} クレジット集めました。受け入れてもらえるなら、今払えます。
+limb_worker_reply,上着に印刷機の鍵が入ってる。班長に渡してもらえないか？
+limb_worker_answer,搬送班から渡してもらうよ。
+limb_porter_reply,病棟が引き継いだって、班に伝えてきます。あの階段があんなに静かなの、初めてです。
+limb_porter_answer,連絡先も病棟に渡しておいて。
+limb_worker_followup,病棟で一晩みてもらったよ。班長がしばらく校正刷りの仕分けでいいって。左手でもできるからな。
+limb_porter_followup,病棟から電話がありました。ご家族、やっと面会できたそうです。残りの勤務は誰かが代わってくれました。
+core_capture,手術コアで異物を回収
+core_seal,手術コアで傷を閉じる
+core_replant,顕微鏡の台に指をセット
+core_consent,カセットを確認し、同意を問う
+core_digit_flow,指の血流を確認
+core_finger_diagnosis,左薬指切断
+core_rod_captured,ロッド外泄。傷口はまだ出血している。
+core_rod_sealed,コアシール閉鎖。圧力を再確認。
+core_finger_seated,セグメント座定。指の循環を確認。
+core_flow_present,このチェックで指先の色が戻ってきた。
+core_flow_poor,指先の血流はまだ弱い。メドベイクルーに報告。
+core_flow_later,クレードを落ち着かせ、再度血流を確認。
+core_support_first,まず循環と呼吸支援を確立。
+core_low_pressure,手術コア使用前に循環を支援。
+core_capture_gate,超音波でロッドを確認し、血液補充を完了。
+core_seal_gate,閉じるべき開いたキャプチャサイトはない。
+core_finger_gate,組織カセットを確認し、同意をまず取得。
+core_tissue_expired,カセットの生体指標が期限切れ。包帯を巻き、転送を調整。
+core_stock_changed,選択した手術用在庫は入手不可。
+core_digit_seat_first,まず指を座定させ、局所血流を確認。
+core_flow_pending,指先の血流を確認中。
+core_capture_entry,腹部のキャプチャカセットを使用するか、ロッドを転送用ブラッチング。
+core_exam_hand_first,まず手を診察。
+core_consent_result,カセットのインジケーターは良好。後で検知室が確認できるなら、クリードを試すように依頼される。
+core_cradle_gate,顕微鏡クリードに手術コアをセットする。
+core_capture_stock,密封されたキャプチャカセットが必要。
+core_coupler_stock,滅菌指コップリングが必要。
+core_seal_stock,密封には滅菌キットが必要。
+core_lock_capture,LOCK を押しキャプチャする。出血制御は別ステップ。
+core_lock_seat,LOCK を押しセグメントをセットする。チャートには別フローチェックが必要。
+core_lock_seal,LOCK を押しコア密封を閉じる。
+core_dock_cassette,密封キャプチャカセットをフレームにドックする。
+core_dock_tissue,組織カセットを顕微鏡クリードにドックする。
+core_dock_seal,密封ヘッドをドックの枠線にスライドする。
+core_align_coupler,形状のコップリングを光るスロットに合わせる。
+core_align_finger,指のシルエットをクリードの枠線に合わせる。
+core_align_frame,カセットガイドを機械の枠線に合わせる。
+core_move_actuator,アクチュエータをレールに引き、停止位置まで動かす。
+core_lock_label,手順ロック
+core_tool_label,コアツール
+core_target_label,コアアライメントターゲット
+core_cassette_name,密封回収カセット
+core_cassette_desc,手術コアで使用可能な、1 回限りの確認済み異物除去用キャセット。
+core_coupler_name,滅菌カプラー
+core_coupler_desc,顕微鏡台用の使い捨て接続部セット。
+core_device_name,顕微鏡台
+core_device_desc,稼動中の手術コアの横に設置。滅菌コップラーで生きた組織を保持する。
+core_glove_title,残された手袋
+core_glove_history,左人差し指。手袋は機械に引っかかっていた。残りはキャセットに入れて持ってきた。元に戻せるか、ドクター？
+core_glove_finding,左人差し指が切断されている。機械工房から封入されたキャセットを同僚が持ってきた。
+core_consent_report,顕微鏡台の使用に関する同意書が記録されています。
+core_machinist_name,機械工
+core_machinist_reply,カセットは私と一緒に行くって、同僚に伝えてもらえます？ ここに来る途中も、なくしやしないかって気にしてたんで。
+core_machinist_answer,伝えておきます。搬送班が預かってますよ。
+core_machinist_followup_seated,病棟じゃまだ指を診てる。どこまで使えるようになるかは、まだ誰も教えてくれないよ。同僚が部品を仕分ける作業台を貸してくれた。
+core_machinist_followup_ward,カセットは病棟に渡った。工具箱を持ってきてくれって同僚に頼んだよ。片手でもできる仕事を探さないとな。
+core_rod_fallback,転送のため、患部を包帯で固定し、乗組員に棒が外れたと伝える。
+core_transfer_dress_first,転送前に患部を包帯で固定する。
+core_transfer_rod_out,乗組員に棒が外れたと伝える。
+core_transfer_fragment_out,乗組員に金属が外れていると伝えろ。
+core_source_dressed,包帯を巻く。まだ傷口を閉じなければならない。
+core_finger_fallback,転送のため、手を包帯で巻いて、組織カセットを乗組員に送れ。
+work_order_air_diagnosis,右気胸と左大腿部出血
+work_order_blood_diagnosis,右血胸と左大腿部出血
+work_order_pending_diagnosis,胸部・左大腿部外傷、出血源を確認中
+work_order_jacket_cue,上着を開けて、右胸を診よう。
+work_order_thigh_cue,ズボンが濡れてる。左の太ももを診よう。
+work_order_pressure_cue,血中酸素だけでは分からない。血圧も測り直そう。
+work_order_report_cue,引き継ぎ記録を開いて、患者に持たせる内容を選ぼう。
+work_order_local_pressure,まず左の太ももの出血を止めよう。
+work_order_brace_cue,左の太ももの異物を固定しよう。画像で位置を確認すれば、手術コアで回収もできる。
+work_order_ask_clerk,事務員に経緯を聞く
+work_order_open_jacket,上着を開ける
+work_order_compare,血中酸素と血圧を比較
+work_order_clinical_only,診療所見だけ渡す
+work_order_sign_copy,会社側の報告書に署名
+work_order_clerk_statement,彼女を運び出すのは手伝いました。班長は『作業員が足を滑らせた』って書いてます。ぶつかった瞬間を見たのは見習いで、私は見てません。
+work_order_crease,上着の右側に深い折り目がある。開けて胸を診よう。
+work_order_chest_recheck,右胸の上がり方が揃ってきた。循環を見直そう。
+work_order_chest_bruise,上着の下に新しいあざ。呼吸すると右胸の動きが遅れる。
+work_order_braced,左大腿部の異物は固定具で押さえられている。
+work_order_thigh_fragment,左の太ももから金属片が突き出し、脚の下に血がたまっている。
+work_order_thigh_held,左の太ももの包帯に血はにじんでいない。
+work_order_thigh_after_capture,金属片は取れたが、太ももはまだ出血している。
+work_order_thigh_cut,左の太ももに深い切り傷があり、出血が続いている。
+work_order_chest_blood,右の肺スライディングが弱い。右下に液体の貯留あり。
+work_order_chest_air,打撲のある右胸で肺スライディングが消失。下部に液体は見えない。
+work_order_thigh_after_scan,左大腿部の異物はなくなった。まわりの傷をもう一度診よう。
+work_order_thigh_scan,画像で左大腿部の異物の位置を確認。手術コアで回収できる経路がある。
+work_order_thigh_scan_clear,画像では左大腿部に異物の残りは見えない。
+work_order_breathe,呼吸を助けてから、受傷した胸を診よう。
+work_order_pick_chest,上着が閉じている状態で胸部を選ぶ。
+work_order_clerk_done,事務員の話を記録した。
+work_order_check_both,指にセンサーを付けて、血圧を測り直そう。
+work_order_ask_first,署名する前に、事務員が実際に見たことを聞こう。
+work_order_filed,引き継ぎ記録は提出済み。
+work_order_both_exams,両方の傷を診て、今の血圧を測ろう。
+work_order_confirm_diagnosis,胸と太ももの所見に合う暫定診断を選ぼう。
+work_order_oxygen_pressure_diverge,血中酸素は保ててる。だが血圧はまだ低い。
+work_order_both_readings,引き継ぎ記録に両方の測定値が載っている。
+work_order_employer_signed,会社側の報告書に署名した。
+work_order_clinical_filed,診療所見だけを搬送班に渡した。
+work_order_diagnosis_scan,胸部の画像を見ながら、胸と太ももの診断を確かめよう。
+work_order_brace_held,固定具は動いていない。左の太ももの出血部を包帯で覆おう。
+work_order_captured_transfer,搬送前に太ももを包帯で覆う。金属片は取ったと搬送班に伝えよう。
+work_order_left_thigh,左の太ももを診る
+work_order_open_report,引き継ぎ記録を開く
+work_order_choose_report,患者に添える記録を選ぶ。
+work_order_compare_event,SpO₂ {0}%と収縮期血圧{1}を比較
+desk_title,夜間救護窓口
+desk_tab_shelf,棚
+desk_tab_reserve,予約
+desk_tab_ward,病棟
+desk_tab_referrals,紹介患者
+desk_tab_mutual_aid,相互支援
+desk_intro_card,夜間救護窓口の紹介
+desk_reserve_card,夜間の薬品取り置き
+desk_community_card,近隣診療所との連携
+desk_correspondence_card,病棟への経過照会
+desk_mutual_card,医療物資の相互支援協定
+desk_intro_about,医師免許があれば、閉店後に移動マップから夜間救護窓口へ行けます。『複雑な症例の紹介』を開通済みなら、窓口の紹介も付いています。
+desk_reserve_about,希少な医療用品を一点取り置きして、あとで受け取れます。夜間救護窓口の紹介が必要です。
+desk_community_about,窓口で近隣診療所からの紹介を予約できます。窓口の紹介と等級IIの医師免許が必要です。
+desk_correspondence_about,対象患者の署名入り経過報告を請求できます。窓口の紹介と等級IIの医師免許が必要です。
+desk_mutual_about,救護基金が費用を負担する紹介を受けられます。症例によっては物資一点が支払い済みです。店の完済、グレード IV、満床時の病棟紹介が条件です。
+desk_maintenance,エレベーターメンテナンス
+desk_maintenance_about,今夜は貨物用リフトが止まっています。点検が終われば、またいつもどおり開けますよ。
+desk_greet,夜勤のリンが、搬送票の束から顔を上げる。
+desk_talk,当直の係員と話す
+desk_orientation,どの班が引き継いだかなら調べられるよ。今どうしてるかは、病棟から返事が来るまで待ってね。
+desk_reserve_dress,包帯の予約
+desk_reserve_abx,未開封の抗菌薬を取り置く
+desk_hold_reply,次に開く日にひとつ取っておくね。お金は受け取るときでいいよ。
+desk_pickup,購入して受け取る
+desk_waiting,取り置き品は次の営業日の夜に受け取れる。
+desk_empty,棚は空だ。
+desk_unavailable,その物資はもう手に入らない。
+desk_changed,値段が変わったよ。買う前に見積もりを見てね。
+desk_short,これを買うにはクレジットが足りないよ。
+desk_full,バッグにもポケットにも空きがないよ。
+desk_bought,バッグに入れたよ。支払い済みね。
+desk_failed,受け渡しがうまくいかなかったよ。準備できたら、もう一度声をかけて。
+desk_busy,夜間救護窓口 · 先に診療を終える
+desk_quote_reserved,{0}・{1}クレジット・受取期限まであと{2}夜
+desk_read,引き継ぎの返書を読む
+desk_comm_book,近隣診療所からの紹介を確定
+desk_comm_held,港の診療所から作業員の紹介が来てる。診られる日を教えてくれれば、枠を取っとくね。
+desk_comm_intro,港の診療所がいっぱいなんです。夜勤の係の人に、先生の店を教えてもらって。
+desk_ward_request,署名入り経過報告を請求
+desk_ward_read,こちらが出せる記録はこれが最新。病棟の署名も入ってるよ。
+desk_ward_pending,ルオ・ミンのカルテには搬送班の署名がある。病棟からはまだ返事が来てないね。
+desk_sponsor_terms,夜間救護基金 · 上限550クレジットと未開封の血液バッグ一袋
+desk_sponsor_book,救護基金の紹介を予約
+desk_sponsor_held,患者と一緒に、班が未開封の血液バッグを1つ持ってくるよ。
+desk_sponsor_no_slot,今夜は、あなたの診療所で受けられる助成枠はないね。
+desk_sponsor_quote,夜間救護基金から{0}クレジットまで出ます。患者用の血液バッグも未開封のを1つ持ってきました。
+desk_sponsor_billed,血液バッグは夜間救護基金が提供
+desk_sponsor_payer,夜間救護基金
+doctor_thought_speaker,私
+doctor_thought_fallback,さて、次は何だ？ 診療録を見よう。
+doctor_thought_other,マニュアルを見てみよう。「{0}」
+doctor_thought_intake,診る前に、来院時のメモを読んでおこう。
+doctor_thought_death_review,少し時間をくれ。落ち着いたら診療録を見直そう。
+doctor_thought_counter_review,こっちは終わった。カウンターに戻ろう。
+doctor_thought_silva_second_check,もう一度、脈を取る。やっぱり、何もない。
+doctor_thought_silva_pillow_morning,枕は、先生のために置いたところにある。
+doctor_thought_silva_counter_review,訓練の後はいつも、先生がカウンターで報告を待ってた。今日は誰もいない。診療録に全部残そう。
+doctor_thought_jackson_slip,02:25、ジャックソン博士が署名。下に届いたのは最初の伝票だけで、調整器は棚に。彼女は自分の足で病棟を出た。誰もシルバ医師に伝えてない。
+doctor_thought_chase_compressions,まだ脈は触れない。圧迫を続けよう。
+doctor_thought_chase_pulse,さっきの脈の確認はもう当てにならない。もう一度触れてみよう。
+doctor_thought_chase_pressure,血圧が低いな。もう一度、脈を診よう。
+doctor_thought_chase_oxygen,血中酸素が低い。呼吸を診よう。
+doctor_thought_thigh_exam,身体診察で左の太ももを診よう。
+doctor_thought_thigh_diagnosis,出血は左の太ももだ。「診断を選ぶ」で訂正しよう。
+doctor_thought_thigh_pressure,左の太ももは処置した。血圧を測り直そう。
+doctor_thought_brace,搬送中にずれないよう、異物を固定しておこう。
+doctor_thought_packs,薬剤トレーを開いて、症状に合うパックを探そう。
+doctor_thought_lunch_tin,同僚が持ってきた弁当箱、中を見てみよう。
+doctor_thought_low_readings,この数字、気になるな。もう一度診てみよう。
+doctor_thought_vacant,ベッドは空いた。カウンターに誰か来てるかな。
+doctor_thought_power,患者に触れる前に、あのケーブルを抜かないと。
+doctor_thought_cpr_power,胸骨圧迫機に電源を戻してから再開しよう。
+doctor_thought_exam_running,{0}を診ているところだ。
+doctor_thought_sorting,血糖は戻った。身体診察をやり直して両手を比べよう。
+doctor_thought_discharge,もう大丈夫そうだ。帰ってもらおう。
+doctor_thought_transfer,医療班に任せられそうだ。診療録を渡そう。
+doctor_thought_exam,まずは「身体診察」で全身を診よう。
+doctor_thought_lesson_exam,まずは訓練人形を身体診察で診てみよう。
+doctor_thought_lesson,次に進む前に、何が変わるか見ておこう。
+doctor_thought_lesson_save_strip,波形は十分取れた。保存しておこう。
+doctor_thought_lesson_open_defib,除細動器を開こう。
+doctor_thought_lesson_pads,人形の胸にパッドを2枚とも貼ろう。
+doctor_thought_lesson_energy,今回の訓練は、ダイヤルを300 Jに合わせるんだったな。
+doctor_thought_lesson_zero,先にM4の動脈圧ラインをゼロ合わせしよう。
+doctor_thought_lesson_stop_cuff,カフを止めて、測定値を見比べよう。
+doctor_thought_lesson_start_cuff,カフの自動測定を始めよう。
+doctor_thought_lesson_flag,どっちも低いな。診療録に印を付けておこう。
+doctor_thought_lesson_file,練習用の診療録をファイルに入れよう。
+doctor_thought_lesson_report,カウンターに戻って、何を見たかシルバ医師に報告しよう。
+doctor_thought_lesson_admit,訓練人形の診療録を開こう。
+doctor_thought_lesson_charge_manual,手動除細動器を充電しよう。
+doctor_thought_lesson_handover,測れた。診療録をシルバ医師に渡そう。
+doctor_thought_lesson_compressions,スペースキーを一定の間隔で3回。よし、いける。
+doctor_thought_limb_pressure,包帯は巻いた。血圧をもう一度測ろう。
+doctor_thought_limb_blood,血圧はまだ低い。けがをしていない腕から、検査済みの血液を入れよう。
+doctor_thought_circulation_first,まず脈だ。循環を先に診よう。
+doctor_thought_coworker,何があったか、同僚に聞いてみよう。
+doctor_thought_symptoms,どんな具合で、いつからなのか聞こう。
+doctor_thought_glucose_then_recheck,ブドウ糖パックを使おう。効いてから血糖を測り直す。
+doctor_thought_retry_or_medbay,もう1パック試すか、メドベイを呼んで引き継ぐか。
+doctor_thought_rest_shaking,少し休んでもらって、まだ震えがあるか見てみよう。
+doctor_thought_rest_recovery,ちょっと落ち着いてもらってから、具合を聞こう。
+doctor_thought_scan_wait,検査が終わるまで待とう。
+doctor_thought_pressure_holding,今のところ血圧は持ってる。輸血の前にもう一度測ろう。
+doctor_thought_blood_recorded,輸血は記録した。血圧は引き続き見ておこう。
+doctor_thought_drill,この呼び出しを受ける前に、訓練を終わらせよう。
+doctor_thought_practice_start,まず診療録で来院時のメモを読んでから、受け入れよう。
+doctor_thought_practice_start_legacy,身体図の横にある来院メモを先に読もう。それから受け入れだ。
+doctor_thought_urgent_practice_start,すぐ受け入れよう。胸の動きを見て、脈を取る。
+doctor_thought_urgent_practice_breathing,胸が動くか見ながら、手首で脈を取ろう。
+doctor_thought_practice_end,診療録を見直そう。次の症例はメインメニューから選べる。
+doctor_thought_first_look,まず呼吸と脈を確認しよう。
+doctor_thought_silva,もう少し先生を支えられる。そばに座っていてもいい。
+doctor_thought_silva_pillow,このほうが頭が楽そうだ。そばにいよう。
+doctor_thought_silva_crew,医療班が来た。先生を任せてもいい。
+doctor_thought_s17_airway,身体診察の後、手首で脈を取ろう。
+doctor_thought_s17_reassess,もう一度身体診察をして、カフで血圧を測り直そう。
+doctor_thought_s17_pressure,あと{0}秒で、カフの測り直しが必要だ。
+doctor_thought_task,まずは今やっている作業を終わらせる。
+doctor_thought_diagnosis,引き継ぐ前に、診療録の「診断を選ぶ」で見立てを残そう。
+bed_ward_chart,診療録
+doctor_thought_new_diagnosis,再診察で新しい所見があった。診療録の「診断を選ぶ」で更新しよう。
+doctor_thought_pulse,手首で脈を探ろう。
+doctor_thought_rhythm_pulse,手首の脈を取り直して、心電図と照らし合わせよう。
+doctor_thought_mode,モードを選ぶ前に、手首の脈、心電図、血圧を見比べよう。
+doctor_thought_pulse_work,もう少し、このまま指を当てておこう。
+doctor_thought_start_cpr,脈がない。胸骨圧迫だ。
+doctor_thought_stop_cpr,圧迫を止めて、もう一度診よう。
+doctor_thought_breathing_pulse,呼吸を見て、脈を取ろう。
+doctor_thought_bag,頭側からバッグとマスクをつけよう。
+doctor_thought_bag_pulse,頭側からバッグをつけたら、手首で脈を取ろう。
+doctor_thought_bag_call,先に頭側からバッグをつけて、次は脈。メドベイも呼ばないと。
+doctor_thought_mask_fit,マスクをつけながら、胸の動きを見よう。
+doctor_thought_ecg,胸に心電図の電極をつけよう。
+doctor_thought_aed_clear,AEDが波形を読む間は、患者から離れておこう。
+doctor_thought_aed_analyze,まずAEDに波形を読ませよう。
+doctor_thought_charge,AEDはショックが必要だと出てる。充電しよう。
+doctor_thought_charging,充電中だ。患者から目を離さないように。
+doctor_thought_shock,充電できた。離れてショックをかける。
+doctor_thought_shock_stop,充電できた。手での圧迫を止めて、患者から離れよう。
+doctor_thought_call,そろそろメドベイを呼ばないと。
+doctor_thought_crew_wait,医療班は向かってる。来るまで患者を見ておこう。
+doctor_thought_observe,もう少し様子を見よう。このまま落ち着いてくれ。
+chest_triage_breathing,呼吸が苦しそうだ。まずマスクを着けよう。
+chest_triage_call,先に医療班を呼ぼう。到着まで処置を続ける。
+chest_triage_ecg_wait,心電図の記録が終わるまで少し待とう。
+chest_triage_cuff,まず上腕で血圧を測ろう。
+chest_triage_history,胸の症状がいつ、何をしているときに出たか聞こう。
+chest_triage_marker_draw,前腕を選んで、「血液生化学検査」で心筋マーカーを調べよう。
+chest_triage_marker_wait,検査結果が出るまでモニターを続けよう。
+doctor_thought_observe_oxygen,血中酸素が戻るまで、呼吸を見ておこう。
+doctor_thought_bleeding,まずは出血を止めないと。
+doctor_thought_splint,送り出す前に、けがをした手足を添え木で固定しよう。
+doctor_thought_joint,送り出す前に、外れた関節を元に戻そう。
+doctor_thought_fresh_bleed,包帯にまた血がにじまないか、見ておこう。
+doctor_thought_arm_rest,腕を少し休ませて、様子を見よう。
+doctor_thought_exam_report,「身体診察」で、さっき聞いたところをよく診てみよう。
+doctor_thought_exam_arm,身体診察で、右の袖の下を確認しよう。
+doctor_thought_speech,身体診察で、話し方と体の動きを確かめよう。
+doctor_thought_glucose,指先から採血して血糖を測ろう。
+doctor_thought_glucose_referral,ここじゃ血糖を測れない。手のメニューからメドベイを呼ぼう。
+doctor_thought_stroke_repeat,ブルーブラッドは入った。話し方と両腕をもう一度診よう。
+doctor_thought_stroke_scan,メドベイが画像を確認中だ。その間も患者を見ておこう。
+doctor_thought_stroke_scan_reply,画像の返事が来た。メドベイの所見を読もう。
+doctor_thought_cuff,今の血圧を測っておこう。
+doctor_thought_cuff_running,血圧が出るまで待とう。
+doctor_thought_probe,指先にセンサーをつけて、数字が安定するまで待とう。
+doctor_thought_faint_pressure,今の血圧はどうだろう。測っておこう。
+doctor_thought_faint_recheck,少し休んでもらって、めまいが戻ったか聞いてみよう。
+doctor_thought_strip,12誘導の心電図を記録しよう。
+doctor_thought_vent,人工呼吸器を動かして、胸が持ち上がるか見よう。
+doctor_thought_mask_refit,うまく息が入らなかった。マスクを付け直そう。
+doctor_thought_vent_exam,今度は胸が上がった。身体診察をやり直そう。
+doctor_thought_abdomen_scan,腹部の画像を取って、出血の跡がないか見よう。
+doctor_thought_blood,画像に液体、血圧も低い。前腕から検査済みの血液を入れよう。
+doctor_thought_blood_running,輸血は始まった。血圧を見ておこう。
+doctor_thought_burn,右前腕のやけどを覆っておこう。
+doctor_thought_filtration,左前腕のろ過カードを読もう。
+doctor_thought_chem_cpr,胸骨圧迫を続けながら、左前腕で生化学検査を始めよう。
+doctor_thought_clearflow,検査に異常が出た。クリアフローを使って、圧迫は続けよう。
+doctor_thought_clearflow_wait,クリアフローは入った。圧迫を続けて、脈が戻るか見よう。
+doctor_thought_exam_chest,身体診察で胸をもう少しよく診てみよう。
+doctor_thought_chest_recheck,もう一度身体診察をして、胸の痛みが残ってるか確かめよう。
+doctor_thought_exam_abdomen,身体診察で腹部を診よう。
+doctor_thought_exam_mouth,身体診察で顔と口の中を確認しよう。
+doctor_thought_exam_limb,身体診察で、昇降機に挟まれた手足を診よう。
+doctor_thought_cuff_repeat,引き継ぐ前に、カフでもう一度測っておこう。
+doctor_thought_cuff_cot,ベッドに横になったな。カフで血圧を測り直そう。
+doctor_thought_cuff_baseline,破片を固定する前に、カフで血圧を測っておこう。
+doctor_thought_cuff_braced,破片は固定できた。カフで血圧をもう一度測ろう。
+doctor_thought_cuff_capture,異物は抜けた。血圧をもう一度測ろう。
+doctor_thought_cuff_pump,血圧を測って、ポンプで何ができるか見よう。
+doctor_thought_chest_compare,何回か呼吸する間、胸の動きとCO₂を見比べよう。
+doctor_thought_ward_slip,胸を診て、搬送票にも目を通そう。
+doctor_thought_ward_porter,どこで血圧を測ったか、搬送係に聞こう。
+doctor_thought_ward_probe,移動したあとで信号が途切れた。右手を確認しよう。
+desk_clerk_orientation_resident,このハンコは見覚えあるよね。まずこっちの書類箱から。病棟の記録は向こうが預かってる。
+desk_lin_silva,先週、シルバ医師が来たよ。ちょうどそこに立って、古い伝票を一山ぜんぶ見てった。
+desk_clerk_orientation_intern,ここは初めて？ このハンコは搬送班がカルテを受け取った印。病棟のハンコは、患者が向こうに着いてからだよ。
+desk_comm_choice_dock,荷役場の診療所 · 荷物を持ち上げた際の胸のけが
+desk_comm_choice_canteen,食堂の看護師 · 腹痛の作業員
+desk_comm_choice_relief,救護所 · 人に知られず傷を診てほしい
+desk_comm_held_any,伝票は取っとくね。受け入れられるようになったら、こっちから向かわせるよ。
+desk_comm_dock_coworker,港の診療所がいっぱいで。夜勤の係の人が、ここなら診てもらえるかもって。
+desk_comm_canteen_worker,食堂の看護師さんにここを教えてもらって。今ほかの階に行ったら、給料を引かれるんです。
+desk_comm_relief_sister,救護所の人が、ここなら親方に連絡せずに傷を診てもらえるって。
+desk_sponsor_gate_title,最後のゲート
+desk_sponsor_gate_intake,みんなを逃がすには、誰かがゲートを押さえなきゃならなかったんです。あいつがもたれた瞬間、鉄棒が脇腹に刺さって。全員出られました。あいつが最後です。
+desk_sponsor_gate_reply,病棟が引き継ぎにサインしました。ゲートも直ってます。班のみんなは『次の勤務くらい待てる』って。
+desk_sponsor_gate_porter,避難搬送係
+desk_ward_signed_luo,病棟はルオ・ミンの引き継ぎに署名し、心電図二枚の写しを保管しました。経過に動きがあれば、まず妹さんに連絡するそうです。
+desk_recheck_confirm,明日の再診を確定
+desk_recheck_history,先生、また来ちゃいました。昨日はお腹の差し込みもましだったんですけど、朝ごはんのあとにまた痛くなって。夜勤の人が、伝票は先生のとこにあるって。
+desk_recheck_ask,夜勤窓口に伝票を残してもらえませんか？ またお腹が痛くなったら、先生に診てもらいたいんです。
+desk_recheck_file,再診の伝票を残しておきます。
+desk_ward_signed_luo_incessant,病棟はルオ・ミンの引き継ぎに署名し、紹介元の診療記録も保管しました。経過に動きがあれば、妹さんに電話するそうです。
+desk_ward_luo_scope,兄が、署名入りの受け入れ票は写しを持ってていいって。病棟から何か知らせがあるなら、私に電話してください。
+chase_review_referring,紹介元の心電図を読む。
+chase_review_recurrence,モニター心電図に幅広いQRSが再発した。
+doctor_thought_locker_exam,声に反応するか、呼吸はどうか、確かめよう。
+doctor_thought_locker_labels,頭側にあるラベルを2枚とも読んだら、何を見たか聞こう。
+doctor_thought_locker_report,見たことを「診療機器」の「原因・搬送」に記録しよう。
+doctor_thought_label_time,最後にラベルを書けたのはいつか、聞いてみよう。
+doctor_thought_grip_stroke,左手にはまだ力が入らない。脳卒中の疑いを記録しよう。
+doctor_thought_grip_sugar,血糖が上がったら両手に力が戻った。低血糖で記録しよう。
+chase_driver_chemistry,病棟から生化学検査を頼まれました。採る前に昇降機の扉が閉まっちゃって。
+chase_driver_prior_care,さっき病棟で、心臓の血の巡りが悪いって処置を受けました。また症状が出たら、心電図を撮るようにと。
+chase_print_comparison,今の波形は整っている。先ほどの幅広いQRSは記録に残っている。
+story_cut_infected_exam,右前腕の切り傷は熱を持って腫れている。右手を握ると傷が引きつる。
+story_cut_infected_recheck,右前腕の傷にはまだ赤みがある。エレノアは顔をしかめずに手を開けた。
+story_scratch_infected_exam,右前腕に平行な引っかき傷。周囲の皮膚は赤く、熱を持っている。
+story_scratch_infected_recheck,引っかき傷には赤みが残る。飼育係の震えは和らいだ。
+story_cover_infected,感染した傷を覆う
+story_cover_infected_hint,右前腕の傷を包帯で覆う。
+story_cover_infected_clean,ここは清潔な普通の包帯で覆う。
+story_cover_infected_wrong,この傷に合う包帯を選ぶ。
+story_cover_infected_drug,前腕でブロードガードを開封する。在庫がなければ感染の治療をメドベイに頼む。
+story_cover_infected_transfer,傷は包帯で覆った。所見を受け取ったメドベイが感染を治療する。
+story_cover_infected_record,搬送班に傷の所見と処置記録を渡した。
+story_cover_infected_release,傷を包帯で覆い、寒気は和らいだ。
+story_staff_death_reply,診療録は私が引き取ります。次の患者を入れる前に、少し休んでください。
+story_companion_death_reply,少しだけ時間をください。送り出してくれた人たちに伝えないと。
+story_fish_transfer_reply,先生、助かりました。うちの養殖場に、仲間はメドベイに引き継いだって連絡します。
+story_lun_worker_reply,担架に載ったな。どの病棟に電話すればいいか、荷役班に伝えておく。
+story_companion_transfer_reply,搬送班が引き取ってくれました。病棟からの連絡を待ちます。
+story_staff_discharge_reply,帰宅時の記録は綴じました。患者さんは控えを受け取りました。
+story_ranch_discharge_reply,俺が家まで送るよ。今夜の囲いは、残りの飼育係で回せる。
+story_shared_local_reply,ありがとう、先生。言われたことは覚えてます。
+story_serpico_local_reply,手の震えは止まりました。静かなとこで座らせてくれて、ありがとう、先生。
+story_eleanor_local_reply,もう手を握れます。今日は工具を置いときますね。
+story_lun_aftercare_reply,よし。当番の看護師に、診てもらったと伝えておく。助かったよ、先生。
+story_eleanor_ward_return,今朝、メドベイを出ました。箱も持てるようになりましたよ。軽いやつだけですけど。これ、持っていくようにと。
+story_serpico_ward_return,退院できました。下の階段で戻ってきたんです。途中で止まって、まだ目が回るか確かめて。もう平気でした。
+story_serpico_rest_hint,少し休ませよう。
+story_serpico_rest_recheck,返答に途切れはない。起き上がるとまだ目が回るという。
+story_spacer_rib_exam,右の肋骨を押すか、右腕を上げると痛みが戻る。胸の上がり方は左右同じ。
+story_spacer_rib_repeat,安静で痛みは軽減。右の肋骨の下に、押すと痛む箇所が残る。
+nightmare_red_tag,赤い荷札の箱
+nightmare_red_tag_intake,二つ前の勤務で、この子が箱の留め金に右腕を引っかけたんです。夜のうちに赤くなって、今朝は厨房からエレベーターまで歩くだけで息が切れて。
+nightmare_red_tag_intake_wash,最初はトレーの洗剤かと思ったみたいです。でも右腕の傷の赤みが袖口より先まで。座らせてもいいですか？ 息が切れて言葉も出ないんです。
+nightmare_red_tag_exam,右前腕の切り傷に熱感と滲出液。赤みは袖口を越えている。
+nightmare_red_tag_witness,厨房の班長
+nightmare_red_tag_consent,搬送票に厨房の無線番号を書いたそうです。病棟で身内が必要なら、私からお姉さんに連絡できます。
+nightmare_red_tag_receipt,病棟が呼吸補助と創処置を引き継いだ。
+nightmare_red_tag_reply,病棟に私の名前を伝えていいって。いつ呼ばれてもいいように、厨房の無線はつけっぱなしにします。
+nightmare_red_tag_player,傷と呼吸の記録は搬送班に渡しました。
+nightmare_red_tag_followup,病棟で受け入れてもらえました。明日の配膳は一旦止めたので、連絡が来たらお姉さんも上がれます。
+nightmare_red_tag_arrival,受け入れ看護師が配膳係の受領に署名。病棟から続報なし。
+nightmare_red_tag_status,病棟で腕の傷と呼吸を確認中。配膳係本人の同意で、厨房の班長に連絡可。
+desk_sponsor_fund_cap,夜間救護基金 · 上限550クレジット。貨物救助とレッドタグには記載の物資が付きます。
+desk_sponsor_rod_title,貨物区画の救助 · 血液バッグ一袋
+desk_sponsor_red_tag,レッドタグの紹介 · 充填済みブロードガード一本（99%）
+desk_sponsor_red_tag_held,搬送班が充填済みブロードガードを一本持参します。注射トレーを設置しておいてください。
+desk_sponsor_red_tag_intake,夜間救護基金から出るのは {0} クレジットまでです。この人の分の広域抗菌薬は充填済みで、まだ封も開けてません。
+desk_sponsor_red_tag_billing,ブロードガードは夜間救護基金が提供
+desk_sponsor_chest_offer,胸痛の患者を紹介
+desk_sponsor_chest_booked,胸が痛いという患者さんは、明日そちらに回しますね。
+desk_sponsor_chest_quote,今回、夜間救護基金から出るのは消耗品代も含めて {0} クレジットまでです。
+nightmare_second_order,二枚目の作業票
+nightmare_second_order_intake,軌道の片付け前に貨物リフトが動いて、金具が肋骨に当たったんです。左のズボンはびしょ濡れ。見てたうちの見習いはまだ上です。
+nightmare_second_order_exam,右胸の動きが小さい。右下の肋骨の位置で上着が裂けている。
+nightmare_one_name,名簿にない一人
+nightmare_one_name_intake,遮蔽警報のあと、階段で見つけました。右の腰から落ちたって。勤務表は11人で終わってますけど、あそこには12人いたんです。
+nightmare_one_name_exam,右の股関節にあざ。動かすと痛み、話すと呼吸が浅くなる。
+nightmare_one_ride,認められたのは一便だけ
+nightmare_one_ride_intake,建物の方が家まで車を出してくれたんです。乗ろうとしたら、また胸が締めつけられて。近くに循環器を診てくれる病棟、ありませんか？
+nightmare_one_ride_exam,患者は胸に手を当てている。髪の生え際に汗がにじむ。
+missing_name_witness,除染係
+missing_name_ask_witness,警報が鳴ったときは、まだ点検通路にいたんです。階段に着いたときには、もう倒れてました。線量計の数字は見てません。
+missing_name_hypovent,右の肋骨を押すと痛がる。右胸はほとんど上がらない。
+missing_name_supported,呼吸を補助すると右胸はさっきより上がる。右の肋骨にはまだ圧痛がある。
+missing_name_chest_even,左右の胸は同じように上がる。肋骨に圧痛はない。
+missing_name_hip,右の腰に新しいあざ。右脚を動かすと同じ場所に痛みが走る。
+missing_name_badge_read,線量計を読む
+missing_name_badge_done,線量計の所見は診療録に記入済み。
+missing_name_badge_failed,線量計の画面が割れていて、被曝は不明。目撃記録と一緒に渡そう。
+missing_name_badge_alarm,転倒前の警報は線量計に残っているが、線量は未確認。記録を搬送班に渡そう。
+missing_name_support_hint,胸が上がるまで呼吸を補助してから搬送しよう。
+missing_name_transfer_unread,病棟が患者を受け入れた。被曝は未確認と伝えた。
+missing_name_transfer_damaged,病棟は壊れた線量計と外傷記録を受領した。
+missing_name_transfer_read,病棟は線量計の記録と外傷所見を受領した。
+missing_name_consent_private,診察する。家族には知らせない。
+missing_name_consent_household,診察する。姉には病棟名だけ伝える。
+missing_name_return_household,お姉さんが捜しに来ました。病棟だけ伝えたので、あとは向こうに聞いてもらいます。
+missing_name_return_private,病棟は引き継ぎに署名しました。名簿はそのままです。ご家族にも知らせてません。
+missing_name_crew,病棟の班が搬送票に署名。勤務名簿は付き添いが保管。
+missing_name_ward_household,病棟は外傷と被曝の記録を受領。姉には病棟名のみ伝達。
+missing_name_ward_private,病棟は外傷と被曝の記録を受領。家族への通知なし。
+missing_name_tradeoff,換気後 · 血中酸素 +{0:0}% · カフ収縮期血圧 −{1:0}
+red_tag_fluid_tradeoff,ClearFlow 後・収縮期＋{0:0} mmHg・SpO₂−{1:0}ポイント
+chase_practice_alternate,別の紹介記録
+missing_name_loss_escort,ドアのそばにいます。線量計が要るなら、声をかけてください。
+missing_name_loss_answer,診療録と一緒に置いといてください。
+missing_name_transfer_escort,病棟に着いたそうです。私は勤務名簿をステーションの事務室に戻します。
+missing_name_transfer_answer,線量計は診療録と一緒に病棟に残します。
+nightmare_work_order_apprentice,荷役の見習い
+nightmare_work_order_signed,先生が署名した方は班長が持ってます。安全確認の合図より先にリフトが動くのを見ました。見たこと、別紙で出してもいいですか？
+nightmare_work_order_clinical,現場に渡す控えに名前を入れないでくれて、ありがとうございます。見たことは二枚目の作業票に書きました。一枚目はまだ班長の手元です。
+nightmare_work_order_unsigned,搬送班があの人を上の病棟に連れていったって聞きました。リフト脇で見たことを書いたんです。これ、どこに出せばいいですか？
+nightmare_ride_billing,病棟の会計係
+nightmare_ride_shuttle_receipt,送迎車が波形記録を二枚とも届けました。循環器の受付で受領済みです。
+nightmare_ride_crew_receipt,医療スタッフ付きの搬送班が引き継ぎ、患者を受け入れました。建物の送迎車は空で戻っています。
+nightmare_ride_voucher_receipt,建物側が券を承認し、上限額まで精算しました。
+nightmare_ride_private_receipt,ご本人が自己負担を選ばれたので、請求書に建物側の名義は入れていません。
+nightmare_ride_overflow_receipt,病棟の満床時紹介分として計上しています。
+review_monitor_notice,モニター · {0}
+review_all_events,全イベント
+review_turning_points,転換点
+desk_sponsor_decline,今回の救護紹介を見送る
+story_infected_dress_thought,右の前腕に清潔な包帯を巻こう。
+missing_name_chest_support_thought,運ぶ前に、胸がちゃんと上がるのをこの目で見ておきたい。
+doctor_thought_breathing_first,先に呼吸を支えて、それからもう一度診よう。
+doctor_thought_medicine_packet,同僚が持ってきた薬の袋を見よう。
+doctor_thought_staffed_ride,シャトルじゃこの変化を見てくれる人がいない。医療班を呼ぼう。
+doctor_thought_shuttle_options,心電図は2枚とも見た。血圧も測った。搬送の手段を確認しよう。
+doctor_thought_shuttle_wait,シャトルは向かってる。心電図はつけたままにしよう。
+doctor_thought_shuttle_arrived,シャトルが来た。心電図を2枚とも患者に添えて送ろう。
+doctor_thought_shuttle_recheck,シャトルが出る前に、心電図と血圧を取り直そう。
+doctor_thought_jacket,上着を開けて、胸の右側を診よう。
+doctor_thought_soaked_thigh,ズボンまで染みてる。左の太ももを診よう。
+doctor_thought_pressure_compare,血中酸素は手がかりの一つだ。血圧も測り直そう。
+doctor_thought_file_transfer,引き継ぎ記録を開いて、患者に添える資料を選ぼう。
+doctor_thought_ward_file_transfer,引き継ぎ記録の「問診・経過」で、患者に添える資料を選ぼう。
+doctor_thought_work_order_diagnosis,胸と太ももの所見をもとに、診療録の「診断を選ぶ」で記録しよう。
+doctor_thought_left_thigh_bleed,まず左の太ももの出血を止めよう。
+doctor_thought_silva_pause,少しだけ座っておく。記録は後でいい。
+doctor_thought_silva_wait_sign,診療録に署名して、病棟からの連絡を待とう。
+native_roe,植皮用の未受精魚卵
+native_roe_gate,植皮用の魚卵は、診察した擦り傷にだけ使える。
+native_roe_used,魚卵が擦り傷になじんだ。清潔な包帯で覆おう。
+s17_ward_dose,マラの病棟処方を使う
+s17_ward_dose_reply,マラ：手が落ち着いてきました。前に打ったときも、こうだったんです。
+s17_ward_dose_arrival,調整器の件で病棟から来ました。向こうで受け取った予備のイミュニバックスは持ってます。また手が震え始めてて。
+s17_ward_dose_return,調整器の件でまた病棟から来ました。前の注射で数日はもちました。私の診療録、ありますか？
+s17_mara_slip,夜勤の看護師さんが、この伝票を戻してって。血圧の横に、先生の字で時刻を書いてほしいそうです。
+s17_mara_slip_time,時刻を書き込む。
+s17_mara_slip_before_move,「移動前に測定」と記す。
+s17_mara_slip_reply,よかった。シルバ先生のところは、伝票に時刻を2つ書くんだって。私、マラです。夜は病棟でベッドを運んでます。
+s17_mara_slip_ack,伝票を受け取る。
+s17_mara_log_page,夜間病棟から、記録のこのページを預かってきました。貸出の署名と印があります。
+s17_mara_log_page_named,夜間病棟のマラです。この記録を持っていくよう言われました。貸出の署名と印があります。
+s17_mara_log_take,受け取ってもらえます？ 今日はどうも手が言うことをきかなくて。
+s17_mara_log_no_room,ここは置き場がないですね。ファイルボックスか机を空けてください。ページは病棟で預かっておきます。
+s17_mara_log_silva,シルバ先生、これを受け取りに3回も来たんですよ。引退した医師には貸せないって、毎回断られて。
+s17_mara_log_line,探してたのは02:25の行だ。
+s17_mara_log_thanks,届けてくれてありがとう。
+s17_mara_log_reply_line,降りてくる途中でそこを読みました。調整器をまた取り付けるなら、私の名前を入れといてください。
+s17_mara_log_reply_thanks,通り道ですから。調整器をまた取り付けるなら、私の名前を入れといてください。
+s17_mara_silva_recall,シルバ先生が言ってました。下には、2度目の測定までちゃんと待ってくれる先生がいるって。
+s17_mara_return_two,重い作業は外されました。今は空のベッドだけです。調整器の件、何か分かりました？
+s17_mara_return_three,また来ました。まだですか？ まあ、明日の勤務には出ます。手が震えてたって。
+s17_mara_return_four,今日は看護師さんに昇降機のボタンを押してもらいました。急かしてるわけじゃないですよ、先生。ちょっと聞きに。
+s17_mara_thanks,2度目の測定が出るまで、そばにいてくれましたね。覚えてます。先生、ありがとう。
+s17_mara_last_number,シルバ先生は私たちと同じ列に並んでました。整理券はいつも最後の番号でしたよ。
+s17_mara_closing,当番はいます。安心して休んでください。
+s17_mara_lift_two_goes,ブレーキを掛けるのに2回かかりました。先生、測ってください。ベッドは私が押さえてます。
+s17_mara_lift_first_time,今度は一発でブレーキが掛かりました。移動後の血圧をお願いします。私が署名します。夜勤の看護師さん、今は時刻が2つないと受け取らないんです。
+native_unlicensed_lot_marked,アルミに『スペーサー』とあります。無許可の品なんで、よく見てから決めてください。
+native_unlicensed_lot_unknown,この無許可品、製造元の印すらないです。ほかの品も見ますか？
+native_unlicensed_bought,無許可のほうですね。じゃ、この包みは取っておきます。
+native_oxymore_addict_open,先生、窓口で済ませられません？ まだ半分、勤務が残ってるんです。
+native_oxymore_addict_bought,どうも。これもらったらすぐ戻るんで。
+native_oxymore_return_title,勤務を終えて戻る
+native_oxymore_return_intro,ここで買ったオキシモア、覚えてますか？ 空の注射器を持ってきました。手が震えるたびに、もう一本打ちたくなるんです。
+native_oxymore_return_history,もう何週間も続けてるんです、先生。古傷は前ほど痛まないのに、手はまだ震える。明日は注射なしで一勤務やれるか試したいんです。
+native_oxymore_return_decline,今の勤務中は、診る時間が取れそうにない。
+native_lunch_tin,弁当箱
+native_lunch_intake,ロッカーの横で昼飯を食ってたんです。こいつが自分の弁当をひと口食ったら、床が揺れるって言い出して。そのままベンチからずり落ちました。
+native_lunch_exam,呼びかけで開眼するが、すぐ目を閉じる。返事の合間に呼吸が遅くなる。
+native_lunch_witness,弁当箱ならバッグにあります。茶色いのをひと切れ食べたのは見ました。自分で詰めてきた弁当なんで、ほかに何が入ってたかは。
+native_lunch_evidence,弁当箱に干しキノコがひと切れ。破れたラベルにはナイトメアキャップ。残りの昼食も入っている。
+native_lunch_request,同僚が持ってきた弁当箱を見よう。
+native_lunch_action,弁当箱を調べる
+doctor_thought_grate_exam,濡れた靴、握りしめた手。まず身体診察から。
+revolution_companion_title,荷役作業員と姉
+revolution_companion_history,箱がリフトから滑って、弟の左ももが深く切れて。ずっと布で押さえてきました。出たときは話せたのに、今は二度呼んでやっと返事が。
+revolution_companion_finding,左大腿に深い開放創。押さえている布から血がにじむ。
+revolution_companion_diagnosis,左大腿の出血
+revolution_companion_pressure,左ももを処置したら、血圧を測り直そう。
+revolution_companion_cool,指先が冷たい。
+revolution_companion_exam,出血している左ももを診る。
+revolution_companion_recheck,左ももの包帯から血はにじんでいない。もう一度、血圧を測ろう。
+revolution_companion_revise,左ももの所見を踏まえて、診断を書き直そう。
+revolution_companion_permission,仲間が金を出し合ったんだ。先生、俺が上の病棟に行くなら、メドベイから姉貴に連絡してもらえるか。
+revolution_companion_notice,処置の記録と連絡先はメドベイに渡します。受け入れの際に、弟さんのことをもう少し聞かれるかもしれません。
+revolution_companion_budget,みんなで{0}クレジット集めました。先生、先に弟を診てください。
+revolution_companion_transfer,弟はもう担架に乗りました。様子を聞くには、どこに連絡すればいいですか？
+revolution_companion_contact,メドベイの受け入れ窓口に連絡してください。向こうにもあなたの番号を渡してあります。
+revolution_companion_pending,看護師さんは、まだ血圧を見てるって。無線はつけてあります。何かあれば呼んでくれるそうです。
+revolution_companion_recovered,起きるなり『俺の勤務、誰が代わった？』って。荷物は逃げないから寝てなさいって。迎えが来るまで付き添ってくれて、ありがとう、先生。
+revolution_companion_recovery_ack,目が覚めてよかった。
+revolution_companion_pending_ack,わざわざ知らせに来てくれて、ありがとう。
+revolution_companion_death_notice,弟さんは、この診療所で亡くなりました。
+revolution_companion_grief,今朝、晩ごはん取っといてって言ってたんです。……先生、少しだけここにいてもいいですか？
+revolution_companion_stay,もちろん。少し一緒にいましょう。
+review_charge,除細動器の充電
+review_shock_delivery,ショックの投与
+review_sync_delivery,同期投与
+review_blocked,{0} · ブロック
+review_sync_wait,同期要求中 · {0} J
+review_sync_interrupted,投与前に同期が中断された。
+review_interrupted,{0} · 中断
+review_no_dose,{0} · 投与なし
+review_brace,ブレースの破片
+review_apply_graft,移植皮膚の適用
+review_chest_drainage,胸腔引流
+review_case_ended,この操作中にケースが終了しました。
+review_procedure_closed,操作ウィンドウが完了前に閉じられました。
+review_interrupted_circulation,ケア中に患者の循環が変化しました。
+review_why_stopped,操作が停止した理由
+review_treatment_response,治療への反応
+review_helped,何が役立ちましたか
+review_harder,ケアを難しくしたものは何か
+review_dose_nonresponse,投与が使用されましたが、治療反応が見られませんでした。
+review_handover,交代時
+review_shock_harm,投与されたショックが循環の損失を引き起こしました。
+review_unsafe_standing,不安全なケアは、決済時に立ち位置を失う可能性があります。
+pressure_injury_recheck,新しい発話や顔の変化の後、身体検査を再確認してください。
+review_dressing_help,この部位で包帯が固定されました。
+review_wrist_window,腕の再確認が利用可能です。
+review_next_time,次回確認すべきこと
+review_wrist_suggestion,低値の袖読み後、自由な時に腕の循環を再確認してください。
+review_rhythm_strips,リズムストリップ · {0}
+review_saved_ecg,心電図は救急ベッドで保存済み
+review_ecg_scale_12,5 秒/導線 · 相対振幅
+review_ecg_scale_1,6 秒 · 相対振幅
+review_ecg_scale_250,{0} Hz · 25 mm/s · 10 mm/mV
+review_ecg_first_window,0–2.5 秒
+review_ecg_later_window,2.5–5 秒
+review_ecg_enlarge_lead,導線 {0} を拡大
+review_ecg_all_leads,全 12 導線
+review_ecg_machine,機械による解釈
+review_printed_ecg,印刷済み 12 導線心電図
+review_referring_strip,紹介先の心電図 {0}
+review_pre_shock,ショック投与前の心電図
+review_legacy_strip,以前に保存された心電図
+review_strip_referring_time,{0} にレビュー済み · 到着前に記録
+review_strip_local_time,{0} に保存済み
+review_previous_strip,前回の心電図
+review_next_strip,次の心電図
+review_legacy_day,{0} 日前のケース
+review_legacy_cuff,{0} に保管中 · {1}/{2}
+desk_ward_legacy,古い引き継ぎ票はありますが、病棟が署名した返書はありませんね。
+desk_ward_luo_crew,ルオ・ミンの診療録は搬送班が署名して受け取りました。これはその控えです。
+desk_ward_courier_crew,厨房の配達員は搬送班が署名して引き取りました。こちらが班の引き継ぎ控えです。
+desk_ward_exposure_crew,診療録は搬送班が署名して受領。勤務名簿は付き添いの手元に残っています。
+desk_ward_crew_generic,搬送班が患者の診療録に署名して受け取りました。
+desk_ward_luo_intake,病棟がルオ・ミン本人と診療録を受け入れ、署名しました。容体に動きがあれば、連絡先の妹さんに知らせます。
+desk_ward_courier_intake,受け入れ担当の看護師が配達員と診療録を受領しました。受け入れ票の連絡先は厨房の無線です。
+desk_ward_exposure_intake,受け入れ先の病棟が外傷と曝露の記録を受領し、署名しました。勤務名簿はその記録にはありません。
+desk_ward_intake_generic,受け入れ先の病棟が患者の診療録に署名しました。
+desk_ward_luo_recalled,病棟から電話が来て、兄はもう着いたそうです。救護所の配車係も、兄の勤務記録を届けてくれました。
+desk_ward_luo_awaiting,兄の診療録は搬送班が持ってます。病棟から電話が来るよう、携帯はつけたままです。
+desk_ward_courier_recalled,病棟から厨房の無線に連絡が来た。あの子、もう着いてるよ。明日の食事はひとまず止めた。
+desk_ward_courier_awaiting,明日の食事はいったん止めたよ。連絡が来るかもしれないから、厨房の無線は入れっぱなしにしてる。
+desk_ward_exposure_awaiting,勤務名簿は私が持ってます。ご家族には、まだ知らせてません。
+desk_ward_exposure_household,お姉さんが捜しに来たんで、どの病棟に行ったかだけ伝えました。あとは病棟で聞いてもらいます。
+desk_ward_exposure_private,病棟は診療記録に署名しましたよ。勤務名簿は私が預かったままです。家には何も知らせてません。
+desk_ward_previous_slip,前の引き継ぎ票
+desk_ward_next_slip,次の引き継ぎ票
+desk_ward_older_slip,古い引き継ぎ票
+desk_ward_slip_index,引き継ぎ票 {0}/{1} · {2}日目
+desk_ward_courier_scope,本人が、受け入れ票の控えは取ってていいって。厨房の無線のチャンネルも書いておいたよ。病棟があの子の妹に連絡するなら、先に私へ。
+desk_ward_exposure_scope,作業員証は病棟へ。受け入れ票は先生が持っててください。名簿に名前は載せないで。姉が捜しに来たら、行き先だけ教えてくれればいいです。
+desk_ward_exposure_pickup,搬送班が引き取りました。勤務名簿はステーションの事務室へ戻しておきます。
+native_faint_title,屋台でひと助け
+native_faint_open,屋台で立ち上がったら、目の前が真っ暗になって。店の人が支えてくれました。ここへ来る前には、その人の声も聞こえるようになってました。
+native_faint_exam,受け答えは明瞭。頭皮に外傷なし。
+native_faint_history,朝から立ちっぱなしで、ちょっと腰を下ろしたんです。立ち上がったとたん、目の前が真っ暗になりました。
+native_faint_ask_aid,その場で何か処置を？
+native_faint_aid,屋台の人が気付け薬の瓶を開けてくれました。でも、その頃にはもう話せてましたよ。
+native_faint_diagnosis,短い失神
+native_faint_cuff,失神したあとだ。血圧を測っておこう。
+native_faint_recheck,しばらく座ってもらってから、めまいが戻ってこないか聞こう。
+native_faint_ask_recheck,めまいを確認
+native_faint_clear,もうふらつかないです。ここに来てからは、目の前が暗くなることもないですよ。
+native_faint_go_home,もう頭はすっきりしました。あの屋台の人に礼を言ってから帰りますね。
+native_faint_go_note,このメモ、持っていってください。
+native_salts_sale,どうも、先生。救急箱に入れておきます。
+native_tool_cleanup,手術工具セットで破片を取り除く。
+native_tool_cleanup_unavailable,工具セットか、選んだ無菌処置キットが在庫にない。
+native_tool_cleanup_finished,擦り傷の破片は取れた。包帯を巻いて、血がにじまないか見よう。
+native_tool_missing,店に手術工具セットを用意する。
+native_tool_kit_needed,手術工具セットには無菌処置キットが要る。
+native_tool_quote,手術セット · {0} クレジット
+native_tool_use,手術セットを使用
+native_tool_clear_chips,破片を取り除く
+native_tool_revision,手術セットの準備 · 8 秒
+named_meds_lun_duty,巡回に響くくらい痛むなら、非番のときに話しましょう。
+named_meds_lun_time,非番のときに話そう。
+named_meds_lun_stock,在庫を確認しよう。
+named_meds_lun_accept,じゃあ非番のときに寄る。先生、ここだけの話にしてくれよ。
+named_meds_lun_in,今日は非番だ。巡回かばんを持つと、まだ右腕が痛くてな。昨夜は半分も回らないうちに痛み止めが切れた。
+named_meds_lun_ask_meds,巡回の前に、何を使いました？
+named_meds_lun_meds_history,痛み止めの注射だ。空の注射器はロッカーにある。昨夜は相棒にもう一本頼みかけたよ。貨物用の昇降機にも着いてなかったのに。
+named_meds_lun_meds_advice,注射器の薬の名前を確かめてください。巡回中にまた痛んだら、相棒に代わってもらいましょう。
+named_meds_lun_meds_reply,相棒に内勤と代わってもらうよ。先週も向こうから言ってくれた。あのとき頼んどきゃよかったな。
+named_meds_lun_ask_arm,どんなときに腕が痛みます？
+named_meds_lun_arm_history,かばんを持ち上げると、縫ったところが引っ張られる。昨夜は袖口も留められなくてな。相棒にやってもらった。
+named_meds_lun_arm_advice,縫ったところがまだ引っ張られるって、相棒に話してください。かばんは頼んで、巡回に戻る前に傷を診てもらいましょう。
+named_meds_lun_arm_reply,分かった。巡回は相棒に代わってもらう。聞いてくれて助かったよ、先生。
+extra_med_notice,追加使用・無料
+extra_med_confirm,与える
+extra_med_review,投与量を確認
+extra_med_warning,追加投与は有害。与えるか確認せよ。
+extra_med_given,ケアプラン外で投与。患者を再確認せよ。
+extra_med_pressor_harm,昇圧剤が患者の血圧を危険な高さに押し上げた。
+extra_med_sedation_harm,痛み注射が患者の呼吸を遅くした。
+extra_med_heparin_harm,ヘパリンが活動性出血を悪化させた。
+extra_med_pressure_injury,圧力上昇後の顔の歪みと言葉の乱れ。
+extra_med_recheck,薬の反応後、患者を再診察。
+named_meds_volunteer,急患に備えて、少しベッド脇に置いておくよ。他の診療所で切れそうだって聞いたら教えてくれ。
+named_meds_li_prototype,ラベルを見せてもらえますか。値段が合えば、試作品をいくつか引き取ります。
+named_meds_li_supplies,戸棚に化学用品の一般品か規制品があれば、カウンターに出しますよ。
+named_meds_li_finale,うまくいったんですね。試作品は分けて保管しておきます。
+native_privacy_quote,無地の袋に入れてもらえます？ 薬の名前が見えないように。
+quiet_purchase_title,こっそり買いに来た
+quiet_purchase_counter,先生、オキシモアってあります？ 左腕を上げるたびに痛むんです。今夜、荷積みがあるのに。
+quiet_purchase_exam,腕を上げると左肩の前が痛む。指は温かく、握る力は安定。
+quiet_purchase_known,オキシモアを1本もらえます？ 箱を積むたび左肩が痛くて。戻る前に寄ってこいって相棒が。
+quiet_purchase_ask,中で左肩を診せてくれる？
+quiet_purchase_trade,今日は売買だけにしよう。
+quiet_purchase_decline,今回は断る。
+quiet_purchase_offer,オキシモアだけでいいです。払える額なら買います。
+quiet_purchase_runner,荷役係
+quiet_purchase_history,昨日、つり上げた箱が揺れて。左手で止めようとしたら、左肩がぐいっと引っ張られたんです。
+quiet_purchase_disclosed,前の注射は仕事の途中で切れちゃって。まだ動いてるリフトの上で、立ったまま寝そうだったって相棒が。もう何週間もこんな調子です。
+quiet_purchase_wait,肩を診てから、少し休んでもらおう。
+quiet_purchase_recheck,肩をもう一度診る
+quiet_purchase_wait_recheck,休んでもらったあと、左肩をもう一度診よう。
+quiet_purchase_response,座ってたら少し楽になりました。でも腕を上げると、まだ引っ張られる感じがします。
+quiet_purchase_strain,肩の筋損傷
+quiet_purchase_before_relief,痛み止めを決める前に、症状を聞こう。
+quiet_purchase_drug_warning,前の注射で眠くなったと言ってたな。別の手を考えよう。
+quiet_purchase_thanks,今夜のリフトは相棒に頼みます。中で話を聞いてくれて、ありがとう、先生。
+quiet_purchase_goodbye,肩は無理しないで。
+quiet_purchase_return_offer,仕事が終わったら、また来てもいいですか？ 注射のこと、話したくて。
+quiet_purchase_book,仕事が終わったらおいで。
+quiet_purchase_return_title,荷役の仕事が終わって
+quiet_purchase_return_arrives,今夜は代わってもらいました。ちょっと具合が悪いだけで、すぐ注射に手が伸びるんです。そのことで相談できませんか？
+quiet_purchase_return_history,もう何週間もです。肩がほとんど痛まない日でも、手が震えて。もう一回打たないと止まらないんです。
+quiet_purchase_breathing,帰ってもらう前に、呼吸をもう一度見よう。
+patrol_blackout_title,報告書の二人
+patrol_blackout_alternate,報告書の二人・別記録
+patrol_blackout_intake,門の照明が消えたとき、こいつは右手で手すりをつかんでました。今は通行証も握れません。報告はまだです。先に診てもらえますか？
+patrol_blackout_breathing,意識あり。呼吸は安定。
+patrol_blackout_wrist_dx,手首の捻挫
+patrol_blackout_speech_focal,右の口角が下がり、ろれつが回らない。
+patrol_blackout_speech_clear,笑顔に左右差はなく、発音は明瞭。
+patrol_blackout_wrist,手首に圧痛。曲げると同じ痛みが出る。
+patrol_blackout_grip_focal,痛みがなくても、右手で通行証を握れない。
+patrol_blackout_grip_local,右手で握れるが、手首が痛むと力を緩める。
+patrol_blackout_grip_left,左手ではしっかり握れる。
+patrol_blackout_witness,照明が消える直前まで、一緒に通行証を確認してました。こいつが番号を読み上げて、そのときは普通にしゃべってました。
+patrol_blackout_witness_prompt,最後にはっきり話せた時刻を相棒に聞く。
+patrol_blackout_witness_thought,最後に普通に話せたのはいつか、相棒に聞こう。
+patrol_blackout_compare,右手と話し方の所見を暫定診断と見比べる。
+patrol_blackout_compare_thought,右手と発話の所見に合う診断を、診療録の「診断を選ぶ」で記録しよう。
+patrol_blackout_receipt,巡回票に日付と支払額を記録。
+patrol_blackout_receipt_private,領収書は診療所で保管。
+patrol_blackout_copy,巡回票です。{0}日目、{1}クレジットを受け取りました。
+patrol_blackout_copy_private,領収書はこっちで預かります。
+patrol_blackout_discharge,門番は俺が代わります。隊長には、こいつが落ち着いてから自分で話せばいい。どうも、先生。
+patrol_blackout_rest,今日は手首を休ませてください。
+patrol_blackout_transfer,門の担当は俺が代わります。最後に普通に話せた時間、搬送班に伝わってますよね？
+patrol_blackout_transfer_answer,聞いた話は診療録と一緒に渡しました。
+patrol_blackout_record,同行の巡回員によると、停電直前は発話に異常なし。
+laundry_title,列がちっとも進まない
+laundry_alternate,列がちっとも進まない・別記録
+laundry_speaker,洗濯場の作業員
+laundry_window,無料診療所で休憩の半分を使っちゃって。まだ列はエレベーターまで続いてます。夜中ずっと咳が出て、深く息を吸うと右の肋骨の下が痛むんです。
+laundry_capped,手持ちは{0}クレジットです。仕事に戻れなかったら、それで食べていかないと。
+laundry_decline,今の時間は診てあげられない。
+laundry_chest_dx,咳による胸壁痛
+laundry_history_control,咳について聞く
+laundry_history_urgent,昨日から黄色くて粘っこい痰が出ます。エレベーターからここまで歩いただけで息が切れました。
+laundry_history_local,痰は出ません。ほこりだらけのシーツを振ったあたりからです。歩けます。咳をするか右にひねったときだけ痛みます。
+laundry_finding_urgent,安静時も呼吸が速い。右下肺に粗い呼吸音。肋骨を押しても同じ痛みは出ない。
+laundry_finding_local,呼吸音に左右差なし。右の肋骨の一点を押すと同じ痛みが出る。
+laundry_history_cue,咳と呼吸の具合を聞く。
+laundry_history_thought,どんな咳か、歩くと息切れするか聞いてみよう。
+laundry_temperature_cue,帰宅前に体温を測る。
+laundry_temperature_thought,帰ってもらう前に、熱も測っておこう。
+laundry_diagnosis_cue,咳と呼吸の所見を見てから診断を選ぶ。
+laundry_diagnosis_thought,咳と呼吸の所見に合う診断を「診断を選ぶ」で残そう。
+laundry_ward_cue,頻呼吸と右下肺の異常音。メドベイを呼ぶ。
+laundry_ward_thought,息が速いし、右の下だけ音が違う。メドベイを呼ぼう。
+laundry_discharge,診てくれて助かりました。今日は濡れたシーツを運ぶの、誰かに頼みます。
+laundry_return_if_breathing,息が苦しくなったら、また来てください。
+laundry_transfer,上の病棟に行くって、上司に伝えときます。迎えを手配してくれてありがとう。
+laundry_transfer_answer,胸の所見は搬送班に伝えてあります。
+laundry_work_return,給料を引かれる前に戻れました。濡れたシーツ運びは仕分けに代えてもらったんです。それで、職場の救急箱に入れる普通の包帯ってあります？
+laundry_work_missed,病棟に行ってから仕事を一回休みました。同僚が代わってくれて。救急箱の普通の包帯が切れたんですけど、あります？
+building_opinion_title,下の診療所へ回された医療券
+building_opinion_history,上の先生はストレスだって。昇降機へ行く途中で胸が締めつけられるんです。もう一度診てもらえませんか？
+building_opinion_muscle_history,箱を下へ運んだあとからです。ここ、胸の真ん中の骨の左。体をひねったり、手を伸ばしたりすると痛くて。
+building_opinion_coronary_history,前は立ち止まって息を整えれば、少し楽になったんです。今日は座っても締めつけが取れなくて。さっきも昇降機の前で汗びっしょりでした。
+building_opinion_exam_acs,肋骨の上を押しても締めつけは再現しない。皮膚は冷たく、汗ばんでいる。
+building_opinion_exam_wall,胸骨のすぐ左を押すと、同じ痛みが出る。呼吸は整っている。
+building_opinion_exam_followup,じっとしているときの痛みは引いた。同じ箇所を押すと、まだ痛む。
+building_opinion_ask,どんな痛みか聞く
+building_opinion_ask_first,判断する前に、胸の締めつけについて聞く。
+building_opinion_read,改めて診断するため、12誘導心電図を取る。
+building_opinion_quote,医療券は{0}までです。使うなら会計係に日付と金額だけ伝票で渡してください。書類をここに置くなら、自分で{1}まで払えます。
+building_opinion_voucher,医療券を使い、伝票を送る。
+building_opinion_tradeoff,{0}クレジットの医療券なら、日付と金額で今日ここに来たことが会計係に分かります。ご自分で払うなら上限{1}で、領収書はここに置いておきます。
+building_opinion_self,この診察を秘密にしておく。
+building_opinion_discharge,診直してくれてありがとうございます。どんな動きで痛むか分かっただけでも、助かりました。
+building_opinion_take_note,診察メモを持って帰ろう。
+building_opinion_transfer,胸のこと、ちゃんと聞いてくれてありがとう。分かったことは医療班にも伝わりますか？
+building_opinion_chart_copy,見つかったものを彼らに送る。
+building_opinion_copy,建物会計用控え。{0}日目。請求額{1}クレジット。
+building_opinion_no_trace,12誘導心電図は取れない。所見を記録し、メドベイを呼ぶ。
+building_opinion_provisional,胸痛を暫定診断として記録する。
+building_opinion_no_trace_settled,胸部の所見は医療班に引き継ぎ済み。12誘導心電図は取れなかった。
+thought_building_history,圧力が加わる時と、それが和らぐ要因を尋ねる。
+thought_building_ecg,胸にリードを接続し、12 導線を取り出す。
+thought_building_no_trace,12 導線は入手不能。持ってる所見でメドベイに連絡する。
+thought_building_provisional,ここでは原因を絞れない。「診断を選ぶ」で胸痛を残そう。
+thought_shoulder_exam,ボディ検査で左肩を確認し、少し待つ。
+thought_shoulder_recheck,もう一度ボディ検査で肩を確認するか、どう感じるか尋ねる。
+thought_shoulder_breathing,送る前に、呼吸の状態を確認する。
+thought_shoulder_medicine_history,何か触る前に、肩を痛めた経緯を尋ねる。
+thought_shoulder_oxymore,その注射で眠気が残ってる。オキシモールを棚に置く。
+relief_ledger_resume_actor,今日は救護所の代わりに来たんです。この患者の前の書類は、先生のところにあるそうで。
+relief_ledger_resume,この前決めた金額は診療録にあるはずです。先生、診察の続きをお願いできますか？
+relief_ledger_resume_choice,診察を続ける
+relief_ledger_civilian_quote,市民救護基金の票には署名しました。薬代込みで{0}クレジットまで出ます。領収書をここだけに残すなら、自分で{1}まで払えます。
+relief_ledger_revolution_quote,革命側の救護基金の票には署名しました。薬代込みで{0}クレジットまで。領収書をここだけに残すなら、自分で{1}まで出せます。
+relief_ledger_funded,じゃあ、署名してもらった助成の票で精算しましょう。
+relief_ledger_private,それならここで精算しましょう。領収書は診療所だけに残します。
+relief_ledger_staffing,次の作業は班のみんなで引き受けます。こいつが休めるように、気を付けることは私から伝えます。
+relief_ledger_return_neutral,診療費は基金が助けてくれて、家賃もどうにか払えました。救護所の人に会ったら、お礼を伝えてください。
+relief_ledger_return_named,基金に診療費を出してもらって、なんとか家賃が残りました。エレノアに会ったら、ありがとうって伝えてください。
+relief_ledger_return_private,仕事場じゃ誰にも、ここに来たことを聞かれてません。内緒にしてくれて、ありがとう、先生。
+relief_ledger_civilian_slip,市民救護基金が署名した票です。薬代も含め、{0}クレジットまで出ます。
+relief_ledger_check_history,右腕の傷はふさがったんですけど、このあと救護所で箱を運ぶんです。もう一度見てもらえますか？
+relief_ledger_check_quote,腕を見せて。今回は再診だから、お代はいいですよ。
+relief_ledger_check,腕を見てみましょう。
+relief_ledger_defer,じゃあ、次に来たときに診ましょう。
+relief_ledger_unavailable,分かりました。ベッドが空いたらまた来ます。
+relief_ledger_check_finding,右前腕の傷は治癒。拳を握っても痛みなし。
+relief_ledger_check_no_fee,無料の再診
+relief_ledger_check_reply,よかった。まずは軽い箱から運びます。ありがとう、先生。
+relief_ledger_return_unrecorded,この前は時間を作って腕を見てくれたでしょう。お礼を言いに来たんです。
+relief_ledger_runner,救護所の手伝い
+clinic_exam_earlier_at,前回の診察 · 訪問開始後 {0:0.#}秒
+clinic_exam_report_latest,最新
+clinic_exam_report_earlier,前
+clinic_exam_report_previous_sites,前回の部位
+clinic_exam_report_more_sites,追加の部位
+clinic_exam_checking_site,{0} を確認中
+clinic_exam_normal_compact,異常なし
+red_tag_patient_speaker,キッチン・カウボーイ
+red_tag_patient_permission,先生、腕を診てもらえます？ 上に行くなら入棟票の控えはここに。メドベイに、無線で厨房へ連絡するよう頼んで。妹には病棟だけ教えてください。
+red_tag_sponsored_cover,出発前にリンが薬を用意してくれた。配膳を代わってくれる人も見つかったから、こうして付き添えたんだ。
+red_tag_reply_sponsored_used,食事は全部届けたよ。救護窓口が寄付の薬を取っといてくれたおかげで、出る前に交代の人を見つけられた。
+red_tag_reply_sponsored_unused,食事は出したよ。交代も出る前に見つかった。使わなかった薬は救護窓口に返した。
+red_tag_reply_clinic_stock,当番の途中で配膳を止めたんだ。薬は先生の店の在庫から出してもらったって、事務に伝えとく。
+red_tag_reply_unsupplied,付き添ってる間は配膳を止めた。厨房を開けられたのは、次の当番が来てからだよ。
+red_tag_old_signed,搬送先の看護師が、配達員と診療録の受領票に署名した。
+red_tag_signed_contact,看護師が引き取ったよ。妹さんから厨房に連絡が来たら、病棟番号を伝える。
+red_tag_signed_no_channel,メドベイが受け入れの署名をした。その先は聞いてないよ。
+red_tag_custody_pending,医療班に診療録は渡った。メドベイの連絡はまだだよ。
+red_tag_handoff_unknown,病棟から何か連絡が来てないかと思って寄ったんだ。
+red_tag_departure_wait,搬送班が引き取ったよ。どこの病棟に行くか、連絡を待ってる。
+ride_copy_intake,上の病棟に行くことになったら、こちらへ連絡が来るよう署名します。病棟だけに留めておくのでも構いません。
+ride_copy_accept,どうぞ中へ。病棟から連絡をもらうことにしましょう。
+ride_copy_tradeoff,署名があれば病棟から診療所に連絡が来て、再診の予約もできるかもしれません。非公開なら、その連絡は病棟内に留まります。
+ride_copy_decline,どうぞ中へ。経過の連絡は病棟内に留めましょう。
+ride_billing_scope,建物会計用の控えは診療日と請求額のみ。本人による自費精算も可。
+ride_shuttle_handoff,承認済みのシャトルが、患者と診療録を引き取った。
+ride_staffed_handoff,医療班に診療録を引き渡した。この搬送票はその控え。
+ride_discharge,心臓病棟から署名済みの退院記録が届いた。帰宅を許可された。
+ride_shuttle_intake,東棟の受付が、患者と診療録を受領した。シャトルの行き先はそこだ。
+ride_staffed_intake,医療班が搬送し、心臓病棟が入棟票に署名した。
+ride_intake_unknown_route,心臓病棟が患者と診療録の受領に署名した。
+ride_unknown_receipt,この控えがどの搬送のものか、確認しますね。
+ride_private_ward,本人の希望で、経過の連絡は病棟内だけです。会計の話なら、こちらでお伝えできます。
+ride_cardiac_doctor,心臓病棟の医師
+ride_billing_confirmed,建物の会計が全額払いました。向こうに渡したのは日付と金額の二つだけです。
+ride_billing_no_charge,建物の会計に送る請求はありませんでした。
+work_order_place_statement,自分が見たことを別に書いて、ステーションの安全管理課に渡すといい。
+work_order_seal_statement,ひとまず封をしよう。出すかどうかは、あとで決めていい。
+work_order_reply_find_source,あの貨物リフトの事故、どの書類を使えばいいのか聞きたくて。
+work_order_reply_foreman,班長の書類には、足を滑らせたって。でも俺、合図の前にリフトが動いたのを見たんです。自分で別に書いてもいいですか？
+work_order_reply_clinical,診療録はもうメドベイが受け取ったそうです。でも、合図が出る前にリフトが動くのを見ました。その話をするのにも、班長の書類に署名が要るんでしょうか？
+work_order_reply_without_form,合図が出る前にリフトが動いたんです。それを書き残したいんですけど、班長の書類に署名しなくてもできますか？
+work_order_correction_sealed,見習いは自分の証言を封に入れたままにした。決心がつくまで、リフトの運転記録の控えを預かってほしいそうだ。
+work_order_correction_dispute,安全管理課が見習いの証言を受け取り、班長の報告書を異議ありと記録しました。先生の署名はそのまま残っています。
+work_order_correction_filed,安全管理課が別の作業票を作りました。貨物リフト事故について見習いが話した内容は、別に保管されています。
+missing_name_intake_scope,線量計はメドベイへ。先生、受け入れ票の控えは持っててください。名簿にだけは俺の名前を載せないで。
+missing_name_resume_private,診療録、まだ先生のところですよね。やっぱり家族には伏せておいてください。
+missing_name_resume_ward_only,診療録は先生のところですよね。姉が来たら、病棟名だけ教えてやってください。それで十分です。
+missing_name_resume_care,じゃあ、診療の続きをしましょう。
+missing_name_handoff_no_badge,搬送班が引き継いだ。被曝は未確認。
+missing_name_handoff_cracked,搬送班に壊れた線量計と外傷記録を渡した。
+missing_name_handoff_alarm,搬送班に線量計の記録と外傷所見を渡した。
+missing_name_departure,医療班が引き取りました。勤務名簿はまだ私が持ってます。
+missing_name_departure_chart,診療所の記録は医療班が預かってます。
+missing_name_intake_unread,病棟は診療録に署名して受領。被曝は未確認と記載。
+missing_name_intake_cracked,病棟は診療録と壊れた線量計を署名のうえ受領。線量は判読不能。
+missing_name_intake_alarm,病棟は診療録と警報の記録を署名のうえ受領。線量は未確認。
+missing_name_intake_legacy,病棟は診療録に署名して受領。引き継ぎ票に線量計の記載なし。
+missing_name_waiting,診療録は医療班が持ってます。今は病棟の署名待ちです。
+missing_name_legacy_reply,前の引き継ぎ票を確認しに来ました。あのとき移って以来、病棟から何も聞いてないんです。
+missing_name_no_household_reply,本人の名前は名簿に載せません。家族にも連絡してませんよ。
+missing_name_household_awaiting,姉さんが来たら、どの病棟が受け入れたかは言えますよ。
+missing_name_sister_reply,係の人から、どの病棟に電話すればいいか聞けました。それで十分です。弟にいつ会えるかは、向こうに聞きます。
+missing_name_sister_fallback,メドベイの受付に自分で聞いてみます。お時間を取らせました。
+missing_name_timeline_cracked,線量計を確認 · 画面破損で読めず
+missing_name_timeline_alarm,線量計を確認 · 警報あり、線量未確認
+missing_name_timeline_unread,線量計を読まず搬送 · 被曝は未確認
+chase_history_paper_only,上の診療所から、心電図を2枚持ってきました。10時過ぎのと昼前のです。先生、見てもらえますか？
+chase_sister_shift_log,仕事のことは帰ってから話すって言ってたのに。勤務日誌と心電図は、私のかばんにあります。
+chase_luo_consent_question,封筒は妹が持ってます。そっちに聞いてください、先生。運ばれる前に、病棟から誰に連絡するか決めておけますか？
+chase_luo_consent_public,病棟から何かあったら妹に伝えてください。先生も控えを持っててください。
+chase_luo_consent_private,経過は病棟の中だけでお願いします。
+chase_luo_resume_public,前に決めた通りで。病棟から何かあったら、妹に伝えてください。
+chase_luo_resume_private,前に決めた通りで。経過は病棟の中だけでお願いします。
+chase_transfer_log,兄は引き取ってもらえました。勤務日誌、配車の持ち場に返してきます。
+chase_transfer_filed,上の診療所の心電図は、診療録に入れてあるよ。
+chase_death_notice,ルオさんはここで亡くなりました。……残念です。
+chase_death_strips,帰ったら仕事の話をするって。……先生、封筒の心電図2枚、私が持っていてもいいですか？
+chase_death_chart,その2枚は持っていって。診療録にも控えを残してあるから。
+chase_death_log,仕事が終わると、兄はいつも電話をくれたんです。今日も待ってたのに。勤務日誌は、ここにあります。
+chase_ward_private,経過は病棟だけにって、兄が。日誌は配車の持ち場に返してきます。
+chase_ward_waiting,兄の診療録は搬送班が持っていきました。病棟からはまだ連絡がなくて。
+chase_ward_signed,病棟が兄を受け入れて、診療録も引き取ったそうです。それからは何も聞いてません。
+chase_sister_called_strips,兄から電話が来たんです！ 開口一番、日誌を返したかって。先生、あの心電図を診療録に入れてくださって、ありがとうございます。
+chase_sister_called,兄から電話が来たんです！ 開口一番、日誌を返したかって。まったく、兄らしいですよね。
+desk_restricted_item,医療用品（制限あり）
+desk_stock_shortage,入荷分はほとんど病棟に回ったよ。診療所の分に包帯を1つ取っておいた。
+desk_stock_surplus,夜の貨物便で予定より多く入ったよ。店へ戻る前に棚を見ていきな。
+desk_stock_arrived,頼まれてた品、来たよ。名前を付けてカウンターの裏に置いてある。
+desk_reserve_restricted,規制対象の医療用品を取り置く
+desk_reserve_cancel,供給依頼をキャンセルする
+desk_reserve_canceled,伝票から名前は消しとくね。支払いはいらないよ。
+desk_reserve_pending,入荷したら1つ取っておくね。お金は受け取るときでいいよ。
+desk_reserve_closed,今夜は窓口が閉まってます。取り置きの分はそのままですよ。
+desk_reserve_delayed,まだ入荷してないよ。届いたら、窓口が開く日で数えて2夜以内に取りに来てね。
+desk_reserve_waitlist,予約表に名前はあるよ。届いたら取っておくね。
+desk_shelf_claimed,今夜の棚から受け取れる分は、もう持っていきましたよ。
+desk_service_unlock,ワイルド・ネットワークの「基本」から「医師」を開き、{1} ポイントで「{0}」を申し込む。
+desk_service_unlock_grade_two,グレード II になったら、ワイルド・ネットワークの「基本」から「医師」を開き、{1} ポイントで「{0}」を申し込む。
+desk_ward_empty,あなたの診療所の引き継ぎ票は、まだここにはありません。
+desk_source_freight,夜間貨物 · クリニック在庫
+desk_source_allocation,病棟配分 · 封入グレード IV パック
+desk_source_reserve,薬局予約 · 封入クリニック在庫
+desk_reserve_unready,伝票はまだ預かってるよ。品物が受け取れるようになってから来てね。
+desk_reserve_free,取り置きできる希少品は一点です。代金は受け取りのときに。
+desk_reserve_cooldown,あと{0}回店を開ければ、次の取り置きができます。
+desk_reserve_cooldown_one,あと一回店を開ければ、次の取り置きができます。
+desk_reserve_last,{0} · {1}クレジット · 受け取りは今夜まで
+native_buyer_child_alt,子どもはまだ家にいるんです。先生、何があるか見せてもらえますか？
+native_buyer_nurse_minor_alt,もうすぐ交代なんです。先生、何か分けてもらえませんか？
+native_buyer_clinic_alt,病棟の補充に来ました。こちらで分けられそうな品はありますか？
+native_buyer_doctor_alt,みんなで出し合ったお金を持ってきました。診療所に持ち帰れそうな物、ありますか？
+native_buyer_hospital_alt,病棟の注文票はこちらです。そちらで必要な分をよけて、余りを出してもらえますか？
+native_buyer_shortage_alt,今日は上の階だと何でも高くてね。持ち合わせはこれだけだけど、どのくらい買えます？
+native_buyer_barter_blood_alt,血液バッグを二つ持ってきました。注射一本と交換できますか？
+native_oxymore_barter_title,オキシモア注射器と交換
+native_buyer_desperate_alt,先生、注射一本だといくらです？ 仕事に戻らなきゃいけなくて。
+native_buyer_worn_out_alt,あと一勤務だけ踏ん張らないと。先生、何かいいのない？
+native_buyer_procure_alt,病棟の注文を取りに来ました。血液バッグは全部届いてます？
+native_quote_wound,ちょうど救急箱にそれがなかったんです。おいくらです？
+native_quote_wound_alt,まず、傷を覆うほうの値段を聞いてもいいですか？
+native_quote_bulk,医療用品だけだと、いくらですか？ 帳簿に付ける必要がありまして。
+native_quote_bulk_alt,先に医療用品の分だけ、別に合計してもらえますか？
+native_quote_diagnostic,診療用のその器材、先に見積もりを出してもらえますか？
+native_quote_diagnostic_alt,この器材はいくらです？
+native_quote_exposure,その一包だけなら、いくら？
+native_quote_exposure_alt,それを単品で買うといくらですか？
+native_quote_relief,先に薬から。そっちはいくらします？
+native_quote_relief_alt,薬だけだといくらになりますか？
+native_privacy_quote_alt,薬の名前が見えないようにしてもらえますか？
+native_caregiver_quote,また聞きたいことができたら、私だけで来てもいいですか？ 子どもも連れてくる必要があります？
+native_caregiver_book,次に店を開けるときに来て。ゆっくり話しましょう。
+native_caregiver_shop_only,今日は薬の購入だけにしましょう。
+native_caregiver_return,お約束どおり来ました。子どもはまだ家です。ステーションの診療所でいつ診てもらえるか、聞いてみます。
+native_caregiver_return_purchased,この前の分は家に持って帰りました、先生。今日は一人です。ステーションの診療所って、どう予約したらいいんでしょう？
+care_review_alarm_played,警報が鳴った · {0}
+care_review_signed_update,病棟の署名入り経過報告
+care_review_attention,患者の再確認が必要
+limb_old_slip_neutral,古い搬送票ならあります。確かな続報は入っていません。
+limb_lift_witness,搬送班が運んでいくところは見ました。持ち場に戻ります。ほかの知らせが来ても、まず本人に聞いてからにします。
+limb_cassette_signed,搬送班は診療録と密封カセットを受け取って署名した。伝票で分かるのはそこまでです。
+limb_chart_signed,搬送班が診療録を受け取って署名した。病棟から伝えられることはありません。
+limb_finger_cassette_observed,機械工作室から密封済みのカセットが届いている。
+limb_finger_handoff_question,先生が私の指にした処置、搬送班にも伝わりますか？
+limb_finger_handoff_answer,ここでの処置は引き継ぎ票に書いてあるよ。
+limb_lift_handoff_witness,引き継いでもらえたって、昇降機の班に伝えてきます。あの階段があんなに静かなの、初めてです。
+limb_lift_handoff_answer,病状の報告は病棟に任せよう。
+ride_recheck_request,伝言を預かってます。「次に昇降機で上がったあと、どうだったか報告に寄ってもいいですか？」
+ride_recheck_book,依頼された入室を予約する。
+ride_recheck_scheduled,次に開いてるときに寄るよう伝えます。ちょっと話を聞くだけですから、料金はいりません。
+ride_recheck_arrival,今日は時間があるってリンに聞きました。メモにあったとおり、今朝もう一度、昇降機で上がってみたんです。
+ride_recheck_question,上がる途中、胸が締めつけられたり、汗をかいたりしましたか？
+review_working_diagnosis,仮診断 · {0}
+review_splint_secured,ギプスが固定された。
+review_joint_reduced,関節が整復された。
+review_scar_outline,瘢痕の線が保存された。
+review_surface_revision,表面修正が完了した。
+review_fragment_braced,断片が固定された。
+review_chest_drain,胸腔引流管が装着された。
+review_chemistry_sample,化学検査サンプルが採取された。
+review_joint_reduced_effect,関節は元の位置に戻された。
+review_splint_secured_effect,ギプスは怪我した肢体を固定している。
+bed_exam_finding_hint,身体部位を選択するか、{0}を開く。
+ride_recheck_answer,今回は何ともなかったです。昇降機に急がなくていいよう、少し早めに出ました。また具合が悪くなったときの病棟の番号も持ってます。
+local_care_freight,貨物の配車係がリフトを止めまして。整備班が通れるようにするまで、患者をここに連れていけって。
+local_care_ward_lift,担架用リフトの電源がさっき落ちたんです。ここのベッドを借りても？ 病棟の搬送班は裏階段を回らないと。
+local_care_crossfire,メドベイの前で身分証を見てる。巡回に見つかったらおしまいだ。先生、まずここで血を止めてくれ。
+local_care_dialysis,透析病棟から戻されてしまって。配車係にはここにいると伝えました。迎えが来るまで、できることをお願いします。
+local_care_red_tag,受付では、まだ担架が空かないって。先生、ここで診始めてもらえます？ 無線をつけておきます。
+local_care_work_order,貨物リフトが止まってて、まだレールを片付けてるんです。先生、彼女をここで診てもらえますか？ メドベイにはこっちに来るよう伝えます。
+local_care_one_name,警報が出たデッキの階段は封鎖された。動かせるようになったら、除染班がここに来る。
+local_care_one_ride,建物のほうで運転手は手配してくれたけど、医療スタッフは乗ってないんです。先生、先にここで診てもらって、少し落ち着いてから行けませんか？
+local_care_severance_self,止血できる一番近いところがここだって、配車の人に言われました。先生、今すぐ診てもらえますか？
+local_care_service_steps,担架であの階段を下りてたら間に合いません。近くで先生がいるところは、ここしかなくて。
+local_care_self,配車係に、まずここへ行けと言われました。運ぶのに何が要るか先生が分かったら、人を出すそうです。
+local_care_busy_docks,配車係の話じゃ、搬送班は一組しかいなくて今は荷役場だそうです。ベッドのある診療所で一番近いのはここでした。
+local_care_bring_crew,何を持っていけばいいか分かれば、メドベイも人を出せるそうです。私が折り返す間に、診始めてもらえます？
+local_care_door_pickup,病棟には、先にここで診てもらうよう言われました。上で診ることになったら、搬送班が店の前まで迎えに来るそうです。
+local_care_decline,今の勤務中は、診る時間が取れそうにない。
+local_care_restore,搬送前に循環を戻そう。
+local_care_restore_thought,このままじゃ担架に乗せられない。まず脈を戻そう。
+local_care_seal_kit,搬送班が患者を運ぶ前に、作業用具の袋を封じる。
+local_care_seal_kit_thought,作業用具の袋は、搬送班に渡す前に封じておこう。
+local_care_ride_rest_working,ベッドで少し息を整えてもらおう。
+local_care_ride_rest_done,患者はベッドで休んでいる。
+organ_chest_rise_right,右側の胸 barely 動いている。一文を話すこともできない。
+organ_chest_rise_left,左側の胸 barely 動いている。一文を話すこともできない。
+organ_fluid_right,右肺の基部に液が溜まっている。
+organ_fluid_left,左肺の基部に液が溜まっている。
+organ_sliding_right,右側で滑動が止まる。そこには液が見えない。
+organ_sliding_left,左側で滑動が止まる。そこには液が見えない。
+organ_kidney_history_right,シフトが始まると震え始めた。排尿すると燃えるような痛みがあり、肋骨の下で右側が痛む。水を我慢できない。
+organ_kidney_history_left,シフトが始まると震え始めた。排尿すると燃えるような痛みがあり、肋骨の下で左側が痛む。水を我慢できない。
+organ_kidney_exam_right,右横隔膜下痛感あり。下腹部は軟らかい。
+organ_kidney_exam_left,左横隔膜下痛感あり。下腹部は軟らかい。
+organ_chemistry_kidney,電解質は正常範囲。腎臓マーカーは高い。
+organ_chemistry_liver,電解質は正常範囲。肝臓マーカーは高い。
+organ_chemistry_both,電解質は正常範囲。腎臓と肝臓のマーカーは高い。
+capnogram_slow_rise,CO₂上昇が緩やか。胸の動きと呼吸音と比較せよ。
+capnogram_low_complete,完全呼吸時に CO₂は低い。脈拍を確認し、胸部を聴診せよ。
+capnogram_fit_line,CO₂ラインが正常に適合。
+capnogram_slow_rate,呼吸間隔が広い。救急ベッドで呼吸を確認せよ。
+capnogram_fast_rate,呼吸トレースが速い。胸部検査と比較せよ。
+capnogram_mask_dropouts,呼吸トレースが弱い。マスクのシールを確認せよ。
+capnogram_short_breath,呼吸トレースが短い。両側の胸部の膨らみと比較せよ。
+counter_cartel_buy_quote,先生、撃たれたって話は内緒にしてくれよ。持ち合わせはこれで全部。そいつを見せてくれ。
+counter_cartel_buy_ask,すぐ使うのか、それとも備えか？
+counter_cartel_buy_reply,今すぐだ。誰も呼ぶなよ。いくらか言ってくれたら、受け取ってすぐ出る。
+counter_aug_buy_quote,まず現物を見せてもらっても？
+counter_aug_buy_ask,探してる種類があるんですか？
+counter_aug_buy_reply,医療用品だ。ラベルを見る。欲しいものなら、値段の話をしよう。
+counter_buyer_quote_price,じゃあ、これの値段の話をしようか。
+counter_security_procurement_quote,医療用品は記録に残さないといけなくて。先生、この品はいくらです？
+counter_revolution_procurement_quote,こいつは俺たちの救護所に回す分だ。先生、いくら？
+counter_thief_medicine_quote,これは別勘定な、先生。値段の話はここで済ませよう。
+counter_thief_medicine_reply,こいつはもらってく。上層の話はもうなしだ。
+counter_mercenary_medicine_quote,仕事にこれも要る。いくらだ、先生？
+counter_mercenary_medicine_reply,持っていく。出発前にもう一つそろったな。
+counter_lover_medicine_quote,あの子を捜しに行かないと。先生、これ、いくらです？
+counter_lover_medicine_reply,持っていきます。いざってとき、手元にあったほうがいい。
+counter_flexible_medicine_quote,先生、まずこれを見たいんですが。これだけだといくらです？
+counter_flexible_medicine_reply,じゃあ、ひとまずこれを。ありがとう、先生。
+counter_pharmacist_medicine_quote,薬局の補充に来ました。先生、この一口はいくらです？
+counter_pharmacist_medicine_reply,この分はそのまま薬局に持って帰ります。助かりました、先生。
+case_receipt_satisfaction,満足度 {0}/100
+clinic_network_status_requirements,要件待機中
+clinic_network_status_active,サービス稼働中
+clinic_network_status_available,ロック解除可能
+clinic_network_status_funds,資金不足
+clinic_network_overflow_access,空の救急ベッドでオープンワード転送。完了したケアで 150 クレジットが加算され、最大 550 クレジットまで（資材含む）がカバーされる。
+desk_intro_access,閉店後、移動マップから夜間救護窓口へ。
+desk_reserve_access,夜間救護窓口で『予約』を開く。等級IIIで血液バッグを受け取れ、等級IVで専門物資を注文できる。
+desk_community_access,夜間救護窓口の『紹介患者』で、来店する患者を予約できます。
+desk_correspondence_access,夜間救護窓口の『病棟』へ。病棟が署名した経過報告を、用意でき次第請求できます。
+desk_mutual_access,夜間救護窓口の『相互支援』で、今夜の救護紹介を確認できます。
+desk_service_buy_advanced,ワイルド・ネットワークの『上級』で、{1}ポイントを使って『{0}』を開通。
+desk_service_requirement_next,次の必要事項 · {0}
+desk_community_state_held,そちらの診療所には、もう近隣診療所から患者を一人予約してあります。
+desk_community_state_equipment,受けられない紹介があれば、器材と医薬品の在庫を確認してください。
+desk_sponsor_state_booked,そちらの診療所には、もう搬送の予約が一件入っています。
+desk_ward_state_no_consent,この票では、病棟の経過報告を開示する許可がありません。
+desk_ward_state_unsigned,この票の経過報告は、病棟の署名待ちです。
+desk_ward_state_read_again,署名済みの報告は『引き継ぎの返書を読む』で見直せます。
+desk_ward_state_request_wait,病棟への照会回数には限りがあります。何日か店を開けてから、また聞いてみてください。
+rack_native_fitted_count,ラック · {0} 台装着済み
+supplier_tablet_empty,欲しい品を俺の棚からそっちのカウンターに移して、この端末で買ってくれ。
+supplier_tablet_buy_one,1点購入
+supplier_tablet_medical_shortage,医療物資不足（{0}%）
+rack_fit_needs_power,電源が必要
+rack_fit_hub_power,ハブ電源
+rack_fit_local_power,ローカル電源
+rack_m4_short_title,M4 モニター
+rack_native_starter_powered,スタート器機器の装着完了・電源投入
+rack_native_power_shared,ハブ電源で動作中
+rack_native_power_local,ローカル電源準備完了
+rack_native_return_bedside,救急ベッドへ戻り
+ward_chart_history,問診・経過
+ward_chart_exposures,薬物・曝露
+ward_chart_care_log,処置記録
+ward_chart_medical_history,病歴
+chart_interview_patient,患者面接
+chart_interview_cannot_speak,現在話せない患者
+chart_interview_companion,同伴者面接
+chart_interview_doctor,医師のチェック
+chart_interview_previous_page,{0} · 前ページ
+chart_interview_next_page,{0} · 次のページ
+ward_chart_drug_exposure,薬物使用・曝露歴
+ward_chart_no_exposure,曝露所見の記録なし。
+ward_chart_no_diagnosis,暫定診断の記録なし。
+ward_chart_no_care,処置の記録なし。
+ward_chart_no_exam,診察所見の記録なし。
+ward_chart_earlier_events,前の記録
+ward_chart_later_events,次の記録
+ward_chart_previous_page,前のページ
+ward_chart_next_page,次のページ
+ward_handbook_open,診療マニュアル
+ward_handbook_close,マニュアルを閉じる
+ward_handbook_contents,目次
+ward_device_ventilator,換気器
+ward_hover_chart,履歴と所見を読み、または診断を記録する。
+ward_hover_medicines,薬を選択し、投与前にロットを確認する。
+ward_hover_diagnostics,検査や処置のための機器を選択する。
+ward_hover_pads,両方のパッドを患者の胸に配置する。
+ward_hover_manual,エネルギー設定、充電、ショックを投下。
+ward_hover_aed,AED を開いてリズムを確認。
+ward_hover_ventilator,補助呼吸を開始するか回路を確認。
+ward_hover_blood,血袋を選択して輸血を確認。
+ward_hover_pump,前腕ポートを通じた点滴をセット。
+ward_hover_compressor,パワード胸圧の制御を開く。
+ward_hover_rack,ラックに装着されている器具を確認。
+ward_hover_monitor,モニターを開いてセンサーを接続し計測。
+dispatch_stock_shop,店の在庫を確認する。
+dispatch_stock_item,{0}を補充する。
+dispatch_stock_syringe,投与1回につき滅菌シリンジを1本用意。
+dispatch_stock_course,{0}を追加するか、純度の高いロットを用意。
+dispatch_stock_dressing_one,包帯を 1 枚追加補充。
+dispatch_stock_dressing_two,包帯を 2 枚追加補充。
+dispatch_ready_grade,上位の診療免許が必要。
+dispatch_ready_power,{0}の電源を確認する。
+dispatch_ready_ward,今の設備で受けられる依頼が病棟から来ている。
+dispatch_ready_basic,基本の病棟依頼に必要。{0}
+dispatch_ready_reserve,この依頼には電力不足。セルと電力残高を確認する。
+dispatch_ready_gear,機器と物資の準備完了。
+dispatch_ready_booked,{0}日目から予約済み。{1}
+dispatch_ready_plate,患者を迎えるには医師免許プレートを展示する。
+dispatch_ready_expired,夜間救護窓口の取り置き期限切れ。
+rack_triage_basics,重症患者の紹介に必要・{0}
+rack_triage_mask,重症患者の受け入れにはラックにバッグとマスクが必要。予備は医療機器商で買える。
+rack_triage_stock,紹介患者用の在庫
+rack_triage_tray,注射が必要な患者を受けるには、薬剤トレーを取り付ける。
+referral_board_basic,複雑な症例を受けるなら、店の電話でワイルドの助手に連絡。「基本」の「医師」にある「複雑な症例の紹介」を確認する。
+referral_board_advanced,病棟から患者を受けるなら、店の電話でワイルドの助手に連絡。「基本」の「医師」にある「満床時の病棟紹介」を確認する。
+procedure_wrap_layers,巻いた層 {0}/{1}
+procedure_wrap_stock,巻いた層 {0}/{1} · ロール残量 {2}/{3}
+silva_l2_writes_dates,大事な日付はプレートの裏に書いとけ。頭だけで覚えておくなよ。
+silva_l3_ask_hands,その前に、先生の手を見せてください。
+silva_l3_decline_exam,今日ベッドにいるのは人形だ。さあ、続けなさい。
+silva_debrief_ask_what_happened,そのあと、その患者はどうなったんです？
+silva_debrief_never_heard,分かってりゃ、わざわざ話さなかったさ。
+s17_self_two_charts,滅菌キットは1つ。診療録は2冊。どっちを先に開く？
+s17_self_cured_chart,患者欄も医師欄も、同じ名前だ。
+s17_self_cured_morning,朝まで一度も起きなかった。初めてだ。
+desk_silva_intern,シルバ医師が最後に面倒を見た研修医か。あの先生、二枚目の票を探して、何年もこのトレーを調べに来てたよ。
+desk_silva_resident,先生も昔、そこに立って上の病棟でどうなったかって聞いたよ。私からは、誰があの人を受け取ったかしか言えなくてね。票のある引き出しは空けてある。
+desk_clinic_slip_count,このトレーに、あんたの診療所の票が{0}枚あるよ。
+laundry_decline_voice,そうですか。じゃあ、列に戻りますね。
+voucher_decline_voice,大丈夫です。午後なら上の先生が空いてるので、戻ります。
+laundry_declined_return,あの日は列に戻ったんです。仕事に間に合わなくて、半日分の給料が飛びました。職場の救急箱、まだ包帯が足りなくて。普通のでいいんですが。
+laundry_address_question,あの列に、私より待てそうにない人が何人かいて。先生の店、教えてもいいですか？ みんな手持ちは少ないと思います。
+laundry_address_allow,教えてあげて。払える分でいいから。
+laundry_address_defer,今はまだ。一日に一人か二人で手いっぱいなんだ。
+laundry_address_yes_reply,はい。じゃあ、そのまま伝えます。
+laundry_address_no_reply,分かりました。今は誰にも言いません。
+clinic_shift_foreman,荷役班の班長
+clinic_shift_foreman_question,第3荷役場の班長だ。うちの作業員が足を引きずってた。あんたの店を出るところも見られてる。記録に要るから、証明書を一枚書いてくれ。
+clinic_shift_foreman_refuse,診療録は患者本人に渡す。書類が要るなら、本人から頼んでもらう。
+clinic_shift_foreman_share,書きます。ただ、日付と金額だけです。
+clinic_shift_foreman_refused,なら、その勤務は半分欠勤扱いだ。
+clinic_shift_foreman_shared,日付と金額か。こっちの記録にはそれで足りる。
+clinic_shift_foreman_privacy,班長は何も聞き出せなかったそうです。弟は半シフト分引かれたけど、作業員番号はどこにも残ってない。ありがとう、先生。
+clinic_shift_foreman_compromise,先生の証明書で、弟は半シフト分を引かれずに済みました。でも、ここで診てもらったことは班長の書類に残りました。
+clinic_counter_patrol_officer,パトロール警官
+chase_officer_question,配車係にルオという男がいる。何日もメドベイの入口に腕輪の記録がない。この階に下りたという話があるんだが。
+chase_officer_refuse,診療録を渡すのは、本人と受け入れ先の病棟だけです。
+chase_officer_disclose,ここに来ました。帰りは自分で歩いて出ましたよ。
+chase_officer_ack,記録しておく。
+chase_sister_refused,警備が作業区の診療所にも来ました。誰も兄の居場所を知らなくて。おかげで、6時の診察には行けました。
+chase_sister_disclosed,警備が作業区の診療所に来ました。兄、怖くて6時の診察に行けなかったんです。
+chase_sister_lift_request,ルオ・チンです。下りる途中で兄に、昇降機の前で待つなって言われて。私も一緒に入らせてください。
+chase_overflow_referral,今夜はルオ・ミンが配車担当だ。この件はあんたに回せって。病棟は満床で、処置の材料込みなら {0} クレジットまで出せる。
+chase_solo_referral,配車のルオさんに、血を止めてくれる一番近いところだって聞きました。今、診てもらえますか？
+clinic_quote_shortage,今週はメドベイで包帯が一人一巻しか出なくて。消耗品込みで{0}クレジットあります。診てもらえますか？
+clinic_quote_blackout,リフトが止まってるんで、階段で担いできました。仲間で{0}クレジットかき集めたんです。消耗品込みで診てもらえませんか？
+serpico_sponsor_yes_reply,名前をスリップに載せる。
+serpico_sponsor_no_reply,了解。住所だけ。
+eleanor_terms_yes_reply,分かった。こっちへ来ていいって伝えとくよ。
+eleanor_terms_no_reply,分かった。そろってから来るように伝えとく。
+silva_note_plain,S-17の女性は、私が診た。診療録は回復室へ送ったところで終わっているが、記録計は彼女と一緒に運んだ。誰かが波形の控えを取ったはずだ。部品台車の男にS-17の複写を頼んでくれ。
+silva_note_recalled,私が見られなかった、次の測定の話をしたね。私が診た女性で、症例はS-17だ。記録計は彼女と一緒に回復室へ運んだ。波形の控えを取った人がいる。部品台車の男にS-17の複写を頼んでくれ。
+clinic_memory_plate,展示ケースのプレート、新しくなったな。等級IIになったのか？ じゃあ、もう上で列に並ばなくていいな。
+clinic_memory_freight,前の人が助からなかったのは、荷役場じゃみんな知ってる。でも、この階でベッドを持ってる先生はあんただけだ。
+clinic_memory_private,先生は領収書をどこの事務所にも回さないって聞きました。診てもらえますか？
+clinic_memory_shared,先生の受領票は会計に回るって、隊のみんなから聞いてます。まず相棒を診てください。
+eleanor_self_payer,エレノアに、全額持っていけって言われた。手持ちはこれで全部。先にこいつの腕を診てくれないか？
+nurse_charity_followup,うちの列からそちらへ行った患者さん、引き継ぎ書は病棟に届きました？ こちらの診療所にはまだ連絡がなくて。
+nurse_charity_signed,届いてます。夜勤の看護師が受領票に署名しました。
+nurse_charity_waiting,こちらもまだ連絡を待ってます。
+nurse_charity_wait,じゃあ、待っているのは同じ伝票ですね。
+cheng_memorial_fund,チェン記念基金
+cheng_memorial_pay,これ、チェンじいさんが残したお金なんです。自分は治療を断って、「次に来る誰かに使ってくれ」って。
+cheng_memorial_basic_quote,追悼基金の署名済み医療券。薬代込みで{0}クレジット。
+cheng_memorial_voucher_quote,薬代込みで{0}クレジットまで出ます。領収書をここだけに置くなら、自分で{1}まで払えます。
+case_review_symptoms,症状
+case_review_symptom_timings,症状のタイミング
+case_review_symptom_timing_unavailable,症状のタイミングなし
+case_review_no_symptoms,症状なし
+case_review_corrected,修正
+case_review_changed,変更
+case_review_unresolved,未解決
+case_review_previous_rows,前の症状行
+case_review_next_rows,次の症状行
+case_review_satisfaction_unavailable,満足理由の記録がありません。
+case_review_vt,心室細動
+case_review_vf,心室細頻
+case_review_af,心房細動
+case_review_svt,心室上拍動
+case_review_asystole,心停止
+case_review_escape_rhythm,脱出リズム
+case_review_pea,電気活動あり脈なし
+case_review_absent_pulse,脈なし
+case_review_no_spontaneous_breathing,自発呼吸なし
+case_review_hypoxic_bradycardia,低酸素性徐脈
+case_review_bleeding,活動性出血
+case_review_chest_pressure,胸部圧迫
+case_review_medication_reaction,薬物反応
+case_review_abdominal_pain,腹部痛
+case_review_headache,頭痛
+case_review_chest_discomfort,胸部不快感
+case_review_satisfaction_pulse_unchecked,脈を測定していません。
+case_review_satisfaction_pulse_delayed,脈拍のチェックが遅れた。
+case_review_satisfaction_unsupported_circulation,循環支援なしの時間がスコアを下げた。
+case_review_satisfaction_active_bleeding,出血が止まらず時間が経った。
+case_review_satisfaction_recovery_delayed,回復が訪れるのが遅れた。
+case_review_satisfaction_exam_delayed,検査が遅れた。
+case_review_satisfaction_transfer_request_delayed,転院の依頼が遅れた。
+case_review_satisfaction_local_care_delayed,安静と治療が訪れるのが遅れた。
+case_review_satisfaction_urgent_referral_maximum,この転院は最大 95 点に固定されている。
+case_review_satisfaction_fixed_discharge,局所観察後の退院は 90 点で評価される。
+case_review_satisfaction_supported_ward_transfer,この支援付き転院は 87 点で評価される。
+case_review_satisfaction_exposure_transfer,この暴露転院は 84 点で評価される。
+case_review_satisfaction_approved_shuttle,承認されたシャトルが使用された。
+case_review_satisfaction_changed_transfer,転院計画が変更され、スタッフ付き病棟が引き継いだ。
+case_review_satisfaction_assessment_missing,床側評価が記録されていない。
+case_review_satisfaction_support_missing,引き継ぎ時に必要な支援が不足していた。
+case_review_satisfaction_deferred,相談が延期された。
+case_review_satisfaction_unsuccessful_resuscitation,蘇生は失敗した。
+case_review_satisfaction_failed_treatment,主要治療が効果なかった。
+doctor_thought_transport_air_rack,搬送用の空気が切れてる。ベッド脇のラックにバッグとマスクをつけよう。
+doctor_thought_transport_air_close,機器パネルを閉じて、頭部から「気道を確保」だ。
+doctor_thought_transport_air_head,搬送用の空気が切れてる。頭部を選んで「気道を確保」だ。
+doctor_thought_pump_room_airway,頭部を選んで「気道を確保」しよう。
+doctor_clinic_bench_maker,クリニックの滅菌ベンチで作製。
+doctor_ecg_inferior_easing,再灌流後、下壁ST上昇が低下している。
+doctor_ecg_inferior_t_inversion,下壁ST上昇が収束。II、III、aVFでT波が逆転している。
+doctor_ecg_st_unreadable,この記録ではSTセグメントの評価ができない。
+doctor_high_risk_caseload_name,高リスクの患者
+doctor_high_risk_caseload_desc,もともとの病気による合併症が、患者に2倍の確率で起きる。
+doctor_ecmo_label,ECMO装置
+doctor_ecmo_info,体外循環・酸素支援。クリニックラックに装着。
+ecmo_clamped,ECMO未接続
+ecmo_va,VA：循環補助
+ecmo_vv,VV：酸素化補助
+ecmo_wean,ECMOを外す
+ecmo_power_lost,ECMO電源断
+ecmo_install,ECMO装置を設置し、電源を入れてください。
+ecmo_vv_pulse,VVには自力で血液を循環させる力が必要です。
+ecmo_wean_no_pulse,自力の脈拍なし。循環補助を続けてください。
+ecmo_wean_shock,血栓がまだショックを引き起こしている。
+ecmo_wean_flow,患者自身の循環はまだ弱すぎる。
+ecmo_wean_oxygen,ECMO を外しても酸素化は不十分。
+ecmo_wean_ready,ECMOを取り外せます。
+ecmo_handover,手渡前に ECMO コンソールを開いて離脱を。
+ecmo_circuit_oxygen,回路酸素濃度 · {0:0}%
+pe_long_ride,長い乗車後
+pe_echo_shock,右心室は拡張し、膣は左方向へ扁平化。
+pe_echo_recovery,この画像では右心室の拡張が軽減。
+pe_echo_strain,右心室は軽度拡大。
+pe_scan_result,転送 CT で肺動脈に充填欠損が見られる。
+pe_no_bleeding,搬送記録には、現在の出血も最近の大出血も記載されていない。
+pe_active_bleeding,搬送記録では今日、血便があった。ヘパリンは見送り、肺塞栓チームに連絡する。
+pe_shock_onset,血圧が低下。肌は冷えており、呼吸は速い。
+pe_catheter_pending,肺チームがカテーテルによる血栓除去を準備中。
+pe_catheter_done,肺チームが血栓を除去。循環と呼吸を再確認。
+pe_rechecked,呼吸と循環を再評価し、モニタリング下での転送を続行する。
+pe_diagnosis_needed,転送 CT を確認し、仮診断を記録する。
+pe_screen_needed,ヘパリン投与前に活動性出血を確認する。
+pe_team_needed,阻塞性ショックが持続している。肺カテーテルチームを呼ぶ。
+pe_anticoag_needed,抗凝固療法が未実施である。
+pe_recheck_needed,モニタリング下での転送前に呼吸と循環を再確認する。
+pe_transfer_needed,Medbay へのモニタリング下での転送を依頼する。
+pe_transfer_receipt,Medbay が肺塞栓症の記録を受け取り、モニタリングケアを開始した。
+pe_read_scan,転送スキャンを確認する。
+pe_check_bleeding,搬送記録で出血歴を確認
+pe_call_team,肺カテーテルチームを呼ぶ。
+pe_confirmed,肺塞栓症（CT 確認）
+pe_arrival,息が苦しい。転送クルーはチャートと一緒にスキャンを置いていった。
+pe_no_stock_record,ここにはヘパリンがない。Medbay が抗凝固療法を引き継ぐ。
+pe_exam_shock,手のひらは冷たく、橈骨動脈脈は微弱。両肺に空気が入る。
+pe_exam_recovery,呼吸が落ち着き、橈骨動脈脈が強い。
+pe_exam_stable,両肺に空気が入る。意識あり、橈骨動脈脈が安定している。
+pe_refer_no_heparin,ヘパリンなしで転送する。
+doctor_maker_ashvins,ドクター・メーカー・アシュヴィンズ
+pe_shock_interval,阻塞性ショック
+pe_ride_history,シャトルの乗車中、この足当てをずっと履いていました。降りて深呼吸した瞬間、鋭い痛みを感じました。
+ecmo_support_weaned,ECMO 支援を解除
+local_care_ride_chest_check,搬送前に胸を診直す。
+local_care_ride_chest_thought,搬送班が連れていく前に、胸をもう一度診ておこう。
+practice_resume_case,ケースを再開
+s17_dose_today,最終投与 今日／次回 {1}日目／損傷 {2}
+s17_dose_yesterday,最終投与 昨日／次回 {1}日目／損傷 {2}
+practice_index,タイトルインデックス
+practice_lookup,タイトルで検索
+practice_range,タイトル範囲を選択
+practice_no_matches,一致するタイトルなし
+practice_replace_title,この練習ケースのタイトルを変更しますか？
+practice_current_name,現在のケース：{0}
+practice_incoming_name,新しいケース：{0}
+practice_progress_discard,新しいケースを開始すると、現在の練習ケースの進行が失われます。
+practice_clear,クリア
+quick_critical_pressor,低血圧の重症転送用
+quick_chase_buffer,CHASE 転送の再発リズム用
+pe_scan_chart_issue,症状を聞き、胸部を診てCTを開く。
+pe_scan_chart_exam_only,胸を診察するとCTを確認できる。
+pe_chart_read_thought,診療録の「問診・経過」で搬送時のCTを確認しよう。
+pe_chest_scan_thought,胸を選んで搬送時のCTを確認しよう。
+pe_chart_dx_thought,「診断を選ぶ」で「肺塞栓症（CT 確認）」を選ぼう。
+pe_chart_bleeding_thought,胸を選んで「搬送記録で出血歴を確認」を開こう。
+desk_tab_shelf_help,棚の物資は一点ずつ購入できます。今夜の残数が品名の横に出ています。
+desk_tab_reserve_help,希少品はここで一点だけ取り置きできます。常備品は薬品棚で購入してください。
+desk_tab_ward_help,病棟が署名した引き継ぎ票はこちら。満床の病棟から患者を受けるなら、空のベッド脇で『病棟搬送』を開いてください。
+desk_tab_local_help,近隣診療所からの紹介です。ここで患者を選んだら、店の窓口で付き添いを迎えてください。
+desk_tab_aid_help,貨物救助には血液、レッドタグには充填済みブロードガードが付きます。胸痛の患者に使う機器と消耗品は診療所で用意してください。費用は上限まで救護基金が負担します。
+referral_ward_origin,満床による病棟紹介。治療費と物資代は病棟が合意額まで負担する。
+referral_emergency_origin,救護要請。搬送班から負傷者・病人の受け入れ依頼。機器は診療所で用意する。
+referral_aid_blood_origin,救護基金付き搬送。基金が合意額まで負担し、搬送班が輸血バッグを1つ持参する。
+referral_red_origin,赤札。札は厨房の荷物用で、患者はその運び手。
+referral_aid_red_origin,救護基金付きの赤札。患者は厨房の配達員。基金が上限額まで払い、充填済みブロードガードを1本支給する。
+referral_aid_chest_origin,救護基金付きの胸痛紹介。費用は上限まで基金が負担し、機器と消耗品は診療所で用意する。
+referral_local_origin,地域からの紹介。近隣の診療所が夜間窓口経由で予約した。
+referral_scheduled_origin,予約紹介。指定の症例を後日の開店時に受け入れる。付き添いが来るまでに機器と物資を確認する。
+area_dispatch_origin,エリア転送・支援が必要な別のステーションエリアから患者が送られてきます。あなたのクリニックが設備と備品を提供します。
+area_dispatch_no_offer,今日、エリア転送のオファーはありません。
+area_dispatch_offer,エリア転送の予約が利用可能です。
+area_dispatch_network_about,グレード IV になると地区搬送を無料で受けられます。ベッドが空いているときに「地区搬送」を開いて、受け入れできる患者がいるか確認してください。必要な機器と消耗品もそろえておきましょう。
+area_dispatch_arrived,エリア転送があなたのクリニックに到着しました。
+desk_shelf_count,{0} · {1} 残り
+desk_shelf_single_price,1 個購入・{0} クレジット
+desk_shelf_unavailable,利用不可
+desk_shelf_sold_out,完売
+desk_shelf_short_delivery,入荷分はほとんど病棟に回りました。棚に出せたのは各一点だけです。
+wound_heavy_needs_direct_pressure,出血が多いです。リングが埋まるまで押さえてから、包帯を巻いてください。
+ecmo_staffed_handover,ECMO作動中のまま引き継ぐ
+ecmo_staffed_chest_note,メドベ伊が ECMO 稼働で引き継ぎました。胸部の怪我はまだ治療が必要です。
+ecmo_dependent_stop_record,ECMO が停止しましたが、患者はまだ支援を必要としていました。
+ecmo_crew_vv,クルーが VV ECMO 支援を担うと判断しました。
+ecmo_crew_va,クルーが VA ECMO 支援を担うと判断しました。
+ecmo_vv_circulation_needed,VV は酸素のみを供給。循環は別途サポートが必要。
+ecmo_confirm_disconnect,取り外しを確定
+ecmo_keep_running,ECMOを継続
+wound_wrap_after_pressure,圧迫後に包帯を巻く
+desk_checkout_tablet,取引端末を開く
+desk_available_funds,資金 {0}
+desk_shop_greeting,欲しい品を右の棚からカウンターに置いて、取引端末でお支払いを。
+desk_vendor_name,夜勤係リン
+desk_short_delivery,入荷分はだいぶ病棟に回りましてね。今夜はどの品も少なめです。
+desk_unpaid_stock,カウンターの品を確認してください。ここで精算できるのは、うちの棚から取った未払い品だけです。
+desk_market_cabinet,医療用品
+desk_market_tray,決済カウンター
+desk_advance_blood,輸血バッグ · グレード III で受け取り
+desk_advance_blood_filed,血液バッグの注文は記録しました。等級IIIになったら受け取れます。
+desk_shelf_first_aid,包帯と器具
+desk_shelf_resus,蘇生剤と液体
+clinic_walk_in_sign,来院患者用ネオン看板
+clinic_walk_in_sign_desc,フロントディスプレイのナンバープレート横にこの看板を置く。1 日あたり最多で 1 人分の患者を呼び寄せられる。
+bed_finding_dyspnea,息苦しさ
+bed_finding_stroke,脳卒中
+bed_finding_pe,肺塞栓症
+bed_finding_fast_ventricular_rate,心室拍動の速さ
+bed_finding_more,+{0} 追加の症状
+clinic_assess_transfer_fee,診察・転送料
+bed_ecg_lbbb,左束支ブロック。ST 変化の解釈は困難。
+bed_ecg_rv_strain,I 波の顕著な S 波、III 波の Q 波と逆転した T 波（S1Q3T3）。右心負荷の可能性。
+clinic_cardio_consult_bill,心臓内科相談・18 クレジット
+bed_finding_pea,PEA
+bed_finding_apnea,呼吸停止
+doctor.cardiovascular.001,改札で急に速くなった脈
+doctor.cardiovascular.002,トラムで飛んだ脈
+doctor.cardiovascular.003,枕を三つ重ねる夜
+doctor.cardiovascular.004,上層通路での痛み
+doctor.cardiovascular.005,昇降機まであと数歩
+doctor.cardiovascular.006,連絡橋で倒れた人
+doctor.cardiovascular.007,規則的な狭QRS頻拍（SVT）
+doctor.cardiovascular.008,心室応答の速い心房細動
+doctor.cardiovascular.009,急性増悪した心不全
+doctor.cardiovascular.010,急性上行大動脈解離
+doctor.cardiovascular.011,心ポンプ機能低下によるショック
+doctor.cardiovascular.012,上行大動脈解離の破裂
+doctor.cardiovascular.013,心血管系の原因は特定できず
+doctor.cardiovascular.014,急性大動脈症候群の疑い
+doctor.cardiovascular.015,心ポンプ機能低下の疑い
+doctor.cardiovascular.016,左心室の収縮はごく弱い。両肺野に水分貯留を示す線が多数見える。
+doctor.cardiovascular.017,左心室の収縮が弱い。水分貯留を示す線が両肺野の上まで伸びている。
+doctor.cardiovascular.018,CTで上行大動脈に裂け目があり、血管壁の外に血液が見える。
+doctor.cardiovascular.019,CTで上行大動脈に内膜フラップが見える。
+doctor.cardiovascular.020,胸から背中にかけて、いきなりガツンと痛くなったんです。
+doctor.cardiovascular.021,体を起こして寝てたんです。今日は部屋の端まで歩くのも無理で。
+doctor.cardiovascular.022,胸がバタバタして、時々脈が飛ぶ感じです。いつ始まったかはよく分からなくて。
+doctor.cardiovascular.023,ただ立ってただけなのに、急に心臓がバクバクしだしたんです。
+doctor.cardiovascular.024,手首の脈に左右差がある。顔色が悪く、痛みを訴える。
+doctor.cardiovascular.025,両肺底で断続性ラ音。手は冷たく、足首にむくみ。
+doctor.cardiovascular.026,手首の脈は不規則で、一拍ごとの強さにばらつきがある。
+doctor.cardiovascular.027,脈は規則的になり、速さも落ち着いた。苦しそうな様子なく話せる。
+doctor.cardiovascular.028,脈は速く規則的。意識ははっきりしており、話せる。
+doctor.cardiovascular.029,胸と背中が痛いです。搬送の書類はこの封筒に。
+doctor.cardiovascular.030,横になると息が苦しくて。
+doctor.cardiovascular.031,心臓がずっとバクバクして、止まらないんです。
+doctor.cardiovascular.032,迷走神経刺激を誘導したあと、洞調律に戻った。
+doctor.cardiovascular.033,心室拍数は下がった。心房細動は続いている。
+doctor.cardiovascular.034,迷走神経刺激を指導
+doctor.cardiovascular.035,不整脈の相談を予約 · 18クレジット
+doctor.cardiovascular.036,処方された心拍数の調整を開始
+doctor.cardiovascular.037,心房細動の再診を手配
+doctor.cardiovascular.038,問診をして、胸部を診察する。
+doctor.cardiovascular.039,不整脈の処置に入る前に、患者をもう一度診る。
+doctor.cardiovascular.040,血圧が不安定。モニター付きの搬送を依頼する。
+doctor.cardiovascular.041,メドベイが心電図と直近の血圧を確認中。
+doctor.cardiovascular.042,確認した心拍リズムを診療録に記録する。
+doctor.cardiovascular.043,メドベイが心電図と血圧を受領。不整脈の相談料は18クレジット。
+doctor.cardiovascular.044,発症時刻が不明のため、メドベイが脳卒中リスクを確認する。復律は見送った。
+doctor.cardiovascular.045,洞調律が続き、測り直した血圧も安定している。
+doctor.cardiovascular.046,測り直した血圧は安定。脈は不規則だが速さは抑えられている。
+doctor.cardiovascular.047,大動脈手術のため緊急搬送を依頼する。
+doctor.cardiovascular.048,心臓の画像を取るか、モニター付きの搬送を依頼する。
+doctor.cardiovascular.049,不整脈の処置後、血圧と身体診察をやり直す。
+doctor.cardiovascular.050,モニター付き搬送に備え、暫定診断を記録する。
+doctor.cardiovascular.051,呼吸を支えながら救急医療班に引き継ぐ。
+doctor.cardiovascular.052,メドベイが患者を直接、大動脈手術へ搬送した。
+doctor.cardiovascular.053,心ポンプ機能低下に対するVA ECMOを救急医療班が引き継いだ。
+doctor.cardiovascular.054,救急医療班が心ポンプ機能低下の患者の呼吸補助を引き継いだ。
+doctor.cardiovascular.055,メドベイが、モニター付きで搬送された不整脈患者を受け入れた。
+doctor.cardiovascular.056,安定した心房細動でも発症時刻が不明なら、予定の復律前に脳卒中リスクを評価する。
+bed_finding_aortic_dissection,呼吸が酸素維持に不十分。呼吸支援を行い、原因を確認。
+bed_finding_aortic_rupture,低酸素による悪化。循環を再確認し、メディベイに通報。
+bed_finding_pump_failure,心不全
+doctor.hypoxia.001,呼吸が弱く、血中酸素を維持できない。呼吸を支えながら原因を調べる。
+doctor.hypoxia.002,低酸素が長引いて悪化している。循環をもう一度診て、メドベイを呼ぶ。
+doctor.dream_dust.001,顔が赤い。来たときより皮膚がずっと熱い。
+doctor.dream_dust.002,胸を押さえ、急に顔色が悪くなった。
+doctor.dream_dust.003,室内は涼しいのに、顔が青ざめて汗が出ている。
+doctor.dream_dust.004,左の口角が下がってきた。
+doctor.dream_dust.005,左腕は上げようとしても落ちてしまう。
+doctor.dream_dust.006,メドベイを呼ぼう。新しい所見も患者に添えて送る。
+doctor.dream_dust.007,顔が赤いし、さっきより熱い。もう一度診よう。
+doctor.dream_dust.008,青ざめて胸を押さえた。もう一度診よう。
+doctor.dream_dust.009,顔色が悪い。汗も出てきた。もう一度診よう。
+doctor.dream_dust.010,片方の口角が下がった。もう一度診て、変わった時刻を記録しよう。
+doctor.dream_dust.011,引き継ぎ前に、新しい所見をもう一度確かめる。
+doctor.dream_dust.012,小瓶のドリームダストを使うとこは見たよ。ファンタの袋も破れてたけど、使ったかどうかは見てない。
+doctor.dream_dust.013,高体温
+doctor.infarct.001,超音波で心臓の周りに血液が見える。心臓に血液が入りにくい。
+doctor.infarct.002,血圧が下がっている。胸部を超音波で確認し、梗塞の合併症を調べる。
+doctor.infarct.003,胸部の手術コアで血液を抜き、裂け目を閉じる。
+doctor.infarct.004,緊急心臓手術のためメドベイを呼ぶ。
+doctor.infarct.005,心臓の壁を修復
+doctor.infarct.006,心臓の壁を修復中。呼吸補助を続ける。
+doctor.infarct.007,裂け目は閉じた。心臓に血液が入るようになった。血圧をもう一度測る。
+doctor.infarct.008,ペーシングと心臓の治療のため、メドベイを呼ぶ。
+doctor.infarct.009,心室への伝導が再び規則的になった。
+doctor.infarct.010,心房と心室が別々のリズムで拍動している。
+doctor.infarct.011,心房が拍動しても、心室が続かない拍がある。
+doctor.infarct.012,高度房室ブロック。心房波と遅い心室リズムが独立している。
+doctor.infarct.013,間欠性房室ブロック。心房波のあとにQRSが出ない拍がある。
+doctor.infarct.014,遅いリズムを12誘導で記録し、メドベイに渡す。
+doctor.infarct.015,心タンポナーデ
+doctor.infarct.016,房室ブロック
+doctor.infarct.017,胸部を超音波で確認
+doctor.infarct.018,下壁誘導のST上昇と高度房室ブロック。
+doctor.infarct.019,下壁誘導のST上昇と間欠性房室ブロック。
+doctor_ecg_de_winter,V2–V5 で上向きの ST 波低下と高くて対称な T 波。急性冠動脈閉塞を疑う。
+doctor_ecg_wellens,痛みが和らぐ直後に V2–V3 で二相性または深く反転した T 波。緊急の冠動脈レビューを依頼。
+doctor_ecg_anterior_st,V2–V5 で ST 波上昇。胸痛の歴史と比較。
+doctor_wellens_pain,安静時に発作が起き、到着する前に和らぐ。
+doctor_wellens_capture,12 導線、心筋の緊急レビュー用。
+doctor_pe_rv_exam,頸静脈が突出し、脈は弱く、両肺に空気は入っている。
+doctor_pe_rv_scan,右心室は拡大し、収縮は僅か。
+doctor_pe_rv_after_clot,血栓は消えたが、右心室は弱く収縮している。
+doctor_pe_rv_worsening,腕の脈は弱まっている。胸部と循環を再確認。
+doctor_pe_rv_team,右心不全。肺カテーテルチームを呼べ。
+doctor_transfer_breathing_support,搬送前に呼吸を支援。
+doctor_pneumonia_worsening,呼吸が苦しく、酸素濃度が低下。
+doctor_wellens_companion,座っている時に胸が締め付けられ、ここへ来た時は楽になった。
+doctor_anterior_st_settling,前壁の ST 変化は再灌流後に落ち着いている。
+doctor_anterior_t_inversion,前壁の ST 変化は落ち着き、V2–V5 で T 波は逆転。
+sync_unsafe_discharge,適応なしに同期除細動を施行。
+sync_af_followup,リズム変換後、卒中リスクをレビュー。
+calendar_prep_food,食事抜きによるふらつきや失神
+calendar_prep_water,胃腸の不調と失神
+calendar_prep_ice,寒さによる不調と手の痛み
+calendar_prep_mining,息苦しさと筋肉の痛み
+calendar_prep_medical,受診の遅れと息苦しさ
+calendar_prep_construction,粉じん、暑さ、作業中のけが
+calendar_prep_power,暑さによる不調とふらつき
+calendar_prep_blackout,息苦しさと体温の異常
+calendar_prep_tourist,移動後の胃腸の不調と失神
+calendar_prep_tourist_advanced,旅のあとに吐き気や失神、発疹、動悸
+calendar_prep_oxymore,息苦しさと強い眠気
+calendar_prep_violence,切り傷、打撲、息苦しさ
+calendar_prep_relief,傷や呼吸の経過確認
+calendar_prep_title,診療準備
+calendar_prep_devices,器具 · {0}
+calendar_prep_supplies,消耗品 · {0}
+calendar_prep_grid_down,停電中。エネルギーセルを確認。
+calendar_prep_grid_available,店の電源は使えます。
+calendar_prep_fit,{0}を装着
+calendar_prep_get,{0}を用意
+calendar_prep_ready,{0}は準備済み
+calendar_prep_needs_monitor,{0}には通電したモニターが必要
+calendar_prep_restock,{0}を補充
+calendar_witness_water,シフトの頭からずっと、水をもらう列に並んでました。
+calendar_witness_food,今週は食べ物が手に入りにくくて。
+calendar_witness_ice,採氷班と戻ってきたばかりです。
+calendar_witness_mining,採掘班は今朝戻ってきました。
+calendar_witness_medical,いつもの診療所、物資が足りないそうで。
+calendar_witness_construction,現場はここのところ、シフトが増えてるんです。
+calendar_witness_power,保守点検のシフトに入ってました。
+calendar_witness_blackout,うちのデッキで明かりが消えたんです。
+calendar_witness_tourist,今朝、船を降りたところです。
+calendar_witness_oxymore,同じシフトで注射器を回し使いしてる人がいます。
+calendar_witness_violence,下の階に人が集まってた、その近くで起きました。
+calendar_witness_relief,救護班に、ここで診てもらえって言われました。
+hard_backup_air_title,予備の呼吸ライン
+hard_backup_air_history,透析が二回続けて途中で打ち切られて、帰りにぐったりしたんです。予備のバッグも膨らみません。
+hard_backup_air_exam,左前腕のカードには透析が途中で終わった記録が二回ある。呼吸ラインに張りがない。
+hard_double_shift_title,連続勤務
+hard_double_shift_history,続けて次のシフトに入ってメシを抜いたんです。ゲートで急に動悸がして、エレベーターではまだ返事ができてました。
+hard_double_shift_exam,手首の脈が速く不規則。両手が震えている。
+hard_double_shift_return,また脈が速く不規則になった。手の震えも残っている。
+extreme_east_surface_abdomen_cue,バッジを搬送班に渡す前に、腹部も診ておこう。
+extreme_east_deep_abdomen_cue,輸血が終わった。腹部をもう一度診よう。
+extreme_night_cot_pulse,クリップを付け直す前に、コットの上で手首の脈を確かめよう。
+extreme_east_surface_abdomen_soft,腹部は軟らかく、圧痛はない。
+extreme_east_deep_abdomen_repaired,修復後、腹部の緊張が和らいだ。
+extreme_east_deep_abdomen_tight,輸血後も腹部が張っている。
+extreme_east_surface_leg,すねに圧痛がある。
+extreme_night_refit,次の送気までにマスクを付け直そう。
+extreme_night_head_exam,人工呼吸器は動いているのに胸がほとんど上がらない。頭側でマスクを確認しよう。
+extreme_chase_repeat_echo,退院前に胸部エコーをもう一度確認しよう。
+extreme_chase_echo_clear,再検のエコーでは、心臓の充満が回復している。
+extreme_ride_pressure_recheck,胸の圧迫感が戻った。血圧をもう一度測ろう。
+extreme_freight_repeat_scan,また血圧が落ちてきた。腹部をもう一度エコーで見る。
+extreme_freight_more_fluid,包帯に血はにじんでいないが、腹腔内の液体は増えている。
+extreme_platform_repeat_trace,最初の心電図を取ったあとに血圧が変わった。もう一度記録しよう。
+extreme_platform_pressure_warning,心電図はまだ規則的だが、動脈圧が下がっている。
+extreme_service_chest_recheck,搬送前に、人工呼吸器をつけたまま胸の動きと呼気 CO₂ を見比べよう。
+extreme_service_shallow_chest,回路に漏れはなく、送気もできている。胸の動きはまだ小さい。
+extreme_red_tag_oxygen_fall,点滴のあと、酸素飽和度が下がっている。胸は動いている。
+extreme_red_tag_vent_recovered,人工呼吸器で胸が上がり、酸素飽和度も戻った。
+extreme_red_tag_vent_recheck_finding,点滴後の胸の動きと酸素飽和度をもう一度確認したい。
+extreme_red_tag_vent_recheck,酸素飽和度が戻ったら、胸をもう一度診よう。
+extreme_work_order_drain_exam,胸は前より均等に上がる。ドレーンにはまだ血が流れている。
+extreme_work_order_drain_scan,右の胸の下にまだ血がたまっている。血圧を測り直そう。
+extreme_work_order_scan_again,右胸をもう一度診よう。ドレーンを入れても出血は続いている。
+extreme_work_order_crew_exam,引き継ぎの前に、胸の動きとドレーンをもう一度確認しよう。
+extreme_one_name_faint_wrist,人工呼吸器で胸は上がるが、手首の脈は弱い。
+extreme_one_name_weaker_wrist,胸は上がっているが、手首の脈が弱くなってきた。
+extreme_one_name_recheck_pressure,人工呼吸中に血圧が下がった。搬送前に測り直そう。
+extreme_one_name_crew_or_bag,引き継ぎ用に胸の動きを確認するか、バッグに替えて血圧を測り直そう。
+extreme_one_name_recovered_pressure,呼吸を補助して、血圧が戻ったか確かめよう。
+dispatch_east_rebleed,腹腔内の臓器の周りにたまっている液体が増えている。
+dispatch_platform_new_rhythm,循環が戻った。今の心電図を記録しよう。
+dispatch_service_oxygen_recover,酸素飽和度がまた下がった。戻るまで換気を続けよう。
+dispatch_service_shallow_again,人工呼吸器は動いているが、胸の動きがまた小さくなった。
+dispatch_ward_one_breath,マスクを密着させたまま、一呼吸分の送気を待とう。
+dispatch_ward_cot_leak,コットに移ってから、胸の動きが小さくなった。
+potassium_high_infusion,カリウムが高い。血圧を確認してからClearFlowを点滴する。
+potassium_low_infusion,カリウムが低い。血圧を確認してからClearFlowを点滴する。
+potassium_high_pack,カリウムが高い。電解質修正パックの適応。
+potassium_slow_wide,急に脈が遅くなって波形も広くなった。
+potassium_fast_wide,幅の広い速い拍動が続いた。
+pe_af_onset,脈が急に速く不規則になった。
+pe_af_relapse,また脈が速く不規則になった。
+pe_af_chest_shock,両肺に空気は入っている。脈は速く、弱いうえに不規則だ。
+pe_af_chest_after_flow,息は楽になった。脈も強くなったが、まだ不規則だ。
+pe_af_practice,{0} · 不規則な脈
+ward_red_tag_return,いったん戻った酸素飽和度が、また下がっている。
+ward_work_order_return,胸のドレーンにまた新しい血がたまっている。
+ward_work_order_pressure,ドレーンにまた血がたまってきた。今の血圧を測ろう。
+ward_work_order_more_fluid,右側のドレーンより上に新たな血液がたまっている。
+ward_work_order_less_fluid,右胸の下部にたまっていた液体が減っている。
+ward_one_name_switch_support,人工呼吸器で送気中だが血圧が低すぎる。バッグに替えて、血圧が戻るか確認しよう。
+triage_marker.title_locker,ロッカー前の胸の圧迫感
+triage_marker.title_stairs,階段でひと休み
+triage_marker.nstemi,非ST上昇型心筋梗塞（NSTEMI）
+triage_marker.unstable_angina,不安定狭心症
+triage_marker.sample_cue,前腕から採血し、心筋マーカーを測ってください。
+triage_marker.sample_pending,心筋マーカーは測定中です。モニターを続けてください。
+triage_marker.sample_recorded,心筋マーカーの結果は記録済みです。
+triage_marker.history,作業中に胸が押さえつけられる感じがして。今度は座って休んでいたのに、また来たんです。
+triage_marker.exam,左右の呼吸音に差はなく、手首の脈も同じ。胸を押しても圧迫感は再現されない。
+triage_marker.sample_elevated,短い間隔で測ったトロポニン値は上昇しています。
+triage_marker.sample_within_range,短い間隔で測ったトロポニン値は基準範囲内のままです。
+triage_marker.handover,医療室が胸痛の所見を受け取り、速やかに冠動脈の評価を行います。
+triage_esophageal.title,食堂が閉まったあと
+triage_esophageal.suspected,食道破裂の疑い
+triage_esophageal.confirmed,食道破裂（CTで確認）
+triage_esophageal.surgery,医療ポッドを呼び、外科の緊急診察を依頼する。
+triage_esophageal.history,ひどく吐いたんです。最後にえずいたとき、胸と背中に鋭い痛みが走って。
+triage_esophageal.exam,左の呼吸音が弱い。鎖骨の上を触ると、皮膚の下でパリパリと鳴る。
+triage_esophageal.scan,搬送元のCTで、食道下部から造影剤が漏れている。
+triage_esophageal.settlement,医療ポッドは胸部の所見を受け取り、外科の診察へ患者を引き継いだ。
+triage_esophageal.thought,えずいた直後の胸痛か。医療ポッドを呼んで外科に診てもらおう。
+triage_chest.rest_thought,胸を選んで「座って休む」を押そう。
+triage_marker.diagnosis_too_broad,冠動脈の診断が大まかすぎて、まだ引き継げない。
+triage_marker.diagnosis_mismatch,記録した診断が心筋マーカーの結果と合わない。
+triage_marker.revise_broad_thought,「{0}」だけじゃ引き継ぎには大まかすぎる。心電図とトロポニンの結果を見て、診療録の「診断を選ぶ」で見立てを絞ろう。
+triage_marker.revise_mismatch_thought,トロポニンの結果が「{0}」と合わない。引き継ぐ前に、診療録の「診断を選ぶ」で見立てを直そう。

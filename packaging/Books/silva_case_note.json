@@ -1,0 +1,216 @@
+{
+  "id": "silva_case_note",
+  "title": "Silva’s case note",
+  "background": "probably_stolen_doctor:doctor_guide_leaf",
+  "width": 628,
+  "height": 804,
+  "designWidth": 314,
+  "designHeight": 402,
+  "draggable": true,
+  "zoomable": true,
+  "sounds": true,
+  "locales": [
+    "en",
+    "zh",
+    "ja"
+  ],
+  "item": {
+    "id": "probably_stolen_doctor_silva_case_note",
+    "name": "Silva’s case note",
+    "nameLoc": "silva_case_note_name",
+    "description": "A folded note from Silva. File it with the shop papers.",
+    "descriptionLoc": "silva_case_note_desc",
+    "sprite": "items_misc/manual1",
+    "value": 0,
+    "important": true
+  },
+  "chrome": [
+    {
+      "type": "button",
+      "id": "close",
+      "action": "close",
+      "x": 282,
+      "y": 5,
+      "w": 22,
+      "h": 20,
+      "sprite": "probably_stolen_doctor:doctor_guide_close"
+    },
+    {
+      "type": "button",
+      "id": "zoom",
+      "action": "zoom",
+      "x": 252,
+      "y": 5,
+      "w": 22,
+      "h": 20,
+      "sprite": "probably_stolen_doctor:doctor_guide_zoom"
+    },
+    {
+      "type": "button",
+      "id": "flip_left",
+      "action": "flip_left",
+      "x": 34,
+      "y": 372,
+      "w": 40,
+      "h": 24,
+      "sprite": "probably_stolen_doctor:doctor_guide_prev"
+    },
+    {
+      "type": "button",
+      "id": "flip_right",
+      "action": "flip_right",
+      "x": 241,
+      "y": 372,
+      "w": 40,
+      "h": 24,
+      "sprite": "probably_stolen_doctor:doctor_guide_next"
+    },
+    {
+      "type": "text",
+      "id": "page_indicator",
+      "action": "page_indicator",
+      "style": "page_number",
+      "align": "center",
+      "valign": "middle",
+      "wrap": false,
+      "x": 111,
+      "y": 370,
+      "w": 92,
+      "h": 25,
+      "fontSize": 12,
+      "color": "#37473f"
+    }
+  ],
+  "pages": [
+    {
+      "name": "For the doctor on duty",
+      "elements": [
+        {
+          "type": "text",
+          "id": "letterhead",
+          "x": 28,
+          "y": 27,
+          "w": 220,
+          "h": 17,
+          "style": "header",
+          "fontSize": 10,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "FROM SILVA  /  PERSONAL",
+          "translations": {
+            "en": "FROM SILVA  /  PERSONAL",
+            "zh": "席尔瓦手记",
+            "ja": "シルバ医師より / 親展"
+          },
+          "color": "#39453d"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "x": 28,
+          "y": 51,
+          "w": 259,
+          "h": 36,
+          "style": "title",
+          "fontSize": 17,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "For the doctor on duty",
+          "translations": {
+            "en": "For the doctor on duty",
+            "zh": "给今晚值班的你",
+            "ja": "当番医師へ"
+          },
+          "color": "#2c3531"
+        },
+        {
+          "type": "text",
+          "id": "paragraph_one",
+          "x": 29,
+          "y": 96,
+          "w": 255,
+          "h": 127,
+          "style": "body",
+          "fontSize": 12,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "I looked after the woman in file S-17. Her chart ends when we sent her to recovery, but the recorder went with her. Someone kept a copy of that strip. Ask the man with the parts cart for the S-17 carbon copy.",
+          "translations": {
+            "en": "I looked after the woman in file S-17. Her chart ends when we sent her to recovery, but the recorder went with her. Someone kept a copy of that strip. Ask the man with the parts cart for the S-17 carbon copy.",
+            "zh": "S-17 是一份档案，是我以前照看过的一位女病人的。病历只记到她转去留观的那一刻，可是记录仪跟着她一起走了。后来那段记录，有人留了一份。等推器材车的师傅来了，你托他找找 S-17 的复写件吧。",
+            "ja": "S-17 の女性を診た。回復室へ送った時点で記録は終わるが、録音機も一緒に運ばれた。誰かがそのストリップのコピーを保管している。部品運搬車の男に S-17 のコピーを頼めばいい。"
+          },
+          "color": "#2c3531"
+        },
+        {
+          "type": "text",
+          "id": "paragraph_two",
+          "x": 29,
+          "y": 228,
+          "w": 255,
+          "h": 141,
+          "style": "body",
+          "fontSize": 12,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "I had her pressure at handover. I’d like to know what they got when they checked again. The ward won’t open its records to a retired man, but it will to a Grade IV plate. I should have told you that was part of it. I’m glad you took the clinic on. Thank you. — Silva",
+          "translations": {
+            "en": "I had her pressure at handover. I’d like to know what they got when they checked again. The ward won’t open its records to a retired man, but it will to a Grade IV plate. I should have told you that was part of it. I’m glad you took the clinic on. Thank you. — Silva",
+            "zh": "我手里只有交接时的那次血压，一直想知道他们后来量到了多少。退了休的人，调不动病房的记录；四级执照可以。这一层，我该早点跟你说的。看到你把诊所撑起来了，我真的很高兴。谢谢你。——席尔瓦",
+            "ja": "引き渡し時に血圧を測った。再検査時の値は知りたい。退役した男には記録室は開かないが、4 級プレートなら開く。それも含めて話すべきだった。クリニックを任めてくれてありがとう。—シルバ"
+          },
+          "color": "#2c3531"
+        }
+      ]
+    },
+    {
+      "name": "Overleaf",
+      "elements": [
+        {
+          "type": "text",
+          "id": "overleaf",
+          "x": 28,
+          "y": 51,
+          "w": 259,
+          "h": 36,
+          "style": "title",
+          "fontSize": 17,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "Overleaf",
+          "translations": {
+            "en": "Overleaf",
+            "zh": "背面",
+            "ja": "オーバーリーフ"
+          },
+          "color": "#2c3531"
+        },
+        {
+          "type": "text",
+          "id": "doctor_line",
+          "x": 29,
+          "y": 96,
+          "w": 255,
+          "h": 140,
+          "style": "handwritten",
+          "fontSize": 15,
+          "align": "left",
+          "valign": "top",
+          "wrap": true,
+          "text": "—",
+          "translations": {
+            "en": "—",
+            "zh": "——",
+            "ja": "—まずそこから診よう"
+          },
+          "color": "#23408e"
+        }
+      ]
+    }
+  ]
+}
