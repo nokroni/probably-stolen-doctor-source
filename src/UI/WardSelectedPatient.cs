@@ -7,6 +7,24 @@ namespace ProbablyStolenDoctor.UI
 {
     internal sealed partial class WardNativePatient
     {
+        internal static WardNativePatient ComposeRefined(string key,LimbLoss loss)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            foreach (char c in key)
+                if (!(c is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9' or '_')) return null;
+
+            try
+            {
+                const int width = 288;
+                if (!TryReadDataPng($"WardPatients/doctor_ward_pose_{key}.png",width,256,1024,out var pose,out int height) ||
+                    !TryReadDataPng($"WardPatients/doctor_ward_pose_sites_{key}.png",width,256,1024,out var sites,out int siteHeight) ||
+                    height != siteHeight) return null;
+                return RenderSelected(null,pose,sites,width,height,loss);
+            }
+            catch (UnityException) { return null; }
+            catch (ArgumentException) { return null; }
+        }
+
         internal static WardNativePatient ComposeSilva(Sprite portrait,LimbLoss loss)
         {
             if (portrait == null) return null;
@@ -83,11 +101,15 @@ namespace ProbablyStolenDoctor.UI
                     Color32 site = sites[src];
                     if (site.a != 255 || site.r == 0 || site.r >= count) return null;
                     Color32 color = patch[src];
-                    if (color.a == 0 && y < original.Length/width)
-                        color = original[y*width+x];
-                    // Most opacity comes from the installed portrait or the painted patch.
-                    // Only local edits at the garment join need an explicit alpha value.
-                    if ((site.g & 16) != 0) color.a = site.b;
+                    if (original != null)
+                    {
+                        if (color.a == 0 && y < original.Length/width)
+                            color = original[y*width+x];
+                        // Silva's painted layer can override opacity only at the portrait join.
+                        if ((site.g & 16) != 0) color.a = site.b;
+                    }
+                    else if ((site.g & 240) != 0 || site.b != 0)
+                        return null;
                     if (color.a >= 32)
                     {
                         left=Math.Min(left,x); right=Math.Max(right,x); crown=Math.Min(crown,y); heel=Math.Max(heel,y);

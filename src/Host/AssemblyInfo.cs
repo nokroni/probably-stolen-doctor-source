@@ -4,5 +4,5 @@ using System.Reflection;
 [assembly: AssemblyDescription("Additive bedside emergency training for Probably Stolen")]
 [assembly: AssemblyCompany("Nokron")]
 [assembly: AssemblyProduct("Probably Stolen Doctor")]
-[assembly: AssemblyVersion("1.1.18.0")]
-[assembly: AssemblyFileVersion("1.1.18.0")]
+[assembly: AssemblyVersion("1.1.19.0")]
+[assembly: AssemblyFileVersion("1.1.19.0")]

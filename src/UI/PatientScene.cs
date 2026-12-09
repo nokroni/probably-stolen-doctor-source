@@ -675,13 +675,16 @@ namespace ProbablyStolenDoctor.UI
                 Sprite portrait = null;
                 dictionary?.TryGetValue(key,out portrait);
                 if (portrait == null && key == "doctor_silva") mod.Sprites?.TryGetValue(key,out portrait);
-                nativePatient = key == "doctor_silva" ? WardNativePatient.ComposeSilva(portrait,limbLoss) : null;
-                bool silvaArt = nativePatient != null;
+                nativePatient = WardNativePatient.ComposeRefined(key,limbLoss);
+                string bodySource = "refined pose";
                 if (nativePatient == null)
-                    nativePatient = WardNativePatient.ComposeTailored(key,portrait,tailoringPatterns,limbLoss);
+                {
+                    if (key == "doctor_silva") nativePatient = WardNativePatient.ComposeSilva(portrait,limbLoss);
+                    bodySource = nativePatient != null ? "Silva" : "native tailoring";
+                    nativePatient ??= WardNativePatient.ComposeTailored(key,portrait,tailoringPatterns,limbLoss);
+                }
                 if (nativePatient != null && nativePatient.Fitted)
-                    UnityEngine.Debug.Log("[Doctor Training] Fitted bedside portrait: "+key+
-                        (silvaArt ? " (Silva)" : " (native tailoring)"));
+                    UnityEngine.Debug.Log("[Doctor Training] Fitted bedside portrait: "+key+" ("+bodySource+")");
                 if (nativePatient == null && Upright && portrait != null)
                     nativePatient = WardNativePatient.Compose(portrait,uprightLowerPixels,regionPixels,index,limbLoss);
             }
