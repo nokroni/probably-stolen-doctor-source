@@ -30,10 +30,16 @@ namespace ProbablyStolenDoctor.UI
         private void DrawHandbookKey()
         {
             if (!HandbookAvailable || InteractiveWard && (_chestPadsOpen || _session.ActiveProcedure != null)) return;
+            DrawGearMap();
             var source = PaperBookRegistry.Find(DoctorMod.ModId,DoctorGuide.BookId)?.data;
             bool enabled = source?.GetPage(0) != null && !_hostPaused && ControlsAvailable &&
                 !_chestPadsOpen && _session.ActiveProcedure == null;
             if (!DrawHandbookToggle(source,enabled)) return;
+            OpenHandbook(source);
+        }
+
+        private void OpenHandbook(PaperBookData source)
+        {
             if (_handbook != source) _handbookPage = 0;
             _handbook = source;
             _handbookOpen = true;
@@ -62,10 +68,10 @@ namespace ProbablyStolenDoctor.UI
                     Fill(new Rect(x+5,y+25,20,4),new Color(.94f,.87f,.71f,opacity));
                     Fill(new Rect(x+10,y+8,10,3),new Color(.94f,.87f,.71f,opacity));
                 }
-                if (HandbookKey.Contains(_pointer))
+                if (HandbookKey.Contains(_pointer) && !(CanShowGearMap && LiveCare))
                 {
                     float width = MeasureTextWidth(_small,new GUIContent(label))+16;
-                    var hint = new Rect(HandbookKey.x-width-6,HandbookKey.y+(HandbookKey.height-23)*.5f,width,23);
+                    var hint = new Rect((CanShowGearMap ? GearMapKey.x : HandbookKey.x)-width-6,HandbookKey.y+(HandbookKey.height-23)*.5f,width,23);
                     Fill(hint,new Color(.09f,.13f,.12f,.96f));
                     DrawBedsideText(new Rect(hint.x+8,hint.y,hint.width-16,hint.height),label,_small);
                 }
@@ -100,7 +106,8 @@ namespace ProbablyStolenDoctor.UI
             DrawBedsideMonitor();
             if (!empty)
             {
-                DrawPhasePlate(InteractiveWard ? new Rect(512,13,286,33) : new Rect(486,13,294,33));
+                if (Workflow) DrawSingleLineStatusPlate(new Rect(634,13,164,33),Texts.T(WorkStage())+"   "+_clock);
+                else DrawPhasePlate(InteractiveWard ? new Rect(512,13,286,33) : new Rect(486,13,294,33));
                 string alert = String.IsNullOrEmpty(_clinicalAlert) ? _technicalAlert : _clinicalAlert;
                 if (!String.IsNullOrEmpty(alert))
                 {
@@ -123,6 +130,7 @@ namespace ProbablyStolenDoctor.UI
 
             GUI.enabled = enabled && !_hostPaused && ControlsAvailable;
             bool bedsideActive = GUI.enabled && !Paused && !LessonReadyToFile;
+            DrawGearMap();
             if (DrawHandbookToggle(_handbook,true)) CloseHandbook();
 
             float progress = Mathf.Clamp01((Time.unscaledTime-_handbookOpenedAt)/HandbookOpenSeconds);
@@ -181,6 +189,7 @@ namespace ProbablyStolenDoctor.UI
         }
 
         private static string HandbookText(PaperElementData element,string locale) =>
+            !String.IsNullOrEmpty(element.loc) ? Texts.Key(element.loc,element.text) :
             element.translations != null && (element.translations.TryGetValue(locale,out string text) ||
                 element.translations.TryGetValue("en",out text)) ? text : element.text;
 

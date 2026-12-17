@@ -74,8 +74,13 @@ namespace ProbablyStolenDoctor.Clinic
             if (caseIndex < 0 || caseIndex > 3) throw new ArgumentOutOfRangeException("caseIndex");
             return MedicalSeedBase + (int)((uint)baseSeed % 1000000) * 4 + caseIndex;
         }
+        // Separate from both saved steam burns and named wounds.
+        private const int ScrapeBase=SickLowerCitizenSeed+100;
+        internal static int ScrapeRecheckSeed(int seed) => ScrapeBase+(int)((uint)seed%90000);
+        private static bool ScrapeRecheck(int seed) => seed>=ScrapeBase && seed<ScrapeBase+90000;
         public static MedicalCase MedicalCaseForSeed(int seed)
         {
+            if (ScrapeRecheck(seed)) return MedicalCase.Infection;
             if (IsBuildingSecondOpinion(seed)) return (seed & 1) == 0 ? MedicalCase.ChestWall : MedicalCase.Coronary;
             MedicalCase complaint = ComplaintForSeed(seed);
             if (complaint != MedicalCase.None) return complaint;
@@ -97,6 +102,7 @@ namespace ProbablyStolenDoctor.Clinic
                 case MedicalCase.ChestDiscomfort: return ChestComplaintHistory;
                 case MedicalCase.Stroke:
                 case MedicalCase.LowGlucose: return "Halfway through our shift they dropped the keys. Their words came out wrong. They were talking normally when the bell rang.";
+                case MedicalCase.Infection when ScrapeRecheck(seed): return "I caught my sleeve on a crate yesterday. The scrape on my right arm is hot through the dressing.";
                 case MedicalCase.Infection: return "They burned their right arm on a steam pipe yesterday. Today they're shivering so hard they can barely stand.";
                 case MedicalCase.SickScavenger: return "It's the cough I'm worried about. It started after I cleared a vent below the loading deck. There was grey dust everywhere.";
                 default: return "";
@@ -155,7 +161,7 @@ namespace ProbablyStolenDoctor.Clinic
         // different source injury. The saved named visit establishes the source.
         private bool CutInfection => _medicalCase == MedicalCase.Infection && _story == StoryVisit.Eleanor;
         private bool ScratchInfection => _medicalCase == MedicalCase.Infection && _story == StoryVisit.Ranch;
-        internal bool SourceIsBurn => BurnReferral && !CutInfection && !ScratchInfection;
+        internal bool SourceIsBurn => BurnReferral && !CutInfection && !ScratchInfection && !ScrapeRecheck(_seed);
         internal PartTreatment SourceDressingTreatment => SourceIsBurn ? PartTreatment.CoverBurn : PartTreatment.CoverInfectedWound;
         internal string SourceCoverCaption => SourceIsBurn ? "Cover burn" : "Dress infected wound";
         private string SourceCoverHint => SourceIsBurn ? "Cover the burn on the right forearm." :
@@ -245,6 +251,9 @@ namespace ProbablyStolenDoctor.Clinic
             if (CutInfection) return InfectionResponding ?
                 "The right forearm cut is still red. Eleanor opens her hand without flinching." :
                 "The cut on the right forearm is hot and swollen. Closing her right hand pulls at the wound.";
+            if (ScrapeRecheck(_seed)) return InfectionResponding ?
+                "The scrape is still red, but the shivering has eased." :
+                "The scrape on the right forearm is swollen. The redness has spread past the dressing.";
             if (ScratchInfection) return InfectionResponding ?
                 "The scratch remains red. The keeper's shaking has eased." :
                 "Parallel scratches cross the right forearm. The skin around them is red and hot.";
@@ -393,7 +402,8 @@ namespace ProbablyStolenDoctor.Clinic
         internal bool SilvaSupportResponded => _silvaSupport == DoseResult.Responded;
         internal string SilvaSupportIssue => IsTerminal || !_hasPulse ? "The circulation pack can no longer help him." :
             _silvaSupport != DoseResult.Unavailable ? "You already gave a circulation pack." :
-            !CurrentLowPressure || _pulseMeasuredAt < 0 ? "Check his wrist pulse and take a cuff pressure first." : null;
+            !PulseAssessed ? "Check his wrist pulse and take a cuff pressure first." :
+            !CurrentLowPressure ? "Measure upper-arm BP." : null;
         internal void RestoreSilvaSupport(DoseResult result)
         {
             if (_silva != SilvaEncounter.Farewell || _silvaSupport != DoseResult.Unavailable || result == DoseResult.Unavailable) return;
@@ -586,27 +596,26 @@ namespace ProbablyStolenDoctor.Clinic
             if (ChestComplaintVisit) { ScoreChestComplaintDisposition(); return; }
             if (_glucoseReferred)
             {
-                SetReviewedSatisfaction(65,SatisfactionReason.GlucoseReferral);
+                ScoreLimitedService();
                 _view.SettlementNote = GlucoseReferralNote;
                 return;
             }
             if (_burnTransferAt >= 0 && _packAt < 0 && !UnresolvedDose)
             {
-                SetReviewedSatisfaction(50,SourceIsBurn ? SatisfactionReason.BurnAwaitingInfectionCare :
-                    SatisfactionReason.WoundAwaitingInfectionCare);
+                ScoreLimitedService();
                 _view.SettlementNote = SourceIsBurn ? "Burn covered. Medbay has the findings and will treat the infection." :
                     "Wound dressed. Medbay has the findings and will treat the infection.";
                 return;
             }
             if (UnresolvedDose)
             {
-                SetReviewedSatisfaction(50,SatisfactionReason.PackNoEffect);
+                ScoreLimitedService();
                 _view.SettlementNote = "The crew took over after the pack had no effect.";
                 return;
             }
             if (MedicalUndosedPack is string undosed && RecordUndosedPacks(new[] { undosed }))
             {
-                SetReviewedSatisfaction(50,SatisfactionReason.UndosedPack);
+                ScoreLimitedService();
                 _view.SettlementNote = UndosedHandoverNote;
                 return;
             }

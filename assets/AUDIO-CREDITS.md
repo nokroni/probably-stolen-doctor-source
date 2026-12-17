@@ -8,13 +8,13 @@ Source work: **Heart Monitor Beep**, by **samfk360**, published March 14, 2012.
 - License: **CC0 1.0 Universal Public Domain Dedication**, https://creativecommons.org/publicdomain/zero/1.0/
 - Downloaded/checked: 2026-11-17. The Wikimedia binary returned HTTP 429, so the creator page's public HQ preview supplied the input instead.
 
-The clinic uses a mono crop of source 0.340–0.565 seconds with DC removal and short endpoint fades. For the regular ECG tick, `monitor-pulse.wav` uses the steady portion of that crop, raised from about 880 Hz to 1,047 Hz and trimmed to 80 ms with soft attack and release. The filename is retained for existing installations. The two lower, 80 ms tones in `signal-quality-doublet.wav` and the three 100 ms tones in `critical-observation-alert.wav` derive from the original crop.
+The clinic uses a mono crop of source 0.340–0.565 seconds with DC removal and short endpoint fades. For the regular ECG tick, `monitor-pulse.wav` uses the steady portion of that crop, raised from about 880 Hz to 1,047 Hz and trimmed to 80 ms with soft attack and release. The filename is retained for existing installations. The two lower, 80 ms tones in `signal-quality-doublet.wav` derive from the original crop.
 
 These three tones are mono 44.1 kHz PCM16, peak at approximately −18 dBFS and last 0.080 s, 0.250 s and 0.630 s respectively.
 
 `nibp-cuff-pump.wav` is an original procedural sound made for this mod. A low electric motor, a pulsing diaphragm and filtered air noise form a 2.4 s mono loop. The 44.1 kHz PCM16 file peaks at −20 dBFS, with an RMS level of −30.4 dBFS. The seam crosses zero. It contains no sampled recordings.
 
-`monitor-warning.wav` is an original 380 ms procedural two-tone warning for qualified readings. Its soft 704 and 870 Hz tones are mono 44.1 kHz PCM16 with a peak near −18 dBFS. The existing urgent triplet and technical doublet share a foreground player with this cue. The player applies a small pitch offset for the ECG, SpO₂, ABP and CO₂ channels.
+The 1.1.22 monitor study uses original synthesized mono 44.1 kHz PCM16 tones with short attack and release envelopes. `monitor-pleth.wav` is a 78 ms 970 Hz pulse with two soft harmonics, pitched by the reliable saturation reading. `monitor-warning.wav` uses two 535 Hz notes. `critical-observation-alert.wav` plays 785, 990 and 785 Hz on one foreground channel.
 
 The game registers the WAVs in the mod’s `Sounds/` directory under their filenames without extensions. The clinic obtains them from its own `LoadedMod.Sounds` table. Three Unity audio sources carry the ECG tick, foreground alarm and cuff independently. The pump runs during manual and automatic cuff measurements while the chart is open. Closing the chart, pausing, losing focus, interrupting the measurement or muting the bedside silences the pump.
 

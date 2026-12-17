@@ -30,7 +30,8 @@ namespace ProbablyStolenDoctor.UI
         private GUIStyle _roomRailKey;
         private GUIStyle _roomDeviceKey;
         private bool _wardKitOpen;
-        private enum WardSiteCue { Neutral, Care, Urgent }
+        private enum WardSiteCue { Neutral, Care, Urgent, Selected }
+        private static readonly Color WorkSelectionInk = new Color(.57f,.92f,.86f,1f);
         private static readonly Color WardSiteNeutralInk = new Color(.83f,.85f,.76f,.39f);
         private static readonly Color WardSiteKeyline = new Color(.095f,.12f,.11f,.65f);
 
@@ -46,12 +47,51 @@ namespace ProbablyStolenDoctor.UI
             if (!DrawWardPlate(WardHeader)) Fill(WardHeader,Background);
         }
 
+        internal System.Func<bool> ShopLightsOut;
+        private readonly Texture2D[] _interiors = new Texture2D[8];
+        private float _nextLightPoll;
+        private bool _emergencyLights;
+        private int _interiorGrade;
+        private void DrawBackupPool(Rect r)
+        {
+            if (!_emergencyLights || _scene.RenderedInterior==null || Event.current.type!=EventType.Repaint) return;
+            CpImage(11,new Rect(r.x-38,r.y-32,r.width+76,r.height+64));
+        }
+        private void SelectWardInterior()
+        {
+            if (!_scene.UseUpright) { _scene.WardInterior=null; return; }
+            if (!_shopContext) { _emergencyLights=false; _nextLightPoll=0; _interiorGrade=_license; }
+            else if (Time.unscaledTime>=_nextLightPoll)
+            {
+                _interiorGrade=DoctorRack.Tier;
+                _emergencyLights=ShopLightsOut?.Invoke()==true;
+                _nextLightPoll=Time.unscaledTime+.5f;
+            }
+            int grade=System.Math.Max(1,System.Math.Min(4,_interiorGrade));
+            int index=grade-1;
+            _scene.WardInterior=(_emergencyLights ? _interiors[index+4] : null) ?? _interiors[index];
+        }
+
+        // The interior extends 160 px to either side and 40 px above/below the 640x320 stage.
+        // Keep its central pixels locked to the patient and the same 320x160 device grid at any aspect.
+        private static Rect InteriorUv(Rect bounds)
+        {
+            float w=WardViewport.width*1.5f, h=WardViewport.height*1.25f;
+            return new Rect(.5f+(bounds.x-WardViewport.width*.5f)/w,
+                .5f+(WardViewport.height*.5f-bounds.yMax)/h,bounds.width/w,bounds.height/h);
+        }
+
         private void DrawWardCanvas(float scale,float left,float top)
         {
             if (Event.current.type != EventType.Repaint) return;
             Rect window = new Rect(-left/scale,-top/scale,Screen.width/scale,Screen.height/scale);
             Texture2D backdrop = _scene.RoomBackdrop;
-            if (backdrop != null)
+            Texture2D interior = _scene.RenderedInterior;
+            if (interior != null)
+            {
+                GUI.DrawTextureWithTexCoords(window,interior,InteriorUv(window));
+            }
+            else if (backdrop != null)
             {
                 // Cover the window with real room pixels, cropping equally at opposite edges.
                 float cover = Mathf.Max(window.width/backdrop.width,window.height/backdrop.height);
@@ -82,11 +122,13 @@ namespace ProbablyStolenDoctor.UI
         private void OpenWardChart()
         {
             _wardChartOpen = true;
-            _wardChartPage = WardChartPage.History;
+            _wardChartPage = Workflow ? ChartDestination() : WardChartPage.History;
+            _wardCarePage=_bodyExamReportStart=0;
+            _showEarlierBodyExam=false;
             ResetWardNotePages();
             _wardHint.text = "";
             CloseAccessoryFace();
-            _selectedPart = BodyPart.None;
+            if (!Workflow) _selectedPart = BodyPart.None;
         }
 
         private bool HistoryControl(Rect legacy,string caption,bool active,string issue = null,Rect? paperTarget = null,bool actionReady = false)
@@ -144,7 +186,8 @@ namespace ProbablyStolenDoctor.UI
         {
             if (!RoomBedside || !LiveCare || _chestPadsOpen || _bodyExamListOpen ||
                 (InteractiveWard && _session.PowerNeedsIsolation)) return;
-            DrawRoomBodyTargets(_session,ref _selectedPart,active);
+            var previous=_selectedPart;
+            if (DrawRoomBodyTargets(_session,ref _selectedPart,active)) SelectWorkSite(previous);
         }
 
         private bool TryProjectPatientSite(BodyPart site,out Vector2 point) =>
@@ -176,8 +219,8 @@ namespace ProbablyStolenDoctor.UI
                 bool hover = usable && target.Contains(_pointer);
                 bool focused = part == focus || part == selectedPart || hover;
                 if (drawWardSites)
-                    DrawWardSiteMarker(part,target,_roomSites[i],WardBodySiteCue(session,part,chestUrgent,
-                        part == suggestedSite || part == secondSuggestedSite),focused);
+                    DrawWardSiteMarker(part,target,_roomSites[i],VisibleWardCue(session,part,chestUrgent,
+                        part == suggestedSite || part == secondSuggestedSite,focused),focused);
                 else if (!InteractiveWard && (part == focus || part == selectedPart || hover || AnatomyVisible || session != _session))
                 {
                     Color marker = focused ? BedsideHighlightInk : new Color(.81f,.80f,.72f,.6f);
@@ -219,7 +262,7 @@ namespace ProbablyStolenDoctor.UI
                 Observe(point,"patient-site",PartName(part),usable);
                 if (!repaint) continue;
                 bool focused = part == selectedPart || part == focus || part == hit;
-                WardSiteCue cue = WardBodySiteCue(session,part,chestUrgent,part == suggested || part == secondSuggested);
+                WardSiteCue cue = VisibleWardCue(session,part,chestUrgent,part == suggested || part == secondSuggested,focused);
                 _roomCues[i] = cue;
                 int priority = cue == WardSiteCue.Urgent ? 4 : cue == WardSiteCue.Care ? 3 : focused ? 2 : 1;
                 regions.Style(part,WardSiteInk(cue,focused),priority);
@@ -289,10 +332,20 @@ namespace ProbablyStolenDoctor.UI
         private static bool WardChestUrgent(ClinicSession session)
         {
             if (session.Manikin) return false;
-            if (IsObservedLifeThreat(session.View)) return true;
+            if (IsObservedLifeThreat(session)) return true;
             for (var channel = MonitorAlarmChannel.Ecg; channel <= MonitorAlarmChannel.Capnography; channel++)
                 if (session.GetMonitorAlarm(channel).Level == MonitorAlarmLevel.Urgent) return true;
             return false;
+        }
+
+        private WardSiteCue VisibleWardCue(ClinicSession session,BodyPart part,bool chestUrgent,bool suggested,bool focused)
+        {
+            var cue=WardBodySiteCue(session,part,chestUrgent,suggested);
+            if (!Workflow || session!=_session || cue==WardSiteCue.Urgent) return cue;
+            if (cue==WardSiteCue.Care && !WorkBusy && !AccessoryAtSite && !_observedCritical &&
+                !GuideInfusion && !GuideArterial && !WorkBleedAtSite &&
+                !_session.View.CuffMeasuring && WorkHighlight()) return WardSiteCue.Care;
+            return focused ? WardSiteCue.Selected : WardSiteCue.Neutral;
         }
 
         private WardSiteCue WardBodySiteCue(ClinicSession session,BodyPart part,bool chestUrgent,bool suggested)
@@ -355,6 +408,7 @@ namespace ProbablyStolenDoctor.UI
         }
 
         private static Color WardSiteInk(WardSiteCue cue,bool focused) =>
+            cue == WardSiteCue.Selected ? WorkSelectionInk :
             cue == WardSiteCue.Urgent ? DangerInk : cue == WardSiteCue.Care || focused ? BedsideHighlightInk : WardSiteNeutralInk;
 
         private static void DrawWardCenter(Rect anchor,WardSiteCue cue,bool focused) =>
@@ -401,17 +455,21 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawDispositionStatus()
         {
-            if (HasSilvaVisit || !LiveCare || _session.View.CanHandover || _session.StaffedTakeoverOffered) return;
+            if (HasSilvaVisit || !LiveCare) return;
+            var exit=_session.ExitDecision;
+            if (exit.ready || exit.staffed) return;
             double remaining = _session.DispositionObservationRemaining;
             bool paused = !_session.ChaseDispatch && _session.ObservationInterrupted;
             string watch = _session.ChaseDispatch ? null : paused ? Texts.T("Watch paused") :
                 remaining > 0 ? Format("Watch · {0}s",(int)System.Math.Ceiling(remaining)) : null;
             if (InteractiveWard)
             {
-                if (watch != null) DrawStatusText(WardFinishReason,watch);
+                if (exit.booked && _crewReview==_session && _session.View.Time<_crewReviewUntil && !string.IsNullOrEmpty(exit.reason))
+                    DrawStatusPlate(WardFinishReason,Texts.T(exit.reason));
+                else if (watch != null) DrawStatusText(WardFinishReason,watch);
                 return;
             }
-            string blocker = _session.HandoverDisplayReason;
+            string blocker = exit.reason;
             string reason = Texts.T(blocker == "Stop CPR" ? "Stop compressions before ending care." : blocker);
             if (string.IsNullOrEmpty(reason)) return;
             var plate = new Rect(817,455,441,49);

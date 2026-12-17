@@ -256,7 +256,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (!ChaseObservedStableAfterConversion) return ChaseObservationCue;
             double lastIntervention = Math.Max(_chaseConvertedAt,_tamponadeRepairedAt);
             if (_chaseRecoveryPrintAt <= lastIntervention) return "Take a repeat 12-lead after reperfusion.";
-            if (_pulseMeasuredAt <= lastIntervention || _time - _pulseMeasuredAt > 45)
+            if (MonitorPulse!=true && (_pulseMeasuredAt <= lastIntervention || _time - _pulseMeasuredAt > 45))
                 return "Check the wrist for a pulse.";
             if (!RecentPressure || _cuffMeasuredAt <= lastIntervention && !_arterialConnected)
                 return "Recheck Luo's pressure before discharge.";

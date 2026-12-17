@@ -26,7 +26,7 @@ namespace ProbablyStolenDoctor.Host
         {
             DoctorKit.Enable();
             ModHook.OnPaperOpened += DoctorGuideNavigation.Bind;
-            ModHook.OnPaperOpened += DoctorGuideNavigation.BindJapaneseLayout;
+            ModHook.OnPaperOpened += DoctorGuideNavigation.BindTranslatedLayout;
             ModHook.OnModItemDirectoryInit += DoctorMedicalCrate.Register;
             ModHook.OnCreateTooltipLate += DoctorMedicalCrate.Tooltip;
             ModHook.OnGameLoadedLate += OnShopReady;
@@ -64,8 +64,9 @@ namespace ProbablyStolenDoctor.Host
 
         public void OnDisable()
         {
+            Texts.Invalidate();
             ModHook.OnPaperOpened -= DoctorGuideNavigation.Bind;
-            ModHook.OnPaperOpened -= DoctorGuideNavigation.BindJapaneseLayout;
+            ModHook.OnPaperOpened -= DoctorGuideNavigation.BindTranslatedLayout;
             ModHook.OnGameLoadedLate -= OnShopReady;
             ModHook.OnNewGameStarted -= OnNewGameStarted;
             ModHook.OnGoingSleepEarly -= OnGoingSleep;
@@ -119,6 +120,8 @@ namespace ProbablyStolenDoctor.Host
         private static void OnAssetsLoaded(LoadedMod mod)
         {
             if (mod.Manifest.ID != ModId) return;
+            Texts.Invalidate();
+            DoctorGuide.RefreshTitles(true);
             DoctorNightDesk.FitStageSprite(mod);
             if (mod.Sounds.TryGetValue(DeskFanSound,out var clip) && clip != null)
                 ModHelper.RegisterAfterhourAmbience(DoctorNightDesk.FanAmbience,clip);
@@ -232,6 +235,7 @@ namespace ProbablyStolenDoctor.Host
                 bedside.OpenInventory = OpenRackInventory;
                 bedside.IntakeHint = VacantBedIntakeHint;
                 bedside.CalendarPrepNotice = BedsideCalendarPrepNotice;
+                bedside.ShopLightsOut = () => CurrentConverterHelper.IsBlackedOut();
                 BindDispatchControls();
                 bedside.SetShopContext(doctorStore != null);
             }
@@ -255,6 +259,7 @@ namespace ProbablyStolenDoctor.Host
             if (failed) return;
             try
             {
+                DoctorGuide.RefreshTitles();
                 if (shopLoaded && AwayFromShop)
                 {
                     SuspendClinicForTravel();
@@ -374,6 +379,7 @@ namespace ProbablyStolenDoctor.Host
                 if (titleLauncherFont != null) UnityEngine.Object.Destroy(titleLauncherFont);
                 titleLauncherFont = Font.CreateDynamicFontFromOSFont(Texts.Japanese
                     ? new[] { "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo" }
+                    : Texts.Korean ? new[] { "Malgun Gothic", "Noto Sans CJK KR", "Apple SD Gothic Neo" }
                     : new[] { "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Arial" }, 16);
                 titleLauncherFontLocale = Texts.Locale;
             }

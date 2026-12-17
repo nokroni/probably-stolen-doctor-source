@@ -323,6 +323,13 @@ namespace ProbablyStolenDoctor.Clinic
 
         private int BraceTargetX => SelectedBrace == 1 ? FirstBraceTargetX : SecondBraceTargetX;
 
+        // A focus change is not a MouseUp. Preserve the wound, turns and loose end
+        // even when the player was holding a fully wound roll.
+        internal void DropWrapGrip()
+        {
+            if (_grip == Grip.Wrap) Release(false);
+        }
+
         // A bad drop returns only the item in hand to its tray. A bone already aligned stays in position.
         private bool Release(bool validDrag)
         {

@@ -90,17 +90,20 @@ namespace ProbablyStolenDoctor.Clinic
             var injuries = OngoingObservedInjuries();
             bool activeConfirmedInternalBlood = _internalBloodSeen && ActiveInternalBleeding;
             bool observedExternalBleed = (injuries & CaseSymptom.Bleeding) != 0;
-            if (activeConfirmedInternalBlood) injuries |= CaseSymptom.Bleeding;
+            bool newBleeding=BleedAlert && BleedPhase!=BleedStep.Examine;
+            if (newBleeding || activeConfirmedInternalBlood) injuries |= CaseSymptom.Bleeding;
             var discovered = (_examFindings & signs) | injuries;
             _examFindings = CaseSymptom.None;
             if (rhythmReadable || _lastPrint >= 0 && _time - _lastPrint < Step * 2)
                 discovered |= rhythm;
             bool newWrist = _epinephrinePulseAt > _findingWristAt;
+            bool? pulse=MonitorPulse;
             if (newWrist)
             {
                 _findingWristAt = _epinephrinePulseAt;
-                if (!_epinephrinePulseFelt) discovered |= CaseSymptom.NoPulse;
+                pulse=_epinephrinePulseFelt;
             }
+            if (pulse==false) discovered |= CaseSymptom.NoPulse;
             if (measuredDesaturation)
             {
                 discovered |= signs & CaseSymptom.Dyspnea;
@@ -146,7 +149,7 @@ namespace ProbablyStolenDoctor.Clinic
                 current |= CaseSymptom.MedicationReaction;
                 blockers |= CaseSymptom.MedicationReaction;
             }
-            if (observedExternalBleed || activeConfirmedInternalBlood && InternalBloodBlocksHandover)
+            if (newBleeding && !BleedCanTransfer || observedExternalBleed || activeConfirmedInternalBlood && InternalBloodBlocksHandover)
                 blockers |= CaseSymptom.Bleeding;
             if (SplintsRemaining > 0 && (UsesLimbHandover || DetailedTrauma && !MajorLimbLoss))
                 blockers |= injuries & CaseSymptom.Fracture;
@@ -162,18 +165,20 @@ namespace ProbablyStolenDoctor.Clinic
             foreach (CaseSymptom kind in FindingKinds)
             {
                 if ((_knownFindings & kind) == 0) continue;
-                int index = _bedsideFindings.FindIndex(f => f.Kind == kind);
                 bool ongoing = (current & kind) != 0;
                 if (kind == CaseSymptom.NoPulse)
                 {
-                    if (!newWrist) continue;
-                    ongoing = !_epinephrinePulseFelt;
+                    if (!pulse.HasValue) continue;
+                    ongoing = !pulse.Value;
                 }
                 else if (kind == CaseSymptom.LowGlucose)
                 {
                     if (!newGlucose) continue;
                     ongoing = MeasuredGlucose < StableGlucose;
                 }
+                int index = 0;
+                while (index < _bedsideFindings.Count && _bedsideFindings[index].Kind != kind) index++;
+                if (index == _bedsideFindings.Count) index = -1;
                 if (index >= 0 && _bedsideFindings[index].Status == FindingStatus.Corrected &&
                     (!ongoing || (discovered & kind) == 0)) continue;
                 bool needsRecheck = kind switch

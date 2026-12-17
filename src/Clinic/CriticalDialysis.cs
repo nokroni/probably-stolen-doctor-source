@@ -15,10 +15,10 @@ namespace ProbablyStolenDoctor.Clinic
             get
             {
                 if (!DialysisArrest || _hasPulse || IsTerminal) return null;
-                if (!CriticalSupported) return "Fit the bag at the head. Check the pulse at the wrist.";
+                if (!CriticalSupported) return !PulseAssessed ? "Fit the bag at the head. Check the pulse at the wrist." : "Fit the bedside bag and mask at the head.";
                 if (!CprEngaged)
                     return !ManualCompressionsAvailable ? CompressorCarePrompt :
-                        _pulseMeasuredAt < 0 ? "Check the wrist for a pulse." : "No pulse felt. Start CPR at the chest.";
+                        !PulseAssessed ? "Check the wrist for a pulse." : "No pulse felt. Start CPR at the chest.";
                 if (!DialysisCardChecked) return DialysisExamCue;
                 if (!_chemSampled) return DialysisChemistryCue;
                 if (!_saltsGiven) return DialysisTreatmentCue;

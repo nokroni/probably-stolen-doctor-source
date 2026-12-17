@@ -11,8 +11,8 @@ namespace ProbablyStolenDoctor.Host
         private const int AbdominalSlot = 5, ChestWallSlot = 4, LowGlucoseSlot = 2, InfectionSlot = 3;
         private const int SuspectedEmbolismSlot = 10, SvtSlot = 13, AfSlot = 14;
 
-        private string BedsideCalendarPrepNotice() => !shopLoaded || doctorStore == null || FirstClinicShift || ClinicHeldToday
-            ? null : DoctorCalendarPrep.Notice();
+        private DoctorCalendarPrep.Forecast BedsideCalendarPrepNotice() => !shopLoaded || doctorStore == null || FirstClinicShift || ClinicHeldToday
+            ? null : DoctorCalendarPrep.Current();
 
         private readonly struct CalendarChart
         {

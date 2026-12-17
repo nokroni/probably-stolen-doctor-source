@@ -25,7 +25,8 @@ namespace ProbablyStolenDoctor.UI
             Swatch(102,48,45), Swatch(165,62,52), Swatch(211,94,70), Swatch(170,103,83), Swatch(166,129,111),
             Swatch(149,100,77), Swatch(49,90,109), Swatch(87,155,175), Swatch(172,215,224),
             Swatch(105,75,109), Swatch(167,119,177), Swatch(224,193,222), Swatch(222,207,178), Swatch(246,237,211),
-            Swatch(65,104,91), Swatch(128,169,140), Swatch(186,211,173)
+            Swatch(65,104,91), Swatch(128,169,140), Swatch(186,211,173),
+            Swatch(255,219,51) // GuideYellow, matches BedsideHighlightInk
         };
 
         // Side profiles show the length of the limb for alignment and surface work.
@@ -157,13 +158,18 @@ namespace ProbablyStolenDoctor.UI
             }
         }
 
+        // Indexed sprites use the same top-left coordinates as the gesture surface.
+        private void Stamp(byte[] stamp,int width,int x,int y)
+        {
+            for(int i=0;i<stamp.Length;i++)
+                if(stamp[i]!=255) Dot(x+i%width,y+i/width,stamp[i]);
+        }
+
         private void DrawFragment(int[] shape,int x,int y)
         {
-            FillShape(shape,x+1,y+2,0);
-            FillShape(shape,x,y,BoneFace);
-            Shape(shape,x,y,BoneShade,false);
-            Line(x-12,y+1,x+8,y-1,BoneShade);
-            Line(x-11,y-2,x+9,y-3,ClothLight);
+            if (shape==Proximal) Stamp(CpLeft,65,x-39,y-17);
+            else Stamp(CpRight,67,x-27,y-17);
+            Line(x-11,y-3,x+9,y-3,ClothLight);
         }
 
         private static readonly int[] Proximal = {-38,-10,-35,-14,-28,-15,-23,-11,-18,-7,-8,-6,10,-7,19,-8,
@@ -180,16 +186,7 @@ namespace ProbablyStolenDoctor.UI
             bool ready=g.FirstAligned && g.SecondAligned;
             int x=Round(g.PlateX),py=Round(g.PlateY);
             if (ready) { Corners((int)ProcedureGesture.PlateTargetX,y,14); Line(left+14,y-10,right-13,y-10,2,true); }
-            // A metal bridge fits across the opposing breaks; its countersunk screws remain visible on bone.
-            SolidRect(x-19,py-6,39,15,0);
-            SolidRect(x-18,py-7,37,13,Steel);
-            SolidRect(x-10,py-11,21,23,0); SolidRect(x-9,py-10,19,20,Steel);
-            Line(x-8,py-10,x+8,py-10,1); Line(x-16,py-7,x-11,py-7,1); Line(x+11,py-7,x+16,py-7,1);
-            Line(x-17,py+5,x+17,py+5,ToolFace);
-            for (int hole=-12;hole<=12;hole+=12)
-            {
-                Disc(x+hole,py,3,0); Line(x+hole-1,py+2,x+hole+1,py+2,1);
-            }
+            Stamp(CpPlate,39,x-19,py-11);
         }
 
         private static readonly int[] RollHand={3,2,7,-7,11,-8,14,-4,16,-4,19,0,20,6,29,12,24,20,12,16,8,11,2,9};
@@ -292,6 +289,17 @@ namespace ProbablyStolenDoctor.UI
                 Arc(rx-1,ry-1,7,192,332,cloth.Light); Arc(rx,ry,7,26,145,cloth.Edge);
                 Disc(rx,ry,4,Glove); Line(rx-3,ry-2,rx+3,ry-2,GloveLight); Disc(rx,ry,2,0);
             }
+            // Preserve the existing tension join, hollow pickup and per-layer ink.
+            // Only the bevel of the near rim is shaded by the model.
+            if (outer>5)
+                for(int dy=-outer;dy<=outer;dy++)
+                    for(int dx=-outer;dx<=outer;dx++)
+                    {
+                        int distance=dx*dx+dy*dy;
+                        if(distance<(outer-1)*(outer-1) || distance>outer*outer) continue;
+                        byte sample=CpRoll[(14+Round(14.0*dy/outer))*29+14+Round(14.0*dx/outer)];
+                        if (sample!=255) Dot(rx+dx,ry+dy,dy<0 && sample!=0 ? cloth.Light : cloth.Edge);
+                    }
             // The pickup stays the same size from a full roll to its empty tube.
             Arc(rx,ry,14,202,235,2); Arc(rx,ry,14,28,61,2);
             if (held)

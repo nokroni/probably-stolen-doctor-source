@@ -21,7 +21,7 @@ namespace ProbablyStolenDoctor.Clinic
         DressingSecured, BraceLatched, DoseOpened, PadsSeated, CuffWrapped, CoreLatched,
         ObservedMaskLeak, CapacitorDisarmed, InfusionConnected, CotLatched, SensorReleased, CuffInterrupted,
         BagBreath, SpontaneousBreath, DeviceLatched, CoreDriveEngaged, TransducerContact, CarriageParked, CarriageInterrupted,
-        SyringeInjected, SkinPrepared
+        SyringeInjected, SkinPrepared, OpticalBeat
     }
 
     public struct ClinicEvent
@@ -80,6 +80,7 @@ namespace ProbablyStolenDoctor.Clinic
         public bool ManualDefibrillator, DefibCharging, CanCharge, ShockAdvised;
         public int SelectedJoules = 200, ChargedJoules;
         public double ChargeProgress, ChargeSecondsRemaining, AnalysisSecondsRemaining;
+        public bool LastShockPersisted;
         public double LastShockTime = -1, PracticeDefibPower = 100;
         public bool CuffLastAttemptSucceeded, ComfortGiven, SittingWithSilva;
         public bool HandsBusy, SilvaSpoke, SilvaPulseLost;
@@ -121,6 +122,7 @@ namespace ProbablyStolenDoctor.Clinic
         private double _recoveryStarted = -1, _pulseMeasuredAt = -1, _cuffMeasuredAt = -1;
         private double _airwayWork, _pulseWork, _cuffWork, _analysisWork;
         private double _lastAnalysisAt = -1000, _pulseSignalSince = -1;
+        private double _probeAcquireUntil;
         private double _electricalPhase, _pulsePhase, _nextReadout;
         private const double OpticalHoldSeconds = 6;
         private double _smoothedSpo2 = double.NaN, _lastOpticalSampleAt = -1;
@@ -554,6 +556,7 @@ namespace ProbablyStolenDoctor.Clinic
                 _accumulator -= Step;
                 Tick();
                 AdvanceBodyExam();
+                AdvanceBleed();
                 AdvanceDreamDustDeterioration();
                 AdvanceDelayedHypoxia();
                 RecordCaseSymptoms();
@@ -618,12 +621,15 @@ namespace ProbablyStolenDoctor.Clinic
                 case ClinicalAction.AttachEcg:
                     if (!_view.EcgConnected) Emit(ClinicEventKind.LeadsAttached,"");
                     _view.EcgConnected = true; _ecgGood = true;
-                    return Accept("ECG connected. Check the patient for a pulse.");
+                    return Accept(MonitorPulse.HasValue ? "ECG connected." : "ECG connected. Check the patient for a pulse.");
                 case ClinicalAction.AttachOximeter:
                     BodyPart finger = site == BodyPart.None ? PreferredFinger : site;
                     if (!_view.OximeterConnected || _view.OximeterSite != finger)
                     {
                         ResetOpticalSignal();
+                        // The first sample starts on the next simulation step.
+                        // A missing pulse cannot extend this initial search.
+                        _probeAcquireUntil = _time + _opticalSettleSeconds + 2 * Step;
                         Emit(ClinicEventKind.ProbeAttached,"");
                     }
                     _view.OximeterSite = finger;
@@ -743,6 +749,7 @@ namespace ProbablyStolenDoctor.Clinic
                     }
                     else if (wasShockable)
                     {
+                        _view.LastShockPersisted = true;
                         CareJournal.Add(CareRecordKind.ShockNoConversion,_time,BodyPart.Chest,value:delivery);
                         if (RefractoryManualShock && energy >= 360) _refractoryFailures++;
                         if (!RefractoryManualShock && energy >= 200) _adequateFailures++;
@@ -808,7 +815,7 @@ namespace ProbablyStolenDoctor.Clinic
                     }
                     if (StoryLimb && RecheckOnly)
                         _view.SettlementNote = StoryVascular ? "Vascular observation complete. The incision stayed dry." : "Assessment recorded.";
-                    _view.FeeCredits = ReliefArmRecheck ? 0 : _view.SatisfactionScore >= 90 ? 200 : _view.SatisfactionScore >= 70 ? 150 : 100;
+                    _view.FeeCredits = ReliefArmRecheck ? 0 : _limitedService ? 100 : _view.SatisfactionScore >= 90 ? 200 : _view.SatisfactionScore >= 70 ? 150 : 100;
                     string completed = IsElective ? _view.SettlementNote :
                         DischargeInShop ? "Discharged from the clinic." : "Handover complete. Medbay has the patient.";
                     CommitDisposition(DischargeInShop ? VisitDisposition.Discharged : VisitDisposition.Transfer);
@@ -876,13 +883,39 @@ namespace ProbablyStolenDoctor.Clinic
             if (width == 0 || width != pleth.Length || width > HistoryCapacity) throw new ArgumentOutOfRangeException();
             int newest = (int)(Math.Round(_time * WaveformSampleRate) % width);
             int visible = Math.Min(_historyCount, width - Math.Max(1, width / 48));
-            var monitor = _monitorEcgHistory ?? _ecgHistory;
-            for (int back = 0; back < width; back++)
+            CopySweep(ecg,_monitorEcgHistory ?? _ecgHistory,newest,visible);
+            CopySweep(pleth,_plethHistory,newest,visible);
+        }
+
+        private void CopySweep(double[] samples, double[] history, int newest, int visible)
+        {
+            if (history == null || visible == 0)
             {
-                int column = (newest - back + width) % width;
-                int entry = (_historyHead - back - 1 + HistoryCapacity) % HistoryCapacity;
-                ecg[column] = back < visible ? monitor[entry] : double.NaN;
-                pleth[column] = back < visible ? _plethHistory[entry] : double.NaN;
+                Array.Fill(samples,double.NaN);
+                return;
+            }
+
+            int width = samples.Length;
+            int gap = width - visible;
+            int gapStart = (newest + 1) % width;
+            int gapTail = Math.Min(gap,width-gapStart);
+            Array.Fill(samples,double.NaN,gapStart,gapTail);
+            if (gapTail < gap) Array.Fill(samples,double.NaN,0,gap-gapTail);
+
+            // Both rings run forward from their oldest retained sample. Copy to the next wrap.
+            int column = newest + 1 - visible;
+            if (column < 0) column += width;
+            int entry = _historyHead - visible;
+            if (entry < 0) entry += HistoryCapacity;
+            while (visible > 0)
+            {
+                int count = Math.Min(visible,Math.Min(width-column,HistoryCapacity-entry));
+                Array.Copy(history,entry,samples,column,count);
+                visible -= count;
+                column += count;
+                if (column == width) column = 0;
+                entry += count;
+                if (entry == HistoryCapacity) entry = 0;
             }
         }
 
@@ -895,6 +928,7 @@ namespace ProbablyStolenDoctor.Clinic
 
         private void StartShockTrace()
         {
+            _view.LastShockPersisted = false;
             _view.LastShockTime = _time;
             _biphasicShock = _view.ManualDefibrillator;
             if (MonitorReadable) _view.HeartRate.Set(double.NaN, MeasurementValidity.Unavailable, _time);
@@ -989,6 +1023,8 @@ namespace ProbablyStolenDoctor.Clinic
             return sample / 4294967296.0 < chance;
         }
         private bool OpticalSensorReady => _monitorChannelPowered && _view.OximeterConnected && _oxGood && !FaultAffectsOptics;
+        internal bool ProbeAcquiring => OpticalSensorReady && !MechanicalCpr &&
+            _time < _probeAcquireUntil && _lastOpticalSampleAt < 0 && !OpticalSignalSettled;
         private bool CompressionOpticalFlow => MechanicalCpr && (_hasPulse || _linkedStrokes >= 3);
         private bool OpticalSignalSettled => OpticalSensorReady && _pulseSignalSince >= 0 &&
             _time - _pulseSignalSince >= _opticalSettleSeconds;
@@ -1009,6 +1045,8 @@ namespace ProbablyStolenDoctor.Clinic
         {
             if (_view.Stage == ClinicStage.AwaitingAdmission) return "Admit the patient before bedside actions.";
             if (IsTerminal) return "This encounter has ended.";
+            if (BleedInProgress && !_hasPulse) return NoPulseTransfer;
+            if (BleedInProgress && !HandsOccupied && !_view.CprActive) return BleedCue;
             if (PumpFailureVisit && EcmoRunning)
             {
                 if (AdverseMedicationUnsettled) return "Recheck the patient after the medicine reaction.";
@@ -1056,7 +1094,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (_jointNeedsReduction) return "Reduce the dislocated joint before handover.";
             if (_view.Stage != ClinicStage.Recovery || !_hasPulse)
                 return "Assess, treat, then recheck the response.";
-            if (Manikin && _pulseMeasuredAt <= _recoveryStarted)
+            if (Manikin && _pulseMeasuredAt <= _recoveryStarted && MonitorPulse!=true)
                 return "Check the pulse. Read the finding in the intake notes.";
             if (!_view.AirwaySupported && !_ventRunning && !BreathingUnaided) return "Pulse felt. Support breathing.";
             if (Manikin && _cuffWork > 0) return "Measuring blood pressure.";
@@ -1106,6 +1144,7 @@ namespace ProbablyStolenDoctor.Clinic
             { RefreshMeasurements(); _nextReadout = _time + .5; }
             UpdateMeasurementAges();
             UpdateMonitorAlarms();
+            ObserveMonitorCirculation();
             TrackPulseReviewWindow();
         }
 
@@ -1432,7 +1471,10 @@ namespace ProbablyStolenDoctor.Clinic
                 _opticalFromCompressions = compressionFlow;
                 if (!compressionFlow)
                 {
+                    double lastPulsePhase = _pulsePhase;
                     _pulsePhase = BeatPhase(block ? AvMechanicalCycles : _pulsePhase + Step * PeripheralRate / 60);
+                    if (_pulsePhase < lastPulsePhase && OpticalReliable && (!block || AvMechanicalBeat))
+                        Emit(ClinicEventKind.OpticalBeat, "PLETH");
                 }
             }
             else if (OpticalSensorReady)
@@ -1661,8 +1703,8 @@ namespace ProbablyStolenDoctor.Clinic
             {
                 _view.Summary = "Assess, treat, then recheck the response.";
                 clinical = DressingsRemaining > 0 && _hasPulse ? "Blood is soaking through. Check the injured limbs." :
-                    _freightInjury && _hasPulse && _pulseMeasuredAt >= 0 ? "His pulse is weak. Watch his breathing." :
-                    _pulseMeasuredAt >= 0 ? "No pulse felt. Continue CPR." :
+                    _freightInjury && _hasPulse && PulseAssessed ? "His pulse is weak. Watch his breathing." :
+                    PulseAssessed && !_hasPulse ? "No pulse felt. Continue CPR." :
                     "Unresponsive. Check breathing and pulse now.";
             }
             if (!IsTerminal)
@@ -1670,7 +1712,7 @@ namespace ProbablyStolenDoctor.Clinic
                 if (_view.EcgConnected && !_ecgGood) technical = "ECG signal lost - check leads.";
                 else if (_view.OximeterConnected && !_oxGood) technical = "Oximeter contact problem - check probe.";
                 else if (_view.EcgConnected && MechanicalCpr) technical = "ECG contains compression artifact.";
-                else if (_view.OximeterConnected && !OpticalReliable && !CompressionOximetry)
+                else if (_view.OximeterConnected && !OpticalReliable && !CompressionOximetry && !ProbeAcquiring)
                     technical = "Pulse signal unreliable. Check the patient and sensor.";
             }
             if (_silva == SilvaEncounter.Farewell)

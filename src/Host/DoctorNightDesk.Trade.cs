@@ -133,6 +133,24 @@ namespace ProbablyStolenDoctor.Host
             item.parentInventory == EmporiumEntry.Instance?.backInvinvElement &&
             item.GetTagReadonly(TradeStockTag).GetInt() == StoreStation.Instance?.dayCounter;
 
+        // Read the same per-stack quote as the native Buy All panel. Never move, split
+        // or debit anything in the guide. A foreign unpaid item blocks the whole basket.
+        internal static (bool filled,long total,bool blocked) BasketQuote()
+        {
+            var basket=EmporiumEntry.Instance?.backInvinvElement;
+            if (basket==null || !IsCurrentNightClerk(DoctorRack.ActiveStore)) return default;
+            long total=0;
+            bool filled=false;
+            foreach (GameItem item in basket.childItems)
+            {
+                if (item==null || GeneralHelper.IsItemOwned(item)) continue;
+                if (!IsStagingNightStock(tradeStore,item)) return (true,0,true);
+                total+=item.GetNegociatedValue();
+                filled=true;
+            }
+            return (filled,total,false);
+        }
+
         internal static bool CanPayForBasket(List<GameItem> items)
         {
             if (!IsCurrentNightClerk(DoctorRack.ActiveStore)) return true;

@@ -22,6 +22,7 @@ namespace ProbablyStolenDoctor.UI
         private bool fittedCompressorArtBound;
         private SpriteRenderer[] defibCable, upperLead, lowerLead;
         private Sprite fallbackRoom, legacyFurniture, uprightFurniture;
+        private Sprite bagMask, circuitMask;
         private const int SilvaProfile = 12, SpareStampProfile = 13, ServiceStepsProfile = 14;
         private readonly Sprite[] bodies = new Sprite[15];
         private readonly Sprite[] uprightBodies = new Sprite[15];
@@ -30,6 +31,7 @@ namespace ProbablyStolenDoctor.UI
         private Color32[] regionPixels;
         private Color32[] uprightLowerPixels;
         private Color32[] tailoringPatterns;
+        private bool tailoringChecked;
         private WardPatientRegions currentRegions;
         private WardPatientRegions manikinRegions;
         private WardNativePatient nativePatient;
@@ -38,6 +40,7 @@ namespace ProbablyStolenDoctor.UI
         private LimbLoss lastLimbLoss;
         private bool lastStumpDressed;
         private bool lastRenderedCompressorAttached;
+        private bool lastRenderedMask;
         private bool lastRenderedCuffMeasuring;
         private BodyPart lastRenderedCuffSite;
         private string visitorSprite;
@@ -50,9 +53,11 @@ namespace ProbablyStolenDoctor.UI
         internal Texture2D RoomBackdrop => room != null && room.sprite != null ? room.sprite.texture : null;
         internal Texture2D DefibElectrodeAtlas { get; private set; }
         internal bool UseUpright { get; set; }
+        internal Texture2D WardInterior { get; set; }
+        internal Texture2D RenderedInterior { get; private set; }
         internal float ViewportAspect { get; set; } = 2f;
         internal bool Upright => UseUpright && uprightFurniture != null && uprightAtlas != null;
-        private Vector2 HeadAnchor => Upright ? new Vector2(156,47) : new Vector2(111,67);
+        private Vector2 HeadAnchor => Upright ? new Vector2(156,51) : new Vector2(111,67);
         private float PoseAngle => Upright ? -90f : -21f;
         private Vector3 PoseScale => Upright ?
             new Vector3(UprightPatientLengthScale,nativePatient != null ? NativePatientWidthScale : .93f,1) :
@@ -188,10 +193,15 @@ namespace ProbablyStolenDoctor.UI
             var mask = new Paint(37, 24);
             mask.Poly("598b89", 23, 7, 29, 6, 34, 9, 35, 13, 30, 16, 23, 13);
             mask.Poly("a6c5b5", 25, 8, 29, 7, 32, 10, 32, 12, 26, 13);
+            mask.Line(28,8,28,11,"d7e4cd");
+            mask.Box(27,6,4,3,"406165");
+            mask.Box(28,6,2,2,"b6d3c6");
+            circuitMask = SpriteOf(mask);
             mask.Line(23, 11, 14, 15, "a5bba8");
             mask.Line(14, 15, 8, 18, "6d998e");
             mask.Poly("739d8f", 0, 18, 6, 15, 11, 17, 10, 21, 3, 22);
-            airway = Add(patient.transform, "Assisted ventilation mask", SpriteOf(mask), -14, -1, 8);
+            bagMask = SpriteOf(mask);
+            airway = Add(patient.transform, "Assisted ventilation mask", bagMask, -14, -1, 8);
             var hands = new Paint(26, 26);
             hands.Poly("323d43", 0, 0, 8, 0, 14, 11, 14, 15, 11, 17, 7, 14);
             hands.Poly("657477", 2, 0, 7, 0, 12, 10, 8, 12);
@@ -320,15 +330,18 @@ namespace ProbablyStolenDoctor.UI
 
         public void Update(ClinicView view, int seed, bool patientPresent, double padAProgress = 0, double padBProgress = 0,
             BodyPart cuffSite = BodyPart.None, LimbLoss limbLoss = LimbLoss.None, bool stumpDressed = false,
-            Vector2? defibSocket = null)
+            Vector2? defibSocket = null, bool ventilatorRunning = false)
         {
             if (broken || disposed || view == null)
                 return;
             bool changed = lastSeed != seed || occupied != patientPresent || lastLimbLoss != limbLoss || lastUpright != Upright;
+            bool alive = view.Stage != ClinicStage.Failed && view.Stage != ClinicStage.HandedOver && view.Stage != ClinicStage.DiedPeacefully;
+            bool showMask = alive && (view.AirwaySupported || ventilatorRunning);
             occupied = patientPresent;
-            if (!changed && stumpDressed == lastStumpDressed && view.LastShockTime == lastRenderedShock &&
+            if (!changed && (Upright ? WardInterior : null) == RenderedInterior && stumpDressed == lastStumpDressed && view.LastShockTime == lastRenderedShock &&
                 padAProgress == lastRenderedPadA && padBProgress == lastRenderedPadB &&
                 view.CompressorAttached == lastRenderedCompressorAttached &&
+                showMask == lastRenderedMask &&
                 view.CuffMeasuring == lastRenderedCuffMeasuring && cuffSite == lastRenderedCuffSite &&
                 defibSocket == lastRenderedDefibSocket && Time.unscaledTime < nextRender)
                 return;
@@ -364,8 +377,9 @@ namespace ProbablyStolenDoctor.UI
                 camera.backgroundColor = UseUpright ? Color.clear : (Color)new Color32(33,40,42,255);
                 lastUpright = Upright;
                 bedFurniture.sprite = Upright ? uprightFurniture : legacyFurniture;
+                // Each upgraded interior already contains the matching trolley and cast shadows.
+                bedFurniture.enabled = !Upright || WardInterior == null;
 
-                bool alive = view.Stage != ClinicStage.Failed && view.Stage != ClinicStage.HandedOver && view.Stage != ClinicStage.DiedPeacefully;
                 float time = (float)view.Time;
                 float rise = alive ? 1.6f*(float)view.ChestRise : 0;
                 float compression = alive ? (float)view.CompressionDepth : 0;
@@ -447,7 +461,8 @@ namespace ProbablyStolenDoctor.UI
                 probe.enabled = view.OximeterConnected && (!armLoss || leftProbe);
                 monitorPower.enabled = !Upright && (view.EcgConnected || view.OximeterConnected || view.CuffMeasuring);
                 monitorInput.enabled = monitorPower.enabled;
-                airway.enabled = alive && view.AirwaySupported;
+                airway.sprite = ventilatorRunning && Upright && WardInterior != null ? circuitMask : bagMask;
+                airway.enabled = showMask;
                 gloves.enabled = alive && view.CprActive && !view.PoweredCprActive;
                 compressorBridge.enabled = compressorRam.enabled = compressorVisible;
                 lamp.enabled = alive && probe.enabled && view.PulseRate.Validity == MeasurementValidity.Reliable && time * view.PulseRate.Value / 60.0 % 1.0 < .22;
@@ -456,7 +471,9 @@ namespace ProbablyStolenDoctor.UI
                 try
                 {
                     camera.Render();
+                    RenderedInterior = Upright ? WardInterior : null;
                     lastRenderedCompressorAttached = view.CompressorAttached;
+                    lastRenderedMask = showMask;
                     lastRenderedCuffMeasuring = view.CuffMeasuring;
                     lastRenderedCuffSite = cuffSite;
                 }
@@ -555,7 +572,7 @@ namespace ProbablyStolenDoctor.UI
             Vector3 travel = rotation*Vector3.down;
             compressorBridge.transform.localRotation = compressorRam.transform.localRotation = rotation;
             compressorBridge.transform.localPosition = -5f*travel;
-            compressorRam.transform.localPosition = -2.8f*(1f-compression)*travel;
+            compressorRam.transform.localPosition = -(fittedCompressorArtBound ? 1.25f : 2.8f)*(1f-compression)*travel;
         }
 
         public void SetVisitorSprite(string key, bool femaleFallback = false)
@@ -605,19 +622,18 @@ namespace ProbablyStolenDoctor.UI
                     if (mod.Textures.TryGetValue("doctor_patient_regions_upright",out var regionTexture) &&
                         regionTexture != null && regionTexture.width == 512 && regionTexture.height == 160 && regionTexture.isReadable)
                         regionPixels = regionTexture.GetPixels32();
-                    tailoringPatterns = WardNativePatient.LoadTailoring();
                     roomBound = true;
                     UnityEngine.Debug.Log("[Doctor Training] Bedside scene rendered with clinic room art.");
                 }
             }
 
             if (!fittedCompressorArtBound && mod?.Textures != null &&
-                mod.Textures.TryGetValue("doctor_ward_compressor_fitted",out var compressor) &&
+                mod.Textures.TryGetValue("doctor_cp_installed",out var compressor) &&
                 compressor != null && compressor.width == 104 && compressor.height == 48)
             {
                 compressorBridge.sprite = SpriteFrom(compressor,new Rect(0,4,80,44),pixelsPerUnit:2);
                 compressorRam.sprite = SpriteFrom(compressor,new Rect(82,16,22,32),pixelsPerUnit:2,
-                    pivot:new Vector2(.5f,6f/32f));
+                    pivot:new Vector2(.5f,9f/32f));
                 fittedCompressorArtBound = true;
             }
 
@@ -668,20 +684,26 @@ namespace ProbablyStolenDoctor.UI
                 _ when useFemaleFallback => 5, // Original low-bun model in both body atlases.
                 _ => visitorSprite == "doctor_silva_bed" ? SilvaProfile : BodyProfile(visitorSprite,seed,SilvaProfile)
             };
-            if (!String.IsNullOrEmpty(visitorSprite))
+            nativePatient = WardNativePatient.RefinedVisitor(visitorSprite,seed,useFemaleFallback,limbLoss,out var poseKey);
+            if (nativePatient != null)
+                UnityEngine.Debug.Log("[Doctor Training] Fitted bedside portrait: "+poseKey+" (refined pose)");
+            else if (!String.IsNullOrEmpty(visitorSprite))
             {
                 string key = visitorSprite == "doctor_silva_bed" ? "doctor_silva" : visitorSprite;
                 var dictionary = SpriteDict.Instance?.spriteDictionary;
                 Sprite portrait = null;
                 dictionary?.TryGetValue(key,out portrait);
                 if (portrait == null && key == "doctor_silva") mod.Sprites?.TryGetValue(key,out portrait);
-                nativePatient = WardNativePatient.ComposeRefined(key,limbLoss);
-                string bodySource = "refined pose";
-                if (nativePatient == null)
+                if (key == "doctor_silva") nativePatient = WardNativePatient.ComposeSilva(portrait,limbLoss);
+                string bodySource = nativePatient != null ? "Silva" : "native tailoring";
+                if (nativePatient == null && portrait != null)
                 {
-                    if (key == "doctor_silva") nativePatient = WardNativePatient.ComposeSilva(portrait,limbLoss);
-                    bodySource = nativePatient != null ? "Silva" : "native tailoring";
-                    nativePatient ??= WardNativePatient.ComposeTailored(key,portrait,tailoringPatterns,limbLoss);
+                    if (!tailoringChecked)
+                    {
+                        tailoringPatterns = WardNativePatient.LoadTailoring();
+                        tailoringChecked = true;
+                    }
+                    nativePatient = WardNativePatient.ComposeTailored(key,portrait,tailoringPatterns,limbLoss);
                 }
                 if (nativePatient != null && nativePatient.Fitted)
                     UnityEngine.Debug.Log("[Doctor Training] Fitted bedside portrait: "+key+" ("+bodySource+")");

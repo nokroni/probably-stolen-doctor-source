@@ -1086,7 +1086,7 @@ clinic_wild_hard,Complex care referrals
 clinic_wild_hard_desc,"At Grade II, display the Walk-in clinic neon sign to attract another patient. For {0} favor or Credits, Wild can send complex cases when you have the gear and supplies. Includes the Night Relief Desk after closing."
 clinic_wild_hard_bought,Display the Walk-in clinic neon sign beside your license plate to attract up to one more patient a day. Wild can send a complex case if you have the gear and supplies. Visit the Night Relief Desk from the transit map after closing.
 clinic_wild_night,Ward overflow referrals
-clinic_wild_night_desc,"Open Ward transfers at the empty bedside to book a patient from a full station ward. The ward adds 150 Credits for completed care and covers up to 550 Credits including supplies. Requires Grade IV, a fully paid shop and Complex care referrals."
+clinic_wild_night_desc,"Open Receive referrals at the empty bedside to book a patient from a full station ward. The ward adds 150 Credits for completed care and covers up to 550 Credits including supplies. Requires Grade IV, a fully paid shop and Complex care referrals."
 clinic_wild_night_bought,The night ward has your clinic on its overflow list.
 clinic_wild_require_doctor,Doctor license
 clinic_wild_require_ii,Grade II doctor license
@@ -1148,7 +1148,7 @@ doctor_infusion_pump_info,Meters a sealed fluid pack through a fitted line. Take
 doctor_ventilator_label,Transport ventilator
 doctor_ventilator_info,Supports breathing and shows exhaled CO₂ on the M4. Takes one Energy Cell.
 doctor_blood_station_label,Blood station
-ui_ward_blood_guide,Use the blood station at the foot of the bed.
+ui_ward_blood_guide,Open the blood station at the lower right.
 ui_ward_medication_tray,Medication tray
 ui_ward_bedside_monitor,Bedside monitor
 doctor_blood_station_info,Checks and delivers a compatible blood bag. Takes one Energy Cell.
@@ -1412,7 +1412,7 @@ bed_critical_041,Establish machine breaths and check chest rise.
 bed_critical_042,Acquire the diagnostic tracing.
 bed_critical_043,Stay on the monitor while the crew travels.
 bed_critical_044,"Compare wrist, rhythm and pressure before choosing a mode."
-bed_critical_045,Provide thermal care after examining the patient.
+bed_critical_045,Choose warming or cooling in More procedures.
 bed_critical_046,Review the exam and eligible treatment packs.
 bed_critical_047,Connect and zero the arterial transducer.
 bed_critical_048,Measure pressure and review the infusion pump.
@@ -1433,9 +1433,9 @@ bed_critical_062,SYNC cancelled. Recheck the rhythm and wrist.
 bed_critical_063,"Regional ST elevation in II, III and aVF. Reciprocal change in aVL."
 bed_critical_064,No regional elevation. Persistent pressure still needs urgent transfer.
 bed_critical_065,Irregular narrow complexes without consistent P waves.
-bed_critical_066,Rapid broad complexes. Compare with the wrist.
+bed_critical_066,Rapid broad complexes. Check for a pulse.
 bed_critical_067,No regional ST elevation on this tracing.
-bed_critical_068,Synchronized discharge. Reassess the wrist and pressure.
+bed_critical_068,Synchronized discharge. Reassess pulse and pressure.
 bed_critical_069,Fast rhythm persists. Reassess the wrist and mode.
 bed_critical_070,Source repaired. Repeat observations sent with the crew.
 bed_critical_071,Crew accepted source control with the scan and support record.
@@ -1796,7 +1796,7 @@ s17_chest,Check chest rise
 s17_cuff,Measure cuff pressure
 s17_first_ack,Confirm transfer checks
 s17_repeat_ack,File recovery check
-s17_bedside_sites,"Check the wrist, finger clip and chest after the move."
+s17_bedside_sites,"After the move, check the finger clip and breathing."
 s17_bedside_recheck,Check chest rise and take a new cuff reading on the cot.
 s17_archive_copy,"Jackson's copy · morning strip, name withheld"
 s17_morning,I slept through the night. Here's the strip they took this morning.
@@ -1839,7 +1839,7 @@ sorting_stroke_diagnosis,Left grip is still weak after glucose recovered. Record
 sorting_glucose_diagnosis,Both grips are steady after glucose recovered. Record low blood sugar.
 sorting_medbay_scan,Medbay needs further imaging. Send the glucose and grip results with the patient.
 field_clock,Ask when the last label was written.
-field_breaker_diagnosis,Compare your diagnosis with the ECG and wrist findings.
+field_breaker_diagnosis,Compare your diagnosis with the ECG and pulse.
 field_wrist,Check the wrist after the strip.
 field_locker_first_exam,Select the head. Check for a response and watch their breathing.
 field_locker_labels,Read both labels
@@ -1940,10 +1940,12 @@ care_ward_vent,Chest barely rises on the cot. Start the ventilator.
 care_ward_cuff,Take a fresh cuff pressure on the cot.
 clinic_graft_item,Tilapia Skin Graft
 clinic_graft_button,Fish skin
+clinic_graft_practice,Fish skin · thigh cut
 clinic_graft_not_indicated,This site does not need a graft.
 clinic_graft_missing,A tilapia skin graft is needed.
 clinic_graft_in_progress,Applying a skin graft.
 clinic_graft_secured,Skin graft secured.
+clinic_graft_or_wrap,Stock a bandage or a tilapia skin graft.
 ward_move_done,The porter locks the cot wheels. Check the patient here.
 ward_cot_pressure,Cot BP {0}/{1} · {2:00}:{3:00}
 ward_porter_sign,"I'll sign for them. Thanks, doc. The night nurse is waiting for the pressure you took after the move."
@@ -2700,7 +2702,7 @@ desk_correspondence_card,Ward correspondence
 desk_mutual_card,Mutual-aid supply agreement
 desk_intro_about,Visit the Night Relief Desk from the transit map after closing. Requires a Doctor license. Complex care referrals already includes this introduction.
 desk_reserve_about,Hold one rare medical supply for later pickup. Requires the Night Desk introduction.
-desk_community_about,Book local clinic referrals through the desk. Requires the introduction and Grade II.
+desk_community_about,Book local referrals at the empty bedside. Requires the introduction and Grade II.
 desk_correspondence_about,Request a signed update on an eligible patient. Requires the introduction and Grade II.
 desk_mutual_about,"Take a sponsored relief referral. Some cases include a prepaid supply. Requires a fully paid shop, Grade IV and Ward overflow."
 desk_maintenance,Lift maintenance
@@ -2879,7 +2881,7 @@ doctor_thought_cuff_cot,"I'll take a fresh cuff reading now they're on the cot."
 doctor_thought_cuff_baseline,"I'll take a cuff reading before I brace the fragment."
 doctor_thought_cuff_braced,"The fragment's braced. I'll take another cuff reading."
 doctor_thought_cuff_capture,"The rod's out. I'll check blood pressure again."
-doctor_thought_cuff_pump,"I'll check pressure, then see what the pump can do."
+doctor_thought_cuff_pump,"In Clinical instruments, open Support and select Start infusion."
 doctor_thought_chest_compare,"I'll watch the chest and CO₂ over a few breaths."
 doctor_thought_ward_slip,"I'll check their chest and read the transfer slip."
 doctor_thought_ward_porter,"I'll ask the porter where they took that pressure."
@@ -3583,7 +3585,7 @@ clinic_network_status_requirements,Requirements pending
 clinic_network_status_active,Service active
 clinic_network_status_available,Available to unlock
 clinic_network_status_funds,Insufficient funds
-clinic_network_overflow_access,Open Ward transfers at the empty bedside. The ward adds 150 Credits for completed care and covers up to 550 Credits including supplies.
+clinic_network_overflow_access,Open Receive referrals at the empty bedside. The ward adds 150 Credits for completed care and covers up to 550 Credits including supplies.
 desk_intro_access,"After closing the shop, visit the Night Relief Desk from the transit map."
 desk_reserve_access,Open Reserve at the Night Relief Desk. Blood Bag pickup starts at Grade III. Specialist orders open at Grade IV.
 desk_community_access,Open Referrals at the Night Relief Desk to book an appointment at your shop.
@@ -3867,7 +3869,7 @@ referral_scheduled_origin,Scheduled referral · Book a named case for a later sh
 area_dispatch_origin,Area transfer · Another station area sends a patient when it needs help. Your clinic provides the equipment and supplies.
 area_dispatch_no_offer,No area transfer offer today.
 area_dispatch_offer,An area transfer is available to book.
-area_dispatch_network_about,Regional referrals are free at Grade IV. Open Area transfers at the empty bedside to see if a patient is available. Keep the required equipment and supplies ready.
+area_dispatch_network_about,Regional referrals are free at Grade IV. Open Receive referrals at the empty bedside to see if a patient is available. Keep the required equipment and supplies ready.
 area_dispatch_arrived,The area transfer is at your clinic.
 desk_shelf_count,{0} · {1} left
 desk_shelf_single_price,Buy one · {0} Credits
@@ -4140,3 +4142,688 @@ triage_marker.diagnosis_too_broad,The recorded coronary diagnosis is too broad f
 triage_marker.diagnosis_mismatch,The recorded diagnosis does not fit the cardiac marker result.
 triage_marker.revise_broad_thought,{0} is too broad for handover. I'll use Select diagnosis in the chart to match the ECG and troponin results.
 triage_marker.revise_mismatch_thought,The troponin result doesn't fit {0}. I'll revise it with Select diagnosis in the chart before handover.
+care22.harm,"Unsafe care: minus 15 per incident, down to zero. See treatment log."
+care22.exam,Pressure recorded. Use Body exam to check chest rise.
+care22.file,Checks complete. File the recovery check.
+care22.sign,Both observations are on file. Review and sign.
+care22.rest,"No shot today, Doc. I'll rest here for a bit."
+care22.given,Synaprest already given.
+care22.declined,The patient chose to rest without a shot.
+care22.tray,Use the agreed dose in the medicine tray.
+care22.soldout,No Synaprest in stock. Rest is still an option.
+care22.agreed,Patient agreed. Choose a forearm and confirm the dose.
+care22.howmuch,Can you tell me what the shot will cost first?
+care22.quote,Room {0} · Shot {1} · Est. extra paid {2}
+care22.total,Estimated total {0} → {1} incl. bonus
+care22.ask,Ask about Synaprest
+care22.skip,Rest without a shot
+care22.leave,Ready to go. We can still discuss Synaprest in Chart > History.
+care22.wait,"While they rest, open Chart > History to discuss Synaprest."
+care22.time,Resting. {0} s left.
+care22.quiet,Resting. No repeat interview needed.
+care22.diagnosis,{0} conflicts with the ECG and pulse. Revise the chart diagnosis.
+care22.transfer,No pulse felt. Transfer must wait.
+care22.sync,Open the manual defibrillator and review SYNC.
+care22.rhythm,Check the rhythm on the defibrillator.
+care22.pads,Select Chest and attach the defibrillator pads.
+care22.recheck,New strip recorded. Select either hand and check the pulse again.
+care22.hand,Select either hand and check the pulse.
+care22.urgent,! Critical
+care22.watch,! Watch
+care22.beat,Beat {0}%
+care22.alert,Alert {0}%
+care22.resume,Resume {0}s
+care22.silence,Quiet 15s
+care22.observe,Observing. {0} s of stable readings left.
+care22.cap,"Budget limit: bonus earned {0}, paid {1}"
+care23.time,{0} s left · {1}/65 s
+care23.stop,Check · {0}/65 s
+care23.share,Shop share est. {0}
+care23.book,Ward gave a protective dose. Rebooked for day {0}.
+care23.today,Ward dose given today. Mara arrives on day {0}.
+care23.ward,Ward dose given today · Next due day {0}
+care23.shop,Shop dose given today · Next due day {0}
+care23.appt,Booked day {0} · Maintenance due day {1}
+care23.steady,Steady
+care23.blink,Blink
+care23.fit,Fit
+care23.missing,Missing
+care23.power,Power short
+care23.ready,Ready
+care23.locked,Locked
+care23.core,Core
+care23.module,Regulator
+care23.lab,Lab
+care23.monitor,Monitor
+care23.probe,Probe
+care23.bag,Bag-mask
+care23.kit,Sterile kit
+care23.hands,How did your hands feel this morning?
+care23.tea,I poured tea before work. Didn't spill a drop.
+care24.receive,Receive referrals
+care24.from,From day {0}
+care24.held,Booked · day {0}
+care24.cap,{0} · limit {1}
+care24.cool,Relief fund cooling down
+care24.fund,Relief fund · limit 550
+care24.accept,Accept visit
+care24.booked,Booked
+care24.repeat,Follow-up
+care24.noref,No referrals yet. Unlock clinic contacts through Wild.
+care24.local,Open Receive referrals at the empty bed to take community visits.
+care24.aid,Open Receive referrals at the empty bed for relief fund offers.
+care24.funded,Fund paid {0}
+care24.left,Fund {0} · Shop {1}
+care24.rested,I rested for two days. I can hold a cup now. What about the night shift?
+care24.shot,My hands settled after that shot. Can I try getting through a shift without it?
+care24.empty,I brought the empty injector. I want to stop reaching for it.
+care24.returnDay,Follow-up · day {0}?
+care24.schedule,Next · day {0} ({1})
+care24.returnSummary,Back after a shift · discuss recovery and the cost of Synaprest.
+care24.freeSlot,Next free regular slot. No injection required.
+care24.scrapeHistory,I caught my sleeve on a crate yesterday. The scrape on my right arm is hot through the dressing.
+care24.scrapeExam,The scrape on the right forearm is swollen. The redness has spread past the dressing.
+care24.scrapeBetter,"The scrape is still red, but the shivering has eased."
+care24.painWait,Wait for breathing and circulation to settle before pain relief.
+care24.sleepy,It hurts less. They look sleepy. Keep an eye on breathing.
+care24.relief,They relax their grip. Moving still hurts a little.
+care24.roeSkin,The graft roe has settled evenly over the scrape.
+care24.cleanSkin,The skin around the scrape is clean.
+care24.visitChoice,For this visit
+care24.moreChoice,Other medicines
+care24.consentCost,Ask the patient and review costs.
+care24.discuss,Discuss
+shift120.quiet,Private follow-up after a quiet purchase
+shift120.oxy,Oxymore purchase · return visit
+shift120.wait,Regular slot taken. Your booking carries over.
+shift120.late,Overdue · first available regular slot
+shift120.sentinel,Sentinel · planned surgery
+shift120.power,Check power and sterile stock.
+shift120.stock,Set aside stock for booked patients
+shift120.missing,"{0} · need {1}, have {2}"
+shift120.clot,"Platelets low, clotting time prolonged, fibrinogen low. Possible DIC."
+shift120.fluid,New abdominal fluid. Keep pressure supported for surgical transfer.
+shift120.edge,The edge of the right forearm dressing is slipping.
+shift120.dry,Dry dressings. New tenderness low in the abdomen.
+shift120.pin,Blood at the puncture and new pinpoint bruises.
+shift120.arms,New pinpoint bruises on both arms. The gums are oozing.
+shift120.exam,Something changed. Run Body exam again.
+shift120.secure,Select the right forearm and secure the loose edge.
+shift120.scan,Scan the abdomen or call Medbay for surgical transfer.
+shift120.lab,Scattered bruises. Test clotting or call Medbay.
+shift120.transfer,Fluid on scan. Request surgical transfer.
+shift120.pack,Possible DIC. Use the supplied pack and control the cause.
+shift120.ease,Bleeding is easing. Watch the pressure.
+shift120.early,Early treatment contained the infection. No new bleeding.
+shift120.marks,New marks are spreading up the arms.
+shift120.again,"Doctor, there's more blood."
+shift120.done,No fresh bleeding. Continue care for the original injury or illness.
+shift120.saved,Edge secured. The underlying layers stayed in place.
+shift120.once,Station pack applied. Check the original cause as well.
+shift120.tie,Secure dressing edge
+shift120.use,Use station clotting pack
+shift120.belly,Scan abdomen
+shift120.sample,Test clotting
+shift120.eta,{0} · {1}s
+shift120.call,Call Medbay. The crew can continue the workup.
+shift120.p1,{0} · loose dressing
+shift120.p2,{0} · hidden bleed
+shift120.p3,{0} · clotting crisis
+shift120.p4,{0} · spreading infection
+shift120.pairW,One bed · injured at the gate
+shift120.pairS,One bed · smoke inhalation
+shift120.replyS,The smoke casualty reached Medbay on breathing support.
+shift120.replyW,The gate casualty reached surgery. The crew kept the bleeding under control.
+shift120.reply,One bed · word from the crew
+shift120.title,One bed · two casualties at the gate
+shift120.promise,Take one tomorrow. Medbay takes the other. Fund limit 550.
+shift120.hear,Hear the call
+shift120.voice,Shots at the gate. Smoke in the corridor. Ask one question and choose who stays.
+shift120.wound,I can walk. Can someone check my sleeve? It feels wet.
+shift120.smoke,He said he was fine. Now he barely answers me.
+shift120.moreW,Blood on both legs too. The crew has dressings.
+shift120.moreS,He breathed in smoke. The ambulance can support his breathing.
+shift120.onceAsk,One question for both patients.
+shift120.ask,Ask for details
+shift120.takeA,Take patient A
+shift120.takeB,Take patient B
+shift120.both,Send both to Medbay · no penalty
+shift120.estimate,Inputs ready · up to {0} units now
+shift120.paid,The fund helped pay for that shot. How much should I set aside this time?
+shift120.deferral,Delay a day
+shift120.readyCost,Ready · shop cost {0}
+shift120.pending, · pickup pending
+shift120.shortage,{0} · stock {1}/{2} · short {3}
+shift120.msg,Message received
+shift120.needMore,Stock needed
+shift120.noReport,No further report.
+shift120.coach2,Optional practice · main menu · observation and recheck
+shift120.coach3,Optional practice · main menu · blood selection
+shift120.coach4,Optional practice · main menu · B1–B4 rebleeding
+shift120.payer,Patient or payer {0} · fund {1} · uncovered {2}
+shift120.main,Main menu practice B{0}
+shift120.courier,The courier brought the dressing. Your stock is intact.
+shift120.max,Full marks. No budget left for a bonus.
+shift120.today,Today {0} · later {1}
+shift120.news,News from the last shift
+shift120.warning,Needed for a booking
+shift120.fundInfo,First effective pack · fund up to 45
+shift120.support,Bleeding flagged. The team continued care during transfer.
+shift120.cold,The hands are getting colder. Watch for new marks.
+shift120.hold,The dressing is holding. Watch for fresh blood.
+shift120.infusion,"Open {0}, choose a forearm, then select {1}."
+shift120.compare,"Compared with the first sample: clotting faster, fibrinogen up, platelets still low."
+shift120.same,No change since the last sample. See the result in the chart.
+shift120.retest,Recheck clotting
+paper_guide_contents_letterhead,MEDBAY  /  SHOP CLINIC
+paper_guide_contents_heading,How to Be a Doctor
+paper_guide_contents_jump_satisfaction,Satisfaction & pay
+paper_guide_contents_jump_first_shift,First shift
+paper_guide_contents_jump_body_actions,Bedside controls
+paper_guide_contents_jump_assessment_tools,History & tests
+paper_guide_contents_jump_handover,Transfer & discharge
+paper_guide_contents_jump_aed,Defibrillators
+paper_guide_contents_jump_rhythm,Rhythm & perfusion
+paper_guide_contents_jump_circulation_tools,Vascular equipment
+paper_guide_contents_jump_chest_pain,Chest discomfort
+paper_guide_contents_jump_breathing,Breathlessness
+paper_guide_contents_jump_abdominal,Abdominal symptoms
+paper_guide_contents_jump_neurological,Neurological signs
+paper_guide_contents_jump_wounds_infection,Infection & allergy
+paper_guide_contents_jump_environment,"Heat, cold & exposure"
+paper_guide_contents_jump_injuries,Injuries
+paper_guide_contents_jump_implants,Implants & specialists
+paper_guide_contents_jump_stock,Stock & licensing
+paper_guide_contents_jump_compounds,Compound medicines
+paper_guide_contents_jump_native_med,Native medicines
+paper_guide_contents_jump_bleeding_care,Trauma procedures
+paper_guide_contents_jump_wild_referrals,Wild's referrals
+paper_guide_contents_jump_pulmonary_embolism,PE
+paper_guide_first_shift_heading,Opening the shutter
+paper_guide_first_shift_index,Contents
+paper_guide_first_shift_paragraph_one,"After our drill, a courier brings an injured coworker to the window. Put your Doctor plate in the case left of the shutter today. On later shifts, walk-ins can come that day even if you put it out after opening. Keep this handbook in the File Box."
+paper_guide_first_shift_paragraph_two,"On your first shift, open the shutter. I’ll bring a training manikin to the counter. Give me a hand getting it onto the bed. I’ll work the controls while you examine it. The counter trade pays the rent for the first months. People trust the plate before they trust you. — Silva"
+paper_guide_rack_heading,Find the bedside
+paper_guide_rack_paragraph_one,"Select BEDSIDE on the shop wall. At the empty bed, select Open equipment rack. Your starter kit has an M2, finger probe, cuff, bag and mask, AED, glucose sampler, syringe tray, and thermometer. Select Return to bedside to close the rack."
+paper_guide_rack_paragraph_two,"The M2 and AED each start with a charged 100-unit cell. Fit devices in the rack and put cells inside them. Hover to check power. At the bed, open the device to change its settings. The defibrillator opens after both pads are on the chest."
+paper_guide_body_actions_heart_caption,Attach ECG
+paper_guide_body_actions_heart_detail,Chest. Use a powered M2 or higher. ECG alone cannot confirm a pulse.
+paper_guide_body_actions_probe_caption,Attach oximeter
+paper_guide_body_actions_probe_detail,Either hand. A steady SpO₂ reading with a pulse rate or a live ABP trace counts as a pulse check.
+paper_guide_body_actions_wrist_caption,Check pulse
+paper_guide_body_actions_wrist_detail,Select either hand to check manually. Held readings and compression artifacts don't count.
+paper_guide_cuff_temperature_heading,Pressure and temperature
+paper_guide_cuff_temperature_cuff_caption,Wrap cuff
+paper_guide_cuff_temperature_cuff_detail,"Open the cuff from an upper arm, Tests or NIBP on the monitor. Wrap once, then use Measure cuff BP. Reuse it for later readings."
+paper_guide_cuff_temperature_temperature_caption,Take temperature
+paper_guide_cuff_temperature_temperature_detail,Head. Open thermometer. Mercury takes 5 s. Digital takes about 1 s and arrives at Grade III.
+paper_guide_cuff_temperature_thermal_caption,Connect temperature probe
+paper_guide_cuff_temperature_thermal_detail,"At Grade IV, fit the thermal monitor and power the M4. Connect at the head and read temperature on the monitor."
+paper_guide_assessment_tools_heading,History and tests
+paper_guide_assessment_tools_history_caption,Body exam
+paper_guide_assessment_tools_history_detail,"Support breathing if needed. Body exam takes 2.5 seconds. Select a site on the patient, then choose a care action on the left. For a hint, read Me at lower left."
+paper_guide_assessment_tools_papers_caption,Chart and handbook
+paper_guide_assessment_tools_papers_detail,Open the clipboard on the left. Interview holds the accounts. Tests includes exposures. Use Dx & plan to record a diagnosis. The book at bottom right opens during care. Time keeps running.
+paper_guide_assessment_tools_continued_heading,History and tests
+paper_guide_assessment_tools_continued_glucose_caption,Check glucose
+paper_guide_assessment_tools_continued_glucose_detail,"Check at a fingertip. Retest as glucose rises after GlucoRescue. With no sampler, use Refer without glucose test when offered."
+paper_guide_assessment_tools_continued_strip_caption,Acquire 12-lead
+paper_guide_assessment_tools_continued_strip_detail,Fit a recorder and powered M3 or M4. Attach the leads at the chest. Choose Acquire 12-lead. The tracing opens as soon as it prints.
+paper_guide_treatment_tray_heading,Packs and reassessment
+paper_guide_treatment_tray_tray_caption,Medicines
+paper_guide_treatment_tray_tray_detail,"Select Medicines on the left. Choose a forearm and check the lot, price and response chance. Set your preferred actions in Shortcuts."
+paper_guide_treatment_tray_response_caption,GlucoRescue
+paper_guide_treatment_tray_response_detail,"Check finger glucose. After the pack, allow time for the level to rise, then retest. Persistent findings may need Medbay."
+paper_guide_treatment_tray_infection_caption,BroadGuard
+paper_guide_treatment_tray_infection_detail,"Dress the burn as indicated. If BroadGuard is out of stock, Refer burn to Medbay calls the crew when offered."
+paper_guide_monitor_heading,Reading the monitor
+paper_guide_monitor_paragraph_one,Both traces sweep left to right. The gap marks the newest signal. The ECG shows electrical activity. The pulse wave shows blood reaching the finger. Compare the two if the beep and the wrist disagree.
+paper_guide_monitor_paragraph_two,"The M2 also shows pulse rate, oxygen saturation and cuff pressure. Wait for the cuff to finish. Its last reading stays on screen with its age. A dash or poor signal calls for a check of the patient, probe and power."
+paper_guide_aed_heading,When there is no pulse
+paper_guide_aed_compress_caption,Start CPR
+paper_guide_aed_compress_detail,"At the chest, select Start CPR and tap Space. With a powered compressor, select Automatic compressions to fit and start it. Support breathing at the head."
+paper_guide_aed_pads_caption,Attach pads to chest
+paper_guide_aed_pads_detail,"Select the chest, then Attach pads to chest. Drag both pads to their outlines. Open the pictured AED by the bed and select Analyze rhythm."
+paper_guide_aed_deliver_caption,Deliver
+paper_guide_aed_deliver_detail,Follow AED advice. Stop manual CPR with the bottom key. A running compressor can stay on for the shock. Press the orange bolt and reassess.
+paper_guide_manual_defib_heading,Manual defibrillator
+paper_guide_manual_defib_manual_caption,Open defibrillator
+paper_guide_manual_defib_manual_detail,"Grade II. Fit the cell and pads. Set the dial and charge (teal). Stand clear, then press the orange bolt twice."
+paper_guide_manual_defib_sync_caption,Enable SYNC
+paper_guide_manual_defib_sync_detail,"Check ECG, pulse and pressure. If indicated, enable SYNC. Regular SVT often converts at low energy. AF favors midrange."
+paper_guide_manual_defib_energy_caption,Charge
+paper_guide_manual_defib_energy_detail,"High settings help in VF and charge slowly. Stock draw is 1 unit per 50 J. If a low shock fails, reassess before stepping up."
+paper_guide_handover_heading,Transfer or discharge?
+paper_guide_handover_call_caption,Call Medbay
+paper_guide_handover_call_detail,"Use Call Medbay at the bottom for suspected stroke, lung clot, acute coronary syndrome or persistent focal belly pain. Some visits need an exam first."
+paper_guide_handover_continued_handoff_caption,Hand over to Medbay
+paper_guide_handover_continued_handoff_detail,"Treat and reassess while you wait. Record a diagnosis in Dx & plan. Select the reason at the bottom to see what is missing, then hand over when ready."
+paper_guide_handover_continued_discharge_caption,Discharge patient
+paper_guide_handover_continued_discharge_detail,Recheck minor cases. Offer any take-home option shown. Choose Discharge patient when ready. Review the visit afterward.
+paper_guide_cells_heading,Cells and modules
+paper_guide_cells_paragraph_one,Fit a native Energy Cell or switch on a Current Converter in the machine. Converters spend Credits on use and stop during blackouts.
+paper_guide_cells_paragraph_two,Grade IV. Fit a Medical power hub in the same rack and put an Energy Cell into it. Fitted machines draw from the hub first and use their own power when needed.
+paper_guide_cells_recharge_and_modules,"A powered Recharger adds 3 units overnight, or 6 after the shop upgrade. M4, manual defib and station take modules for speed, efficiency and quality."
+paper_guide_circulation_tools_heading,Circulation tools
+paper_guide_circulation_tools_arterial_caption,Connect / zero ART
+paper_guide_circulation_tools_arterial_detail,Grade II. Fit a transducer and power the M3 or M4. Connect and zero in Tests or on the monitor. Find ABP below PLETH.
+paper_guide_circulation_tools_pump_caption,Start infusion
+paper_guide_circulation_tools_pump_detail,Fit a powered pump and ClearFlow. Use an eligible forearm site. Recheck pressure after delivery.
+paper_guide_circulation_tools_blood_caption,Screened blood
+paper_guide_circulation_tools_blood_detail,"At Grade III, use a powered blood station with a compatible Blood Bag. Scan for the source and record low pressure first."
+paper_guide_other_machines_heading,Scanning and support
+paper_guide_other_machines_scan_caption,Capture ultrasound
+paper_guide_other_machines_scan_detail,Select the site indicated by exam. Fit and power the ultrasound. A limited view can leave the cause open.
+paper_guide_other_machines_breaths_caption,Start ventilator
+paper_guide_other_machines_breaths_detail,"Fit the CO₂ line under Support and watch a few breaths. A wave that climbs like a fin can mean air is slow to get out. Quick, short waves? Check chest rise and listen to both sides. If the waves are low but keep their shape, check the pulse and pressure too. A plugged-in line that goes flat calls for a breathing and equipment check."
+paper_guide_other_machines_continued_heading,Scanning and support
+paper_guide_other_machines_continued_repair_caption,Automatic repair
+paper_guide_other_machines_continued_repair_detail,"Use the surgery core after identifying the source, fitting needed support and confirming the procedure. Keep monitoring."
+paper_guide_other_machines_continued_jump_ecmo_support,ECMO support
+paper_guide_chest_pain_heading,Chest discomfort
+paper_guide_chest_pain_reflux_caption,Acid reflux (GERD)
+paper_guide_chest_pain_reflux_detail,"Burning after meals or lying down can suggest reflux. Ask and examine, then choose Rest upright. Recheck before discharge."
+paper_guide_chest_pain_wall_caption,Chest wall strain
+paper_guide_chest_pain_wall_detail,One spot hurts when pressed or moved. Compare history and the exam. Rest and reassess if the findings stay reassuring.
+paper_guide_chest_pain_continued_coronary_caption,Coronary syndrome / infarction
+paper_guide_chest_pain_continued_coronary_detail,"Take a 12-lead and watch for VT/VF. At Grade III, Blue Blood can support confirmed ST-elevation MI while you arrange care."
+paper_guide_chest_pain_continued_infarct_trace,"In severe infarcts, ST can rise into a “tombstone.” After flow returns, ST falls and T waves invert in II, III and aVF."
+paper_guide_chest_pain_continued_pe_caption,Suspected pulmonary embolism
+paper_guide_chest_pain_continued_pe_detail,"Sudden breathlessness and pain on inhaling after immobility suggest PE. At lower grades, document and refer."
+paper_guide_chest_pain_continued_jump_pulmonary_embolism,PE assessment
+paper_guide_chest_pain_continued_jump_pe_treatment,PE treatment
+paper_guide_chest_critical_heading,Urgent chest findings
+paper_guide_chest_critical_trauma_caption,Pneumothorax or hemothorax
+paper_guide_chest_critical_trauma_detail,"Scan the injured chest and record air or blood. Support breathing, then use Drain chest when available. If bleeding still needs repair, arrange Medbay."
+paper_guide_chest_critical_continued_watch_caption,Coronary reperfusion (Grade IV)
+paper_guide_chest_critical_continued_watch_detail,"After the exam and 12-lead, confirm heparin and start reperfusion. Watch the monitor for arrest. Repeat the 12-lead to compare ST and T. If stable, discharge or call the ward."
+paper_guide_chest_critical_continued_unclear_caption,When a tracing is inconclusive
+paper_guide_chest_critical_continued_unclear_detail,"A single rhythm strip or a normal first tracing can leave chest pain unresolved. Use the history, vital trends and signs. Hand over with a provisional diagnosis when concern persists."
+paper_guide_chest_critical_continued_jump_ecmo_support,ECMO support
+paper_guide_breathing_heading,Cough and breathlessness
+paper_guide_breathing_dust_caption,Dust irritation
+paper_guide_breathing_dust_detail,"Ask about work and exposure. Use Body exam to check breathing. A mild, improving case may rest and leave. Support breathing and refer if it stays poor."
+paper_guide_breathing_asthma_caption,Asthma exacerbation
+paper_guide_breathing_asthma_detail,Wheeze and hard work of breathing need reassessment. Use airway support and the indicated PulseLift pack. Watch the response before transfer.
+paper_guide_breathing_pneumonia_caption,Pneumonia / chest infection
+paper_guide_breathing_pneumonia_detail,"A wet cough, fever and poor chest rise call for a chest exam and oxygen checks. Serious cases need BroadGuard and ventilator support before Medbay."
+paper_guide_airway_heading,Airway and exposure
+paper_guide_airway_smoke_caption,Smoke or inhalation injury
+paper_guide_airway_smoke_detail,"Use history and chest rise. If support is fitted, check mask seal and exhaled CO₂. Refit the mask if it leaks. Transfer with breathing supported."
+paper_guide_airway_hose_caption,Bag or circuit fault
+paper_guide_airway_hose_detail,Check whether each assisted breath reaches the chest. Reseat a pinched line or review the implant port before calling the problem respiratory failure.
+paper_guide_airway_exposure_caption,Sedative or mixed exposure
+paper_guide_airway_exposure_detail,"Support breathing. Check for a fentanyl patch or confirmed Oxymore use before giving Naloxgone. If two bags came in together, file what the witness saw for Medbay."
+paper_guide_abdominal_heading,Abdominal pain and vomiting
+paper_guide_abdominal_fluid_caption,Gastroenteritis / mild fluid loss
+paper_guide_abdominal_fluid_detail,"Cramping, vomiting and diffuse tenderness can improve with water and rest. Recheck the abdomen and ability to drink before discharge."
+paper_guide_abdominal_appendix_caption,Suspected appendicitis
+paper_guide_abdominal_appendix_detail,Pain can move from the navel to the lower right. Examine and repeat if needed. Persistent focal tenderness supports provisional Medbay referral.
+paper_guide_abdominal_continued_kidney_caption,Suspected kidney infection
+paper_guide_abdominal_continued_kidney_detail,"Urinary pain, chills and flank tenderness suggest infection. Call Medbay. Use BroadGuard and ClearFlow when indicated."
+paper_guide_abdominal_continued_other_caption,Other serious causes
+paper_guide_abdominal_continued_other_detail,Pain after a blow can signal bleeding. Upper abdominal pressure with sweating can come from the heart. Use the relevant exam and equipment.
+paper_guide_neurological_heading,Headache and weakness
+paper_guide_neurological_familiar_caption,Recurrent headache
+paper_guide_neurological_familiar_detail,Ask when it started. A familiar gradual headache with a reassuring exam can settle after quiet rest. Repeat the check before discharge.
+paper_guide_neurological_sudden_caption,Sudden headache / suspected bleed
+paper_guide_neurological_sudden_detail,Sudden peak or new asymmetry calls for Medbay. Record the onset and exam. An initially normal speech and movement check can occur.
+paper_guide_neurological_continued_stroke_caption,Suspected stroke
+paper_guide_neurological_continued_stroke_detail,"Check speech, movement and glucose. Call Medbay early. From Grade III, give Blue Blood at a forearm if the bedside findings support it."
+paper_guide_neurological_continued_sugar_caption,Hypoglycemia
+paper_guide_neurological_continued_sugar_detail,"With sweating or confusion, check finger glucose. Confirm GlucoRescue if indicated and retest. Persistent deficits get a Medbay handover."
+paper_guide_wounds_infection_heading,Infection and allergy
+paper_guide_wounds_infection_burn_caption,Burn or wound infection
+paper_guide_wounds_infection_burn_detail,Examine the skin and cover the burn. Local heat and swelling can call for BroadGuard. Recheck or refer if the pack fails or is missing.
+paper_guide_wounds_infection_sepsis_caption,Systemic infection / sepsis
+paper_guide_wounds_infection_sepsis_detail,"An infected source plus poor circulation, breathing or alertness can be serious. Use the eligible pack and fitted support, then transfer if needed."
+paper_guide_wounds_infection_allergy_caption,Allergic reaction
+paper_guide_wounds_infection_allergy_detail,"After exposure, check rash, voice, chest rise and wrist. Follow the chart’s breathing and PulseLift prompts. Prepare Medbay if still unstable."
+paper_guide_environment_heading,"Heat, cold, power and radiation"
+paper_guide_environment_thermal_caption,Heat or cold exposure
+paper_guide_environment_thermal_detail,"Check the work history and skin. Measure temperature if fitted. As you warm or cool the patient, repeat the reading to follow the trend."
+paper_guide_environment_electric_caption,Electrical injury
+paper_guide_environment_electric_detail,"Disconnect a live cable before touching the patient. Examine the contact site, check pulse and ECG and treat the rhythm. Recheck after any collapse."
+paper_guide_environment_radiation_caption,Radiation exposure
+paper_guide_environment_radiation_detail,Match the worker and exposure badge. Follow the kit isolation prompt. Check the injury and send the matching badge and findings with the crew.
+paper_guide_injuries_heading,Limb injuries
+paper_guide_injuries_dressing_caption,Apply dressing
+paper_guide_injuries_dressing_detail,Basic covers cuts or burns. Topical helps shallow cuts and can wrap heavy bleeding in a pinch. Hemostatic wraps heavy bleeding faster. Fish skin covers eligible burns and cuts.
+paper_guide_injuries_splint_caption,Apply splint
+paper_guide_injuries_splint_detail,"Drag both bone ends to their outlines, then drag the plate across the join. Check circulation before closing the case."
+paper_guide_injuries_joint_caption,Reduce joint
+paper_guide_injuries_joint_detail,"Select the dislocated joint and follow the alignment guide. Recheck the area, then record the diagnosis and disposition."
+paper_guide_bleeding_care_heading,Bleeding and loose debris
+paper_guide_bleeding_care_step_1_caption,Hold pressure
+paper_guide_bleeding_care_step_1_detail,"A shallow cut can be wrapped at once. For heavy bleeding, hold the pad on that wound until the ring fills. Release and choose a bandage."
+paper_guide_bleeding_care_step_2_caption,Clear loose debris
+paper_guide_bleeding_care_step_2_detail,"Use Body exam to uncover the site first. Move each loose chip to the tray. Then hold pressure. For projecting metal, open the deep injury guide."
+paper_guide_bleeding_care_step_3_detail,Choose a bandage. Hold the roll and wind it around the wound. Each full turn adds one layer. Release to secure it when prompted. Keep the remaining roll.
+paper_guide_limb_loss_heading,Major limb loss
+paper_guide_limb_loss_step_1_caption,Hold pressure
+paper_guide_limb_loss_step_1_detail,"Select the stump on the patient. Hold pressure on the wound, then secure the bandage. Check each other injury separately."
+paper_guide_limb_loss_step_2_caption,Open upper-arm cuff
+paper_guide_limb_loss_step_2_detail,Use an intact arm for the cuff and a present fingertip for the probe. Take fresh pressure after dressings are secured. Low pressure may warrant screened blood.
+paper_guide_limb_loss_step_3_caption,Call Medbay
+paper_guide_limb_loss_step_3_detail,"Record limb loss and arrange transfer. If a sealed tissue cassette came with the patient, send it with the crew. The crew can take the patient even when tissue is missing."
+paper_guide_deep_injuries_heading,Hidden bleeding and fragments
+paper_guide_deep_injuries_depth_caption,Internal bleeding
+paper_guide_deep_injuries_depth_detail,A clean coat with abdominal tenderness and poor perfusion can hide bleeding. Scan the tender area. Use compatible blood and arrange source control.
+paper_guide_deep_injuries_continued_fragment_caption,Penetrating injury
+paper_guide_deep_injuries_continued_fragment_detail,Place both braces in the outlined slots to secure the fragment. Recheck pressure and scan for deeper injury before repair or transfer.
+paper_guide_deep_injuries_continued_repair_caption,Source control and recovery
+paper_guide_deep_injuries_continued_repair_detail,Book the crew for a deeper injury or use the powered surgery core when the chart supports it. Blue Blood aids selected recovery cases.
+paper_guide_surgery_core_procedures_heading,Surgery core
+paper_guide_surgery_core_procedures_step_1_caption,Secure fragment
+paper_guide_surgery_core_procedures_step_1_detail,"Check the wound and cuff pressure. At the site, drag a brace to each side of the object. Recheck pressure before transfer."
+paper_guide_surgery_core_procedures_step_2_caption,Capture in surgery core
+paper_guide_surgery_core_procedures_step_2_detail,"Grade IV. Confirm the site on ultrasound, complete blood replacement and check circulation. Dock a capture cassette, align its guide, slide the actuator and lock."
+paper_guide_surgery_core_procedures_step_3_caption,Close with surgery core
+paper_guide_surgery_core_procedures_step_3_detail,"After capture, use a sterile kit to close the site and check pressure again. If the core is unavailable, secure a pressure dressing and tell Medbay the object is out."
+paper_guide_microscope_cradle_heading,Finger reattachment
+paper_guide_microscope_cradle_step_1_caption,Check cassette and ask consent
+paper_guide_microscope_cradle_step_1_detail,"Grade IV. Examine the left hand. Check the cassette's indicator and ask the patient. For transfer, dress the wound and send the cassette along."
+paper_guide_microscope_cradle_step_2_caption,Seat finger in microscope cradle
+paper_guide_microscope_cradle_step_2_detail,"Fit the cradle beside a powered surgery core. Use a sterile coupler. Dock the cassette, line up the finger and coupler, then lock the cradle."
+paper_guide_microscope_cradle_step_3_caption,Check flow at finger
+paper_guide_microscope_cradle_step_3_detail,Wait for the cradle to settle. Check fingertip flow twice and pass both findings to Medbay. The ward will monitor longer-term recovery.
+paper_guide_rhythm_heading,Rhythm and circulation
+paper_guide_rhythm_arrest_caption,Cardiac arrest
+paper_guide_rhythm_arrest_detail,"Check pulse and support breathing. Use CPR if pulseless. Follow AED advice and treat the cause. When the pulse returns, recheck BP and SpO₂."
+paper_guide_rhythm_tachy_caption,Atrial fibrillation / fast rhythm
+paper_guide_rhythm_tachy_detail,"Compare ECG, pulse and pressure. Observe if stable. For a suitable unstable rhythm with a pulse, enable SYNC."
+paper_guide_rhythm_continued_slow_caption,Slow rhythm / low pressure
+paper_guide_rhythm_continued_slow_detail,Check ECG and BP. PulseLift can support a slow rhythm or low pressure during infection care. Recheck after giving it.
+paper_guide_rhythm_continued_salt_caption,Electrolyte disturbance
+paper_guide_rhythm_continued_salt_detail,"Examine the left forearm. Open Check chemistry, collect and dock the sample, then follow the result. Keep up CPR if pulseless and call Medbay."
+paper_guide_rhythm_continued_pulselift_caption,PulseLift
+paper_guide_rhythm_continued_pulselift_detail,"Besides a slow rhythm or low pressure during infection care, it also treats wheezing from airway spasm and allergic reactions. Recheck after giving it."
+paper_guide_implants_heading,Implants and specialist care
+paper_guide_implants_port_caption,Implant malfunction or infection
+paper_guide_implants_port_detail,"Inspect the service port. Findings can call for circuit care, antimicrobial treatment or rhythm support. Watch for changes during transfer."
+paper_guide_implants_ward_caption,Ward transfer and recovery
+paper_guide_implants_ward_detail,"Compare ward notes with current findings. Refit a faulty probe, support breathing if needed, and recheck pressure after moving to the recovery cot."
+paper_guide_implants_scar_caption,Elective scar revision
+paper_guide_implants_scar_detail,"Examine the scar and discuss what the patient wants. Confirm consent, mark the agreed outline and use the surgery core. Defer if they decline."
+paper_guide_specialists_heading,Specialist appointments
+paper_guide_specialists_paragraph_one,"At Grade IV, book a call from the empty bed. For practice, use Open clinic on the title screen. Display your plate and prepare your gear and stock for arrivals from tomorrow. You can defer at the window. For elective scar revision, mark the agreed outline, run the fitted surgery core and recheck."
+paper_guide_specialists_jump_wild_referrals,How to unlock Wild's referrals
+paper_guide_ward_heading,Ward records
+paper_guide_ward_paragraph_one,"With a Grade IV license you can ask the medical supplier to trace old ward records. Keep the copies in your File Box. If a page is missing, ask for it at the empty bed."
+paper_guide_ward_paragraph_two,"Check the maintenance date, the sealed injector and the booked assistant. Practice once before the real case. The chart lists the equipment and the clean set that surgery needs. Stay for the recovery check."
+paper_guide_stock_heading,Supply crates and licensing
+paper_guide_stock_paragraph_one,"Any trade can find gear in a Medical Bay Supply Crate. One in three rolls for gear if it fits. Of those rolls, 70% give M2 with cuff or AED, 23% M3 or manual defib, 6% M4, 1% station. Fit a cell and mount it. A station needs M4."
+paper_guide_stock_paragraph_two,"After the goods and gear, 1 in 4 crates rolls for a pack, syringe or spare tool if space remains. Upgrades at 6, 18 and 40 handovers cost 125, 150 and 175 Credits. You can defer a week."
+paper_guide_stock_jump_counter,How to buy at the counter
+paper_guide_purchase_heading,Buying clinic stock
+paper_guide_purchase_paragraph_one,"Start with BroadGuard, GlucoRescue and two syringes. Sellers can visit from shift two and bring blood bags from Grade III. Leave counter space and check purity. At the bed you can use stock from the cabinet, shop, back room or counter display."
+paper_guide_purchase_paragraph_two,Lost your last bag and mask? From Grade II the next dealer brings one. Ask Wild to introduce the Retired Farmer for seeds. The Retired Chemist sells the sterile bench once you know Farming and Chemistry. Starting trades count.
+paper_guide_invoice_heading,What the patient can pay
+paper_guide_invoice_paragraph_one,Check the budget at intake. The grade and payer set the base fee. The first courier's quote includes a 15-Credit bonus allowance. Check the tray subtotal before dosing. A failed dose still uses the pack and syringe.
+paper_guide_invoice_paragraph_two,"Shortages raise prices and surpluses lower them. Tap-water strips use the household rate. Earlier charges stay fixed. The budget caps the whole bill. Practice is free. After the receipt, return to the counter for the reply."
+paper_guide_growing_heading,Growing your first batch
+paper_guide_growing_paragraph_one,"Grow Sugarpod in a powered hydroponic unit with water. Check the grower for harvest and keep the seed, which inherits its traits. Blend one kernel into an empty 25 mL cylinder. Add 2 mL of Sterile Clarifier for extra yield. Heat on Low to 65 °C."
+paper_guide_growing_paragraph_two,"Put Kotton Fabric in a clean Water Pitcher. Pour the heated batch into that pitcher. Fit the pitcher in the Chem Finisher. Select Configure, choose GlucoRescue extract, then select Output. Each run uses 2 mL. Seal one suitable extract into two packs at the sterile bench."
+paper_guide_heating_heading,On the heating plate
+paper_guide_heating_paragraph_one,"For BroadGuard, blend one Moonmoss frond. Add 1 mL of acidic solution from the red bottle. For a cleaner batch, add 2 mL of Sterile Clarifier before heating. Set the plate to Low and wait for 45 °C."
+paper_guide_heating_paragraph_two,"For PulseLift, blend one Pulsevine tip in a clean cylinder, add 1 mL from the blue bottle of basic solution and heat on Low to 55 °C. For extra yield, add 2 mL of Pulse Stabilizer before heating. Finish the matching extract, then seal it."
+paper_guide_drying_heading,Drying and stocking
+paper_guide_drying_paragraph_one,"For ClearFlow, blend one Frostkelp strip with one Sugarpod kernel. For extra yield, add 2 mL of Pulse Stabilizer. Heat on Low until the kelp salts form at 40 °C, then take the cylinder off the plate. A plain batch can go straight to the evaporator."
+paper_guide_drying_paragraph_two,"Put the feed cylinder in Container, an empty cylinder in Distillate and a charged cell in Battery. Leave it overnight. Put the dry residue from the first cylinder in the Chem Finisher. Two fresh Frostkelp strips also make two syringes at the sterile bench."
+paper_guide_purity_heading,Checking a batch
+paper_guide_purity_paragraph_one,Double-click Medical Supplies (Common or Restricted) for two 10 mL bottles. Measure the reagent with the 1 mL dropper. Read the finished extract before sealing. Both packs keep the purity printed on that batch.
+paper_guide_purity_paragraph_two,"First-dose chances at 50%, 60%, 70%, 80%, 90% and 99% purity are 10%, 25%, 50%, 75%, 90% and 100%. After a failed dose, another dose of the same medicine adds its chance. Two 70% packs guarantee a response if the patient can wait."
+paper_guide_bench_heading,Finishing clinic supplies
+paper_guide_bench_paragraph_one,"On the sterile bench, use a finished PulseLift pack with at least 90% purity to make one PainEase tablet. The plant still goes through the usual chemistry route before you can seal the pack."
+paper_guide_bench_paragraph_two,At Grade IV the same refined pack and one tilapia skin graft make Clinic Biogel. Fish breeders can supply the graft. The vascular follow-up can use this gel or the sponsored Blue Blood. Ordinary donor blood is a separate item.
+paper_guide_compounds_heading,Pressor Bridge
+paper_guide_compounds_paragraph_one,"Grade III. At the sterile bench, combine refined Pulsevine and stabilized Frostkelp fractions with a full bottle of Sterile Clarifier. Get the reagent by opening Medical Supplies. Make both fractions in the Chem Finisher."
+paper_guide_compounds_paragraph_two,Use Medicines after a current low pressure reading with a pulse. Recheck pressure and ECG while the effect lasts. The temporary rise buys time to treat the cause.
+paper_guide_rhythm_buffer_heading,Rhythm Buffer
+paper_guide_rhythm_buffer_paragraph_one,"Grade IV. Combine refined Pulsevine and Moonmoss fractions with a full bottle of Pulse Stabilizer and a sterile cartridge. At the bench, make cartridges from a sealed box of Medical Supplies."
+paper_guide_rhythm_buffer_paragraph_two,"Review the referring strips and attach ECG. The compound can buy time between episodes, and pressure may fall. Take a fresh pressure. The receiving team still needs the chart and patient."
+paper_guide_rhythm_buffer_jump_epinephrine,Epinephrine ›
+paper_guide_epinephrine_heading,Epinephrine
+paper_guide_epinephrine_paragraph_one,Grade IV. Buy it from the medicine dealer or use the sterile bench. Combine refined Pulsevine and Sugarpod fractions with a full bottle of Sterile Clarifier and a sterile cartridge.
+paper_guide_epinephrine_paragraph_two,"Check the pulse. For no pulse or confirmed low BP, give a pack from Medicines or a forearm. Use a fresh cuff reading or a sustained low arterial reading. Indicated doses are billed on paid visits. Wait for the effect to wear off before repeating. Max two packs. Recheck BP and treat the cause."
+paper_guide_native_medicines_heading,Native medicines
+paper_guide_native_medicines_wounds,"For a minor scrape, examine the site first. Nightingale's Salve is optional for comfort. Rubbing Alcohol prepares the intact skin around the wound. Dress and recheck the wound."
+paper_guide_native_medicines_monitored,"Grade II. Record a local infection and dress the site before giving Phagimycin. For selected injury pain, fit ECG and a finger probe before using Oxymore or Nomore. Reassess breathing."
+paper_guide_native_medicines_exposure,"Grade III. Ask before giving Synaprest at a dependence follow-up. For suspected exposure, support breathing. If a coworker brings a packet or lunch tin, ask what they saw and check what they brought."
+paper_guide_native_medicines_graft_roe,Grade III. Use unfertilized graft roe on a minor scrape before wrapping.
+paper_guide_supplier_counter_heading,Buying at the counter
+paper_guide_supplier_counter_paragraph_one,"Wait for the seller to set out the goods. Drag the item from the shelf onto the pale-green worktop just below it. Open the tablet. If the total still reads 0, check that the worktop has room and that the item landed there."
+paper_guide_supplier_counter_paragraph_two,"You can also hold Left Ctrl and click the item. If you changed your keys, use the one set for Quick move to inventory. This can move the whole stack. Check the item, quantity and total on the tablet, then press Buy."
+paper_guide_wild_referrals_phone,"On the shop phone, call Joe Wild's Assistant from Quick Dial. No entry yet? Dial 8376 from Wild's card. Choose [Browse Wild's Service]."
+paper_guide_wild_referrals_complex,Grade II · Put the neon sign by your license for up to one more patient a day. Wild’s Basic tab → Doctor: buy Complex care referrals (350) to take complex cases and visit the Night Relief Desk.
+paper_guide_wild_referrals_overflow,"Grade IV · With the shop paid off and Complex care unlocked, buy Ward overflow referrals (2,000) in Basic → Doctor. Book through Ward transfers at the empty bed."
+paper_guide_wild_referrals_quote,"Pay the price shown. Favor goes first, then Credits."
+paper_guide_satisfaction_care_caption,What costs points
+paper_guide_satisfaction_care_detail,"A late pulse check, time spent bleeding or a delay calling Medbay can cost points. For limb injuries, it matters how soon recovery starts."
+paper_guide_satisfaction_reason_caption,Read the last marker
+paper_guide_satisfaction_reason_detail,Open Case review and select the last Disposition marker for the score. Missing treatment that forces transfer halves the fee and bonus.
+paper_guide_satisfaction_bonus_caption,The paid bonus
+paper_guide_satisfaction_bonus_detail,"Multiply the score by 15% and round down. At 80/100 the bonus is 12 Credits. If fees, supplies and procedures leave only 5 in the budget, you get 5."
+paper_guide_pulmonary_embolism_heading,Pulmonary embolism
+paper_guide_pulmonary_embolism_care_caption,Listen and examine
+paper_guide_pulmonary_embolism_care_detail,Ask about recent immobility and pain on breathing. Look for rapid breaths with equal air entry on both sides.
+paper_guide_pulmonary_embolism_reason_caption,Pressure and exhaled CO₂
+paper_guide_pulmonary_embolism_reason_detail,A large clot can lower blood pressure and end-tidal CO₂. Chest ultrasound may show strain on the right heart.
+paper_guide_pulmonary_embolism_bonus_caption,Read the transfer scan
+paper_guide_pulmonary_embolism_bonus_detail,"After the history and exam, read the CT under Interview or at the chest. Check bleeding history at the chest. If needed, record CT-confirmed PE."
+paper_guide_pe_treatment_heading,Treating pulmonary embolism
+paper_guide_pe_treatment_care_caption,Before heparin
+paper_guide_pe_treatment_care_detail,"Use heparin at the forearm if eligible. With active bleeding, withhold it. If stable and out of stock, choose Refer without heparin."
+paper_guide_pe_treatment_reason_caption,Treat the obstruction
+paper_guide_pe_treatment_reason_detail,"With confirmed PE and shock, select the chest to call the PE catheter team. The team can remove the clot even with active bleeding."
+paper_guide_pe_treatment_bonus_caption,Reassess before handover
+paper_guide_pe_treatment_bonus_detail,"After heparin in a stable case, or clot removal in shock, observe 10 game seconds. Repeat the chest exam before Medbay handover."
+paper_guide_ecmo_support_care_caption,Fit the Grade IV console
+paper_guide_ecmo_support_care_detail,Fit the 4 × 3 console in the rack and connect power. Use the ECMO unit at lower right or open Support. A power cut clamps the circuit.
+paper_guide_ecmo_support_reason_caption,Choose VV or VA
+paper_guide_ecmo_support_reason_detail,VV supports oxygenation when the lungs fail and a pulse remains. VA supports oxygenation and blood flow when the heart cannot pump.
+paper_guide_ecmo_support_bonus_caption,Disconnect ECMO
+paper_guide_ecmo_support_bonus_detail,"Treat the cause. Recheck pulse, pressure and oxygen. Open the console and choose Disconnect ECMO when ready. The console stays on its rack."
+paper_jackson_slip_letterhead,S-17  /  02:25
+paper_jackson_slip_paragraph_one,"The regulator is mine. He signed at 01:40. I signed at 02:25. One deck and forty-five minutes apart, and those two slips never sat side by side. Only the first went downstairs, so the trial stopped there. She walked off that ward on her own. The log never left the night ward. If he'd come and asked me, I'd have told him."
+paper_jackson_slip_paragraph_two,"The practice bed is ready. After the move, check again the way I did. — J."
+paper_s17_night_log_letterhead,MEDBAY  /  NIGHT WARD
+paper_s17_night_log_heading,S-17  •  Observation
+paper_s17_night_log_paragraph_one,01:40  /  Implant drive stopped. Regulator trace steady. Patient transferred on the first reading. The bed monitor went with her.
+paper_s17_night_log_paragraph_two,02:25  /  Oxygen dipped in recovery. Assisted breathing brought it back. The next cuff reading held. We waited for both readings before we signed. — J.
+paper_silva_archive_card_letterhead,MEDBAY ARCHIVE  /  S-17
+paper_silva_archive_card_heading,Second carbon
+paper_silva_archive_card_paragraph_one,"Sentinel Collapse Disorder. Regulator trial interrupted. The bedside chart ends at transfer, 01:40. The recorder ran through the night. The trace changed again at 02:25."
+paper_silva_archive_card_paragraph_two,The recovery log is missing from this file.
+paper_silva_archive_card_margin_note,01:40 · 02:25 — We signed for her transfer. Who checked on her after that?
+paper_silva_case_note_letterhead,FROM SILVA  /  PERSONAL
+paper_silva_case_note_heading,For the doctor on duty
+paper_silva_case_note_paragraph_two,"I had her pressure at handover. I’d like to know what they got when they checked again. The ward won’t open its records to a retired man, but it will to a Grade IV plate. I should have told you that was part of it. I’m glad you took the clinic on. Thank you. — Silva"
+paper_silva_case_note_overleaf,Overleaf
+paper_silva_case_note_doctor_line,—
+glass_none,MONITOR —
+glass_power_off,POWER OFF
+glass_leads_off,LEADS OFF
+glass_probe_off,PROBE OFF
+glass_no_signal,NO SIGNAL
+glass_weak,WEAK SIGNAL
+glass_pulse_wait,AWAIT PULSE
+glass_held,LAST   AWAIT PULSE
+glass_sample_wait,AWAIT SAMPLE
+glass_line_off,LINE OFF
+glass_cpr_noise,CPR ARTIFACT
+glass_cpr_est,CPR EST
+glass_cpr_alarm,CPR EST   {0}
+glass_restore,RESTORING
+glass_zero,ZERO
+glass_measuring,MEAS
+glass_error,ERR
+glass_low,! LOW
+glass_low_urgent,!! LOW
+glass_high,! HIGH
+glass_high_urgent,!! HIGH
+glass_pulseless,!! NO PULSE
+glass_apnea,!! APNEA
+glass_rhythm,!! RHYTHM
+glass_last,LAST
+glass_off,OFF
+glass_pr_tone,PR TONE
+glass_ecg_tone,ECG TONE
+glass_muted,ALM OFF
+glass_silence,ALM {0} s
+flow_resus,Resuscitating
+flow_reassessment,Reassessment
+flow_treat,Treatment
+flow_focused,Focused assessment
+flow_initial,Initial assessment
+flow_emergency,Emergency
+flow_back,Resume task
+flow_shortcuts,Shortcuts
+flow_back_care,Back to care
+flow_tests,Tests
+flow_procedures,Procedures
+flow_site,Site actions
+flow_treat_site,Treat this site
+flow_pump,Pump / blood
+flow_more,More procedures
+flow_exposure,Exposure & transport
+flow_emergency_controls,Emergency controls
+flow_fit_defib,Fit a defibrillator to the bedside rack.
+flow_fit_ecmo,Fit ECMO to the bedside rack.
+flow_medicine,Medicine list
+flow_nibp,NIBP · pressure cuff
+flow_scan,Ultrasound
+flow_lab,Chemistry
+flow_empty,Empty slot
+flow_slot,Choose shortcut {0}
+flow_slots,Pick a slot to change its shortcut.
+flow_manual,Emergency · manual
+flow_auto,Emergency · auto
+flow_guideoff,Guidance · off
+flow_guideon,Guidance · on
+flow_fixed,Quick care · pinned
+flow_context,Quick care · contextual
+flow_animoff,Filing animation · off
+flow_animon,Filing animation · on
+flow_reset,Restore defaults
+flow_done,Done
+flow_vent_on,Ventilator running
+flow_view_chart,View chart
+flow_ecmo_support,ECMO support
+flow_overview,Overview
+flow_interview,Interview
+flow_care,Care
+flow_dx,Dx & plan
+flow_next,Review next step
+flow_nobill,Practice · no bill or reputation change.
+flow_settle,The fee is shown after care.
+flow_cost,{0} · Costs {1} Cr · Limit {2} Cr
+flow_practice,The review shows treatment and satisfaction.
+flow_flat,Flat fee. Review the patient's satisfaction after care.
+flow_reduced,Assessment only. The fee and potential bonus are reduced.
+flow_bonus,"Satisfaction bonus up to {0} Cr, within the payer's limit. Avoidable delays or harm can reduce it."
+flow_crew_ready,Crew ready to take over.
+flow_handover_ready,Ready for handover.
+flow_revise,Review {0} · {1}
+flow_exam_where,Choose Body exam at the lower left.
+flow_blocked,Blocked · {0}
+flow_local,Local care
+flow_medbay,Medbay
+flow_plan_cost,Plan & costs
+flow_aed,AED
+paper_guide_contents_jump_ecmo_support,ECMO
+flow_pump_path,Open {0} and select {1}.
+flow_locker_path,I'll file the account in Procedures under Exposure & transport.
+flow_report_path,I'll open Interview in the chart and choose what to send.
+flow_ct_path,I'll open Interview in the chart and select Read transfer scan.
+flow_discuss,"While they rest, I can ask about Synaprest under Interview in the chart."
+flow_discuss_leave,Ready for discharge. I can still offer Synaprest under Interview in the chart.
+flow_still,Observation paused · {0}
+flow_defer,Wait for stable readings. Observation restarts on its own.
+flow_timed,Observing · {0}s left
+flow_team_due,Treatment in progress · {0}s
+flow_after_pe,"Watch for {0}s, then examine the chest again."
+flow_recover,The readings changed. Check oxygen and pressure. Observation restarts when stable.
+flow_rest_done,Ready to reassess
+flow_check_oxygen,Check oxygen
+flow_check_bp,Recheck pressure
+flow_cost_detail,View costs
+flow_rack_help,{0} Check the equipment rack. The medical supplier sells devices.
+flow_stock_help,{0} Check shop stock or restock at the Night Desk.
+flow_cell_help,{0} Check the device's power slot on the rack.
+flow_empty_lot,No usable {0} in shop stock.
+flow_case_alt,{0} You can call Medbay below.
+flow_checklead,Connect the ECG leads at Chest or under Tests.
+flow_review_dressing,Review dressing
+flow_review_pressure,Review pressure
+flow_review_dose,Review medication
+flow_review_scan,Review scan
+flow_review_treatment,Review treatment
+flow_review_pulse,Review pulse
+flow_shuttle_eta,Shuttle ETA · {0}s
+flow_shuttle_here,Shuttle at the door
+flow_shuttle_handover,Hand over to shuttle
+flow_shuttle_change,Switch to staffed transport
+flow_medbay_below,Need monitoring on the way? Use Call Medbay below.
+flow_shuttle_ready,The shuttle is here. Hand over both tracings.
+flow_budget_preview,Service {0} Cr · Satisfaction bonus up to {1} Cr after costs. Delays or harm can lower it.
+flow_budget_full,Service {0} Cr. Costs and fees reach the limit. No room for a bonus.
+flow_budget_limited,Assessment only · Service {0} Cr · Bonus up to {1} Cr. Both are reduced for this handover.
+flow_pump_select,"Choose a forearm, then {0}."
+flow_pump_confirm,Check the arm and confirm.
+flow_pump_need,Fluid support · {0}
+flow_art_path,"In {0}, select {1}."
+flow_infusing,Infusing
+flow_transfusing,Transfusing
+flow_emergency_block,{0} · Open {1}
+flow_urgent_exam,I’ll finish the exam once they’re stable.
+flow_ecmo_review,I’ll check the ECMO console before handover.
+flow_thermal_time,Temperature response · {0}s
+flow_thermal_thought,I'll watch their temperature first.
+flow_before_discharge,Before discharge · {0}
+flow_review_temperature,Review temperature
+flow_warming,Warming started.
+flow_cooling,Cooling started.
+flow_ecg_live,ECG connected.
+flow_pulse_options,{0} or {1}
+flow_pulse_hand,Select a hand. Use the probe or check the pulse.
+guide_core_01,Wrap and measure
+guide_core_02,NIBP · repeat reading
+guide_core_03,SYNC on
+guide_core_04,Shock delivered · no conversion
+guide_core_05,Pick a pad or drag it.
+guide_core_06,Pad {0} · tap its outline
+guide_core_07,All tests
+guide_core_08,This site only
+guide_core_09,Switch to {0}
+guide_core_10,Examine before dosing
+guide_core_11,Exam needed
+guide_core_12,In stock
+guide_gestures_01,Show demo
+guide_gestures_02,Sample ready. Tap the slot on the right to run the test.
+guide_core_13,All medicines
+guide_exit_01,Open emergency controls
+guide_exit_02,Open pump / blood
+guide_exit_03,Start full exam
+guide_exit_04,Diagnosis missing · Record it
+guide_exit_05,Check recorded diagnosis
+guide_exit_06,Choose a diagnosis on the left.
+guide_exit_07,Choose a bag on the left.
+guide_exit_08,Observing · {0}s left · No action needed
+guide_exit_09,"I'll let them rest, then ask how they feel."
+guide_exit_10,"Once they’re stable, observation resumes on its own."
+guide_exit_11,{0} selected · Choose {1}.
+guide_exit_12,"Check the forearm, choose a bag and confirm."
+guide_core_14,Chemistry result
+guide_devices_01,Gear map
+guide_devices_02,Hide labels
+guide_devices_03,Fitted
+guide_devices_04,Check monitor
+guide_devices_05,Ask the medical supplier for this device.
+guide_devices_06,Open the rack and move this device into it.
+guide_devices_07,Check the device's power source on the rack.
+guide_devices_08,Highlighted below on the equipment rack.
+guide_devices_09,Checkout · {0} Credits
+guide_devices_10,Check the basket
+guide_devices_11,Drag supplies here from the shelf
+guide_core_15,No bag available. Tap a locked option to see why.

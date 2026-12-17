@@ -291,11 +291,11 @@ namespace ProbablyStolenDoctor.Clinic
             if (CardiovascularVisit) { ScoreCardiovascular(); return; }
             if (EmbolismVisit || EsophagealRuptureVisit)
             {
-                int score = 70 + (int)Math.Round(25 * Clamp((85 - _medbayCalledAt) / 65,0,1));
-                SetReviewedSatisfaction(score,SatisfactionReason.UrgentReferralMaximum,
-                    score < 95 ? SatisfactionReason.TransferRequestDelayed : SatisfactionReason.None);
+                int score = 75 + (int)Math.Round(25 * Clamp((85 - _medbayCalledAt) / 65,0,1));
+                SetReviewedSatisfaction(score,
+                    score < 100 ? SatisfactionReason.TransferRequestDelayed : SatisfactionReason.None);
             }
-            else SetReviewedSatisfaction(90,SatisfactionReason.FixedDischarge);
+            else SetReviewedSatisfaction(100);
             _view.SettlementNote = EsophagealRuptureVisit ? "Medbay received the chest findings and is taking the patient for surgical review." :
                 PulmonaryTransferVisit ? "Medbay received the pulmonary embolism record for monitored care." :
                 EmbolismVisit ? "Medbay received the findings and is checking for a lung clot." :

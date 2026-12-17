@@ -8,7 +8,7 @@ namespace ProbablyStolenDoctor.UI
 {
     public sealed partial class BedsideView
     {
-        private enum WardChartPage { History, Exposure, Findings, Care }
+        private enum WardChartPage { History, Exposure, Findings, Care, Overview, Destination }
 
         private static readonly string[] WardChartTabs = { "History", "Exposures", "Exam findings", "Care log" };
         private static readonly int[] WardChartTabWidths = { 76, 90, 132, 76 };
@@ -62,6 +62,18 @@ namespace ProbablyStolenDoctor.UI
         {
             var housing = ActiveMonitorBounds;
             DrawBedsideMonitor(_session,_model,housing);
+            if (Workflow && _wardChartOpen && !CareReviewOpen)
+            {
+                // The chart leaves a short strip above the patient. Keep a measured
+                // finding and a device warning visible together, off the right cart.
+                bool clinical=!String.IsNullOrEmpty(_clinicalAlert);
+                bool technical=!String.IsNullOrEmpty(_technicalAlert) && _technicalAlert!=_clinicalAlert;
+                var line=new Rect(465,49,334,clinical && technical ? 23 : 46);
+                if (clinical) DrawAlertPlate(line,_clinicalAlert,_observedCritical);
+                if (clinical) line.y+=line.height;
+                if (technical) DrawAlertPlate(line,_technicalAlert,false);
+                return;
+            }
             var warning = new Rect(housing.x,housing.yMax+8,housing.width,56);
             if (!String.IsNullOrEmpty(_clinicalAlert))
             {
@@ -80,11 +92,19 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawWardBehindChart(float scale,float left,float top)
         {
-            if (Event.current.type != EventType.Repaint) return;
-            if (_scene.Image != null) DrawWardCanvas(scale,left,top);
-            DrawPatientDressings();
-            if (!_session.View.SettlementReady) DrawWardDevices(false,artworkOnly:true);
+            bool side = Workflow && _wardChartOpen && !_diagnosisOpen && !QuickCareOpen && !CareReviewOpen && !_handbookOpen;
+            bool repaint=Event.current.type==EventType.Repaint;
+            if (!side && !repaint) return;
+            if (repaint && _scene.Image!=null) DrawWardCanvas(scale,left,top);
+            if (repaint) DrawPatientDressings();
+            bool active=side && GUI.enabled && !Paused && !_hostPaused && !_session.PowerNeedsIsolation;
+            if (!_session.View.SettlementReady) DrawWardDevices(active,leftActive:false,artworkOnly:!side);
             WardChartObject(false,artworkOnly:true);
+            if (side)
+            {
+                DrawRoomBodyTargets(active);
+                DrawWardMonitorTarget(active);
+            }
         }
 
         private void DrawChartScreen(bool canAct,bool pickingDiagnosis,bool pinning,bool paperInChart)
@@ -99,33 +119,52 @@ namespace ProbablyStolenDoctor.UI
                 ResetWardNotePages();
             }
             DrawWardChartPaper();
-            ReportLabel(WardChartTitle,Texts.T("Patient chart"),_reportTitle);
+            bool followup=!Workflow && !pickingDiagnosis && !pinning && _shopContext && LiveCare && RecoveryDate>0 &&
+                RecoveryKey!=null && (_session.RecoveryReturnOffer || ReturnAgreed);
+            var title=WardChartTitle;
+            if (followup) title.width=148;
+            ReportLabel(title,Texts.T("Patient chart"),_reportTitle);
+            if (followup && ReportButton(new Rect(188,50,154,WardControlHeight),
+                Format(ReturnAgreed ? "Booked · day {0}" : "Follow-up · day {0}?",RecoveryDate),
+                canAct && !ReturnAgreed && !_session.View.HandsBusy))
+            {
+                ReturnAgreed=true;
+                ModHelper.SetModDataBool(DoctorMod.ModId,RecoveryKey+".return-agreed",true);
+            }
             if (pickingDiagnosis) { DrawWorkingDiagnosis(); return; }
             if (pinning) { DrawQuickCarePanel(canAct); return; }
             if (ReportButton(WardChartClose,Texts.T("Close"),canAct)) { CloseWardChart(); return; }
 
             bool live = canAct && LiveCare && !LessonReadyToFile;
-            bool nextStepInHistory = live && _wardChartPage != WardChartPage.History &&
-                (_session.ChartHistoryActionsPending || _wardChartPage != WardChartPage.Exposure && _session.ChartExposurePending);
-            float tabX = WardChartNotes.x;
-            for (int index = 0; index < WardChartTabs.Length; index++)
+            if (Workflow) DrawWorkPages(canAct);
+            else
             {
-                var page = (WardChartPage)index;
-                int width = WardChartTabWidths[index];
-                var tab = new Rect(tabX,94,width,WardControlHeight);
-                tabX += width+6;
-                if (!ReportButton(tab,Texts.T(WardChartTabs[index]),canAct,
-                    selected:page == _wardChartPage,tab:true,actionReady:page == WardChartPage.History && nextStepInHistory)) continue;
-                if (page == _wardChartPage) continue;
-                _wardChartPage = page;
-                ResetWardNotePages();
-                _bodyExamReportStart = 0;
+                bool nextStepInHistory = live && _wardChartPage != WardChartPage.History && _session.ChartHistoryActionsPending;
+                bool nextStepInExposure = live && !nextStepInHistory && _wardChartPage != WardChartPage.History &&
+                    _wardChartPage != WardChartPage.Exposure && _session.ChartExposurePending;
+                float tabX = WardChartNotes.x;
+                for (int index = 0; index < WardChartTabs.Length; index++)
+                {
+                    var page = (WardChartPage)index;
+                    int width = WardChartTabWidths[index];
+                    var tab = new Rect(tabX,94,width,WardControlHeight);
+                    tabX += width+6;
+                    if (!ReportButton(tab,Texts.T(WardChartTabs[index]),canAct,
+                        selected:page == _wardChartPage,tab:true,actionReady:page == WardChartPage.History && nextStepInHistory ||
+                            page == WardChartPage.Exposure && nextStepInExposure)) continue;
+                    if (page == _wardChartPage) continue;
+                    _wardChartPage = page;
+                    ResetWardNotePages();
+                    _bodyExamReportStart = 0;
+                }
             }
 
             // A slip lands among the tabs. Paint it over their opaque faces and below the chart entries.
             if (paperInChart) DrawPaperMotion();
             switch (_wardChartPage)
             {
+                case WardChartPage.Overview: DrawWorkOverview(canAct); break;
+                case WardChartPage.Destination: DrawWorkDestination(canAct); break;
                 case WardChartPage.History: DrawWardChartHistory(canAct,live); break;
                 case WardChartPage.Exposure: DrawWardChartHistory(canAct,live,exposure:true); break;
                 case WardChartPage.Findings: DrawWardChartExam(canAct); break;
@@ -133,7 +172,19 @@ namespace ProbablyStolenDoctor.UI
             }
 
             var strips = _session.CareJournal.Strips;
-            if (strips.Count > 0 && ReportButton(WardChartPin,Format("Rhythm strips · {0}",strips.Count),canAct))
+            if (Workflow && _wardChartPage==WardChartPage.Findings)
+            {
+                if (ReportButton(WardChartPin,Texts.T("Exposures"),canAct,actionReady:_session.ChartExposurePending))
+                {
+                    _wardChartPage=WardChartPage.Exposure;
+                    ResetWardNotePages();
+                }
+            }
+            else if (Workflow && _wardChartPage==WardChartPage.Exposure)
+            {
+                if (ReportButton(WardChartPin,Texts.T("Exam findings"),canAct)) _wardChartPage=WardChartPage.Findings;
+            }
+            else if (strips.Count > 0 && ReportButton(WardChartPin,Format("Rhythm strips · {0}",strips.Count),canAct))
                 OpenCurrentStrips();
 
             if (_session.View.Stage == ClinicStage.AwaitingAdmission)
@@ -149,7 +200,15 @@ namespace ProbablyStolenDoctor.UI
                     if (LiveCare) CloseWardChart();
                 }
             }
-            else if (LiveCare && !LessonReadyToFile && _session.NeedsWorkingDiagnosis && ReportButton(WardDiagnosisEntry,
+            else if (Workflow && _wardChartPage != WardChartPage.Destination && _session.NeedsWorkingDiagnosis)
+            {
+                if (ReportButton(WardDiagnosisEntry,Texts.T("Select diagnosis"),live))
+                {
+                    _wardChartPage=WardChartPage.Destination;
+                    _diagnosisOpen=true;
+                }
+            }
+            else if (!Workflow && LiveCare && !LessonReadyToFile && _session.NeedsWorkingDiagnosis && ReportButton(WardDiagnosisEntry,
                 Texts.T("Select diagnosis"),live,actionReady:_session.ChartDiagnosisPending)) _diagnosisOpen = true;
         }
 
@@ -216,7 +275,7 @@ namespace ProbablyStolenDoctor.UI
             bool workOrder = interview && _session.SecondWorkOrderVisit;
             bool scan = interview && (_session.PulmonaryTransferVisit && !_session.PulmonaryScanRead ||
                 _session.EsophagealTransferScanAvailable && !_session.EsophagealTransferScanRead);
-            bool inspect = LiveCare && _session.HasExposureClue && !_session.ExposureExamined;
+            bool inspect = LiveCare && (exposure || !Workflow) && _session.HasExposureClue && !_session.ExposureExamined;
             int patientRows = patientAction ? 1 : 0, companionRows = companionAction ? 1 : 0;
             int doctorRows = workOrder ? WorkOrderChartRows : scan || inspect ? 1 : 0;
             int controlRows = patientRows + companionRows + doctorRows;

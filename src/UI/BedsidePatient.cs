@@ -25,19 +25,7 @@ namespace ProbablyStolenDoctor.UI
             }
         }
 
-        private Rect WardFindingStatusBounds
-        {
-            get
-            {
-                const float gap = 8;
-                float top = ProjectWardArt(WardDefibrillatorArt).yMax+gap;
-                float left = ActiveMonitorBounds.x;
-                float right = ProjectWardArt(WardPumpArt).x-gap;
-                Rect equipment = EcmoConsoleVisible ? WardEcmoArt : WardCompressorArt;
-                float bottom = ProjectWardArt(equipment).y-gap;
-                return new Rect(left,top,right-left,bottom-top);
-            }
-        }
+        private Rect WardFindingStatusBounds => WardUpright ? new Rect(20,530,454,61) : new Rect(829,636,413,45);
 
         // The camera also contains the far wall and monitor stand. Crop the active patient's bed
         // in the same aspect ratio, keeping the chest, mask, hand and feet in the visible frame.
@@ -86,7 +74,7 @@ namespace ProbablyStolenDoctor.UI
         }
 
         private void DrawPatientBed(bool empty,bool active,bool wardDevices = false,bool coveredWard = false,
-            bool examSlipUnderControls = false)
+            bool examSlipUnderControls = false,bool dockOpen=false)
         {
             bool large = !empty && !HasSilvaVisit;
             bool ward = InteractiveWard;
@@ -96,8 +84,8 @@ namespace ProbablyStolenDoctor.UI
                 if (!ward && _scene.Image != null) GUI.DrawTexture(EmptyBedRect,_scene.Image,ScaleMode.ScaleToFit);
                 if (ward) DrawWardDevices(false,includeDiagnostics:false,artworkOnly:coveredWard);
                 string intake = Texts.T(_vacantBedHint);
-                bool showIntake = !string.IsNullOrEmpty(intake) && (!ward || intake != EmptyBedThought());
-                var vacant = new Rect(20,64,showIntake ? ward ? 568 : 775 : 202,showIntake ? 83 : 38);
+                bool showIntake = !VacantPreferences && !string.IsNullOrEmpty(intake) && (!ward || intake != EmptyBedThought());
+                var vacant = new Rect(20,64,showIntake ? ward ? 400 : 775 : 202,showIntake ? 83 : VacantPreferences ? 34 : 38);
                 Fill(vacant,Background);
                 ReadableLabel(new Rect(31,67,vacant.width-28,29),Texts.T("Vacant bed"),_title);
                 if (showIntake) ReadableLabel(new Rect(31,101,vacant.width-28,45),intake,_label);
@@ -110,22 +98,36 @@ namespace ProbablyStolenDoctor.UI
             }
             if (RoomBedside && Event.current.type==EventType.Repaint) DrawPatientDressings();
             bool accessoryBlocksProps = InteractiveWard && AccessoryAtSite;
-            if (wardDevices) DrawWardDevices(active && !_wardChartOpen && !_defibOpen && !_compressorOpen &&
-                !_session.PowerNeedsIsolation,leftActive:!accessoryBlocksProps,artworkOnly:coveredWard);
+            if (ward && !HasSilvaVisit && _session.View.SettlementReady)
+            {
+                DrawWardDevices(false,artworkOnly:true);
+                if (!coveredWard) DrawWardChartObject(!_hostPaused && !Paused && ControlsAvailable);
+                return;
+            }
+            if (wardDevices) DrawWardDevices(active && !_wardChartOpen && (dockOpen || !_defibOpen && !_compressorOpen) &&
+                !_session.PowerNeedsIsolation,leftActive:!accessoryBlocksProps && !dockOpen,artworkOnly:coveredWard && !dockOpen);
+            if (wardDevices && LiveCare && WardUpright && Event.current.type==EventType.Repaint)
+                DrawSupportLines();
+            if (dockOpen)
+            {
+                WardChartObject(false,artworkOnly:true);
+                DrawRoomBodyTargets(active);
+                return;
+            }
             if (LessonReadyToFile)
             {
                 if (ward) DrawWardChartObject(!Paused && !_hostPaused && ControlsAvailable);
                 else DrawLegacyStripFile(!Paused && !_hostPaused && ControlsAvailable);
                 return;
             }
-            if (_session.WardMovedAt >= 0)
+            if (_session.WardMovedAt >= 0 && !(Workflow && _session.View.CprActive))
             {
                 var cot = WardUpright ? new Rect(430,60,179,34) : new Rect(425,65,179,34);
                 if (!DrawWardPlate(cot)) Fill(cot,Panel);
                 DrawCotIcon(new Rect(cot.x+4,cot.y+1,34,31));
                 ReadableLabel(new Rect(cot.x+43,cot.y,134,34),Texts.T("Recovery cot"),_small);
             }
-            if (active && _session.View.CprActive)
+            if (active && _session.View.CprActive && !Workflow)
                 DrawCompressionCue(WardUpright ? new Rect(433,60,369,36) : ward ? WardCompressionCue : null);
             if (coveredWard) return;
             if (ward)
@@ -137,7 +139,7 @@ namespace ProbablyStolenDoctor.UI
                 RoomBedside ? new Rect(70,326,124,34) : new Rect(673,65,122,34),Texts.T("Case notes"),true))
                 _selectedPart=BodyPart.None;
             if (LiveCare && !ward) DrawPatientHistoryActions(active);
-            if (_session.OneRideVisit && (ward || !_session.HasWitnessSlip && !_session.SecondWorkOrderVisit))
+            if (!Workflow && _session.OneRideVisit && (ward || !_session.HasWitnessSlip && !_session.SecondWorkOrderVisit))
                 DrawOneRideControl(active);
             if (active && AnatomyVisible && !_bodyExamListOpen)
             {
@@ -149,6 +151,11 @@ namespace ProbablyStolenDoctor.UI
             }
             DrawRoomBodyTargets(active);
             if (_chestPadsOpen) return;
+            if (Workflow)
+            {
+                if (DrawWorkArea(active)) return;
+                DrawWorkShortcuts(active);
+            }
             if (active && AnatomyVisible)
             {
                 if (_session.SiteAbsent(_selectedPart)) _selectedPart = BodyPart.None;
@@ -177,7 +184,7 @@ namespace ProbablyStolenDoctor.UI
                 }
                 DrawLocalFindings(active);
                 DrawStrokeSiteCare(active);
-                DrawCirculationMedicine(active);
+                if (!Workflow || !_session.View.CuffMeasuring) DrawCirculationMedicine(active);
                 if (_selectedPart == BodyPart.Head && large && !_session.PowerNeedsIsolation) DrawThermometerOpener(active);
             }
             else if (!ward && LiveCare && _session.SecondWorkOrderVisit)
@@ -312,6 +319,8 @@ namespace ProbablyStolenDoctor.UI
                         BodyAction(second,_attachOx,permitted && !v.OximeterConnected,ClinicalAction.AttachOximeter);
                     else if (_silvaVisit == SilvaEncounter.Farewell)
                         DrawSilvaSupport(second,permitted);
+                    else if (ForearmLineVisible)
+                        WorkTest(second,CriticalAction.Arterial,permitted);
                     if (CriticalGlucoseAtHand) DrawGlucoseAction(third,permitted);
                     break;
                 case BodyPart.RightUpperArm:
@@ -325,8 +334,8 @@ namespace ProbablyStolenDoctor.UI
         {
             foreach (var part in ChartOrder)
             {
-                int layers=_session.DressingLayersApplied(part);
-                if (layers<=0 || _session.SiteAbsent(part) || !TryProjectPatientSite(part,out var point)) continue;
+                if ((_session.DressingLayersApplied(part)==0 && !_session.GraftInPlace(part)) ||
+                    _session.SiteAbsent(part) || !TryProjectPatientSite(part,out var point)) continue;
                 BodyPart along=part switch
                 {
                     BodyPart.LeftHand or BodyPart.LeftUpperArm => BodyPart.LeftForearm,
@@ -378,7 +387,7 @@ namespace ProbablyStolenDoctor.UI
             }
             if (_session.IsNativeMedicineChart)
             {
-                bool decision = _session.CanDiscussRecovery;
+                bool decision = _session.CanDiscussRecovery || _session.RecoveryDosePending;
                 string caption = decision ? "Discuss a recovery plan" :
                     _session.StockRoomExposure ? "Ask what the coworker saw" :
                     _session.FaintingFollowup ? "Check for dizziness" :
@@ -401,9 +410,15 @@ namespace ProbablyStolenDoctor.UI
                     }
                 }
                 if (HistoryControl(new Rect(569,105,226,40),Texts.T(caption),canTalk,
-                        speechIssue ?? _session.FaintingRecheckIssue ?? _session.QuietPurchaseRecheckIssue,paperTarget,actionReady:pending) &&
-                    (decision ? _session.DiscussRecovery() : _session.AskNativeConsultHistory()))
+                        speechIssue ?? _session.FaintingRecheckIssue ?? _session.QuietPurchaseRecheckIssue,paperTarget,actionReady:pending))
                 {
+                    if (decision)
+                    {
+                        CloseWardChart();
+                        OpenQuickCare(QuickPanel.Dose,NativeMedicine.CareKey(NativeMedicine.Synaprest));
+                        return;
+                    }
+                    if (!_session.AskNativeConsultHistory()) return;
                     _wardHistoryReply = AppendWardNote(_wardHistoryReply,Texts.T(_session.View.ActionFeedback));
                     if (_session.KettleHistoryNote != null) _selectedPart = BodyPart.None;
                     ShowProcedureResult();
@@ -559,8 +574,11 @@ namespace ProbablyStolenDoctor.UI
                 DrawSiteFinding(WardSiteField(new Rect(425,293,368,50)),Texts.T("Lift the right sleeve to check the skin."),_small);
                 return true;
             }
-            DrawSiteFinding(WardSiteField(new Rect(425,292,368,critical ? 46 : 60)),Texts.T(finding),_small);
-            var row = WardSiteField(new Rect(425,critical ? 339 : 356,368,critical ? 26 : 36));
+            // Keep two lines for the lab result on the burn arm. The next intervention
+            // starts at y=411, including when the dressing choices split into two.
+            bool expanded=critical && InteractiveWard;
+            DrawSiteFinding(WardSiteField(new Rect(425,292,368,expanded ? 68 : critical ? 46 : 60)),Texts.T(finding),_small);
+            var row = WardSiteField(new Rect(425,expanded ? 366 : critical ? 339 : 356,368,critical ? 26 : 36));
             if (_session.BurnDressed) DrawSiteFinding(row,Texts.T("Clean dressing in place."),_small);
             else DrawDressingChoices(row,Texts.T(_session.SourceCoverCaption),_session.SourceDressingTreatment,active);
             if (!critical && _session.BurnDressed && _session.BurnMedicinePending && !HasStock("broadguard") &&
@@ -621,6 +639,11 @@ namespace ProbablyStolenDoctor.UI
         {
             if (!InteractiveWard) Frame(new Rect(808,365,461,HasSilvaVisit ? 96 : 143));
             bool canAct = !Paused && !_confirmReset && LiveCare && ControlsAvailable;
+            if (Workflow)
+            {
+                DrawWorkExit(bedsideActive && canAct);
+                return;
+            }
             if (_silvaVisit == SilvaEncounter.Farewell)
             {
                 DrawSilvaCrewControl(InteractiveWard ? WardFinishAction : new Rect(817,367,441,39),canAct);
@@ -641,6 +664,11 @@ namespace ProbablyStolenDoctor.UI
         private void DrawCoveredWardVisit(bool active,bool showSupport = true)
         {
             if (!InteractiveWard || !LiveCare) return;
+            if (Workflow)
+            {
+                DrawWorkExit(active);
+                return;
+            }
             var support = new Rect(825,649,180,43);
             var arrival = new Rect(1011,649,249,43);
             if (_silvaVisit == SilvaEncounter.Farewell)
@@ -666,7 +694,8 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawVisitFinish(Rect transfer,bool active)
         {
-            if (_session.StaffedTakeoverOffered)
+            var exit=_session.ExitDecision;
+            if (exit.staffed)
             {
                 bool enabled = active && GUI.enabled && !_session.View.HandsBusy;
                 string caption = Texts.T(_session.EcmoChestTakeoverReady ? ClinicSession.EcmoCrewCaption :
@@ -678,12 +707,37 @@ namespace ProbablyStolenDoctor.UI
                 }
                 return;
             }
+            // The left footer is otherwise disabled while this complication blocks transfer.
+            if (!Workflow && LiveCare && _session.BleedAlert && _session.View.HandoverReason==_session.BleedCue)
+            {
+                if (_session.CanSecureBleed)
+                {
+                    bool loose=_session.BleedKind==ReturnBleed.Loose;
+                    if (Control(transfer,Texts.T(loose ? "Secure dressing edge" : "Use station clotting pack"),
+                        active && (!loose || _selectedPart==BodyPart.RightForearm),tone:ControlTone.Treatment)
+                        && _session.SecureBleed(_selectedPart)) { ShowProcedureResult(); RefreshText(); }
+                    return;
+                }
+                if (_session.BleedLab || _session.BleedScan)
+                {
+                    var action=_session.BleedLab ? CriticalAction.SampleChemistry : CriticalAction.Scan;
+                    if (CriticalEquipmentIssue(action)==null)
+                    {
+                        bool scan=_session.BleedScan;
+                        if (Control(transfer,Texts.T(scan ? "Scan abdomen" : "Test clotting"),active &&
+                            (!scan || _selectedPart==BodyPart.Abdomen),tone:ControlTone.Assessment))
+                            RunCritical(action);
+                        return;
+                    }
+                }
+            }
             GUIContent finish = IsLesson ? _manikinHandover :
+                Workflow && ShuttleBooked ? new GUIContent(Texts.T("Hand over to shuttle")) :
                 _session.PumpFailureVisit && _session.EcmoRunning && _session.TransferBooked ? new GUIContent(Texts.T(ClinicSession.EcmoCrewCaption)) :
                 _session.IsComplaintVisit && !_session.ComplaintDispositionKnown && !_session.TransferBooked ? new GUIContent(Texts.T("Finish visit")) :
                 _session.DischargeInShop ? new GUIContent(Texts.T("Discharge patient")) : _handover;
-            BodyAction(transfer,finish,active && _session.View.CanHandover,ClinicalAction.Handover);
-            DrawDispositionStatus();
+            BodyAction(transfer,finish,active && exit.ready,ClinicalAction.Handover);
+            if (!Workflow) DrawDispositionStatus();
             if (!InteractiveWard && !IsLesson && LiveCare && !_session.View.CanHandover && transfer.Contains(_pointer))
                 _hoverReason = _session.HandoverDisplayReason;
         }
@@ -699,8 +753,9 @@ namespace ProbablyStolenDoctor.UI
             if (selected != null && active && GUI.enabled)
             {
                 var summary = new Rect(chart.x+5,chart.y+21,chart.width-10,18);
-                ReadableLabel(summary,Texts.Japanese ? selected : FitDiagnosisSummary(selected,summary.width),
-                    _diagnosisSummary,fit:Texts.Japanese);
+                bool fit = Texts.Japanese || Texts.Korean;
+                ReadableLabel(summary,fit ? selected : FitDiagnosisSummary(selected,summary.width),
+                    _diagnosisSummary,fit:fit);
             }
             if (clicked) _diagnosisOpen = true;
         }
@@ -725,33 +780,63 @@ namespace ProbablyStolenDoctor.UI
             return _fittedDiagnosisSummary = label.text;
         }
 
+        private ClinicSession _crewReview;
+        private double _crewReviewUntil;
         private void DrawMedbayCall(bool active,Rect? action = null,Rect? arrival = null)
         {
-            bool critical = _session.IsCriticalReferral;
-            bool complication = _session.ComplicationCrewAvailable;
-            if (!complication && (!critical && !_session.IsMedicalReferral || _session.SortingDischarge)) return;
-
-            bool booked = critical || complication ? _session.CrewBooked : _session.TransferBooked;
-            // A shop-discharge patient can still go to Medbay while the indicated pack is not given.
-            // An out-of-stock burn keeps its own referral control at the forearm instead.
-            bool offersTransfer = _session.IsComplaintVisit ? _session.ComplaintCanBookTransport :
-                _session.BuildingCanReferWithoutTrace || !_session.DischargeInShop ||
-                _session.UndosedPrimaryPackDue && !(_session.BurnMedicinePending && !HasStock("broadguard"));
-            bool canCall = complication ? !booked : _session.OneRideVisit ? _session.CurrentRide != RideRoute.StaffedWard :
-                _session.CanRequestCoronaryWard || (offersTransfer && !booked);
-            if (!canCall && !booked) return;
-
-            if (ProcedureControl(action ?? VisitSupportAction,Texts.T(canCall ? "Call Medbay" : "Crew called"),active && canCall && GUI.enabled,
+            if (!CanOfferTransport(out bool canCall)) return;
+            var exit=_session.ExitDecision;
+            bool booked=exit.booked;
+            // Keep both options available once the crew arrives.
+            if (booked && _session.BleedCanTransfer && _session.CanSecureBleed)
+            {
+                if (ProcedureControl(action ?? VisitSupportAction,Texts.T("Use station clotting pack"),active && GUI.enabled,
+                    tone:ControlTone.Treatment) && _session.SecureBleed(_selectedPart)) { ShowProcedureResult(); RefreshText(); }
+                DrawCrewArrival(arrival ?? VisitStatus,0);
+                return;
+            }
+            if (ProcedureControl(action ?? VisitSupportAction,Texts.T(canCall ? "Call Medbay" : "Crew called"),active && (canCall || booked) && GUI.enabled,
                 tone:ControlTone.Handover))
             {
-                if (complication)
+                if (!canCall)
                 {
-                    if (_session.TryBookComplicationCrew()) ShowProcedureResult();
+                    _crewReview=_session;
+                    _crewReviewUntil=_session.View.Time+3;
+                    return;
                 }
-                else if (critical) RunCritical(CriticalAction.BookCrew);
-                else if (_session.TryBookTransport()) ShowProcedureResult();
+                RequestTransport();
             }
-            if (booked) DrawCrewArrival(arrival ?? VisitStatus,critical || complication ? _session.CriticalCrewSeconds : _session.TransferSeconds);
+            if (booked) DrawCrewArrival(arrival ?? VisitStatus,exit.eta);
+        }
+
+        private bool CanOfferTransport(out bool canCall)
+        {
+            canCall=false;
+            bool critical = _session.IsCriticalReferral;
+            bool complication = _session.ComplicationCrewAvailable;
+            if (!complication && (!critical && !_session.IsMedicalReferral || _session.SortingDischarge)) return false;
+
+            var exit=_session.ExitDecision;
+            bool booked=exit.booked;
+            // A shop-discharge patient can still go to Medbay while the indicated pack is not given.
+            // An out-of-stock burn keeps its own referral control at the forearm instead.
+            bool offersTransfer = _session.BleedAlert && _session.BleedKind!=ReturnBleed.Loose ? true :
+                _session.IsComplaintVisit ? _session.ComplaintCanBookTransport :
+                _session.BuildingCanReferWithoutTrace || !_session.DischargeInShop ||
+                _session.UndosedPrimaryPackDue && !(_session.BurnMedicinePending && !HasStock("broadguard"));
+            canCall = complication ? !booked : _session.OneRideVisit ? _session.CurrentRide != RideRoute.StaffedWard :
+                _session.CanRequestCoronaryWard || (offersTransfer && !booked);
+            return canCall || booked;
+        }
+
+        private void RequestTransport()
+        {
+            if (_session.ComplicationCrewAvailable)
+            {
+                if (_session.TryBookComplicationCrew()) ShowProcedureResult();
+            }
+            else if (_session.IsCriticalReferral) RunCritical(CriticalAction.BookCrew);
+            else if (_session.TryBookTransport()) ShowProcedureResult();
         }
 
         private void DrawCrewArrival(Rect bounds,int seconds)
@@ -765,16 +850,19 @@ namespace ProbablyStolenDoctor.UI
             bool ward = InteractiveWard;
             bool chart = ward && _wardChartOpen;
             float left = chart ? WardChartLeft : ward ? 426 : 360;
-            float bottom = chart ? 559 : ward ? 606 : 575;
+            float bottom = chart ? (Workflow ? 590 : 559) : ward ? 606 : 575;
             float width = chart ? WardChartWidth : ward ? 422 : 439;
-            const float row = 36;
+            float row = chart && Workflow && choices.Count>=8 ? 34 : 36;
             float top = bottom - 42 - row * choices.Count;
             var paper = new Rect(left,top,width,bottom-top);
             if (ward)
             {
+                bool context = chart && Workflow;
+                if (context) DrawDiagnosisContext(top-4);
                 DrawReportPaper(paper);
-                ReportLabel(new Rect(left+10,top+4,330,31),Texts.T("Working diagnosis"),_reportTitle);
-                if (ReportButton(new Rect(left+width-104,top+4,94,28),Texts.T("Back"),true)) _diagnosisOpen = false;
+                ReportLabel(new Rect(left+10,top+4,width-120,31),Texts.T("Working diagnosis"),_reportTitle);
+                var back=context ? WardChartClose : new Rect(left+width-104,top+4,94,28);
+                if (ReportButton(back,Texts.T("Back"),true)) _diagnosisOpen = false;
             }
             else
             {
@@ -785,7 +873,7 @@ namespace ProbablyStolenDoctor.UI
             for (int i=0; i<choices.Count; i++)
             {
                 string choice = choices[i];
-                var bounds = new Rect(left+10,top+37+i*row,width-20,32);
+                var bounds = new Rect(left+10,top+37+i*row,width-20,row-4);
                 bool selectable = choice != _session.WorkingDiagnosis;
                 if ((ward ? ReportButton(bounds,Texts.T(choice),selectable) : Control(bounds,Texts.T(choice),selectable)) &&
                     _session.SelectWorkingDiagnosis(choice))
@@ -830,10 +918,25 @@ namespace ProbablyStolenDoctor.UI
                     if (!InteractiveWard)
                         note = ShowsHandoverReason && !v.CanHandover && v.Time < _feedbackUntil ? _feedback :
                             finding.Length>0 ? finding : TransportAirCue() ?? note;
-                    if (_accessoryFace != AccessoryFace.Dressing && !_wardChartOpen && !string.IsNullOrEmpty(note))
+                    bool clearDesk = _accessoryFace != AccessoryFace.Dressing && !_wardChartOpen;
+                    bool showDoseCost = Workflow && _session.LastDoseAt>=0 && v.Time-_session.LastDoseAt<8 &&
+                        _session.FindingAfterDose!=null && _expense!=null && !_observedCritical;
+                    if (Workflow && clearDesk && !panelOpen) DrawWorkProgress(active, ref note, ref showDoseCost);
+                    if (clearDesk && !string.IsNullOrEmpty(note))
                     {
                         if (!InteractiveWard) ReadableLabel(new Rect(425,548,366,48),note,_small);
-                        else if (!panelOpen) DrawStatusPlate(WardFindingStatusBounds,note);
+                        else if (!panelOpen)
+                        {
+                            var area=WardFindingStatusBounds;
+                            if (showDoseCost)
+                            {
+                                var charge=new Rect(area.x+9,area.y+37,area.width-17,22);
+                                Frame(area);
+                                ReadableLabel(new Rect(charge.x,area.y+2,charge.width,35),note,_small,fit:true);
+                                ReadableLabel(charge,VisitCostLine(),_monitorCaption,fit:true);
+                            }
+                            else DrawStatusPlate(area,note);
+                        }
                     }
                     if (_session.RanchPressureReview) DrawRanchPressureReview(active && !_defibOpen);
                     bool guided = active && !_defibOpen && !_compressorOpen;
@@ -846,7 +949,11 @@ namespace ProbablyStolenDoctor.UI
                     DrawStrokeCareShortcut(guided);
                 }
                 if (!LiveCare && _stripTime < 0 && _latestObservation == null)
-                    ReadableLabel(new Rect(823,559,431,36),_patientCaption,_label);
+                {
+                    if (WardUpright && v.Stage==ClinicStage.AwaitingAdmission)
+                        DrawStatusPlate(new Rect(20,214,Mathf.Min(390,WardCareWidth),46),_patientCaption);
+                    else if (!WardUpright) ReadableLabel(new Rect(823,559,431,36),_patientCaption,_label);
+                }
             }
             if (ShowsTreatmentRecord) DrawTreatmentReceipt(v);
             if (_silvaVisit==SilvaEncounter.Farewell) DrawFarewellChoices(active);

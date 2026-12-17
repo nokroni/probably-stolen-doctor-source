@@ -6,6 +6,23 @@ namespace ProbablyStolenDoctor.Host
         internal const string BookId = "doctor_handbook";
         internal const string ItemId = "probably_stolen_doctor_handbook";
         internal const string SilvaNoteId = DoctorKit.SilvaNoteId;
+        private static string _titleLocale;
+
+        internal static void RefreshTitles(bool force = false)
+        {
+            string locale = Texts.Locale;
+            if (!force && locale == _titleLocale) return;
+            int loaded = 0;
+            foreach (var entry in PaperBookRegistry.OfMod(DoctorMod.ModId))
+            {
+                var book = entry.data;
+                if (book?.item == null) continue;
+                book.title = Texts.Key(book.item.nameLoc,book.item.name);
+                loaded++;
+            }
+            // Book registration can follow the native assets event.
+            if (loaded != 0) _titleLocale = locale;
+        }
 
         internal static bool TryIssue(PlayerStore store)
         {

@@ -123,7 +123,7 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawCoreCartridge(int x,int y,PartTreatment treatment)
         {
-            SolidRect(x-14,y-9,28,18,Steel);
+            Stamp(CpCore,34,x-17,y-10);
             Outline(x-14,y-9,28,18,2);
             SolidRect(x-17,y-5,3,10,1);
             SolidRect(x+14,y-5,3,10,1);

@@ -197,7 +197,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (!_hasPulse) signs |= CaseSymptom.NoPulse;
             if (!BreathingUnaided) signs |= CaseSymptom.NoSpontaneousBreathing;
             if (_hypoxicBradycardia) signs |= CaseSymptom.HypoxicBradycardia;
-            if (DressingsRemaining > 0 || ActiveInternalBleeding && (!SecondWorkOrderVisit || _internalBloodSeen))
+            if (BleedAlert || DressingsRemaining > 0 || ActiveInternalBleeding && (!SecondWorkOrderVisit || _internalBloodSeen))
                 signs |= CaseSymptom.Bleeding;
             if (_medicalCase == MedicalCase.LowGlucose && OrdinaryGlucose < StableGlucose ||
                 IsCriticalReferral && CriticalHas(Care.Glucose) && GlucoseAfterDose(2.5,5.2) < StableGlucose)

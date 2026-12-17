@@ -97,6 +97,8 @@ namespace ProbablyStolenDoctor.Host
             var cartridges = new CraftingRecipe(Texts.T("Sterile cartridge"))
                 .AddMaterial(Texts.T("Sealed Medical Supplies · Grade IV"),1,item => CanCompound(4) && item != null &&
                     (item.identifier == "common_medical" || item.identifier == "restricted_medical"));
+            DoctorBenchMaterialsLanguage.Estimate(cartridges,SterileBatchSize,item=>CanCompound(4) &&
+                (item.identifier=="common_medical" || item.identifier=="restricted_medical"));
             recipes.AddRecipe(cartridges.SetCraftingConstantFunc(SterileCartridge,SterileBatchSize));
 
             void Compound(string id,string name,int grade,Formula second,string secondName,string carrierId,string carrierName,
@@ -107,6 +109,12 @@ namespace ProbablyStolenDoctor.Host
                     .AddMaterial(Texts.T(secondName),1,item => CanCompound(grade) && TryAssayCompoundExtract(second,item,out _))
                     .AddMaterial(Texts.T(carrierName),1,item => CanCompound(grade) && Carrier(item,carrierId,liquid));
                 if (cartridge) recipe.AddMaterialIdentifier(SterileCartridge,1);
+                var inputs=new List<Func<GameItem,bool>> {
+                    item=>CanCompound(grade) && TryAssayCompoundExtract(pulsevine,item,out _),
+                    item=>CanCompound(grade) && TryAssayCompoundExtract(second,item,out _),
+                    item=>Carrier(item,carrierId,liquid) };
+                if (cartridge) inputs.Add(item=>item.identifier==SterileCartridge);
+                DoctorBenchMaterialsLanguage.Estimate(recipe,1,inputs.ToArray());
                 recipes.AddRecipe(recipe.SetCraftingFunc((tools,materials) =>
                 {
                     // The native recipe picker asks for a visual preview with an empty material list.

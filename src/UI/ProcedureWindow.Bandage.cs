@@ -75,8 +75,9 @@ namespace ProbablyStolenDoctor.UI
             _ => new BandageCloth(36,43,44,0)
         };
 
+        private static readonly BandageCloth GraftCloth = new BandageCloth(45,46,47,3);
         private static BandageCloth WrapMaterial(ProcedureGesture gesture,int layer=-1) =>
-            gesture.Treatment==PartTreatment.Graft ? new BandageCloth(45,46,47,3) :
+            gesture.Treatment==PartTreatment.Graft ? GraftCloth :
             BandageFor(layer<0 ? gesture.Dressing : gesture.WrapLayerKind(layer));
 
         internal static void DrawBandageSwatch(Rect row,DressingKind kind)
@@ -244,11 +245,13 @@ namespace ProbablyStolenDoctor.UI
 
         internal void DrawSiteDressing(Vector2 point,float size,double angle,ClinicSession session,BodyPart site)
         {
-            int layers=session.DressingLayersApplied(site);
+            bool graft=session.GraftInPlace(site);
+            int layers=graft ? 3 : session.DressingLayersApplied(site);
             if (layers<=0) return;
             int bearing=(Round(angle*12/Math.PI)%12+12)%12;
-            int materials=1;
-            for (int i=0;i<layers;i++) materials=(materials<<2)|(int)session.DressingLayerKind(site,i);
+            int materials=graft ? -1 : 1;
+            if (!graft)
+                for (int i=0;i<layers;i++) materials=(materials<<2)|(int)session.DressingLayerKind(site,i);
             var texture=siteDressings[(int)site,bearing];
             if (texture==null || siteDressingMaterials[(int)site,bearing]!=materials)
             {
@@ -265,7 +268,7 @@ namespace ProbablyStolenDoctor.UI
                     int lane=(int)Math.Floor(along+width*.5);
                     if (Math.Abs(across)>13 || lane<0 || lane>=width) continue;
                     int layer=Math.Min(layers-1,lane/4), local=lane-layer*4;
-                    var cloth=BandageFor(session.DressingLayerKind(site,layer));
+                    var cloth=graft ? GraftCloth : BandageFor(session.DressingLayerKind(site,layer));
                     byte ink=Math.Abs(across)>11 || local==0 ? cloth.Edge :
                         local==1 || (lane+x)%13==0 ? cloth.Light : cloth.Weave(local,(int)across+16);
                     pixels[(side-1-y)*side+x]=WorkColors[ink];

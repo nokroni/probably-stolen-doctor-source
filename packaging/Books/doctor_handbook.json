@@ -12,7 +12,8 @@
   "locales": [
     "en",
     "zh",
-    "ja"
+    "ja",
+    "ko"
   ],
   "item": {
     "id": "probably_stolen_doctor_handbook",
@@ -103,7 +104,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -123,7 +125,8 @@
             "zh": "医生值班手册",
             "ja": "診療マニュアル"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_contents_heading"
         },
         {
           "type": "button",
@@ -144,7 +147,8 @@
             "ja": "患者満足度と報酬"
           },
           "color": "#fcf7db",
-          "action": "guide_page_satisfaction"
+          "action": "guide_page_satisfaction",
+          "loc": "paper_guide_contents_jump_satisfaction"
         },
         {
           "type": "button",
@@ -165,7 +169,8 @@
             "ja": "最初の診療日"
           },
           "color": "#fcf7db",
-          "action": "guide_page_first_shift"
+          "action": "guide_page_first_shift",
+          "loc": "paper_guide_contents_jump_first_shift"
         },
         {
           "type": "button",
@@ -186,7 +191,8 @@
             "ja": "ベッドサイド操作"
           },
           "color": "#fcf7db",
-          "action": "guide_page_body_actions"
+          "action": "guide_page_body_actions",
+          "loc": "paper_guide_contents_jump_body_actions"
         },
         {
           "type": "button",
@@ -207,7 +213,8 @@
             "ja": "問診と検査"
           },
           "color": "#fcf7db",
-          "action": "guide_page_assessment_tools"
+          "action": "guide_page_assessment_tools",
+          "loc": "paper_guide_contents_jump_assessment_tools"
         },
         {
           "type": "button",
@@ -228,7 +235,8 @@
             "ja": "搬送と帰宅"
           },
           "color": "#fcf7db",
-          "action": "guide_page_handover"
+          "action": "guide_page_handover",
+          "loc": "paper_guide_contents_jump_handover"
         },
         {
           "type": "button",
@@ -249,7 +257,8 @@
             "ja": "除細動器"
           },
           "color": "#fcf7db",
-          "action": "guide_page_aed"
+          "action": "guide_page_aed",
+          "loc": "paper_guide_contents_jump_aed"
         },
         {
           "type": "button",
@@ -270,7 +279,8 @@
             "ja": "心拍と血液循環"
           },
           "color": "#fcf7db",
-          "action": "guide_page_rhythm"
+          "action": "guide_page_rhythm",
+          "loc": "paper_guide_contents_jump_rhythm"
         },
         {
           "type": "button",
@@ -291,7 +301,8 @@
             "ja": "循環管理の機器"
           },
           "color": "#fcf7db",
-          "action": "guide_page_circulation_tools"
+          "action": "guide_page_circulation_tools",
+          "loc": "paper_guide_contents_jump_circulation_tools"
         },
         {
           "type": "button",
@@ -312,7 +323,8 @@
             "ja": "胸の違和感"
           },
           "color": "#fcf7db",
-          "action": "guide_page_chest_pain"
+          "action": "guide_page_chest_pain",
+          "loc": "paper_guide_contents_jump_chest_pain"
         },
         {
           "type": "button",
@@ -333,7 +345,8 @@
             "ja": "息苦しさ"
           },
           "color": "#fcf7db",
-          "action": "guide_page_breathing"
+          "action": "guide_page_breathing",
+          "loc": "paper_guide_contents_jump_breathing"
         },
         {
           "type": "button",
@@ -354,7 +367,8 @@
             "ja": "腹部の症状"
           },
           "color": "#fcf7db",
-          "action": "guide_page_abdominal"
+          "action": "guide_page_abdominal",
+          "loc": "paper_guide_contents_jump_abdominal"
         },
         {
           "type": "button",
@@ -375,7 +389,8 @@
             "ja": "神経症状"
           },
           "color": "#fcf7db",
-          "action": "guide_page_neurological"
+          "action": "guide_page_neurological",
+          "loc": "paper_guide_contents_jump_neurological"
         },
         {
           "type": "button",
@@ -396,7 +411,8 @@
             "ja": "感染とアレルギー"
           },
           "color": "#fcf7db",
-          "action": "guide_page_wounds_infection"
+          "action": "guide_page_wounds_infection",
+          "loc": "paper_guide_contents_jump_wounds_infection"
         },
         {
           "type": "button",
@@ -417,7 +433,8 @@
             "ja": "高温・低温・曝露"
           },
           "color": "#fcf7db",
-          "action": "guide_page_environment"
+          "action": "guide_page_environment",
+          "loc": "paper_guide_contents_jump_environment"
         },
         {
           "type": "button",
@@ -438,7 +455,8 @@
             "ja": "外傷"
           },
           "color": "#fcf7db",
-          "action": "guide_page_injuries"
+          "action": "guide_page_injuries",
+          "loc": "paper_guide_contents_jump_injuries"
         },
         {
           "type": "button",
@@ -459,7 +477,8 @@
             "ja": "埋込機器と専門医"
           },
           "color": "#fcf7db",
-          "action": "guide_page_implants"
+          "action": "guide_page_implants",
+          "loc": "paper_guide_contents_jump_implants"
         },
         {
           "type": "button",
@@ -480,7 +499,8 @@
             "ja": "物資と免許"
           },
           "color": "#fcf7db",
-          "action": "guide_page_stock"
+          "action": "guide_page_stock",
+          "loc": "paper_guide_contents_jump_stock"
         },
         {
           "type": "button",
@@ -501,7 +521,8 @@
             "ja": "調合薬"
           },
           "color": "#fcf7db",
-          "action": "guide_page_compounds"
+          "action": "guide_page_compounds",
+          "loc": "paper_guide_contents_jump_compounds"
         },
         {
           "type": "button",
@@ -522,7 +543,8 @@
             "ja": "市販薬"
           },
           "color": "#fcf7db",
-          "action": "guide_page_native_medicines"
+          "action": "guide_page_native_medicines",
+          "loc": "paper_guide_contents_jump_native_med"
         },
         {
           "type": "button",
@@ -543,7 +565,8 @@
             "ja": "外傷の処置"
           },
           "color": "#fcf7db",
-          "action": "guide_page_bleeding_care"
+          "action": "guide_page_bleeding_care",
+          "loc": "paper_guide_contents_jump_bleeding_care"
         },
         {
           "type": "button",
@@ -564,7 +587,8 @@
             "ja": "ワイルドの紹介"
           },
           "color": "#fcf7db",
-          "action": "guide_page_wild_referrals"
+          "action": "guide_page_wild_referrals",
+          "loc": "paper_guide_contents_jump_wild_referrals"
         },
         {
           "type": "button",
@@ -585,7 +609,8 @@
             "ja": "肺塞栓症"
           },
           "color": "#fcf7db",
-          "action": "guide_page_pulmonary_embolism"
+          "action": "guide_page_pulmonary_embolism",
+          "loc": "paper_guide_contents_jump_pulmonary_embolism"
         },
         {
           "type": "button",
@@ -606,7 +631,8 @@
             "ja": "ECMO"
           },
           "color": "#fcf7db",
-          "action": "guide_page_ecmo_support"
+          "action": "guide_page_ecmo_support",
+          "loc": "paper_guide_contents_jump_ecmo_support"
         }
       ]
     },
@@ -631,7 +657,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -651,7 +678,8 @@
             "zh": "开门接诊",
             "ja": "シャッターを開ける"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_first_shift_heading"
         },
         {
           "type": "button",
@@ -672,7 +700,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -692,7 +721,8 @@
             "zh": "练完以后，会有个送件员带着受伤的工友来窗口找你。今天就把医生执照牌摆进卷帘左边的展示柜。往后就算开门后才摆出，当天也可能有病人上门。手册看完可以收进档案箱。",
             "ja": "訓練の後、配達員がけがをした同僚を窓口に連れてくる。初日から医師免許証をシャッター左の展示ケースに置いておこう。2日目からは開店後に出しても、その日に飛び込みの患者が来ることがある。この本は書類箱に入れておくこと。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_first_shift_paragraph_one"
         },
         {
           "type": "text",
@@ -712,7 +742,8 @@
             "zh": "头一天开诊，记得先把卷帘拉开。我会带着假人到窗口找你。到时候搭把手，咱俩一起把它抬上床。开关我来管，检查你来做。铺面的租金，头几个月靠柜台的买卖撑着。病人先认牌子，再认人。——席尔瓦",
             "ja": "初日はシャッターを開けてくれ。カウンターに訓練用の人形を持っていくから、ベッドへ運ぶのを手伝ってくれ。君が診察している間、機器は私が操作する。最初の数か月の家賃は店の売り上げで払うんだ。客がまず信じるのは、君より免許証だよ。―シルバ"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_first_shift_paragraph_two"
         }
       ]
     },
@@ -737,7 +768,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -757,7 +789,8 @@
             "zh": "找到抢救床",
             "ja": "診察台と機器ラック"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rack_heading"
         },
         {
           "type": "button",
@@ -778,7 +811,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -798,7 +832,8 @@
             "zh": "先点店铺墙上的「抢救床」。病床空着的时候，再点「打开床旁器材架」。架上有 M2、指夹、袖带、呼吸囊面罩、AED、血糖仪、注射盘和体温计。看完了，点「回到床旁」就能把器材架关上。",
             "ja": "店の壁の「診察台」を選ぶ。患者がいなければ機器ラックを開ける。最初からM2、指先センサー、カフ、バッグマスク、AED、血糖計、注射トレー、体温計がある。ラックを閉じるには診察台に戻る。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rack_paragraph_one"
         },
         {
           "type": "text",
@@ -818,7 +853,8 @@
             "zh": "M2 和 AED 各有一块满电的 100 格电池。把设备装上器材架，再装电池。鼠标停在设备上能看供电情况。要调哪台设备，就点床边那台机器。除颤仪要先在胸前贴好两片电极，才能打开面板。",
             "ja": "M2とAEDには各100単位の充電済みセルが入っている。機器はラックに設置し、セルは機器に入れる。カーソルを合わせると電力を確認できる。設定を変えるときは診察台で機器を開く。除細動器は胸にパッドを2枚貼ってから開ける。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rack_paragraph_two"
         }
       ]
     },
@@ -843,7 +879,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -863,7 +900,8 @@
             "zh": "床旁操作",
             "ja": "ベッドサイド操作"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_contents_jump_body_actions"
         },
         {
           "type": "button",
@@ -884,7 +922,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -924,7 +963,8 @@
             "zh": "接上心电导联",
             "ja": "心電図を接続"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_body_actions_heart_caption"
         },
         {
           "type": "text",
@@ -938,13 +978,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Chest. Fit a powered M2 or better. A beep shows electrical activity. Check the wrist for a pulse.",
+          "text": "Chest. Use a powered M2 or higher. ECG alone cannot confirm a pulse.",
           "translations": {
-            "en": "Chest. Fit a powered M2 or better. A beep shows electrical activity. Check the wrist for a pulse.",
-            "zh": "先选胸部。要用的话，M2 或更高型号得有电。提示音只说明心脏有电活动，有没有脉搏，还得摸了腕部才知道。",
-            "ja": "胸を選ぶ。電源を入れたM2以上が必要。音は心臓の電気活動を示す。脈は手首で確認。"
+            "en": "Chest. Use a powered M2 or higher. ECG alone cannot confirm a pulse.",
+            "zh": "选胸部。用通电的 M2 或更高级的监护仪。只看心电图，不能确认有没有脉搏。",
+            "ja": "胸を選び、通電中の M2 以上を使う。心電図だけでは脈の有無は分からない。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_body_actions_heart_detail"
         },
         {
           "type": "line",
@@ -994,7 +1035,8 @@
             "zh": "夹上血氧探头",
             "ja": "SpO₂センサーを装着"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_body_actions_probe_caption"
         },
         {
           "type": "text",
@@ -1008,13 +1050,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Either hand. Wait for the probe to settle. Compare SpO₂ and the pulse wave with the wrist.",
+          "text": "Either hand. A steady SpO₂ reading with a pulse rate or a live ABP trace counts as a pulse check.",
           "translations": {
-            "en": "Either hand. Wait for the probe to settle. Compare SpO₂ and the pulse wave with the wrist.",
-            "zh": "任选一只手夹上就行。先等指夹的信号稳下来，再把血氧、脉搏波和腕部脉搏对照着看。",
-            "ja": "左右どちらかの手に付け、信号が安定するまで待つ。SpO₂と脈波を手首の脈と見比べる。"
+            "en": "Either hand. A steady SpO₂ reading with a pulse rate or a live ABP trace counts as a pulse check.",
+            "zh": "左右手都能夹。血氧和脉率读数稳定，或已有实时 ABP，就算查过脉搏了。",
+            "ja": "どちらの手でも可。SpO₂ と脈拍数が安定するか、ABP が出れば脈の確認は済む。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_body_actions_probe_detail"
         },
         {
           "type": "line",
@@ -1054,7 +1097,8 @@
             "zh": "检查脉搏",
             "ja": "脈を確認"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_body_actions_wrist_caption"
         },
         {
           "type": "text",
@@ -1068,13 +1112,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Select either hand. Check again after a rhythm change, shock, or loss of signal.",
+          "text": "Select either hand to check manually. Held readings and compression artifacts don't count.",
           "translations": {
-            "en": "Select either hand. Check again after a rhythm change, shock, or loss of signal.",
-            "zh": "任选一只手来摸。只要心律突然变了、刚放过电，或者信号丢了，就得重新摸一次脉搏。",
-            "ja": "左右どちらかの手を選ぶ。心拍リズムが変わったり、ショックをかけたり、信号が途切れたりしたら確認し直す。"
+            "en": "Select either hand to check manually. Held readings and compression artifacts don't count.",
+            "zh": "选任一只手可摸脉。断信号后暂留的数值、按压产生的波形都不算。",
+            "ja": "左右どちらの手でも触診できる。直前の表示値や圧迫による波形は無効。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_body_actions_wrist_detail"
         }
       ]
     },
@@ -1099,7 +1144,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -1119,7 +1165,8 @@
             "zh": "血压与体温",
             "ja": "血圧と体温"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_cuff_temperature_heading"
         },
         {
           "type": "button",
@@ -1140,7 +1187,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -1180,7 +1228,8 @@
             "zh": "绑上袖带",
             "ja": "血圧計を巻く"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_cuff_temperature_cuff_caption"
         },
         {
           "type": "text",
@@ -1194,13 +1243,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Upper arm. Open pressure cuff, wrap it, then press Measure cuff BP. The M2 or better needs power.",
+          "text": "Open the cuff from an upper arm, Tests or NIBP on the monitor. Wrap once, then use Measure cuff BP. Reuse it for later readings.",
           "translations": {
-            "en": "Upper arm. Open pressure cuff, wrap it, then press Measure cuff BP. The M2 or better needs power.",
-            "zh": "先选上臂，点「打开血压袖带」，把袖带绑好以后再点「测血压」。记住，M2 或更高型号得有电才能测。",
-            "ja": "上腕。血圧計を開き、巻いて「血圧計測定」を操作。M2以上は電源が必要。"
+            "en": "Open the cuff from an upper arm, Tests or NIBP on the monitor. Wrap once, then use Measure cuff BP. Reuse it for later readings.",
+            "zh": "点上臂、「检查」或监护仪上的 NIBP 都能打开袖带。绑好后点「测血压」，复测不用重新绑。",
+            "ja": "上腕、「検査」、モニターのNIBPのどこからでもカフを開けます。一度巻けば「カフで血圧測定」で何度でも測れます。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_cuff_temperature_cuff_detail"
         },
         {
           "type": "line",
@@ -1250,7 +1300,8 @@
             "zh": "量体温",
             "ja": "体温を測る"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_cuff_temperature_temperature_caption"
         },
         {
           "type": "text",
@@ -1270,7 +1321,8 @@
             "zh": "先选头部，再点「打开体温计」。水银体温计要等五秒才出结果。三级的电子体温计快得多，大约一秒就能读数。",
             "ja": "頭部。体温計を開く。水銀型は5秒。デジタル型は約1秒でGrade IIIに到着。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_cuff_temperature_temperature_detail"
         },
         {
           "type": "line",
@@ -1320,7 +1372,8 @@
             "zh": "接上体温探头",
             "ja": "体温プローブを接続"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_cuff_temperature_thermal_caption"
         },
         {
           "type": "text",
@@ -1340,7 +1393,8 @@
             "zh": "到了四级，先装好体温监测仪，再给 M4 供上电。然后在头部接上探头，体温就会显示在监护仪上了。",
             "ja": "Grade IVで熱監視器を装着し、M4を電源投入。頭部に接続し、モニターで体温を確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_cuff_temperature_thermal_detail"
         }
       ]
     },
@@ -1365,7 +1419,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -1385,7 +1440,8 @@
             "zh": "问诊与检查",
             "ja": "問診と検査"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_assessment_tools_heading"
         },
         {
           "type": "button",
@@ -1406,7 +1462,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -1436,7 +1493,8 @@
             "zh": "全身检查",
             "ja": "身体診察"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_assessment_tools_history_caption"
         },
         {
           "type": "text",
@@ -1456,7 +1514,8 @@
             "zh": "需要辅助呼吸时先顾呼吸。「全身检查」要两秒半。点病人身上的部位，再到左侧选要做的检查或处理。拿不准时，看左下角的「我」。",
             "ja": "必要なら呼吸を補助する。「身体診察」は2.5秒。患者の部位を選び、左の一覧から処置する。迷ったら左下の「自分」の考えを見てみよう。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_assessment_tools_history_detail"
         },
         {
           "type": "line",
@@ -1496,7 +1555,8 @@
             "zh": "病历夹和手册",
             "ja": "診療録とマニュアル"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_assessment_tools_papers_caption"
         },
         {
           "type": "text",
@@ -1510,13 +1570,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Click the clipboard to read the history and exam findings or record a diagnosis. For procedure instructions, open the book at bottom right. Close it to return to the same patient. The clock keeps running.",
+          "text": "Open the clipboard on the left. Interview holds the accounts. Tests includes exposures. Use Dx & plan to record a diagnosis. The book at bottom right opens during care. Time keeps running.",
           "translations": {
-            "en": "Click the clipboard to read the history and exam findings or record a diagnosis. For procedure instructions, open the book at bottom right. Close it to return to the same patient. The clock keeps running.",
-            "zh": "点床边夹板能看病史、查检查结果，也能记录诊断。要查操作步骤，点右下角的书。看完合上手册，就回到病人身边。看手册时仍会计时。",
-            "ja": "クリップボードを開くと病歴や所見を読める。診断もここに記録する。操作を調べるときは右下の本を開く。閉じれば同じ患者に戻る。読んでいる間も時間は進む。"
+            "en": "Open the clipboard on the left. Interview holds the accounts. Tests includes exposures. Use Dx & plan to record a diagnosis. The book at bottom right opens during care. Time keeps running.",
+            "zh": "点左边的病历夹。「问诊」里有患者和陪同人员的说法，「检查」能看暴露记录，在「诊断与去向」里记诊断。右下角能翻手册，翻书时照常计时。",
+            "ja": "左のクリップボードを開きます。「問診」で本人と付添の話を、「検査」で曝露記録を確認し、「診断・転帰」で診断を記入します。右下の本を読んでいる間も時間は進みます。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_assessment_tools_papers_detail"
         }
       ]
     },
@@ -1541,7 +1602,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -1561,7 +1623,8 @@
             "zh": "问诊与检查",
             "ja": "履歴と検査"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_assessment_tools_continued_heading"
         },
         {
           "type": "button",
@@ -1582,7 +1645,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -1622,7 +1686,8 @@
             "zh": "测血糖",
             "ja": "血糖値を確認"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_assessment_tools_continued_glucose_caption"
         },
         {
           "type": "text",
@@ -1642,7 +1707,8 @@
             "zh": "先在指尖测血糖。补糖以后血糖会慢慢回升，要记得复测。要是缺采血器，可以按提示选「无法测血糖，转诊」。",
             "ja": "指先で確認。GlucoRescue後血糖が上昇するので再確認。サンプラーなしなら、提供された場合「Refer」で血糖検査なしで対応。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_assessment_tools_continued_glucose_detail"
         },
         {
           "type": "line",
@@ -1692,7 +1758,8 @@
             "zh": "采集十二导联",
             "ja": "12導線を入手"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_assessment_tools_continued_strip_caption"
         },
         {
           "type": "text",
@@ -1706,13 +1773,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Fit a recorder and powered M3/M4. Attach chest leads. Wait for the recording, then choose Read twelve leads.",
+          "text": "Fit a recorder and powered M3 or M4. Attach the leads at the chest. Choose Acquire 12-lead. The tracing opens as soon as it prints.",
           "translations": {
-            "en": "Fit a recorder and powered M3/M4. Attach chest leads. Wait for the recording, then choose Read twelve leads.",
-            "zh": "先装好记录仪和有电的 M3／M4，再接上胸部导联。等采集结束了，点「查看十二导联」就能看图。",
-            "ja": "レコーダーと電源付きM3/M4を装着。胸部導線を接続。記録待ち、その後12導線を読み取る。"
+            "en": "Fit a recorder and powered M3 or M4. Attach the leads at the chest. Choose Acquire 12-lead. The tracing opens as soon as it prints.",
+            "zh": "装好记录仪，给 M3 或 M4 供电。点胸部接上心电导联，再点「采集十二导联」。打印完会自动展开。",
+            "ja": "記録計と通電したM3かM4を装備します。胸部に電極をつけて「12誘導心電図を記録」を押すと、印刷後すぐに開きます。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_assessment_tools_continued_strip_detail"
         }
       ]
     },
@@ -1737,7 +1805,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -1757,7 +1826,8 @@
             "zh": "药包与复查",
             "ja": "キットと再評価"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_treatment_tray_heading"
         },
         {
           "type": "button",
@@ -1778,7 +1848,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -1815,10 +1886,11 @@
           "text": "Medicines",
           "translations": {
             "en": "Medicines",
-            "zh": "药品",
-            "ja": "医薬品"
+            "zh": "用药",
+            "ja": "投薬"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_treatment_tray_tray_caption"
         },
         {
           "type": "text",
@@ -1832,13 +1904,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Use Medicines at the bottom. Pick a forearm, then check the batch, response chance, and price. Pin a Quick care action at the empty bed.",
+          "text": "Select Medicines on the left. Choose a forearm and check the lot, price and response chance. Set your preferred actions in Shortcuts.",
           "translations": {
-            "en": "Use Medicines at the bottom. Pick a forearm, then check the batch, response chance, and price. Pin a Quick care action at the empty bed.",
-            "zh": "先点底部的「药品」。要从前臂给药的话，先选一侧，再核对批次、起效概率和费用。床空着时，可以设好急用操作。",
-            "ja": "下部の医薬品を使用。前腕を選択し、ロット、反応確率、価格を確認。空のベッドにQuickケアアクションをピン留め。"
+            "en": "Select Medicines on the left. Choose a forearm and check the lot, price and response chance. Set your preferred actions in Shortcuts.",
+            "zh": "点左侧「用药」，选好前臂，核对批次、价格和生效几率。在上方「快捷设置」里能选常用操作。",
+            "ja": "左の「投薬」で前腕を選び、ロット、価格、効く確率を確認します。「ショートカット」でよく使う操作を選べます。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_treatment_tray_tray_detail"
         },
         {
           "type": "line",
@@ -1888,7 +1961,8 @@
             "zh": "补糖包",
             "ja": "GlucoRescue"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_treatment_tray_response_caption"
         },
         {
           "type": "text",
@@ -1908,7 +1982,8 @@
             "zh": "先查一下指尖血糖。给了补糖包以后，要等血糖回升了再复测一次。要是异常一直没好，就考虑转交给医疗舱。",
             "ja": "指先血糖を確認。キット後、レベルが上昇する時間を待ち、再確認。持続的な所見はMedbayを必要とする場合がある。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_treatment_tray_response_detail"
         },
         {
           "type": "line",
@@ -1958,7 +2033,8 @@
             "zh": "广谱抗感染包",
             "ja": "BroadGuard"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_treatment_tray_infection_caption"
         },
         {
           "type": "text",
@@ -1978,7 +2054,8 @@
             "zh": "烧烫伤先按提示盖好。要是抗感染包缺货，病历上又出现了「请医疗舱接治烫伤」，就用这个选项把接诊人员叫来。",
             "ja": "【指示に従って火傷を包帯で覆う。BroadGuardが不足している場合は、火傷を救急室へ転送し、クルーに連絡する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_treatment_tray_infection_detail"
         }
       ]
     },
@@ -2003,7 +2080,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -2023,7 +2101,8 @@
             "zh": "看懂监护仪",
             "ja": "【心電図を読み解く"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_monitor_heading"
         },
         {
           "type": "button",
@@ -2044,7 +2123,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -2064,7 +2144,8 @@
             "zh": "两条波形都从左往右扫，缺口旁边是刚采到的信号。心电图看的是心脏的电活动，指尖的脉搏波跟着血流起伏。提示音和摸到的脉搏对不上，就把两条波形对照着看。",
             "ja": "【両方の波形は左から右へ走ります。隙間は最新の信号を示します。心電図は電気活動、脈波は指に到達する血流を示します。ビープ音と腕時計が矛盾する場合、両方を比較してください。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_monitor_paragraph_one"
         },
         {
           "type": "text",
@@ -2084,7 +2165,8 @@
             "zh": "除了波形，M2 还会显示脉率、血氧饱和度和袖带血压。血压要等袖带测完了再读。屏幕上会留着上一次的血压，还会注明是几秒前测的。要是出现横线，或者信号不稳，先看看患者，然后再查探头和电量。",
             "ja": "【M2も脈拍数、酸素飽和度、袖口圧を示します。袖口の完了を待ち、最後の読み取りが画面に残ります。破線や信号が悪い場合は、患者、プローブ、電源を確認してください。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_monitor_paragraph_two"
         }
       ]
     },
@@ -2109,7 +2191,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -2129,7 +2212,8 @@
             "zh": "摸不到脉搏时",
             "ja": "脈がないとき"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_aed_heading"
         },
         {
           "type": "button",
@@ -2150,7 +2234,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -2190,7 +2275,8 @@
             "zh": "开始心肺复苏",
             "ja": "胸骨圧迫を開始"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_aed_compress_caption"
         },
         {
           "type": "text",
@@ -2210,7 +2296,8 @@
             "zh": "先选胸部，点「开始心肺复苏」，再一下一下按空格。按压机有电，点「自动按压」就能装架启动。要辅助通气就选头部。",
             "ja": "胸を選び、「胸骨圧迫を開始」してSpaceキーを押す。圧迫器に電源があれば、自動圧迫を選んで装着・開始。呼吸補助は頭から。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_aed_compress_detail"
         },
         {
           "type": "line",
@@ -2260,7 +2347,8 @@
             "zh": "贴上胸部电极片",
             "ja": "胸にパッドを貼る"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_aed_pads_caption"
         },
         {
           "type": "text",
@@ -2280,7 +2368,8 @@
             "zh": "先选胸部，点「贴上胸部电极片」，再把两片电极分别拖到各自的轮廓上。贴好以后，点床边的 AED 图标，选「分析心律」。",
             "ja": "胸を選び、パッド2枚を枠に合わせる。ベッド脇のAEDを開き、「心電図を解析」を選ぶ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_aed_pads_detail"
         },
         {
           "type": "line",
@@ -2320,7 +2409,8 @@
             "zh": "放电",
             "ja": "ショック"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_aed_deliver_caption"
         },
         {
           "type": "text",
@@ -2340,7 +2430,8 @@
             "zh": "跟着 AED 的提示做。要是在手动按压，得先点底部的「停止按压」。按压机可以边运行边放电。按了橙色闪电键以后，记得复查。",
             "ja": "AEDの指示に従う。手で圧迫中なら画面下のボタンで停止。圧迫器は動かしたままでよい。オレンジの稲妻を押し、患者を再確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_aed_deliver_detail"
         }
       ]
     },
@@ -2365,7 +2456,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -2385,7 +2477,8 @@
             "zh": "手动除颤器",
             "ja": "手動除細動器"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_manual_defib_heading"
         },
         {
           "type": "button",
@@ -2406,7 +2499,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -2446,7 +2540,8 @@
             "zh": "打开除颤器",
             "ja": "除細動器を開く"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_manual_defib_manual_caption"
         },
         {
           "type": "text",
@@ -2466,7 +2561,8 @@
             "zh": "二级可用。装好电池，在胸部贴好两片电极。打开设备，选档后按蓝绿色键充电。所有人离开病人后，按橙色闪电两次。",
             "ja": "等級IIから。セルとパッドを装着。ダイヤルを設定し、青緑のボタンで充電。離れてオレンジの稲妻を2回押す。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_manual_defib_manual_detail"
         },
         {
           "type": "line",
@@ -2506,7 +2602,8 @@
             "zh": "开启同步",
             "ja": "SYNCを有効にする"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_manual_defib_sync_caption"
         },
         {
           "type": "text",
@@ -2520,13 +2617,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Check ECG, wrist and pressure. If indicated, enable SYNC. Regular SVT often converts at low energy. AF favors midrange.",
+          "text": "Check ECG, pulse and pressure. If indicated, enable SYNC. Regular SVT often converts at low energy. AF favors midrange.",
           "translations": {
-            "en": "Check ECG, wrist and pressure. If indicated, enable SYNC. Regular SVT often converts at low energy. AF favors midrange.",
-            "zh": "先核对心电、脉搏和血压，需要时开启同步。在诊所病例中，规整的室上速常用低档即可转复，节律不齐的房颤用中档更容易转复。",
-            "ja": "心電図・手首の脈・血圧を確認し、必要ならSYNC。規則的なSVTは低め、心房細動は中程度で戻りやすい。"
+            "en": "Check ECG, pulse and pressure. If indicated, enable SYNC. Regular SVT often converts at low energy. AF favors midrange.",
+            "zh": "对照心电图、脉搏和血压。需要同步时选「开启同步」。规则室上速常用低能量，房颤多用中档。",
+            "ja": "心電図、脈、血圧を確認。必要なら SYNC をオン。規則的な上室頻拍は低め、心房細動は中程度が目安。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_manual_defib_sync_detail"
         },
         {
           "type": "line",
@@ -2566,7 +2664,8 @@
             "zh": "充电",
             "ja": "充電"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_manual_defib_energy_caption"
         },
         {
           "type": "text",
@@ -2586,7 +2685,8 @@
             "zh": "室颤用高档更容易转复，但充电较慢。未装模块时，每 50 J 耗一格电。低档无效时，先复查心电和脉搏，再考虑升档。",
             "ja": "心室細動には高い設定が有効だが、充電に時間がかかる。50 Jにつき1単位消費。低出力で効かなければ、設定を上げる前に再評価。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_manual_defib_energy_detail"
         }
       ]
     },
@@ -2611,7 +2711,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -2631,7 +2732,8 @@
             "zh": "转诊，还是离诊？",
             "ja": "搬送する？ 帰宅させる？"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_handover_heading"
         },
         {
           "type": "button",
@@ -2652,7 +2754,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -2682,7 +2785,8 @@
             "zh": "呼叫医疗舱",
             "ja": "メドベイを呼ぶ"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_handover_call_caption"
         },
         {
           "type": "text",
@@ -2696,13 +2800,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "In the ward, use Call Medbay on the left. Call for suspected stroke, lung clot, acute coronary syndrome or persistent focal belly pain. Some charts need history or an exam first.",
+          "text": "Use Call Medbay at the bottom for suspected stroke, lung clot, acute coronary syndrome or persistent focal belly pain. Some visits need an exam first.",
           "translations": {
-            "en": "In the ward, use Call Medbay on the left. Call for suspected stroke, lung clot, acute coronary syndrome or persistent focal belly pain. Some charts need history or an exam first.",
-            "zh": "在病房里，点左侧的「呼叫医疗舱」。要是怀疑是卒中、肺栓塞、急性冠脉综合征，或者腹部某一处一直疼，就尽早呼叫，别拖。不过有的病历要先问诊或者做完检查才行。",
-            "ja": "病室の左で「メドベイを呼ぶ」を選ぶ。脳卒中、肺塞栓症、急性冠症候群が疑われるときや、腹部の一か所が痛み続けるときに要請。先に問診や診察が必要な症例もある。"
+            "en": "Use Call Medbay at the bottom for suspected stroke, lung clot, acute coronary syndrome or persistent focal belly pain. Some visits need an exam first.",
+            "zh": "怀疑中风、肺栓塞、急性冠脉综合征，或同一处腹痛一直不缓解时，点底部「呼叫医疗舱」。有时需要先问诊或查体。",
+            "ja": "脳卒中、肺塞栓症、急性冠症候群の疑いがあるときや、一か所の腹痛が続くときは下の「メドベイを呼ぶ」を押します。先に問診や診察が必要な場合もあります。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_handover_call_detail"
         }
       ]
     },
@@ -2727,7 +2832,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -2747,7 +2853,8 @@
             "zh": "转诊，还是离诊？",
             "ja": "搬送する？ 帰宅させる？"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_handover_heading"
         },
         {
           "type": "button",
@@ -2768,7 +2875,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -2798,7 +2906,8 @@
             "zh": "转交医疗舱",
             "ja": "メドベイへ引き継ぐ"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_handover_continued_handoff_caption"
         },
         {
           "type": "text",
@@ -2812,13 +2921,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Treat and recheck while you wait. Record the diagnosis in the paper chart. The handover button shows what is still needed. Hand over once it turns green.",
+          "text": "Treat and reassess while you wait. Record a diagnosis in Dx & plan. Select the reason at the bottom to see what is missing, then hand over when ready.",
           "translations": {
-            "en": "Treat and recheck while you wait. Record the diagnosis in the paper chart. The handover button shows what is still needed. Hand over once it turns green.",
-            "zh": "等接诊人员来的这段时间，治疗和复查都别停。交接之前，要把诊断写进纸质病历。还差哪一步，按钮旁边会显示出来。等按钮亮绿了，再交接。",
-            "ja": "医療班を待つ間も処置と再確認を続け、診療録に診断を書く。引き継ぎボタンで残りの条件が分かる。緑になったら引き継ぐ。"
+            "en": "Treat and reassess while you wait. Record a diagnosis in Dx & plan. Select the reason at the bottom to see what is missing, then hand over when ready.",
+            "zh": "等人时可以继续治疗和复查。诊断写在「诊断与去向」。交接不了就点底部的原因，看看还缺哪一步。准备好后点「转交医疗舱」。",
+            "ja": "到着を待ちながら治療と再評価を続け、「診断・転帰」に診断を記入します。画面下の保留理由を押すと次の手順を確認できます。準備ができたら引き継ぎます。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_handover_continued_handoff_detail"
         },
         {
           "type": "image",
@@ -2848,7 +2958,8 @@
             "zh": "办理离诊",
             "ja": "患者を帰宅させる"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_handover_continued_discharge_caption"
         },
         {
           "type": "text",
@@ -2862,13 +2973,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Recheck minor cases, then offer any take-home option shown. Use Discharge patient when it turns green. Open Case review afterward for the record.",
+          "text": "Recheck minor cases. Offer any take-home option shown. Choose Discharge patient when ready. Review the visit afterward.",
           "translations": {
-            "en": "Recheck minor cases, then offer any take-home option shown. Use Discharge patient when it turns green. Open Case review afterward for the record.",
-            "zh": "轻症处理完了，先复查一遍。要是出现了带药的选项，可以在病人离开前把药给了。等按钮变绿，再点「办理离诊」。结案以后，想回头看记录，就用「病例复盘」。",
-            "ja": "軽症なら再確認し、持ち帰り薬の選択肢が出たら案内する。帰宅ボタンが緑になったら押す。記録は「症例の振り返り」で確認。"
+            "en": "Recheck minor cases. Offer any take-home option shown. Choose Discharge patient when ready. Review the visit afterward.",
+            "zh": "轻症患者先复查。有带药选项时可以问问患者，确认后点「办理离诊」。结束后可以复盘。",
+            "ja": "軽症ならもう一度診察します。持ち帰り薬の選択肢があれば本人に勧め、準備ができたら帰宅させます。終了後に経過を振り返れます。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_handover_continued_discharge_detail"
         }
       ]
     },
@@ -2893,7 +3005,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -2913,7 +3026,8 @@
             "zh": "电池与模块",
             "ja": "細胞とモジュール"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_cells_heading"
         },
         {
           "type": "button",
@@ -2934,7 +3048,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -2954,7 +3069,8 @@
             "zh": "给机器供电有两种办法：要么在机器里装能量电池，要么装上电流转换器并把它打开。不过转换器一用电就要扣信用点，而且停电的时候它供不了电。",
             "ja": "ネイティブエネルギーセルを装着するか、コンバーターを起動。コンバーターは使用時にクレジットを消費し、停電時は停止する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_cells_paragraph_one"
         },
         {
           "type": "text",
@@ -2974,7 +3090,8 @@
             "zh": "到了四级，可以在器材架上装一台医疗电源总站，然后再给总站装上能量电池。这样架上的机器会优先用总站的电，需要的时候再切回各自的电源。",
             "ja": "グレードIV。メディカルパワーハブを同じラックに装着し、エネルギーセルを挿入。装着された機器はハブから優先的に電力を引く。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_cells_paragraph_two"
         },
         {
           "type": "text",
@@ -2994,7 +3111,8 @@
             "zh": "充能器通上电以后，每晚能充 3 格；店铺供电升级以后，每晚能充 6 格。另外，M4、手动除颤器和工作站控制模块，都支持提速、省电和品质模块。",
             "ja": "電源付きリチャージャーは1晩に3ユニット追加し、ショップアップグレード後には6ユニット。M4、マニュアルデフィブレーション、ステーションはモジュールで速度・効率・品質を向上。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_cells_recharge_and_modules"
         }
       ]
     },
@@ -3019,7 +3137,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -3039,7 +3158,8 @@
             "zh": "循环支持器材",
             "ja": "循環器具"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_circulation_tools_heading"
         },
         {
           "type": "button",
@@ -3060,7 +3180,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -3100,7 +3221,8 @@
             "zh": "接动脉管并调零",
             "ja": "接続/ゼロ化（ART）"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_circulation_tools_arterial_caption"
         },
         {
           "type": "text",
@@ -3114,13 +3236,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Grade II. Fit the transducer and powered M3/M4. Zero it in Instruments. The ABP trace appears below Pleth.",
+          "text": "Grade II. Fit a transducer and power the M3 or M4. Connect and zero in Tests or on the monitor. Find ABP below PLETH.",
           "translations": {
-            "en": "Grade II. Fit the transducer and powered M3/M4. Zero it in Instruments. The ABP trace appears below Pleth.",
-            "zh": "二级起，装好动脉压力传感器，再给 M3／M4 通上电。然后在「床旁仪器」里调零，脉搏波下方就会出现动脉压波形。",
-            "ja": "グレードII。トランズデューサーと電源付きM3/M4を装着。インストルメンツでゼロ化。ABPトレースはプレス下に現れる。"
+            "en": "Grade II. Fit a transducer and power the M3 or M4. Connect and zero in Tests or on the monitor. Find ABP below PLETH.",
+            "zh": "二级执照起可用。装好传感器，给 M3 或 M4 供电。在「检查」或监护仪里接动脉管并调零，脉搏波下方会出现 ABP。",
+            "ja": "等級IIから。変換器を付けてM3かM4を起動。「検査」かモニターで接続・ゼロ調整すると脈波の下にABPが出ます。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_circulation_tools_arterial_detail"
         },
         {
           "type": "line",
@@ -3170,7 +3293,8 @@
             "zh": "开始输液",
             "ja": "点滴開始"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_circulation_tools_pump_caption"
         },
         {
           "type": "text",
@@ -3188,9 +3312,10 @@
           "translations": {
             "en": "Fit a powered pump and ClearFlow. Use an eligible forearm site. Recheck pressure after delivery.",
             "zh": "先装好有电的输液泵，再备好补液包。输液要在符合条件的那侧前臂上操作，输完以后记得复查血压。",
-            "ja": "電源付きポンプとClearFlowを装着。適格な前腕部位を使用。輸送後に圧力を再確認。"
+            "ja": "ポンプの電源を入れ、クリアフローを用意。点滴できる側の前腕を選び、終わったらもう一度血圧を測ります。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_circulation_tools_pump_detail"
         },
         {
           "type": "line",
@@ -3240,7 +3365,8 @@
             "zh": "已筛查血液",
             "ja": "スクリーニング済み血液"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_circulation_tools_blood_caption"
         },
         {
           "type": "text",
@@ -3260,7 +3386,8 @@
             "zh": "到了三级，先装好有电的输血站，再备上相容的血袋。输血之前，要先把出血源找出来，还要把低血压记录下来。",
             "ja": "グレードIIIでは、電源付き血液ステーションと互換性のある血液バッグを使用。ソースをスキャンし、低圧を最初に記録。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_circulation_tools_blood_detail"
         }
       ]
     },
@@ -3285,7 +3412,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -3305,7 +3433,8 @@
             "zh": "检查与生命支持",
             "ja": "スキャンとサポート"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_other_machines_heading"
         },
         {
           "type": "button",
@@ -3326,7 +3455,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -3366,7 +3496,8 @@
             "zh": "采集超声",
             "ja": "超音波撮像"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_other_machines_scan_caption"
         },
         {
           "type": "text",
@@ -3384,9 +3515,10 @@
           "translations": {
             "en": "Select the site indicated by exam. Fit and power the ultrasound. A limited view can leave the cause open.",
             "zh": "检查提示你看哪个部位，就选哪个部位，然后用有电的超声仪扫一下。要是图像看不清，可以先保留初步诊断。",
-            "ja": "検査で示された部位を選択。装着し電源を投入。視野が限られると原因は未明になる。"
+            "ja": "診察で気になった部位を選び、超音波装置を取り付けて電源を入れます。画像が不鮮明だと原因を絞れないことも。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_other_machines_scan_detail"
         },
         {
           "type": "line",
@@ -3436,7 +3568,8 @@
             "zh": "启动呼吸机",
             "ja": "換気装置起動"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_other_machines_breaths_caption"
         },
         {
           "type": "text",
@@ -3456,7 +3589,8 @@
             "zh": "在「支持」里接上 CO₂ 采样管，先看几次呼吸。要是波形像鱼鳍一样慢慢爬高，可能是气呼不出来。要是波形又快又短，就看看两侧胸廓怎么动，再听听呼吸音。要是波形还完整，但一直偏低，也要摸脉、量血压。要是管子明明接着，波形却突然变平了，就赶紧查看病人的呼吸和设备。",
             "ja": "CO2ラインをサポート下に装着し、数呼吸を観察。魚の鰭のように上昇する波は排気遅延を示唆。速く短い波なら胸の動きと両側聴診。波が低いが形を保つなら脈拍と血圧も確認。平坦になるラインは換気と機器点検を。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_other_machines_breaths_detail"
         },
         {
           "type": "line",
@@ -3491,7 +3625,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -3511,7 +3646,8 @@
             "zh": "检查与生命支持",
             "ja": "撮像とサポート"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_other_machines_continued_heading"
         },
         {
           "type": "button",
@@ -3532,7 +3668,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -3572,7 +3709,8 @@
             "zh": "自动修复",
             "ja": "自動修復"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_other_machines_continued_repair_caption"
         },
         {
           "type": "text",
@@ -3592,7 +3730,8 @@
             "zh": "先找出是哪个部位出了问题，把需要的支持都接好，确认没问题了再启动手术核心。手术过程中，监护不能停。",
             "ja": "原因を特定後、必要なサポートを装着し手順を確認。手術コアを使用。継続して監視する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_other_machines_continued_repair_detail"
         },
         {
           "type": "button",
@@ -3613,7 +3752,8 @@
             "ja": "ECMO 支援"
           },
           "color": "#fcf7db",
-          "action": "guide_page_ecmo_support"
+          "action": "guide_page_ecmo_support",
+          "loc": "paper_guide_other_machines_continued_jump_ecmo_support"
         }
       ]
     },
@@ -3638,7 +3778,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -3658,7 +3799,8 @@
             "zh": "胸痛",
             "ja": "胸部不快感"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_pain_heading"
         },
         {
           "type": "button",
@@ -3679,7 +3821,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -3699,7 +3842,8 @@
             "zh": "胃食管反流",
             "ja": "胃酸逆流（GERD）"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_chest_pain_reflux_caption"
         },
         {
           "type": "text",
@@ -3719,7 +3863,8 @@
             "zh": "要是饭后或平躺时胸口灼痛，可能是反流。先问诊、检查，再点「坐直休息」，复查好了才离诊。",
             "ja": "食後や寝たきりで燃えるような痛みは逆流を示唆。問診と検査後、直立休息を選択。退院前に再確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_pain_reflux_detail"
         },
         {
           "type": "line",
@@ -3749,7 +3894,8 @@
             "zh": "胸壁拉伤",
             "ja": "胸壁筋痛"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_chest_pain_wall_caption"
         },
         {
           "type": "text",
@@ -3769,7 +3915,8 @@
             "zh": "要是按住一个点疼，或者一动就更疼，先问清经过再检查。情况平稳的话，歇一会儿再复查。",
             "ja": "押したり動かすと特定の箇所に痛み。歴史と検査を比較。見解が安心するなら休息と再評価。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_pain_wall_detail"
         },
         {
           "type": "line",
@@ -3804,7 +3951,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -3824,7 +3972,8 @@
             "zh": "胸痛",
             "ja": "胸の違和感"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_contents_jump_chest_pain"
         },
         {
           "type": "button",
@@ -3845,7 +3994,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -3865,7 +4015,8 @@
             "zh": "急性冠脉综合征／心梗",
             "ja": "急性冠症候群・心筋梗塞"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_chest_pain_continued_coronary_caption"
         },
         {
           "type": "text",
@@ -3885,7 +4036,8 @@
             "zh": "先做十二导联，同时留心室速和室颤。三级起，要是确认是 ST 段抬高型心梗，可以在安排后续治疗的这段时间里，用蓝血支持循环。",
             "ja": "12誘導心電図をとり、VT・VFに注意。等級IIIでは、ST上昇型心筋梗塞を確認したらブルーブラッドでつなぎ、受け入れ先を手配。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_pain_continued_coronary_detail"
         },
         {
           "type": "text",
@@ -3905,7 +4057,8 @@
             "zh": "部分重症心梗的 ST 段呈墓碑样隆起。血流恢复后，II、III、aVF 导联的 ST 段逐渐回落，T 波倒置。",
             "ja": "重い心筋梗塞ではSTが墓石のように盛り上がる。血流が戻るとSTが下がり、II・III・aVF誘導のT波が反転する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_pain_continued_infarct_trace"
         },
         {
           "type": "line",
@@ -3935,7 +4088,8 @@
             "zh": "疑似肺栓塞",
             "ja": "肺塞栓症が疑われるとき"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_chest_pain_continued_pe_caption"
         },
         {
           "type": "text",
@@ -3955,7 +4109,8 @@
             "zh": "久坐不动后突然气短、吸气胸痛，要想到肺栓塞。记下病史和查体。低级诊所可转交医疗舱。",
             "ja": "長く動けなかった後の突然の息苦しさや、息を吸うときの痛みは肺塞栓症の手がかり。免許の等級が低いうちは、所見を記録して搬送する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_pain_continued_pe_detail"
         },
         {
           "type": "button",
@@ -3976,7 +4131,8 @@
             "ja": "肺塞栓症の評価"
           },
           "color": "#fcf7db",
-          "action": "guide_page_pulmonary_embolism"
+          "action": "guide_page_pulmonary_embolism",
+          "loc": "paper_guide_chest_pain_continued_jump_pulmonary_embolism"
         },
         {
           "type": "button",
@@ -3997,7 +4153,8 @@
             "ja": "肺塞栓症の治療"
           },
           "color": "#fcf7db",
-          "action": "guide_page_pe_treatment"
+          "action": "guide_page_pe_treatment",
+          "loc": "paper_guide_chest_pain_continued_jump_pe_treatment"
         }
       ]
     },
@@ -4022,7 +4179,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -4042,7 +4200,8 @@
             "zh": "需紧急处理的胸部体征",
             "ja": "胸部の緊急所見"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_critical_heading"
         },
         {
           "type": "button",
@@ -4063,7 +4222,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -4093,7 +4253,8 @@
             "zh": "气胸或血胸",
             "ja": "気胸・血胸"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_chest_critical_trauma_caption"
         },
         {
           "type": "text",
@@ -4113,7 +4274,8 @@
             "zh": "先扫描受伤的那一侧，记下来里面是积气还是积血。然后先把呼吸支持住，等条件齐备了，再做胸腔引流。要是出血还需要处理，就联系医疗舱。",
             "ja": "胸のけがをスキャンし、空気や血液がたまっていれば記録。呼吸を補助し、使えるなら胸腔ドレナージを行う。出血源の修復が必要なら、メドベイへ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_critical_trauma_detail"
         },
         {
           "type": "line",
@@ -4148,7 +4310,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -4168,7 +4331,8 @@
             "zh": "需紧急处理的胸部体征",
             "ja": "胸部の緊急所見"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_critical_heading"
         },
         {
           "type": "button",
@@ -4189,7 +4353,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -4219,7 +4384,8 @@
             "zh": "四级冠脉再灌注",
             "ja": "冠動脈の再灌流（等級IV）"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_chest_critical_continued_watch_caption"
         },
         {
           "type": "text",
@@ -4239,7 +4405,8 @@
             "zh": "查体、做十二导联，确认肝素后开始再灌注。看监护仪上的心律，留意骤停。复查十二导联，对照 ST 段和 T 波。稳定后可离诊或转医疗舱。",
             "ja": "診察と12誘導の後、ヘパリンを確認して再灌流。心停止に注意し、再度12誘導でST・T波を比較。安定したら帰宅か病棟へ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_critical_continued_watch_detail"
         },
         {
           "type": "line",
@@ -4269,7 +4436,8 @@
             "zh": "心电结果不明确时",
             "ja": "心電図で判断できないとき"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_chest_critical_continued_unclear_caption"
         },
         {
           "type": "text",
@@ -4289,7 +4457,8 @@
             "zh": "就算单条心律记录或者第一张心电是正常的，胸痛也可能还没查明白。所以要把病史、体征和读数的变化结合起来看。要是还有疑虑，就带着初步诊断转交出去。",
             "ja": "単誘導や初回の正常な心電図だけでは、胸痛の原因が分からないこともある。病歴、バイタルの推移、所見を確認。疑いが残るなら暫定診断を添えて引き継ぐ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_critical_continued_unclear_detail"
         },
         {
           "type": "button",
@@ -4310,7 +4479,8 @@
             "ja": "ECMO補助"
           },
           "color": "#fcf7db",
-          "action": "guide_page_ecmo_support"
+          "action": "guide_page_ecmo_support",
+          "loc": "paper_guide_chest_critical_continued_jump_ecmo_support"
         }
       ]
     },
@@ -4335,7 +4505,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -4355,7 +4526,8 @@
             "zh": "咳嗽与气短",
             "ja": "咳と呼吸困難"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_breathing_heading"
         },
         {
           "type": "button",
@@ -4376,7 +4548,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -4396,7 +4569,8 @@
             "zh": "粉尘刺激",
             "ja": "塵刺激"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_breathing_dust_caption"
         },
         {
           "type": "text",
@@ -4416,7 +4590,8 @@
             "zh": "先问问工作环境和接触史，再用「全身检查」看看呼吸。要是症状轻，歇一会儿就好转了，可以让病人离诊。要是呼吸一直不好，就辅助呼吸，然后转诊。",
             "ja": "仕事と曝露を問う。呼吸を点検。軽症なら休んで退院。呼吸支援し、悪化すれば転送。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_breathing_dust_detail"
         },
         {
           "type": "line",
@@ -4456,7 +4631,8 @@
             "zh": "哮喘急性发作",
             "ja": "喘息発作"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_breathing_asthma_caption"
         },
         {
           "type": "text",
@@ -4476,7 +4652,8 @@
             "zh": "喘鸣和呼吸费力不能只看一次，要反复评估。先辅助通气，再按病历提示用循环支持包。转交之前，还要看看呼吸有没有变化。",
             "ja": "喘鳴と苦しい呼吸は再評価が必要。気道支援と PulseLift パックを使用。転送前に反応を確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_breathing_asthma_detail"
         },
         {
           "type": "line",
@@ -4516,7 +4693,8 @@
             "zh": "肺炎／胸部感染",
             "ja": "肺炎 / 胸部感染症"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_breathing_pneumonia_caption"
         },
         {
           "type": "text",
@@ -4536,7 +4714,8 @@
             "zh": "要是病人湿咳、发热，胸廓起伏又弱，就查一查胸部和血氧。重症的话，按提示用上抗感染包和呼吸机，然后再转交给医疗舱。",
             "ja": "湿咳、発熱、呼吸浅くは胸部点検と酸素チェック。重症は BroadGuard と換気支援で Medbay へ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_breathing_pneumonia_detail"
         }
       ]
     },
@@ -4561,7 +4740,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -4581,7 +4761,8 @@
             "zh": "气道与吸入暴露",
             "ja": "気道と曝露"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_airway_heading"
         },
         {
           "type": "button",
@@ -4602,7 +4783,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -4632,7 +4814,8 @@
             "zh": "烟雾吸入",
             "ja": "煙や吸入損傷"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_airway_smoke_caption"
         },
         {
           "type": "text",
@@ -4652,7 +4835,8 @@
             "zh": "先问清楚是怎么吸进去的，再看看胸廓的起伏。接上辅助设备以后，要检查面罩和呼出 CO2。要是漏气，就把面罩重新戴好。等通气稳住了，再转交。",
             "ja": "歴史と呼吸を確認。支援装置装着時はマスクシールと呼出 CO₂を点検。漏れがあればマスク再装着。呼吸支援で転送。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_airway_smoke_detail"
         },
         {
           "type": "line",
@@ -4692,7 +4876,8 @@
             "zh": "呼吸囊或回路故障",
             "ja": "ホースか回路の故障"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_airway_hose_caption"
         },
         {
           "type": "text",
@@ -4712,7 +4897,8 @@
             "zh": "辅助通气的时候，要看着胸部有没有起伏。然后把被夹住的管路理顺，再检查一下植入接口，最后才判断是不是呼吸衰竭。",
             "ja": "各アシスト呼吸が胸に届くか確認。折れたラインを再接続するか、インプラントポートを確認してから呼ぶ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_airway_hose_detail"
         },
         {
           "type": "line",
@@ -4742,7 +4928,8 @@
             "zh": "镇静剂或混合药物接触",
             "ja": "鎮静剤や混合投与"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_airway_exposure_caption"
         },
         {
           "type": "text",
@@ -4762,7 +4949,8 @@
             "zh": "先辅助呼吸，然后再核对标签。要是确认病人用了芬太尼贴剂或者奥克西莫，就可以用纳洛通。要是一起送来的有两个人的包，就问问同伴看见了什么，把这些话记下来，交给医疗舱。",
             "ja": "呼吸を支援。フェンタニルパッチやオキシモールの使用を確認してからナロキソンを投与。2つのバッグが同時に届いたら、目撃者の証言を記録。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_airway_exposure_detail"
         }
       ]
     },
@@ -4787,7 +4975,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -4807,7 +4996,8 @@
             "zh": "腹痛与呕吐",
             "ja": "腹痛と嘔吐"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_abdominal_heading"
         },
         {
           "type": "button",
@@ -4828,7 +5018,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -4848,7 +5039,8 @@
             "zh": "胃肠炎／轻度脱水",
             "ja": "胃腸炎／軽度脱水"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_abdominal_fluid_caption"
         },
         {
           "type": "text",
@@ -4866,9 +5058,10 @@
           "translations": {
             "en": "Cramping, vomiting and diffuse tenderness can improve with water and rest. Recheck the abdomen and ability to drink before discharge.",
             "zh": "要是肚子绞痛、呕吐，压痛又比较分散，可以先补水休息。复查好转了，水也喝得下，再办离诊。",
-            "ja": "腹痛と嘔吐、広範囲の触痛は水と休息で改善。退院前に腹部と飲水能力を再確認。"
+            "ja": "腹部のけいれんや嘔吐、広い範囲の圧痛は、水分と休息で和らぐことがあります。帰す前にもう一度お腹を診て、水が飲めるか確かめます。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_abdominal_fluid_detail"
         },
         {
           "type": "line",
@@ -4898,7 +5091,8 @@
             "zh": "疑似阑尾炎",
             "ja": "疑わしい盲腸炎"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_abdominal_appendix_caption"
         },
         {
           "type": "text",
@@ -4918,7 +5112,8 @@
             "zh": "疼可能先在肚脐周围，再移到右下腹。检查后按需复查。一处老是压着疼，可记初步诊断，转交医疗舱。",
             "ja": "痛みは臍から右下腹へ移動。必要に応じて検査を繰り返す。持続的な局所触痛は、暫定的な救急室転送を支持。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_abdominal_appendix_detail"
         },
         {
           "type": "line",
@@ -4953,7 +5148,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -4973,7 +5169,8 @@
             "zh": "腹痛与呕吐",
             "ja": "腹痛と嘔吐"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_abdominal_heading"
         },
         {
           "type": "button",
@@ -4994,7 +5191,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -5014,7 +5212,8 @@
             "zh": "疑似肾盂肾炎",
             "ja": "疑わしい腎臓感染症"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_abdominal_continued_kidney_caption"
         },
         {
           "type": "text",
@@ -5034,7 +5233,8 @@
             "zh": "要是尿痛、寒战，侧腰一按还疼，可能是肾脏感染。先呼叫医疗舱，再按提示用抗感染包或补液包。",
             "ja": "排尿痛、寒気、側腹の触痛は感染症を暗示。救急室へ連絡。必要に応じてブラッドガードとクリアフローを使用。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_abdominal_continued_kidney_detail"
         },
         {
           "type": "line",
@@ -5064,7 +5264,8 @@
             "zh": "其他需留意的原因",
             "ja": "他の重大な原因"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_abdominal_continued_other_caption"
         },
         {
           "type": "text",
@@ -5084,7 +5285,8 @@
             "zh": "挨撞以后肚子疼，要提防内出血。上腹像被压着、还冒冷汗，也可能是心脏问题。按体征选检查和设备。",
             "ja": "打撃後の痛みは出血を意味する。上腹部の圧迫と発汗は心臓由来。適切な検査と機器を使用。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_abdominal_continued_other_detail"
         }
       ]
     },
@@ -5109,7 +5311,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -5129,7 +5332,8 @@
             "zh": "头痛与无力",
             "ja": "頭痛と弱気"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_neurological_heading"
         },
         {
           "type": "button",
@@ -5150,7 +5354,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -5170,7 +5375,8 @@
             "zh": "复发性头痛",
             "ja": "再発する頭痛"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_neurological_familiar_caption"
         },
         {
           "type": "text",
@@ -5190,7 +5396,8 @@
             "zh": "先问什么时候开始疼的。要是和以前一样慢慢加重，检查也没异常，可先安静歇着。复查好转了再离诊。",
             "ja": "いつ始まったか尋ねよ。慣れたゆっくり増える頭痛で、検査も安心できるなら、静かに休んで落ち着く。退院前に再確認を。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_neurological_familiar_detail"
         },
         {
           "type": "line",
@@ -5220,7 +5427,8 @@
             "zh": "突发头痛／疑似出血",
             "ja": "突然の頭痛/出血疑い"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_neurological_sudden_caption"
         },
         {
           "type": "text",
@@ -5238,9 +5446,10 @@
           "translations": {
             "en": "Sudden peak or new asymmetry calls for Medbay. Record the onset and exam. An initially normal speech and movement check can occur.",
             "zh": "要是突然剧痛，或者两边新出现了不对称，就呼叫医疗舱。把起病经过和检查情况记下来。要注意，头一回查言语和动作，也可能是正常的。",
-            "ja": "突然のピークや、新しい左右差は医務室へ。発症と検査を記録せよ。最初は正常な会話と動きのチェックも起きる。"
+            "ja": "急に激しく痛んだり、新たに左右差が出たりしたら医療区画を呼び、発症時の様子と所見を記録。初めは言葉や動きに異常が出ないこともあります。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_neurological_sudden_detail"
         },
         {
           "type": "line",
@@ -5275,7 +5484,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -5295,7 +5505,8 @@
             "zh": "头痛与无力",
             "ja": "頭痛と弱気"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_neurological_heading"
         },
         {
           "type": "button",
@@ -5316,7 +5527,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -5336,7 +5548,8 @@
             "zh": "疑似卒中",
             "ja": "脳卒中疑い"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_neurological_continued_stroke_caption"
         },
         {
           "type": "text",
@@ -5356,7 +5569,8 @@
             "zh": "先查言语、动作和血糖，尽早呼叫医疗舱。三级起，床旁检查符合条件的话，可以直接从前臂用蓝血。",
             "ja": "会話、動き、血糖を調べよ。早期に医務室へ呼べ。床辺の所見が支持するなら、等級III 以上は前腕にブルーブラッドを投与せよ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_neurological_continued_stroke_detail"
         },
         {
           "type": "line",
@@ -5386,7 +5600,8 @@
             "zh": "低血糖",
             "ja": "低血糖"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_neurological_continued_sugar_caption"
         },
         {
           "type": "text",
@@ -5406,7 +5621,8 @@
             "zh": "要是出汗或意识不清，先测指尖血糖。符合提示就用补糖包，用完再复测。异常还在，就转交医疗舱。",
             "ja": "発汗や混乱があれば、指血糖を調べよ。必要ならグルコレスキューを確認し再測定せよ。持続する欠損は医務室へ引き継げ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_neurological_continued_sugar_detail"
         }
       ]
     },
@@ -5431,7 +5647,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -5451,7 +5668,8 @@
             "zh": "感染与过敏",
             "ja": "感染症とアレルギー"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_wounds_infection_heading"
         },
         {
           "type": "button",
@@ -5472,7 +5690,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -5502,7 +5721,8 @@
             "zh": "烧伤或伤口感染",
             "ja": "火傷や傷の感染症"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_wounds_infection_burn_caption"
         },
         {
           "type": "text",
@@ -5522,7 +5742,8 @@
             "zh": "先检查皮肤，把烧伤盖好。要是局部又热又肿，就按提示用抗感染包。要是药包不管用，或者缺货，就先复查，再考虑转诊。",
             "ja": "皮膚を確認し、包帯で覆う。熱傷・腫れにはBroadGuard。失敗や欠品時は再確認・転送。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_wounds_infection_burn_detail"
         },
         {
           "type": "line",
@@ -5562,7 +5783,8 @@
             "zh": "全身感染／脓毒症",
             "ja": "全身性感染症／敗血症"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_wounds_infection_sepsis_caption"
         },
         {
           "type": "text",
@@ -5582,7 +5804,8 @@
             "zh": "要是找到了感染的地方，同时病人的循环、呼吸或者反应还在变差，就要提防是重症了。这时候用合适的药包和已经装好的设备支持着，再看情况转交。",
             "ja": "感染源と循環・呼吸・意識不良は深刻。適当な包帯とサポートを装着し、必要なら転送。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_wounds_infection_sepsis_detail"
         },
         {
           "type": "line",
@@ -5622,7 +5845,8 @@
             "zh": "过敏反应",
             "ja": "アレルギー反応"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_wounds_infection_allergy_caption"
         },
         {
           "type": "text",
@@ -5642,7 +5866,8 @@
             "zh": "病人接触过东西以后，要查皮疹、声音、胸廓起伏和腕部脉搏。然后按病历提示，辅助通气或者用循环支持包。要是还不稳定，就请医疗舱来接手。",
             "ja": "曝露後、かぶれ・声・胸の動き・腕を確認。チャートの呼吸・PulseLiftに従い。不安定ならMedbayを準備。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_wounds_infection_allergy_detail"
         }
       ]
     },
@@ -5667,7 +5892,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -5687,7 +5913,8 @@
             "zh": "冷热、电击与辐射",
             "ja": "熱・冷・電力・放射線"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_environment_heading"
         },
         {
           "type": "button",
@@ -5708,7 +5935,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -5738,7 +5966,8 @@
             "zh": "高温或低温暴露",
             "ja": "熱・冷への曝露"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_environment_thermal_caption"
         },
         {
           "type": "text",
@@ -5758,7 +5987,8 @@
             "zh": "先问清楚干活的经过，再检查皮肤。手边有体温计的话，就先测一次。然后看情况给病人保暖或者降温，过后再测一次体温，看看有没有变化。",
             "ja": "作業履歴と皮膚を確認。温度計があれば測定。温め・冷やしながら再測定し、傾向を追う。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_environment_thermal_detail"
         },
         {
           "type": "line",
@@ -5798,7 +6028,8 @@
             "zh": "电击伤",
             "ja": "電気傷"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_environment_electric_caption"
         },
         {
           "type": "text",
@@ -5818,7 +6049,8 @@
             "zh": "一定要先把带电的线缆断开，然后才能碰患者。接着检查接触的部位、脉搏和心电，是什么心律就按什么心律处理。要是病人又倒下了，就得重新评估。",
             "ja": "患者に触れる前にケーブルを切断。接触部を確認し、脈・心電図・リズムを治療。 Collapse 後は再確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_environment_electric_detail"
         },
         {
           "type": "line",
@@ -5848,7 +6080,8 @@
             "zh": "辐射暴露",
             "ja": "放射線曝露"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_environment_radiation_caption"
         },
         {
           "type": "text",
@@ -5868,7 +6101,8 @@
             "zh": "先核对哪枚剂量牌属于哪个工人。按提示隔离受污染的物品，检查伤处，再把对应的剂量牌和记录交给医疗舱。",
             "ja": "作業員と曝露バッジを照合。キットの隔離指示に従い。傷を確認し、対応するバッジと所見を乗せ、乗組員に送る。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_environment_radiation_detail"
         }
       ]
     },
@@ -5893,7 +6127,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -5913,7 +6148,8 @@
             "zh": "四肢创伤",
             "ja": "手足の外傷"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_injuries_heading"
         },
         {
           "type": "button",
@@ -5934,7 +6170,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -5964,7 +6201,8 @@
             "zh": "包扎止血",
             "ja": "包帯を巻く"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_injuries_dressing_caption"
         },
         {
           "type": "text",
@@ -5984,7 +6222,8 @@
             "zh": "基础绷带能包割伤和烧伤。外用药膏绷带适合浅伤，碰上大出血也能应急包一下。止血绷带包得更快。合适的烧伤和浅伤，可以用罗非鱼植皮片盖上。",
             "ja": "普通の包帯は切り傷・やけど用。薬剤入りは浅い傷向きだが、出血が多い傷にも使える。止血包帯なら出血が多くても少ない回数で巻ける。適応する傷ややけどには魚皮も使える。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_injuries_dressing_detail"
         },
         {
           "type": "line",
@@ -6024,7 +6263,8 @@
             "zh": "夹板固定",
             "ja": "骨折を固定"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_injuries_splint_caption"
         },
         {
           "type": "text",
@@ -6044,7 +6284,8 @@
             "zh": "把两端断骨分别拖进轮廓，再把夹板拖到接缝上。结案前复查肢端血运。",
             "ja": "骨の両端をドラッグして枠に合わせ、継ぎ目にプレートを置く。診療を終える前に血液循環を確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_injuries_splint_detail"
         },
         {
           "type": "line",
@@ -6084,7 +6325,8 @@
             "zh": "关节复位",
             "ja": "脱臼を整復"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_injuries_joint_caption"
         },
         {
           "type": "text",
@@ -6104,7 +6346,8 @@
             "zh": "先选脱位的关节，照着引导把它复位。然后复查一下伤处，再把初步诊断和处置结果记下来。",
             "ja": "脱臼部位を選び、枠に合わせて整復。患部を確認し直し、診断と転帰を記録する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_injuries_joint_detail"
         }
       ]
     },
@@ -6129,7 +6372,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -6149,7 +6393,8 @@
             "zh": "止血与清理碎屑",
             "ja": "出血と傷口の破片"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_bleeding_care_heading"
         },
         {
           "type": "button",
@@ -6170,7 +6415,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -6200,7 +6446,8 @@
             "zh": "加压止血",
             "ja": "圧迫止血"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_bleeding_care_step_1_caption"
         },
         {
           "type": "text",
@@ -6220,7 +6467,8 @@
             "zh": "浅伤口可以直接包扎。出血很急时，先选中伤处，按住敷垫直到进度环亮满。松手后选绷带，再逐圈包扎。",
             "ja": "浅い切り傷はすぐ巻ける。出血が多いときはリングが埋まるまで傷にパッドを押し当てる。手を離して包帯を選ぶ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_bleeding_care_step_1_detail"
         },
         {
           "type": "line",
@@ -6260,7 +6508,8 @@
             "zh": "清理松动碎屑",
             "ja": "傷口の破片を除去"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_bleeding_care_step_2_caption"
         },
         {
           "type": "text",
@@ -6280,7 +6529,8 @@
             "zh": "先做全身检查，把伤处露出来。然后把松动的碎屑一片一片放进托盘，放完再按压止血。要是金属杆还扎在里面，就去看「隐匿出血与异物」那一页。",
             "ja": "まず「身体診察」で患部を出す。傷口の破片を一つずつ受け皿へ移し、それから圧迫。金属が刺さっているなら深い外傷のページへ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_bleeding_care_step_2_detail"
         },
         {
           "type": "line",
@@ -6320,7 +6570,8 @@
             "zh": "包扎止血",
             "ja": "包帯を巻く"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_injuries_dressing_caption"
         },
         {
           "type": "text",
@@ -6340,7 +6591,8 @@
             "zh": "选好绷带，按住绷带卷，绕伤口转一整圈就多一层。看到固定提示再松手。剩下的绷带能留着下次用。",
             "ja": "包帯を選び、ロールをつかんで傷の周りに巻く。1周で1層。表示に従って手を離し、包帯を留める。残りのロールは取っておく。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_bleeding_care_step_3_detail"
         }
       ]
     },
@@ -6365,7 +6617,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -6385,7 +6638,8 @@
             "zh": "肢体离断",
             "ja": "大規模な肢体喪失"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_limb_loss_heading"
         },
         {
           "type": "button",
@@ -6406,7 +6660,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -6436,7 +6691,8 @@
             "zh": "加压止血",
             "ja": "圧迫を続ける"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_limb_loss_step_1_caption"
         },
         {
           "type": "text",
@@ -6456,7 +6712,8 @@
             "zh": "先点病床上患者的残端，按住伤口止血，然后把绷带固定好。别的伤处也要一处一处检查过去。",
             "ja": "患者の残肢を選択。傷口に圧力をかけ、包帯を固定。他の怪我も個別に確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_limb_loss_step_1_detail"
         },
         {
           "type": "line",
@@ -6496,7 +6753,8 @@
             "zh": "打开上臂血压袖带",
             "ja": "上腕の血圧計を開放"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_limb_loss_step_2_caption"
         },
         {
           "type": "text",
@@ -6516,7 +6774,8 @@
             "zh": "袖带要放在没受伤的那侧上臂，探头要夹在还完整的手指上。包扎好以后，再测一次血压。要是血压偏低，可以考虑用筛查合格的血袋。",
             "ja": "健全な腕と指先で測定。包帯固定後、新鮮な圧力をかけ。低圧時はスクリーニング血液も必要。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_limb_loss_step_2_detail"
         },
         {
           "type": "line",
@@ -6556,7 +6815,8 @@
             "zh": "呼叫医疗舱",
             "ja": "メドベイに連絡"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_limb_loss_step_3_caption"
         },
         {
           "type": "text",
@@ -6576,7 +6836,8 @@
             "zh": "先把肢体离断记录下来，再安排转运。要是有随患者一起送来的密封组织盒，就一并交给接应人员。就算离断的那一段还没找到，也可以先把患者转运走。",
             "ja": "肢喪失を記録し、転送を調整。密封された組織カセットがあれば、乗組員と共に送る。組織がなくても乗組員は患者を運ぶ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_limb_loss_step_3_detail"
         }
       ]
     },
@@ -6601,7 +6862,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -6621,7 +6883,8 @@
             "zh": "隐匿出血与异物",
             "ja": "内出血と破片"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_deep_injuries_heading"
         },
         {
           "type": "button",
@@ -6642,7 +6905,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -6672,7 +6936,8 @@
             "zh": "内出血",
             "ja": "内出血"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_deep_injuries_depth_caption"
         },
         {
           "type": "text",
@@ -6692,7 +6957,8 @@
             "zh": "要是衣服上没血，可是腹部有压痛，循环也在变差，那就可能有内出血。这时候先扫一下压痛的地方，再按提示输相容的血，并且处理出血源。",
             "ja": "清潔な服と腹部の圧痛、低灌注は内出血を隠す。圧痛のある部分をスキャン。適合した血液を使用し、出血源を制御。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_deep_injuries_depth_detail"
         },
         {
           "type": "line",
@@ -6727,7 +6993,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -6747,7 +7014,8 @@
             "zh": "隐匿出血与异物",
             "ja": "内出血と破片"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_deep_injuries_heading"
         },
         {
           "type": "button",
@@ -6768,7 +7036,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -6798,7 +7067,8 @@
             "zh": "穿透伤",
             "ja": "貫通傷"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_deep_injuries_continued_fragment_caption"
         },
         {
           "type": "text",
@@ -6818,7 +7088,8 @@
             "zh": "先把两块固定垫放进轮廓里，把异物稳住。然后复测血压，再用超声查一查深部有没有损伤。查清楚了，再决定是自己处理还是转交。",
             "ja": "両方のブレースを枠内のスロットに挿入して破片を固定。圧力を再確認し、修復や転送前に深部傷をスキャン。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_deep_injuries_continued_fragment_detail"
         },
         {
           "type": "line",
@@ -6858,7 +7129,8 @@
             "zh": "处理伤源与恢复",
             "ja": "出血源制御と回復"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_deep_injuries_continued_repair_caption"
         },
         {
           "type": "text",
@@ -6878,7 +7150,8 @@
             "zh": "深部的伤可以交接给医疗舱处理。要是条件合适，也可以用有电的手术核心自己做。至于蓝血，只用在特定的恢复期病例上。",
             "ja": "乗組員を予約して深部傷を治療するか、チャートが許す場合は動力手術コアを使用。ブルー・ブラッドは選択された回復症例に効果的。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_deep_injuries_continued_repair_detail"
         }
       ]
     },
@@ -6903,7 +7176,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -6923,7 +7197,8 @@
             "zh": "手术机取物",
             "ja": "手術コア"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_surgery_core_procedures_heading"
         },
         {
           "type": "button",
@@ -6944,7 +7219,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -6974,7 +7250,8 @@
             "zh": "固定异物",
             "ja": "異物を固定する"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_surgery_core_procedures_step_1_caption"
         },
         {
           "type": "text",
@@ -6994,7 +7271,8 @@
             "zh": "检查伤口，量一次血压。点受伤部位，选「固定异物」，把两块支架分别拖到异物两侧。转运前再测一次血压。",
             "ja": "傷を診てカフで血圧を測る。患部を選び、異物の左右に固定具をドラッグする。搬送前に血圧を測り直す。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_surgery_core_procedures_step_1_detail"
         },
         {
           "type": "line",
@@ -7034,7 +7312,8 @@
             "zh": "用手术机取出异物",
             "ja": "手術コアで異物を回収する"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_surgery_core_procedures_step_2_caption"
         },
         {
           "type": "text",
@@ -7054,7 +7333,8 @@
             "zh": "这一步要四级。先用超声确认异物的位置，把血输完，再评估一下循环。然后装上密封取物盒，对齐导轨，把滑块一直拖到底，最后按锁定。",
             "ja": "等級IV。超音波で部位を確かめ、血液補充を済ませて循環を確認。回収カセットを装着し、ガイドを合わせ、駆動部をスライドしてロックする。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_surgery_core_procedures_step_2_detail"
         },
         {
           "type": "line",
@@ -7094,7 +7374,8 @@
             "zh": "用手术机封合",
             "ja": "手術コアで傷を閉じる"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_surgery_core_procedures_step_3_caption"
         },
         {
           "type": "text",
@@ -7114,7 +7395,8 @@
             "zh": "异物取出来以后，可以用无菌包把伤口封合，然后再测一次血压。要是手术机用不了，就加压包扎。交接的时候要说清楚，异物已经取出来了。",
             "ja": "回収後は滅菌キットで傷を閉じ、血圧を再測定。コアが使えなければ圧迫包帯を固定し、異物は取り除いたとメドベイに伝える。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_surgery_core_procedures_step_3_detail"
         }
       ]
     },
@@ -7139,7 +7421,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -7159,7 +7442,8 @@
             "zh": "断指接合",
             "ja": "指の再接着"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_microscope_cradle_heading"
         },
         {
           "type": "button",
@@ -7180,7 +7464,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -7210,7 +7495,8 @@
             "zh": "检查组织盒并征求同意",
             "ja": "カセットを確認し、同意を得る"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_microscope_cradle_step_1_caption"
         },
         {
           "type": "text",
@@ -7230,7 +7516,8 @@
             "zh": "这一步要四级。先检查左手，确认组织盒的指示正常，然后再征求患者同意。要是选择转运，就先包扎，组织盒要跟着患者一起走。",
             "ja": "等級IV。左手を診察し、カセットの表示を確認して、患者の同意を得る。搬送するなら傷を包帯で保護し、カセットも一緒に送る。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_microscope_cradle_step_1_detail"
         },
         {
           "type": "line",
@@ -7270,7 +7557,8 @@
             "zh": "在显微托架上接合断指",
             "ja": "顕微鏡台に指をセット"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_microscope_cradle_step_2_caption"
         },
         {
           "type": "text",
@@ -7290,7 +7578,8 @@
             "zh": "先把显微托架装在通电的手术机旁边，再准备一套无菌接合件。然后放上组织盒，把手指和接合件对齐，最后把托架锁定。",
             "ja": "通電した手術コアの隣に顕微鏡台を置く。滅菌カプラーを用意。カセットを装着して指とカプラーを合わせ、台をロック。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_microscope_cradle_step_2_detail"
         },
         {
           "type": "line",
@@ -7330,7 +7619,8 @@
             "zh": "检查指尖血流",
             "ja": "指先の血流を確認"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_microscope_cradle_step_3_caption"
         },
         {
           "type": "text",
@@ -7350,7 +7640,8 @@
             "zh": "先等托架稳定下来，然后检查两次指尖的血流，两次的结果都要告诉医疗舱。至于手指以后能恢复到什么程度，就交给医疗舱继续观察了。",
             "ja": "台が安定するまで待つ。指先の血流を2回確認し、両方の所見をメドベイへ。長期の経過は病棟が見る。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_microscope_cradle_step_3_detail"
         }
       ]
     },
@@ -7375,7 +7666,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -7395,7 +7687,8 @@
             "zh": "心律与循环",
             "ja": "リズムと循環"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_heading"
         },
         {
           "type": "button",
@@ -7416,7 +7709,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -7436,7 +7730,8 @@
             "zh": "心搏骤停",
             "ja": "心停止"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_rhythm_arrest_caption"
         },
         {
           "type": "text",
@@ -7456,7 +7751,8 @@
             "zh": "先查脉搏，同时辅助通气。要是没有脉搏，就做心肺复苏，跟着 AED 的提示做，同时处理病因。等脉搏回来了，还要继续复查血压和血氧。",
             "ja": "脈を触り、呼吸を支援。脈がなければ心肺蘇生。AEDの指示に従い、原因を治療。脈が戻ったら、血圧と酸素飽和度を再確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_arrest_detail"
         },
         {
           "type": "line",
@@ -7486,7 +7782,8 @@
             "zh": "房颤／快速心律",
             "ja": "心房細動 / 速いリズム"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_rhythm_tachy_caption"
         },
         {
           "type": "text",
@@ -7500,13 +7797,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Compare ECG, wrist and pressure. Observe if stable. For a suitable unstable rhythm with a pulse, enable SYNC.",
+          "text": "Compare ECG, pulse and pressure. Observe if stable. For a suitable unstable rhythm with a pulse, enable SYNC.",
           "translations": {
-            "en": "Compare ECG, wrist and pressure. Observe if stable. For a suitable unstable rhythm with a pulse, enable SYNC.",
-            "zh": "对照心电、脉搏和血压。病情平稳可观察；有脉搏但不稳且适合电复律时，开启同步。",
-            "ja": "心電図、腕時計、血圧を比較。安定しているか観察。脈ありで不整脈なら、同期を有効化。"
+            "en": "Compare ECG, pulse and pressure. Observe if stable. For a suitable unstable rhythm with a pulse, enable SYNC.",
+            "zh": "对照心电图、脉搏和血压。稳定时留观。有脉但病情不稳，符合条件时可开启同步。",
+            "ja": "心電図、脈、血圧を確認。安定していれば経過観察。脈があって不安定なら、適応を見て SYNC を使う。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_tachy_detail"
         },
         {
           "type": "line",
@@ -7541,7 +7839,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -7561,7 +7860,8 @@
             "zh": "心律与循环",
             "ja": "リズムと循環"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_heading"
         },
         {
           "type": "button",
@@ -7582,7 +7882,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -7602,7 +7903,8 @@
             "zh": "慢心律／低血压",
             "ja": "脈拍低下 / 低血圧"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_rhythm_continued_slow_caption"
         },
         {
           "type": "text",
@@ -7622,7 +7924,8 @@
             "zh": "先查心电和血压。慢心律或治疗感染的时候，要是血压低了，可以按提示用循环支持包。用完记得复查。",
             "ja": "心電図と血圧を確認。感染治療中に不整脈や低血圧を支援するには、脈増強剤を使用。投与後に再確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_continued_slow_detail"
         },
         {
           "type": "line",
@@ -7652,7 +7955,8 @@
             "zh": "电解质紊乱",
             "ja": "電解質異常"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_rhythm_continued_salt_caption"
         },
         {
           "type": "text",
@@ -7672,7 +7976,8 @@
             "zh": "先查左前臂，打开「床旁生化」。采样后放进分析仪，照结果处置。没脉搏就继续按压，并呼叫医疗舱。",
             "ja": "左前腕を診察。化学検査をチェックし、サンプルを採取してドック。結果に従って治療。脈がなければ心肺蘇生を続け、医務室に連絡。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_continued_salt_detail"
         },
         {
           "type": "line",
@@ -7702,7 +8007,8 @@
             "zh": "循环支持包",
             "ja": "パルスリフト"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_rhythm_continued_pulselift_caption"
         },
         {
           "type": "text",
@@ -7722,7 +8028,8 @@
             "zh": "除了慢心律和治疗感染时血压低，气道痉挛引起的喘鸣、过敏反应也能用它。用完记得复查。",
             "ja": "感染治療中の不整脈や低血圧に加え、気管支痙攣やアレルギー反応による喘息にも効果。投与後に再確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_continued_pulselift_detail"
         }
       ]
     },
@@ -7747,7 +8054,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -7767,7 +8075,8 @@
             "zh": "植入体与专科诊疗",
             "ja": "インプラントと専門ケア"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_implants_heading"
         },
         {
           "type": "button",
@@ -7788,7 +8097,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -7808,7 +8118,8 @@
             "zh": "植入体故障或感染",
             "ja": "インプラント故障または感染"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_implants_port_caption"
         },
         {
           "type": "text",
@@ -7828,7 +8139,8 @@
             "zh": "先检查接口。根据体征来看，可能要处理回路，也可能要处理感染或者心律。准备转交的这段时间，也要继续观察。",
             "ja": "サービスポートを点検。所見は回路ケア、抗菌治療、リズムサポートを要す。転送中の変化を監視。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_implants_port_detail"
         },
         {
           "type": "line",
@@ -7868,7 +8180,8 @@
             "zh": "病房转运与恢复",
             "ja": "病棟転送と回復"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_implants_ward_caption"
         },
         {
           "type": "text",
@@ -7888,7 +8201,8 @@
             "zh": "把病房的记录和现在的体征对照着看。要是探头有问题，就重新戴好；有必要的话，就辅助通气。等病人移到恢复床上以后，再测一次血压。",
             "ja": "病棟メモと現在の所見を比較。故障するプローブを再装着し、必要なら呼吸を支援し、回復ベッドへ移動後圧力を再確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_implants_ward_detail"
         },
         {
           "type": "line",
@@ -7928,7 +8242,8 @@
             "zh": "择期疤痕修复",
             "ja": "選択的瘢痕修復"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_implants_scar_caption"
         },
         {
           "type": "text",
@@ -7948,7 +8263,8 @@
             "zh": "先检查疤痕，问清楚病人想改哪里。然后征得同意，把范围标出来，再用手术核心。要是病人不愿意做，就延期。",
             "ja": "傷を確認し、患者の希望を話し合う。同意を確認し、合意した線図をマークし、手術コアを使用する。拒否された場合は延期する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_implants_scar_detail"
         }
       ]
     },
@@ -7973,7 +8289,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -7993,7 +8310,8 @@
             "zh": "专科预约",
             "ja": "専門家の予約"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_specialists_heading"
         },
         {
           "type": "button",
@@ -8014,7 +8332,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -8034,7 +8353,8 @@
             "zh": "四级诊所可以在空床边预约出诊。想练手，回主菜单点「打开诊所」。摆好执照牌，备齐器材和药品，病人最快次日到店，也可在窗口改约。做疤痕修复时，先描出病人同意的轮廓，再启动手术机，术后复查。",
             "ja": "グレードIVなら、空のベッドから呼び出しを予約。練習ならタイトル画面のオープンクリニックを使用。プレートを表示し、明日の到着のために装備と在庫を準備。窓で延期可能。選択的な瘢痕修復では、合意した線図をマークし、適合した手術コアを実行し、再確認する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_specialists_paragraph_one"
         },
         {
           "type": "button",
@@ -8055,7 +8375,8 @@
             "ja": "ワイルドの紹介をロック解除する方法"
           },
           "color": "#fcf7db",
-          "action": "guide_page_wild_referrals"
+          "action": "guide_page_wild_referrals",
+          "loc": "paper_guide_specialists_jump_wild_referrals"
         }
       ]
     },
@@ -8080,7 +8401,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -8100,7 +8422,8 @@
             "zh": "病房档案",
             "ja": "病棟記録"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_ward_heading"
         },
         {
           "type": "button",
@@ -8121,7 +8444,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -8141,7 +8465,8 @@
             "zh": "拿到四级执照以后，可以托器材商调病房的旧档案。收到的复写件放进档案箱。要是缺了页，到空床边去调。",
             "ja": "グレードIVのライセンスがあれば、医療サプライヤーに古い病棟記録の追跡を依頼できる。コピーをファイルボックスに保管。ページが欠落している場合は、空のベッドで依頼する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_ward_paragraph_one"
         },
         {
           "type": "text",
@@ -8161,7 +8486,8 @@
             "zh": "先记下维持治疗的日期，核对好针剂，再安排助手。正式做之前，先练一回。手术要用什么设备、什么无菌包，病历上都列着呢。做完手术，还要留观一阵。",
             "ja": "メンテナンス日、密封インジェクター、予約アシスタントを確認。本番前に練習を。チャートには必要な機器と清潔セットが記載。回復チェックまで留守。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_ward_paragraph_two"
         }
       ]
     },
@@ -8186,7 +8512,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -8206,7 +8533,8 @@
             "zh": "物资箱和执照升级",
             "ja": "供給箱とライセンス"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_stock_heading"
         },
         {
           "type": "button",
@@ -8227,7 +8555,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -8247,7 +8576,8 @@
             "zh": "不管什么职业，都能从「医疗舱物资箱」里开出器材。大约每三箱里有一箱会尝试放入器材，不过箱里得有空位。抽中以后，70% 是 M2 配袖带或 AED，23% 是 M3 或手动除颤器，6% 是 M4，1% 是工作站。装好电池、放进器材架就能用。工作站得配上 M4 才行。",
             "ja": "医療ベイ供給箱から装備を入手可能。サイズに合えば3回に1回。そのうち70%がM2（袖付き）またはAED。23%がM3または手動除細動。6%がM4。1%がステーション。セルを装着し、ステーション用ならM4を。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_stock_paragraph_one"
         },
         {
           "type": "text",
@@ -8267,7 +8597,8 @@
             "zh": "货物和器材装完箱以后，要是还有空位，有四分之一的机会会再放进药包、针或者备用工具。执照这边，交接满 6、18、40 次就可以依次升级，分别要交 125、150、175 信用点。要是暂时不想升，也可以请审核员下周再来。",
             "ja": "物資と装備後、スペースがあれば箱から1回に1回でパック、注射器、予備ツールが。6、18、40回手渡りでアップグレード。費用は125、150、175クレジット。1週間延期可能。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_stock_paragraph_two"
         },
         {
           "type": "button",
@@ -8288,7 +8619,8 @@
             "ja": "カウンターでの購入方法"
           },
           "color": "#fcf7db",
-          "action": "guide_page_supplier_counter"
+          "action": "guide_page_supplier_counter",
+          "loc": "paper_guide_stock_jump_counter"
         }
       ]
     },
@@ -8313,7 +8645,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -8333,7 +8666,8 @@
             "zh": "平时找谁补货",
             "ja": "診療所の在庫購入"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_purchase_heading"
         },
         {
           "type": "button",
@@ -8354,7 +8688,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -8374,7 +8709,8 @@
             "zh": "开诊的时候，会先发给你一份广谱抗感染包、一份补糖包和两支注射器。从第二个班次起，药商就可能上门了；到了三级，药商还可能带血袋来。所以柜台上要留些空位，买药之前也要先看看纯度。药不管放在收纳箱、店面、后仓还是柜台展示箱里，在床旁都能用。",
             "ja": "BroadGuard、GlucoRescue、2本の注射器から始め。販売者は2番シフトから訪れ、Grade IIIの血袋を運ぶ。カウンタースペースを確保し、純度を確認。ベッドでは、キャビネット、ショップ、裏部屋、カウンターディスプレイの在庫を使用可能。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_purchase_paragraph_one"
         },
         {
           "type": "text",
@@ -8394,7 +8730,8 @@
             "zh": "从二级起，会有器材商上门。要是你最后一套呼吸囊和面罩丢了，器材商下次进货的时候会给你补一套。想买种子的话，可以找王尔德，让他引荐退休农夫。等你学会了农耕和化学，退休化学家就会卖无菌配制台给你。开局就选了这两门专精的，也算学会了。",
             "ja": "最後のバッグとマスクを失った？グレードIIの次のディーラーが提供する。ワイルドに紹介して、元農夫に種を頼め。元化学者が、農法と化学を知らせてから、滅菌ベンチを売る。最初の取引はカウントされる。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_purchase_paragraph_two"
         },
         {
           "type": "button",
@@ -8415,7 +8752,8 @@
             "ja": "カウンターでの購入方法"
           },
           "color": "#fcf7db",
-          "action": "guide_page_supplier_counter"
+          "action": "guide_page_supplier_counter",
+          "loc": "paper_guide_stock_jump_counter"
         }
       ]
     },
@@ -8440,7 +8778,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -8460,7 +8799,8 @@
             "zh": "病人付得起多少",
             "ja": "患者が払える額"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_invoice_heading"
         },
         {
           "type": "button",
@@ -8481,7 +8821,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -8501,7 +8842,8 @@
             "zh": "接诊时问清预算。基础诊费看执照等级和付款方。第一位快递员的报价里有 15 信用点是奖金。给药前先看托盘小计，药没起效也会用掉药包和针筒。",
             "ja": "受け入れ時に予算を確認。基本料は免許の等級と支払者で決まる。初回の配達員の見積もりには15クレジットのボーナス枠がある。投薬前にトレーの小計を確認。効かなかったときも薬と注射器は消費する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_invoice_paragraph_one"
         },
         {
           "type": "text",
@@ -8521,7 +8863,8 @@
             "zh": "短缺时物价上涨，过剩时下跌。自来水试纸按日用品计价。已经入账的费用照原价算，整单实收不超过预算。演练免费。看完收据，回窗口听对方怎么说。",
             "ja": "品薄なら値上がりし、余れば値下がりする。水道水の検査紙は一般家庭向けの価格。すでに計上した料金は変わらない。請求額の上限は患者の予算。練習は無料。明細が出たらカウンターに戻り、返事を聞こう。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_invoice_paragraph_two"
         },
         {
           "type": "button",
@@ -8542,7 +8885,8 @@
             "ja": "患者満足度と報酬"
           },
           "color": "#fcf7db",
-          "action": "guide_page_satisfaction"
+          "action": "guide_page_satisfaction",
+          "loc": "paper_guide_contents_jump_satisfaction"
         }
       ]
     },
@@ -8567,7 +8911,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -8587,7 +8932,8 @@
             "zh": "自己做第一批药",
             "ja": "最初のバッチの成長"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_growing_heading"
         },
         {
           "type": "button",
@@ -8608,7 +8954,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -8628,7 +8975,8 @@
             "zh": "先给水培机装好电池、供上水，然后种下糖荚。看机器的提示来收成，收的时候把继承了性状的种子留下。接着拿一只空的 25 mL 量筒，搅一份糖荚仁。要是想提高产量，可以加 2 mL 无菌澄清液。最后用低档加热到 65 °C。",
             "ja": "水でパワード水耕法ユニットにシュガーポッドを育て。育て手を確認して収穫し、特性を継承する種を保管。1粒を25mLシリンダーに混ぜ、2mLの滅菌クリアーファーマを追加。ローに65°Cまで加熱。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_growing_paragraph_one"
         },
         {
           "type": "text",
@@ -8648,7 +8996,8 @@
             "zh": "先把韧棉织物装进干净的水罐，再把加热过的原料从量筒倒进水罐里过滤。然后把水罐装进化学制剂成型机，点「配置」，选「补糖剂提取物」，再点「输出」，每次用 2 mL。一份合格的提取物送到无菌配制台以后，可以封成两包药。",
             "ja": "清潔な水サーバーにコットン布を入れ、加熱した液を注ぐ。サーバーを化学仕上げ機にセットし、「設定」を選択。グルコレスキュー抽出液を選び、「出力」を選択。1回あたり2mL使用。不織布で2パックに密封し、滅菌ベンチに保管。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_growing_paragraph_two"
         }
       ]
     },
@@ -8673,7 +9022,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -8693,7 +9043,8 @@
             "zh": "用加热板配药",
             "ja": "加熱プレートの上"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_heating_heading"
         },
         {
           "type": "button",
@@ -8714,7 +9065,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -8734,7 +9086,8 @@
             "zh": "要做广谱抗感染包，先搅碎一份月苔叶，再加 1 mL 红瓶里的酸性溶液。要是想提高纯度，就在加热之前加 2 mL 无菌澄清液。然后把加热板调到低档，一直等到 45 °C。",
             "ja": "ブラッドガード用には、ムーンモス葉を混ぜる。赤いボトルの酸性液1mLを加える。より清浄なロットにするなら、加熱前に滅菌クリアー2mLを加える。プレートを「低」に設定し、45°Cまで待つ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_heating_paragraph_one"
         },
         {
           "type": "text",
@@ -8754,7 +9107,8 @@
             "zh": "要做循环支持包，先用干净的量筒搅一份脉藤嫩梢，再加 1 mL 蓝瓶里的碱性溶液，然后用低档加热到 55 °C。要是想多出一份提取物，就在加热之前再加 2 mL 脉稳载液。等反应完成了，到成型机上选对应的提取物，再送去封装。",
             "ja": "パルスリフト用には、清潔な円筒にパルスヴィン先端を混ぜる。青いボトルの塩基性液1mLを加え、「低」で55°Cまで加熱。収量を増やすなら、加熱前にパルスステビライザー2mLを加える。抽出液を仕上げ、密封する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_heating_paragraph_two"
         }
       ]
     },
@@ -8779,7 +9133,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -8799,7 +9154,8 @@
             "zh": "蒸干原料，备好库存",
             "ja": "乾燥と在庫管理"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_drying_heading"
         },
         {
           "type": "button",
@@ -8820,7 +9176,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -8840,7 +9197,8 @@
             "zh": "要做补液包，霜藻条和糖荚仁各取一份，放在一起搅碎。要是想多做几包，就加 2 mL 脉稳载液，再用低档加热到 40 °C。一看到结盐的提示，就把量筒取下来。要是没加载液，也可以直接拿去蒸干。",
             "ja": "クリアフロー用には、フロストケルプ条とシュガーポッド種を混ぜる。収量を増やすなら、パルスステビライザー2mLを加える。「低」でケルプ塩分が40°Cで析出するまで加熱し、円筒をプレートから外す。通常のロットは蒸発器へ直接送る。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_drying_paragraph_one"
         },
         {
           "type": "text",
@@ -8860,7 +9218,8 @@
             "zh": "把装着原料的量筒放进蒸发器的「容器」槽，再把一只空量筒放进「馏出液」槽，然后装上有电的电池。过一夜以后，取出第一只量筒，把里面的干料送去成型。另外，再拿两份新鲜霜藻条放进无菌配制台，还能做出两支注射器。",
             "ja": "給食シリンダーを容器に、空のシリンダーを蒸留器へ、充電セルを電池へ。夜通し放置。最初のシリンダーの乾き残りを化学完成器へ。新しいフロッストケルプ2枚も、滅菌ベンチで2枚の注射器を作る。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_drying_paragraph_two"
         }
       ]
     },
@@ -8885,7 +9244,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -8905,7 +9265,8 @@
             "zh": "先看这批药的纯度",
             "ja": "バッチを確認"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_purity_heading"
         },
         {
           "type": "button",
@@ -8926,7 +9287,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -8946,7 +9308,8 @@
             "zh": "双击「医疗用品（普通）」或者「医疗用品（管制）」，就能拆出两瓶试剂，每瓶 10 mL。量的时候，用 1 mL 的滴管照着配方取。封装之前，先看一眼提取物的纯度，因为同一批封出来的两包药，纯度都是这个数。",
             "ja": "医療品（共通・制限）をダブルクリックして2本の10mL瓶を用意。1mL滴下器で試薬を計量。密封前に完成した抽出液を確認。両方のパックは、そのバッチの純度印字を維持する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_purity_paragraph_one"
         },
         {
           "type": "text",
@@ -8966,7 +9329,8 @@
             "zh": "纯度是 50%、60%、70%、80%、90%、99% 的时候，第一剂起效的概率依次是 10%、25%、50%、75%、90%、100%。同一个患者用同一种药的时候，要是这一剂没起效，没起效的那部分概率会加到下一剂的累计起效机会里。举个例子，两包纯度 70% 的对症药，最迟第二包就会起效。",
             "ja": "初回投与の成功率は、純度50%〜99%で10%〜100%。失敗後、同じ薬の再投与で確率を足す。2つの70%パックがあれば、患者が待てば反応は保証される。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_purity_paragraph_two"
         }
       ]
     },
@@ -8991,7 +9355,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -9011,7 +9376,8 @@
             "zh": "制作诊所耗材",
             "ja": "診療所用品を完成"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_bench_heading"
         },
         {
           "type": "button",
@@ -9032,7 +9398,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -9052,7 +9419,8 @@
             "zh": "一包纯度至少 90% 的循环支持包，能在无菌配制台上做成一片舒痛片。如果手里还是植物，就先做提取物，再封成药包。",
             "ja": "滅菌ベンチで、純度90%以上の完成品PulseLiftパックを使ってPainEase錠を1枚作る。植物は密封前に通常の化学処理を通過する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_bench_paragraph_one"
         },
         {
           "type": "text",
@@ -9072,7 +9440,8 @@
             "zh": "到了四级以后，用同样的高纯度药包，再加一份罗非鱼植皮片，就能做出诊所生物凝胶。植皮片这类耗材，可以靠植皮罗非鱼来供应。血管复诊的时候，可以用凝胶，也可以用随病人一起送来的蓝血。不过输血还是得用普通的供血袋。",
             "ja": "グレードIVなら、同じ洗練されたパックと1枚のチリマユウの皮膚移植でクリニックバイオゲルを作る。魚の養殖業者が移植を提供できる。血管のフォローアップには、このゲルやスポンサーのブルーブラッドを使用可能。通常のドナー血液は別項目。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_bench_paragraph_two"
         }
       ]
     },
@@ -9097,7 +9466,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -9117,7 +9487,8 @@
             "zh": "升压桥接剂",
             "ja": "昇圧剤ブリッジ"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_compounds_heading"
         },
         {
           "type": "button",
@@ -9138,7 +9509,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -9168,7 +9540,8 @@
             "zh": "这一步要三级。先用化学制剂成型机做出精制脉藤和稳定霜藻提取物。然后把这两份提取物，连同一满瓶无菌澄清液，一起放进无菌配制台。澄清液可以从医疗用品里拆出来。",
             "ja": "等級III。無菌調製台で、精製パルスヴァイン、安定化フロストケルプ、無菌清澄剤1本を合わせる。清澄剤は医療用品を開けると手に入る。植物成分は化学仕上げ機で抽出する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_compounds_paragraph_one"
         },
         {
           "type": "text",
@@ -9185,10 +9558,11 @@
           "text": "Use Medicines after a current low pressure reading with a pulse. Recheck pressure and ECG while the effect lasts. The temporary rise buys time to treat the cause.",
           "translations": {
             "en": "Use Medicines after a current low pressure reading with a pulse. Recheck pressure and ECG while the effect lasts. The temporary rise buys time to treat the cause.",
-            "zh": "先确认病人有脉搏，而且刚量出来的血压偏低，然后再打开「药品」给药。趁着药效还在，赶紧复查血压和心电，同时抓紧把病因处理掉。",
-            "ja": "脈があり、直近の測定で血圧が低ければ『薬品』から投与。効果が続く間に血圧と心電図を見直す。血圧が一時的に上がるので、その間に原因を処置する。"
+            "zh": "先确认病人有脉搏，而且刚量出来的血压偏低，然后再打开「用药」给药。趁着药效还在，赶紧复查血压和心电，同时抓紧把病因处理掉。",
+            "ja": "脈があり、直近の測定で血圧が低ければ『投薬』から投与。効果が続く間に血圧と心電図を見直す。血圧が一時的に上がるので、その間に原因を処置する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_compounds_paragraph_two"
         }
       ]
     },
@@ -9213,7 +9587,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -9233,7 +9608,8 @@
             "zh": "稳律缓冲剂",
             "ja": "抗不整脈剤"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_buffer_heading"
         },
         {
           "type": "button",
@@ -9254,7 +9630,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -9284,7 +9661,8 @@
             "zh": "这一步要四级。在无菌配制台里放进精制脉藤和月苔提取物、一满瓶脉稳载液，再加一个无菌药筒。要是没有药筒，未拆封的医疗用品也可以在配制台上做成药筒。",
             "ja": "等級IV。精製パルスヴァインとムーンモスの成分に、脈安定剤1本と無菌カートリッジを合わせる。カートリッジは密封された医療用品の箱を無菌調製台で加工する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_buffer_paragraph_one"
         },
         {
           "type": "text",
@@ -9304,7 +9682,8 @@
             "zh": "先看转诊记录里的心电条，然后再接上心电导联。这种药能把两次发作之间的间隔拉长，不过用了以后血压也可能会降。所以要重新量一次血压，然后再把病人和病历一起交给接诊队。",
             "ja": "紹介元の心電図を確認し、心電図モニターを装着する。薬で発作までの時間を稼げるが、血圧が下がることもある。血圧を測り直し、患者と診療録を受け入れ班に引き継ぐ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_rhythm_buffer_paragraph_two"
         },
         {
           "type": "button",
@@ -9325,7 +9704,8 @@
             "ja": "アドレナリン ›"
           },
           "color": "#fcf7db",
-          "action": "guide_page_epinephrine"
+          "action": "guide_page_epinephrine",
+          "loc": "paper_guide_rhythm_buffer_jump_epinephrine"
         }
       ]
     },
@@ -9350,7 +9730,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -9370,7 +9751,8 @@
             "zh": "肾上腺素",
             "ja": "アドレナリン"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_epinephrine_heading"
         },
         {
           "type": "button",
@@ -9391,7 +9773,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -9421,7 +9804,8 @@
             "zh": "这一步要四级。药贩有时候会带成品来卖。你也可以自己做：在无菌配制台上，把精制脉藤、精制糖荚提取物、一满瓶无菌澄清液和一个无菌药筒配成一包。",
             "ja": "等級IV。薬品商から買うか、無菌調製台で作る。精製したパルスヴァインとシュガーポッドの成分を、無菌清澄剤1本と無菌カートリッジに合わせる。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_epinephrine_paragraph_one"
         },
         {
           "type": "text",
@@ -9438,10 +9822,11 @@
           "text": "Check the pulse. For no pulse or confirmed low BP, give a pack from Medicines or a forearm. Use a fresh cuff reading or a sustained low arterial reading. Indicated doses are billed on paid visits. Wait for the effect to wear off before repeating. Max two packs. Recheck BP and treat the cause.",
           "translations": {
             "en": "Check the pulse. For no pulse or confirmed low BP, give a pack from Medicines or a forearm. Use a fresh cuff reading or a sustained low arterial reading. Indicated doses are billed on paid visits. Wait for the effect to wear off before repeating. Max two packs. Recheck BP and treat the cause.",
-            "zh": "先查脉搏。摸不到脉搏，或刚用袖带量出低血压、看到动脉压持续偏低，都可以从「药品」或前臂用药。付费病例符合这些条件就会计费。要补用，等药效过了再给，最多两包。记得一边复查血压，一边处理病因。",
-            "ja": "脈を確認。脈がないか、測り直したカフ血圧や連続の動脈圧が低ければ、薬品一覧か前腕から投与する。適応のある投与は有料診療の請求に入る。追加は薬が切れてから、計2回まで。血圧を測り直し、原因を処置する。"
+            "zh": "先查脉搏。摸不到脉搏，或刚用袖带量出低血压、看到动脉压持续偏低，都可以从「用药」或前臂用药。付费病例符合这些条件就会计费。要补用，等药效过了再给，最多两包。记得一边复查血压，一边处理病因。",
+            "ja": "脈を確認。脈がないか、測り直したカフ血圧や連続の動脈圧が低ければ、『投薬』か前腕から投与する。適応のある投与は有料診療の請求に入る。追加は薬が切れてから、計2回まで。血圧を測り直し、原因を処置する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_epinephrine_paragraph_two"
         }
       ]
     },
@@ -9466,7 +9851,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -9486,7 +9872,8 @@
             "zh": "原有药品",
             "ja": "【目次"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_native_medicines_heading"
         },
         {
           "type": "button",
@@ -9507,7 +9894,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -9527,7 +9915,8 @@
             "zh": "擦伤要先检查伤处。南丁格尔软膏可以让病人舒服一些。要注意，医用酒精清理的是伤口周围完好的皮肤。处理完了先包扎，然后再看看伤处。",
             "ja": "軽傷ならまず傷跡を確認。ナイトンゲールのサールブは optional。傷の周りをアルコールで拭き、包帯で覆い再確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_native_medicines_wounds"
         },
         {
           "type": "text",
@@ -9547,7 +9936,8 @@
             "zh": "这一步要二级。先把局部感染记录下来，包扎好，然后才可以用噬菌霉素。要是病人受伤以后需要用奥克西莫或者奥克莫吸，就先接好心电和血氧指夹，用完以后再复查呼吸。",
             "ja": "等級II。局所感染を記録し、処置後にファガミシンを投与。痛み止めは心電図と指プローブを装着してからオキシモアやノモア。呼吸を再評価。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_native_medicines_monitored"
         },
         {
           "type": "text",
@@ -9567,7 +9957,8 @@
             "zh": "这一步要三级。病人因为依赖来复诊的时候，先问问病人愿不愿意用赛纳普斯。要是怀疑病人用过药，就先辅助呼吸。要是同事带来了药袋或者饭盒，就先问问当时的情况，再检查袋子或者饭盒。",
             "ja": "等級III。依存症フォローアップ前にシナプレスト投与を尋ね。暴露疑念なら呼吸を支援。同僚が持ち込んだものを確認し、内容を確認。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_native_medicines_exposure"
         },
         {
           "type": "text",
@@ -9587,7 +9978,8 @@
             "zh": "三级起。浅表的擦伤，可以先敷上未受精的植皮鱼卵，然后再包扎。",
             "ja": "等級III。軽傷には未受精のグラフトロエを使用し、その後包帯で覆う。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_native_medicines_graft_roe"
         }
       ]
     },
@@ -9612,7 +10004,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -9632,7 +10025,8 @@
             "zh": "怎么在柜台买货",
             "ja": "カウンターで買う"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_supplier_counter_heading"
         },
         {
           "type": "button",
@@ -9653,7 +10047,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -9673,7 +10068,8 @@
             "zh": "先等商人把货摆好，再把你要买的东西从货架拖到正下方那块浅绿色的台面上，那块台面就是谈判柜台。然后打开平板看报价。要是总计还是 0，就先看看台面上有没有空位，再看看东西是不是真的拖到位了。",
             "ja": "売り手が品出しを待て。棚から商品を、その下の薄緑の作業台にドラッグして置け。タブレットを開け。合計がまだ0なら、作業台に空きがあるか、商品が着地したか確認しなさい。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_supplier_counter_paragraph_one"
         },
         {
           "type": "text",
@@ -9693,7 +10089,8 @@
             "zh": "也可以按住左 Ctrl 再点货物。要是你改过键位，就用设置里「快速移入物品栏」对应的那个键。不过要留意，这一步可能会把一整叠货都移过来。所以先在平板上核对好货名、件数和总价，然后再点「购买」。",
             "ja": "左 Ctrl キーを押しながらクリックも可能。キー設定が変わったなら、インベントリへの移動に設定されたキーを使え。これで全スタックが移動する。タブレットで商品、数量、合計を確認し、[買う]を押せ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_supplier_counter_paragraph_two"
         }
       ]
     },
@@ -9718,7 +10115,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -9738,7 +10136,8 @@
             "zh": "王尔德转诊",
             "ja": "ワイルドの紹介"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_contents_jump_wild_referrals"
         },
         {
           "type": "button",
@@ -9759,7 +10158,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "text",
@@ -9779,7 +10179,8 @@
             "zh": "先拿起店里的电话，在「快捷拨号」里选「乔·王尔德的助手」。要是第一次找不到这个联系人，就照着王尔德的名片拨 8376。接通以后，点「[浏览王尔德的服务]」。",
             "ja": "店の電話の短縮ダイヤルでジョー・ワイルドの助手を呼ぶ。未登録ならカードにある8376へ。「ワイルドのサービスを見る」を選ぶ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_wild_referrals_phone"
         },
         {
           "type": "text",
@@ -9799,7 +10200,8 @@
             "zh": "二级起，把霓虹招牌摆到执照牌旁，每天最多多接一位患者。在王尔德「基础」的「医生」分组开通复杂病例转诊（基础价 350），就能接复杂病例，打烊后也能去夜班交接站。",
             "ja": "グレード II。免許証の隣にネオン看板を置くと、患者が1日に最大1人増える。ワイルドの「基本」→「医師」で複雑な症例の紹介（350）を申し込むと、夜間救護窓口も利用できる。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_wild_referrals_complex"
         },
         {
           "type": "text",
@@ -9819,7 +10221,8 @@
             "zh": "四级起，付清店款并开通复杂病例转诊后，可在「基础」的「医生」分组开通「夜班病房转诊」（基础价 2,000）。回到空床旁打开「病房转诊」预约。",
             "ja": "グレード IV。店を完済し、複雑な症例の紹介を開通したら「基本」→「医師」で満床時の病棟紹介（2,000）を申し込む。空のベッドで「病棟搬送」を開いて予約。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_wild_referrals_overflow"
         },
         {
           "type": "text",
@@ -9839,7 +10242,8 @@
             "zh": "实际开通价要看人脉网的报价。先扣恩惠，要是不够，差的部分就用信用点补。",
             "ja": "表示額を支払う。先に好感度を使い、残りはクレジット。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_wild_referrals_quote"
         }
       ]
     },
@@ -9864,7 +10268,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -9884,7 +10289,8 @@
             "zh": "满意度和奖金",
             "ja": "患者満足度と報酬"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_contents_jump_satisfaction"
         },
         {
           "type": "button",
@@ -9905,7 +10311,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -9935,7 +10342,8 @@
             "zh": "哪些情况会扣分",
             "ja": "何で点が下がる？"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_satisfaction_care_caption"
         },
         {
           "type": "text",
@@ -9955,7 +10363,8 @@
             "zh": "脉搏查晚了，伤口迟迟没止住血，该叫医疗舱时没及时叫，这些都可能扣分。肢体受伤的病例还要看病人什么时候开始恢复。",
             "ja": "脈の確認やメドベイへの連絡が遅れたり、出血が長引いたりすると減点。手足の外傷では、回復に入るまでの時間も関係する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_satisfaction_care_detail"
         },
         {
           "type": "image",
@@ -9985,7 +10394,8 @@
             "zh": "在哪里看原因",
             "ja": "最後のマーカーを確認"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_satisfaction_reason_caption"
         },
         {
           "type": "text",
@@ -10005,7 +10415,8 @@
             "zh": "结案后打开「病例复盘」，点「转归」最后一个标记可查看评分原因。缺药或缺设备而只能评估转诊时，诊费和奖金减半。",
             "ja": "「症例の振り返り」で最後の「転帰」を選ぶと点数が出る。必要な処置ができず搬送になると、診療費とボーナスは半額。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_satisfaction_reason_detail"
         },
         {
           "type": "image",
@@ -10035,7 +10446,8 @@
             "zh": "收据上的奖金",
             "ja": "支払われるボーナス"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_satisfaction_bonus_caption"
         },
         {
           "type": "text",
@@ -10055,7 +10467,8 @@
             "zh": "满意度乘以 15%，舍去小数就是应得奖金。80 分可得 12 信用点。扣掉诊费、耗材和操作费后，预算只剩 5 点，就实收 5 点奖金。",
             "ja": "点数の15％を切り捨て。80/100なら12クレジット。診療費・消耗品代・処置代を引いて予算が5しか残らなければ、受取額は5。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_satisfaction_bonus_detail"
         }
       ]
     },
@@ -10080,7 +10493,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -10100,7 +10514,8 @@
             "zh": "肺栓塞",
             "ja": "肺塞栓症"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_pulmonary_embolism_heading"
         },
         {
           "type": "button",
@@ -10121,7 +10536,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -10151,7 +10567,8 @@
             "zh": "问病史、查胸部",
             "ja": "聴診し、診察する"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_pulmonary_embolism_care_caption"
         },
         {
           "type": "text",
@@ -10171,7 +10588,8 @@
             "zh": "问病人最近是否久坐不动，吸气时胸口疼不疼。检查胸部，两侧都进气，呼吸仍可能很快。",
             "ja": "最近の不活動と呼吸時の痛みを尋ね。両側に等しい空気入りの速い呼吸を調べる。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_pulmonary_embolism_care_detail"
         },
         {
           "type": "image",
@@ -10201,7 +10619,8 @@
             "zh": "看血压和呼气末二氧化碳",
             "ja": "血圧と吐き気CO₂"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_pulmonary_embolism_reason_caption"
         },
         {
           "type": "text",
@@ -10221,7 +10640,8 @@
             "zh": "大血栓可使血压和呼气末二氧化碳一起下降。做胸部超声，有时能看到右心负荷增重。",
             "ja": "大きな血栓は血圧と末梢CO₂を低下させる。胸部超音波では右心室の負荷を示す。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_pulmonary_embolism_reason_detail"
         },
         {
           "type": "image",
@@ -10251,7 +10671,8 @@
             "zh": "查看转诊影像",
             "ja": "転送スキャンを読み取る"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_pulmonary_embolism_bonus_caption"
         },
         {
           "type": "text",
@@ -10265,13 +10686,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "After history and exam, read the CT from History or the chest. Select the chest to check bleeding history. If no diagnosis is recorded, enter CT-confirmed PE.",
+          "text": "After the history and exam, read the CT under Interview or at the chest. Check bleeding history at the chest. If needed, record CT-confirmed PE.",
           "translations": {
-            "en": "After history and exam, read the CT from History or the chest. Select the chest to check bleeding history. If no diagnosis is recorded, enter CT-confirmed PE.",
-            "zh": "问诊、查体后，可在病历的「病史」页或胸部查看转诊 CT。选胸部询问出血史。若病历还没诊断，选 CT 已证实的肺栓塞。",
-            "ja": "問診と診察後、CTスキャンを読み取る。歴史または胸部から選択し、出血歴を確認。診断が記録されていない場合、CT確認の肺塞栓症を入力。"
+            "en": "After the history and exam, read the CT under Interview or at the chest. Check bleeding history at the chest. If needed, record CT-confirmed PE.",
+            "zh": "问诊、查体后，点胸部或在病历的「问诊」页点「查看转诊 CT」。再点胸部核对出血史。还没记诊断的话，记下 CT 已证实的肺栓塞。",
+            "ja": "問診と診察の後、「問診」か胸部で「転送CTを見る」を選びます。胸部で出血歴も確認し、診断が未記入ならCTで確認した肺塞栓症を記録します。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_pulmonary_embolism_bonus_detail"
         }
       ]
     },
@@ -10296,7 +10718,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -10316,7 +10739,8 @@
             "zh": "肺栓塞的处置",
             "ja": "肺塞栓症の治療"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_pe_treatment_heading"
         },
         {
           "type": "button",
@@ -10337,7 +10761,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -10367,7 +10792,8 @@
             "zh": "用肝素之前",
             "ja": "ヘパリン投与前"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_pe_treatment_care_caption"
         },
         {
           "type": "text",
@@ -10387,7 +10813,8 @@
             "zh": "符合条件时在前臂用肝素。有活动性出血时勿用。病情稳定但诊所没有肝素，可在前臂选择不使用肝素转诊。",
             "ja": "適応があれば肘静脈へ。出血中は中止。安定して在庫切れなら、ヘパリンなしで「転送」を選択。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_pe_treatment_care_detail"
         },
         {
           "type": "image",
@@ -10417,7 +10844,8 @@
             "zh": "解除梗阻",
             "ja": "塞栓を治療する"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_pe_treatment_reason_caption"
         },
         {
           "type": "text",
@@ -10437,7 +10865,8 @@
             "zh": "确诊肺栓塞并出现休克时，在胸部点「呼叫肺栓塞介入组」。即使病人因活动性出血不能用肝素，仍可机械取栓。",
             "ja": "確認された肺塞栓とショックなら、胸部で肺塞栓チームを呼べ。出血中でも血栓を除去できる。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_pe_treatment_reason_detail"
         },
         {
           "type": "image",
@@ -10467,7 +10896,8 @@
             "zh": "复查后交接",
             "ja": "転送前に再評価する"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_pe_treatment_bonus_caption"
         },
         {
           "type": "text",
@@ -10487,7 +10917,8 @@
             "zh": "稳定病例用肝素后，休克病例取栓后，都要留观 10 个游戏秒。复查胸部，确认呼吸和循环情况，再联系医疗舱。",
             "ja": "安定したケースでヘパリン投与後、またはショックで血栓除去後、10ゲーム秒観察。転送前に胸部検査を繰り返す。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_pe_treatment_bonus_detail"
         }
       ]
     },
@@ -10512,7 +10943,8 @@
             "zh": "医疗舱  /  店铺诊所",
             "ja": "メドベイ / 店内診療所"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_guide_contents_letterhead"
         },
         {
           "type": "text",
@@ -10532,7 +10964,8 @@
             "zh": "ECMO 支持",
             "ja": "ECMO補助"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_chest_critical_continued_jump_ecmo_support"
         },
         {
           "type": "button",
@@ -10553,7 +10986,8 @@
             "ja": "目次"
           },
           "color": "#fcf7db",
-          "action": "guide_page_contents"
+          "action": "guide_page_contents",
+          "loc": "paper_guide_first_shift_index"
         },
         {
           "type": "image",
@@ -10583,7 +11017,8 @@
             "zh": "安装四级设备",
             "ja": "等級IVの装置を取り付ける"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_ecmo_support_care_caption"
         },
         {
           "type": "text",
@@ -10597,13 +11032,14 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Fit the 4 × 3 console in the rack and connect power. Click the console on the table below the defibrillator. Power loss clamps the circuit.",
+          "text": "Fit the 4 × 3 console in the rack and connect power. Use the ECMO unit at lower right or open Support. A power cut clamps the circuit.",
           "translations": {
-            "en": "Fit the 4 × 3 console in the rack and connect power. Click the console on the table below the defibrillator. Power loss clamps the circuit.",
-            "zh": "在器材架上给 ECMO 主机留出 4 × 3 格，接通电源。点除颤仪正下方器械台上的主机即可操作。断电时回路会夹闭。",
-            "ja": "4×3マスの装置をラックに入れ、電源につなぐ。除細動器の下の台にある装置を選ぶ。電源が落ちると回路が閉じる。"
+            "en": "Fit the 4 × 3 console in the rack and connect power. Use the ECMO unit at lower right or open Support. A power cut clamps the circuit.",
+            "zh": "把占 4×3 格的主机放进器材架，接通电源。点右下方的 ECMO，或从「支持」进入。断电会夹闭回路。",
+            "ja": "装置をラックの4×3マスに置き、電源をつなぎます。右下のECMOか「生命維持」から開けます。停電で回路が遮断されます。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_ecmo_support_care_detail"
         },
         {
           "type": "image",
@@ -10633,7 +11069,8 @@
             "zh": "选择 VV 或 VA",
             "ja": "VVかVAを選ぶ"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_ecmo_support_reason_caption"
         },
         {
           "type": "text",
@@ -10653,7 +11090,8 @@
             "zh": "肺功能衰竭但仍有自身脉搏时，选 VV 辅助氧合。心脏已无法有效泵血时，选 VA 辅助氧合和循环。",
             "ja": "脈があって肺が働かないならVVで酸素化を補助。心臓が血液を送れないなら、VAで酸素化と循環の両方を補助する。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_ecmo_support_reason_detail"
         },
         {
           "type": "image",
@@ -10683,7 +11121,8 @@
             "zh": "撤除 ECMO",
             "ja": "ECMOを外す"
           },
-          "color": "#fcf7db"
+          "color": "#fcf7db",
+          "loc": "paper_guide_ecmo_support_bonus_caption"
         },
         {
           "type": "text",
@@ -10703,7 +11142,8 @@
             "zh": "继续治疗病因，复查脉搏、血压和血氧。打开主机面板，达到撤机条件后点「撤除 ECMO」。撤机后主机仍留在器材架上。",
             "ja": "原因を治療し、脈・血圧・酸素化を再確認。外せる状態になったら装置を開き、「ECMOを外す」を選ぶ。装置はラックに残る。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_guide_ecmo_support_bonus_detail"
         }
       ]
     }

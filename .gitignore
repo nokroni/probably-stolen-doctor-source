@@ -1,0 +1,14 @@
+/bin/
+/obj/
+/dist/
+/packaging/WardPatients/
+/packaging/Textures/Items/doctor_silva*.png
+/packaging/Textures/doctor_silva*.png
+/packaging/Textures/doctor_patient_*.png
+/packaging/Textures/doctor_ward_tailoring.png
+/packaging/Textures/doctor_manikin_*.png
+/packaging/Textures/doctor_procedure_*.png
+/packaging/Textures/Paper/doctor_night_desk_*.png
+/tools/patient-art/
+__pycache__/
+*.override.csv

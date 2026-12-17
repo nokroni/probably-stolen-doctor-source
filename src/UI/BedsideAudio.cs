@@ -69,6 +69,59 @@ namespace ProbablyStolenDoctor.UI
             if (value) Stop();
         }
 
+        private ClinicSession _tonePatient;
+        private readonly MonitorAlarm[] _quietAlarms = new MonitorAlarm[(int)MonitorAlarmChannel.Count];
+        private double _quietUntil;
+        internal bool EcgOnly { get; private set; }
+        internal int QuietSeconds => Math.Max(0,(int)Math.Ceiling(_quietUntil-Time.unscaledTime));
+        internal float BeatGain = 1f, AlarmGain = 1f;
+        internal void SwitchToneSource()
+        {
+            EcgOnly = !EcgOnly;
+            PulseTone = !EcgOnly && _tonePatient != null && ReliablePulse(_tonePatient.View);
+        }
+        internal void ToggleQuiet(ClinicSession session)
+        {
+            if (QuietSeconds > 0) { _quietUntil = 0; _nextAlert = 0; return; }
+            _quietUntil = Time.unscaledTime + 15;
+            for (int i=0; i<_quietAlarms.Length; i++) _quietAlarms[i] = session.GetMonitorAlarm((MonitorAlarmChannel)i);
+            _alarm?.Stop();
+            _nextAlert = _alertEnds = 0;
+            _playingChannel = -1;
+            Array.Clear(_playedAlarms,0,_playedAlarms.Length);
+        }
+        private double _lastBeat = -1;
+        internal bool PulseTone { get; private set; }
+        internal static float PulsePitch(double saturation) =>
+            (float)((625 + 345 * Math.Max(0,Math.Min(1,(saturation-75)/23))) / 970);
+        internal void SelectBeatSource(ClinicSession session)
+        {
+            if (_tonePatient != session)
+            {
+                _tonePatient = session;
+                _quietUntil = 0;
+                _lastBeat = -1;
+                PulseTone = false;
+            }
+            // Hold the source through signal loss. An electrical beat must not imply a returning pulse.
+            if (!EcgOnly && ReliablePulse(session.View)) PulseTone = true;
+        }
+        private static bool ReliablePulse(ClinicView v) => v.OximeterConnected &&
+            v.PulseRate.Validity == MeasurementValidity.Reliable && v.OxygenSaturation.Validity == MeasurementValidity.Reliable &&
+            !double.IsNaN(v.OxygenSaturation.Value) && v.PulseRate.Value > 0;
+        internal void MonitorBeat(ClinicSession session, ClinicEvent evt)
+        {
+            if (_muted || _suspended || _disposed || session.View.Time - evt.Time >= .25 || evt.Time - _lastBeat < .16) return;
+            if (PulseTone)
+            {
+                if (evt.Kind != ClinicEventKind.OpticalBeat || !ReliablePulse(session.View)) return;
+                Play("monitor-pleth",Channel.Ecg,PulsePitch(session.View.OxygenSaturation.Value));
+            }
+            else if (evt.Kind == ClinicEventKind.EcgQrs && session.CanHearQrs) EcgBeat();
+            else return;
+            _lastBeat = evt.Time;
+        }
+
         public void EcgBeat()
         {
             if (!_muted && !_suspended && !_disposed) Play("monitor-pulse", Channel.Ecg);
@@ -94,6 +147,12 @@ namespace ProbablyStolenDoctor.UI
                 MonitorAlarm observed = channel == MonitorAlarmChannel.Patient ?
                     session.ObservePatientAlarm(patientThreat && !monitorUrgent) : session.GetMonitorAlarm(channel);
                 if (observed.Level == MonitorAlarmLevel.Urgent && channel != MonitorAlarmChannel.Power) monitorUrgent = true;
+                if (_quietUntil > now)
+                {
+                    if (observed.Level == MonitorAlarmLevel.Urgent && !observed.Matches(_quietAlarms[i]))
+                        _quietUntil = 0;
+                    _quietAlarms[i] = observed;
+                }
                 if (!canPlay) continue;
                 if (i == _playingChannel && !observed.Matches(_playedAlarms[i]))
                 {
@@ -108,17 +167,31 @@ namespace ProbablyStolenDoctor.UI
             }
             if (!canPlay) return;
             SetDucked(now < _alertEnds);
+            if (_quietUntil > now || AlarmGain <= 0) return;
             if (chosen >= 0 && (!monitorUrgent || choice.Level > MonitorAlarmLevel.Technical) &&
                 BeginAlarm(choice.Level,chosen,!_playedAlarms[chosen].Matches(choice)))
             {
+                if (AudioListener.volume > 0) session.RecordAudibleAlarm((MonitorAlarmChannel)chosen,choice);
+                if (choice.Level == MonitorAlarmLevel.Urgent && chosen != (int)MonitorAlarmChannel.Power)
+                {
+                    // A single triplet represents the simultaneous red readings on this monitor.
+                    for (int i=0; i<(int)MonitorAlarmChannel.Count; i++)
+                    {
+                        if (i == chosen || i == (int)MonitorAlarmChannel.Patient || i == (int)MonitorAlarmChannel.Power) continue;
+                        var other = session.GetMonitorAlarm((MonitorAlarmChannel)i);
+                        if (other.Level != MonitorAlarmLevel.Urgent) continue;
+                        _playedAlarms[i] = other;
+                        _playedAt[i] = now;
+                        if (AudioListener.volume > 0) session.RecordAudibleAlarm((MonitorAlarmChannel)i,other);
+                    }
+                }
                 _playedAlarms[chosen] = choice;
                 _playedAt[chosen] = now;
-                if (AudioListener.volume > 0) session.RecordAudibleAlarm((MonitorAlarmChannel)chosen,choice);
             }
         }
 
         private static double ReminderInterval(MonitorAlarmLevel level)
-            => level == MonitorAlarmLevel.Urgent ? 1.20 : level == MonitorAlarmLevel.Warning ? 2.75 : 9;
+            => level == MonitorAlarmLevel.Urgent ? 3.20 : level == MonitorAlarmLevel.Warning ? 2.75 : 9;
 
         private bool BeginAlarm(MonitorAlarmLevel level, int index, bool newEpisode)
         {
@@ -139,7 +212,7 @@ namespace ProbablyStolenDoctor.UI
             }
             _playingChannel = index;
             _playingLevel = level;
-            double duration = power ? .25 : level == MonitorAlarmLevel.Urgent ? .63 : level == MonitorAlarmLevel.Warning ? .38 : .25;
+            double duration = power ? .25 : level == MonitorAlarmLevel.Urgent ? .48 : level == MonitorAlarmLevel.Warning ? .38 : .25;
             _alertEnds = now + duration / pitch;
             _nextAlert = _alertEnds + AlarmPhraseGap;
             SetDucked(true);
@@ -154,7 +227,8 @@ namespace ProbablyStolenDoctor.UI
         private void SetDucked(bool duck)
         {
             float level = duck ? .44f : 1f;
-            if (_ecg != null) _ecg.volume = level;
+            if (_ecg != null) _ecg.volume = level * BeatGain;
+            if (_alarm != null) _alarm.volume = AlarmGain;
             if (_cuff != null) _cuff.volume = level;
             if (_foley != null) _foley.volume = duck ? .38f : .78f;
             // The brief alignment texture retains its movement level under an alarm.

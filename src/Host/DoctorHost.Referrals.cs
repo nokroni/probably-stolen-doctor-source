@@ -274,8 +274,7 @@ namespace ProbablyStolenDoctor.Host
             if (!customersGenerated || FirstClinicShift || lateVisit || dispatchVisit || paidReplyPending ||
                 storyClient!=null || visitor!=null ||
                 doctorStore.storeState!=PlayerStore.StoreState.OPEN || bedside != null &&
-                (bedside.HasDayOneVisit || bedside.HasSilvaVisit || bedside.HasCriticalDrill || bedside.HasSentinelProcedure) ||
-                !DoctorReferralNetwork.WalkInSignOnDisplay(doctorStore) || !PlateOpen) return;
+                (bedside.HasDayOneVisit || bedside.HasSilvaVisit || bedside.HasCriticalDrill || bedside.HasSentinelProcedure)) return;
 
             bool storyCompleted = DoctorStory.Get("slot-day") == visitDay &&
                 DoctorStory.Get("pending") == 0 && DoctorStory.Get("reply-visit") == 0;
@@ -285,6 +284,7 @@ namespace ProbablyStolenDoctor.Host
                 string ordinary = ModHelper.GetModData(DoctorMod.ModId,"day"+visitDay+".counter-patient","");
                 if (ordinary != "referred" && !ordinary.StartsWith("settled/",StringComparison.Ordinal)) return;
             }
+            if (!DoctorReferralNetwork.WalkInSignOnDisplay(doctorStore) || !PlateOpen) return;
             ModHelper.SetModDataBool(DoctorMod.ModId,"day"+visitDay+".late-accepted",true);
             lateVisit=true;
             ReadVisitStatus();
@@ -426,6 +426,49 @@ namespace ProbablyStolenDoctor.Host
             }
         }
 
+        private void RecallConversation(StoreClient client)
+        {
+            int priorVisit=ModHelper.GetModDataInt(DoctorMod.ModId,VisitKey+".return-kind",0);
+            if (priorVisit==2 && client.mainDialogue!=null &&
+                ModHelper.GetModDataInt(DoctorMod.ModId,ModHelper.GetModData(DoctorMod.ModId,VisitKey+".return-source","")+".aid-paid",0)>0)
+            {
+                client.mainDialogue.SetText(client.displayName,Texts.T("The fund helped pay for that shot. How much should I set aside this time?"));
+                return;
+            }
+            if (priorVisit>0 && client.mainDialogue!=null)
+                client.mainDialogue.SetText(client.displayName,Texts.T(priorVisit==2 ?
+                    "My hands settled after that shot. Can I try getting through a shift without it?" :
+                    priorVisit==3 ? "I brought the empty injector. I want to stop reaching for it." :
+                    "I rested for two days. I can hold a cup now. What about the night shift?"));
+        }
+
+        private const string RecoveryDueKey="clinic.recovery-due", RecoverySourceKey="clinic.recovery-source";
+        private int PendingRecovery(int draw)
+        {
+            int due=ModHelper.GetModDataInt(DoctorMod.ModId,RecoveryDueKey,0);
+            if (due==0 || due>visitDay || referralTier<3) return 0;
+            int seed=Clinic.CriticalCatalog.Seed(draw,Clinic.CriticalCatalog.HalfShift);
+            return DoctorRack.ReadyForReferral(seed,referralTier) ? seed : 0;
+        }
+        private void FileRecoveryReturn(int credits)
+        {
+            if (ModHelper.GetModDataInt(DoctorMod.ModId,VisitKey+".return-kind",0)>0)
+            {
+                if (ModHelper.GetModData(DoctorMod.ModId,VisitKey+".return-source","")==
+                    ModHelper.GetModData(DoctorMod.ModId,RecoverySourceKey,""))
+                    ModHelper.SetModDataInt(DoctorMod.ModId,RecoveryDueKey,0);
+                return;
+            }
+            if (credits<=0 || ModHelper.GetModDataInt(DoctorMod.ModId,RecoveryDueKey,0)>0 ||
+                !ModHelper.GetModDataBool(DoctorMod.ModId,VisitKey+".return-agreed",false)) return;
+            int kind=Clinic.CriticalCatalog.IndexForSeed(caseSeed)==24 ? 3 :
+                ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.expense."+EncounterId+".shot",0)>0 ? 2 : 1;
+            ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.recovery-delays",0);
+            ModHelper.SetModData(DoctorMod.ModId,RecoverySourceKey,VisitKey);
+            ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.recovery-kind",kind);
+            ModHelper.SetModDataInt(DoctorMod.ModId,RecoveryDueKey,visitDay+2);
+        }
+
         private void QueuePatient(StoreClientManager manager, bool replyOnly = false)
         {
             string visitorId = courierVisit ? DoctorVisitor.CourierId : DoctorVisitor.Id;
@@ -437,14 +480,21 @@ namespace ProbablyStolenDoctor.Host
             {
                 referralTier = DoctorRack.Tier;
                 int desk = !FirstClinicShift && !lateVisit && !dispatchVisit ? DoctorNightDesk.BookedCommunityReferral(visitDay) : 0;
-                int followup = desk == 0 && !FirstClinicShift && !lateVisit && !dispatchVisit ?
-                    DueQuietRecovery(caseSeed) : 0;
-                if (followup == 0 && desk == 0 && !FirstClinicShift && !lateVisit && !dispatchVisit)
-                    followup = DueNativeMedicineFollowup(caseSeed);
+                bool normal=!FirstClinicShift && !lateVisit && !dispatchVisit;
+                int returning=0;
+                int followup=normal ? SelectReturn(caseSeed,ref desk,out returning) : 0;
                 DoctorCalendar.Event? calendarOffer = null;
                 int drawnSeed = desk != 0 ? desk : areaDispatchVisit ? AreaDispatchSeed : dispatchVisit ? BookedDispatchSeed(visitDay) :
                     lateVisit ? DrawLatePatient(caseSeed) : followup != 0 ? followup : DrawPatient(caseSeed,out calendarOffer);
-                caseSeed = RevolutionCandidate(drawnSeed);
+                caseSeed = desk!=0 || followup!=0 || dispatchVisit ? drawnSeed : RevolutionCandidate(drawnSeed);
+                if (desk==0 && returning!=0 && caseSeed==returning)
+                {
+                    string source=ModHelper.GetModData(DoctorMod.ModId,RecoverySourceKey,"");
+                    ModHelper.SetModData(DoctorMod.ModId,VisitKey+".return-source",source);
+                    ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".return-kind",ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.recovery-kind",1));
+                    string portrait=ModHelper.GetModData(DoctorMod.ModId,source+".portrait","");
+                    if (portrait.Length>0) ModHelper.SetModData(DoctorMod.ModId,VisitKey+".portrait",portrait);
+                }
                 if (desk != 0 && caseSeed == desk)
                 {
                     ModHelper.SetModDataBool(DoctorMod.ModId,VisitKey+".night-referral",true);
@@ -458,6 +508,26 @@ namespace ProbablyStolenDoctor.Host
                 ModHelper.SetModDataInt(DoctorMod.ModId, VisitKey + ".seed", caseSeed);
                 if (caseSeed == drawnSeed && calendarOffer is DoctorCalendar.Event active) SaveCalendarOffer(active);
                 SaveComplicationRisk();
+                if (normal && desk==0 && followup==0 && !ModHelper.GetModDataBool(DoctorMod.ModId,"clinic.disable-rebleed",false))
+                    ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".rebleed",-2);
+                if (SponsoredVisit && DoctorNightDesk.PairPatient(caseSeed) &&
+                    Clinic.CriticalCatalog.IndexForSeed(caseSeed)==Clinic.CriticalCatalog.GateCrossfire)
+                    ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".rebleed",1+(int)(((uint)caseSeed/7)%3));
+                int chart120=Clinic.CriticalCatalog.IndexForSeed(caseSeed);
+                if (normal && desk==0 && followup==0 && referralTier==4 && VisitPayer=="Clinic patient" &&
+                    chart120>=0 && !Clinic.CriticalCatalog.IsAppointment(chart120) &&
+                    !ModHelper.GetModDataBool(DoctorMod.ModId,"clinic.disable-urgent-cover",false))
+                {
+                    var care=Clinic.CriticalCatalog.Get(chart120);
+                    string approved=care.Has(Clinic.Care.Blood) ? "blood_bag" :
+                        care.Has(Clinic.Care.Infect) ? "doctor_broadguard" :
+                        care.Has(Clinic.Care.Flow|Clinic.Care.Salts) ? "doctor_clearflow" : null;
+                    if (approved!=null && Clinic.CriticalCatalog.Acuity(chart120,care,4,0)>=Clinic.CaseAcuity.Hard)
+                    {
+                        ModHelper.SetModData(DoctorMod.ModId,"clinic.expense."+EncounterId+".approved",approved);
+                        ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".urgent-cover",1);
+                    }
+                }
                 ModHelper.SetModDataInt(DoctorMod.ModId, VisitKey + ".budget", ClinicInvoice.Budget(caseSeed,referralTier,OverflowVisit));
                 if (FirstClinicShift) ClinicInvoice.RecordCourierTariff(VisitKey);
                 else ClinicInvoice.RecordServiceBase(VisitKey,referralTier,ClinicInvoice.CaseAllowance(caseSeed));
@@ -509,6 +579,7 @@ namespace ProbablyStolenDoctor.Host
                     ModHelper.GetModDataBool(DoctorMod.ModId,VisitKey+".night-recheck",false),BuildingFinance,
                     DoctorNightDesk.RideWardChoice(VisitKey),DoctorNightDesk.OneNameHouseholdScope(VisitKey),CalendarWitness() ?? CounterRecordLine(),
                     preparation: IntakeOpen && !ready ? CounterPreparationIssue() : null);
+                RecallConversation(client);
                 if (log != null) log.Log("Doctor: clinic visitor arrived at the counter, day " + visitDay + ".");
             };
             client.OnDismiss = () =>
@@ -603,10 +674,10 @@ namespace ProbablyStolenDoctor.Host
 
         private bool ShowCureMorningThought()
         {
+            if (doctorStore.currentClientInstance != null || bedside?.Visible == true) return false;
             var dialogue = DialogUIManager.Instance;
-            if (!DoctorSentinel.CureMorningThoughtDue || doctorStore.currentClientInstance != null ||
-                dialogue == null || dialogue.currentDialog != null || dialogue.HasPausedConversation ||
-                bedside?.Visible == true || RackWindowOpen) return false;
+            if (dialogue == null || dialogue.currentDialog != null || dialogue.HasPausedConversation ||
+                !DoctorSentinel.CureMorningThoughtDue || RackWindowOpen) return false;
             var thought = new Dialogue().SetText("PLAYER", Texts.T(DoctorSentinel.CureMorningThought));
             if (!dialogue.StartDialogue(thought, false)) return false;
             DoctorSentinel.MarkCureMorningThought();
@@ -689,6 +760,8 @@ namespace ProbablyStolenDoctor.Host
                 if (selection == CounterChoice.Refer && ReplyToRefusal()) return;
                 if (selection == CounterChoice.Refer && Clinic.CriticalCatalog.IsBoughtOxymore(caseSeed)) CloseNativeMedicineFollowup();
                 if (selection == CounterChoice.Refer && Clinic.CriticalCatalog.IsQuietRecovery(caseSeed)) CompleteQuietRecovery();
+                if (selection==CounterChoice.Refer && ModHelper.GetModDataInt(DoctorMod.ModId,VisitKey+".return-kind",0)>0)
+                    FileRecoveryReturn(0);
                 releaseVisitor = false;
                 selection = CounterChoice.None;
                 doctorStore.DismissCurrentClient(false, true, true);
@@ -710,6 +783,7 @@ namespace ProbablyStolenDoctor.Host
                         ModHelper.GetModDataBool(DoctorMod.ModId,VisitKey+".night-recheck",false),BuildingFinance,
                         DoctorNightDesk.RideWardChoice(VisitKey),DoctorNightDesk.OneNameHouseholdScope(VisitKey),CalendarWitness() ?? CounterRecordLine(),
                         preparation: IntakeOpen && !ready ? CounterPreparationIssue() : null);
+                    RecallConversation(visitor);
                     DialogUIManager.Instance.StartDialogue(prompt, true);
                 }
                 return;
@@ -814,6 +888,9 @@ namespace ProbablyStolenDoctor.Host
             int budget = VisitBudget;
             var (fee,bonus,payment) = ClinicInvoice.ScoredPayment(credits,satisfaction,VisitPayer,
                 ClinicInvoice.SavedServiceBase(VisitKey),supplies+equipment,budget,bedside.AssessmentOnlyHandover);
+            int aid=VisitPayer=="Clinic patient" && !dispatchVisit ?
+                ClinicInvoice.PostedGrant(VisitKey,EncounterId,fee,budget,supplies) : 0;
+            payment+=aid;
             string prior = ModHelper.GetModData(DoctorMod.ModId, VisitKey, "");
             if (prior != Waiting)
             {
@@ -858,6 +935,7 @@ namespace ProbablyStolenDoctor.Host
                     ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".work-order-report",bedside.SecondWorkOrderReport);
                 if (Clinic.CriticalCatalog.IndexForSeed(caseSeed) == Clinic.CriticalCatalog.OneNameMissing)
                     ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".exposure-badge-handoff",(int)bedside.RecordedExposureBadge);
+                ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".aid-paid",aid);
                 ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".paid",payment);
                 ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".equipment-charge",equipment);
                 ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".uncovered",fee+supplies+equipment+bonus.GetValueOrDefault()-payment);
@@ -880,6 +958,7 @@ namespace ProbablyStolenDoctor.Host
             }
             catch (Exception error)
             {
+                ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".aid-paid",0);
                 doctorStore.playerCash = balance;
                 doctorStore.wildFavor = favor;
                 if (dispatchOrder != 0) ModHelper.SetModDataInt(DoctorMod.ModId,DispatchOrder,dispatchOrder);
@@ -899,10 +978,20 @@ namespace ProbablyStolenDoctor.Host
             visitPending = false;
             paidReplyPending = true;
             releaseVisitor = true;
+            FileRecoveryReturn(credits);
+            if (credits>0 && !dispatchVisit && !lateVisit && storyVisit==Clinic.StoryVisit.None)
+            {
+                int last=ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.last-work",0);
+                ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.last-work",((last<<4)|(bedside.RecentWork==0 ? 4 : bedside.RecentWork))&0xffffff);
+            }
             if (credits > 0) NoteFirstPaidCaseAfterFarewell();
             NoteVisitOutcome(VisitKey, ClinicInvoice.ReadRecordedOutcome(VisitKey));
             ReturnReservedSupplies();
-            if (SponsoredVisit) DoctorNightDesk.ReleaseSponsor(caseSeed);
+            if (SponsoredVisit)
+            {
+                DoctorNightDesk.PairReply(caseSeed,visitDay);
+                DoctorNightDesk.ReleaseSponsor(caseSeed);
+            }
             if (points != 0)
             {
                 try

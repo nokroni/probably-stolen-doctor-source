@@ -88,7 +88,7 @@ namespace ProbablyStolenDoctor.UI
             if (enabled || selected)
                 Fill(new Rect(rect.x+inset,rect.yMax-weight-2,rect.width-2*inset,weight),
                     selected || hover ? ReportInk : ReportRule);
-            if (enabled && actionReady && Event.current.type == EventType.Repaint)
+            if (enabled && actionReady && Event.current.type == EventType.Repaint && WorkHighlight())
             {
                 DrawWardOutline(new Rect(rect.x-1,rect.y-1,rect.width+2,rect.height+2),ReportInk,4);
                 DrawWardOutline(rect,BedsideHighlightInk,2);
@@ -137,8 +137,14 @@ namespace ProbablyStolenDoctor.UI
             Fill(new Rect(46,164,1180,252),ReportInset);
             Fill(new Rect(46,164,4,252),ReportLaneInk[3]);
             string breakdown = InvoiceBreakdown(bill.Fee,bill.Supplies,bill.Equipment,bill.Budget,bill.Paid);
+            if (bill.Fee > 0 && bill.SatisfactionBonus is int paidBonus && _reviewJournal.ReviewSatisfactionScore is int score)
+            {
+                int earned = ClinicInvoice.EarnedBonus(score,bill.AssessmentOnly);
+                if (earned > paidBonus)
+                    ReportLabel(new Rect(619,322,580,35),Format("Budget limit: bonus earned {0}, paid {1}",earned,paidBonus),_reportFine);
+            }
             DrawReceiptSummary(new Rect(65,183,1141,86),_reviewJournal.Disposition,PaymentCaption(bill.Payer,bill.Paid,bill.SatisfactionBonus),breakdown);
-            ReportLabel(new Rect(65,282,1141,35),Format("Total charge · {0} Credits",bill.Total),_reportBody);
+            ReportLabel(new Rect(65,282,1141,35),Format("Total charge · {0} Credits",bill.Total)+(bill.Aid>0 ? " · "+Format("Fund paid {0}",bill.Aid) : ""),_reportBody);
             ReportLabel(new Rect(65,322,1141,35),Format("Clinic covers {0}",bill.Uncovered),_reportBody);
             if (bill.AssessmentOnly && bill.Fee > 0)
                 ReportLabel(new Rect(65,366,1141,35),Texts.T("Assessment and transfer fee"),_reportFine);
@@ -146,6 +152,7 @@ namespace ProbablyStolenDoctor.UI
                 ReportLabel(new Rect(65,366,1141,35),Texts.T("A dash marks a detail missing from this receipt."),_reportFine);
         }
 
+        private string _receiptSummary;
         private void DrawTreatmentReceipt(ClinicView view)
         {
             DrawReportPaper(new Rect(11,602,1258,94));
@@ -153,7 +160,8 @@ namespace ProbablyStolenDoctor.UI
             int expenses = ReceiptExpenses;
             var settlement = ClinicInvoice.ScoredPayment(view.FeeCredits,view.SatisfactionScore,_payer,
                 _serviceBase,expenses,_budget,_session.AssessmentOnlyHandover);
-            int paid = _expense == null ? view.FeeCredits : settlement.Paid;
+            int grant=AidPaid(settlement.Fee,_expense?.Invoke() ?? 0);
+            int paid = _expense == null ? view.FeeCredits : settlement.Paid+grant;
             string payment = _receiptPosted ? PaymentCaption(_payer,paid,_expense == null ? null : settlement.Bonus) : Texts.T("Settling the bill…");
             DrawReceiptSummary(new Rect(33,607,560,86),_session.Disposition,payment,_receiptPosted ? _receipt : null);
 
@@ -166,6 +174,7 @@ namespace ProbablyStolenDoctor.UI
             ReportLabel(new Rect(616,607,426,43),note,_reportSmall);
 
             string details = _billItems?.Invoke();
+            if (grant>0) details=JoinExamFindings(Format("Fund paid {0}",grant),details);
             if (_session.CardiologyConsultBilled)
                 details = JoinExamFindings(Texts.T("Cardiology consult · 18 Credits"),details);
             if (_session.AssessmentOnlyHandover && settlement.Fee > 0)
@@ -181,6 +190,23 @@ namespace ProbablyStolenDoctor.UI
                 ReportLabel(new Rect(1058,649,191,23),_receiptStanding?.Invoke(),_reportFine);
             if (_expense != null && view.FeeCredits > 0)
                 ReportLabel(new Rect(1058,671,191,22),Format("Satisfaction {0}/100",view.SatisfactionScore),_reportFine);
+            _receiptSummary=null;
+            if (_receiptPosted && _expense!=null)
+            {
+                int gap=Math.Max(0,settlement.Fee+expenses+settlement.Bonus.GetValueOrDefault()-paid);
+                string line=Format("Patient or payer {0} · fund {1} · uncovered {2}",settlement.Paid,grant,gap);
+                if (_session.BleedKind!=ReturnBleed.None && _session.BleedPhase>=BleedStep.Examine && _session.BleedPhase!=BleedStep.Prevented)
+                    line+=" · "+Format("Main menu practice B{0}",_session.BleedPractice);
+                else if (ReturnAgreed && RecoveryDate>0) line+=" · "+Format("Booked · day {0}",RecoveryDate);
+                else if (_patientSeed==ClinicSession.CourierWoundSeed) line+=" · "+Texts.T("The courier brought the dressing. Your stock is intact.");
+                else if (view.SatisfactionScore==100 && settlement.Bonus==0 && paid>=_budget)
+                    line+=" · "+Texts.T("Full marks. No budget left for a bonus.");
+                int day=StoreStation.Instance?.dayCounter ?? 0;
+                string news=DoctorNightDesk.OtherPatient(day) ?? DoctorHost.ShiftNote("scar",day) ?? DoctorHost.ShiftNote("freight",day);
+                if (!string.IsNullOrEmpty(news) && _session.BleedKind==ReturnBleed.None && !ReturnAgreed)
+                    line+=" · "+Texts.T(news);
+                _receiptSummary=line;
+            }
             if (_receiptPosted && Control(new Rect(1009,699,240,38),Texts.T("Return to counter"),ControlsAvailable && !Paused))
                 Visible = false;
         }

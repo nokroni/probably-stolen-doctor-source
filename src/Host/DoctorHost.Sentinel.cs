@@ -188,7 +188,9 @@ namespace ProbablyStolenDoctor.Host
                 if (recovered)
                 {
                     // The thank-you the C/D draft wrote for a player who completed recovery, before either question.
-                    var thanks=greeting.NextDialogue().SetText(client.displayName,
+                    var thanks=greeting.NextDialogue().SetText("PLAYER",Texts.T("How did your hands feel this morning?"))
+                        .NextDialogue().SetText(client.displayName,Texts.T("I poured tea before work. Didn't spill a drop."))
+                        .NextDialogue().SetText(client.displayName,
                         Texts.T("You waited with me for that second reading. I remember. Thanks, Doc."));
                     void Choice(string caption)
                     {

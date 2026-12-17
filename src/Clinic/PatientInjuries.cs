@@ -75,6 +75,10 @@ namespace ProbablyStolenDoctor.Clinic
         public ProcedureGesture ActiveProcedure { get; private set; }
         private Func<bool> _completeProcedure;
         private Func<BodyPart,bool> _spendGraft;
+        // A single graft covers the site. It is not a roll and has no billable cloth layers.
+        private int _graftedSites;
+        internal bool GraftInPlace(BodyPart site) => (_graftedSites & (1 << (int)site)) != 0 &&
+            (VisibleInjury(site) & PartInjury.Dressed) != 0;
         private Func<BodyPart,DressingKind,bool> _spendBandage;
         private double _dressingObservationReduction;
         private double _bleedingSeconds, _burdenAtRecovery;
@@ -374,7 +378,11 @@ namespace ProbablyStolenDoctor.Clinic
                 // A pre-upgrade graft may have been used on a wound that is now
                 // classified as heavy. Honor the saved treatment at that site.
                 if (!GraftSite(part,legacy:true) || saved(GraftKey(part)) != DoseResult.Responded) continue;
-                if (BurnReferral) _burnDressedAt = _time;
+                if (BurnReferral)
+                {
+                    _burnDressedAt = _time;
+                    _graftedSites |= 1 << (int)part;
+                }
                 else if ((InjuryAt(part) & (PartInjury.Bleeding | PartInjury.Dressed)) == PartInjury.Bleeding)
                     CompleteDressing(part,graft:true,record:false);
             }
@@ -517,6 +525,7 @@ namespace ProbablyStolenDoctor.Clinic
                 graft && BurnReferral)
             {
                 _burnDressedAt = _time;
+                if (graft) _graftedSites |= 1 << (int)expected.Part;
                 CareJournal.Add(CareRecordKind.Dressing,_time,expected.Part,value:(int)expected.Dressing,secondaryValue:graft ? 1 : 0);
                 RecordBillableTreatment(ClinicEquipmentUse.Dressing,expected.Part);
                 Emit(ClinicEventKind.DressingSecured,"");
@@ -543,7 +552,9 @@ namespace ProbablyStolenDoctor.Clinic
             }
             if (expected.Treatment == PartTreatment.Dress || graft)
             {
-                if (NeedsNativeDressing && expected.Dressing == DressingKind.Included &&
+                // A graft uses the same gesture and the default Dressing enum, but
+                // its native item was already committed above. Never debit a roll too.
+                if (!graft && NeedsNativeDressing && expected.Dressing == DressingKind.Included &&
                     (_storyUse == null || !_storyUse("dressing")))
                     return Reject("A bandage from shop stock is needed.");
                 CompleteDressing(expected.Part,expected.Dressing,graft);
@@ -580,7 +591,8 @@ namespace ProbablyStolenDoctor.Clinic
 
         private void CompleteDressing(BodyPart part,DressingKind kind=DressingKind.Included,bool graft=false,bool record=true)
         {
-            if (!graft && _dressings[(int)part].Applied == 0)
+            if (graft) _graftedSites |= 1 << (int)part;
+            else if (_dressings[(int)part].Applied == 0)
             {
                 int required=LayerRequirement(part,kind);
                 _dressings[(int)part] = DressingCoverage.Uniform(kind,required,required);

@@ -171,7 +171,7 @@ namespace ProbablyStolenDoctor.UI
             if (action == CriticalAction.SampleGlucose)
             {
                 if (PhysicalEquipment && (!_hasRack || !_samplerFitted)) return NeedGlucoseSampler;
-                if (!CriticalStock("glucose")) return "No eligible stock is reserved.";
+                if (!CriticalStock("glucose")) return Workflow ? NeedGlucoseSampler : "No eligible stock is reserved.";
             }
             if (PhysicalEquipment)
             {
@@ -194,8 +194,17 @@ namespace ProbablyStolenDoctor.UI
         private bool ExtraProcedureStock(CriticalAction action) => action == CriticalAction.DrainChest && !_session.ChestDrainIndicated;
         private bool CriticalTreatmentStock(CriticalAction action,string key) => ExtraProcedureStock(action) ?
             !_shopContext || HasCriticalDrill || (ExtraMedicineLots(key)?.Count ?? 0) > 0 : CriticalStock(key);
-        private string CriticalStockIssue(CriticalAction action,string key) => key == null || CriticalTreatmentStock(action,key) ?
-            null : action == CriticalAction.DrainChest ? ClinicSession.DrainKitMissing : "No eligible stock is reserved.";
+        private string CriticalStockIssue(CriticalAction action,string key)
+        {
+            if (key==null || CriticalTreatmentStock(action,key)) return null;
+            if (action==CriticalAction.DrainChest) return ClinicSession.DrainKitMissing;
+            if (!Workflow || !_shopContext) return "No eligible stock is reserved.";
+            string pack=key switch {
+                ClinicSession.CaptureKey=>"Sealed capture cassette", ClinicSession.CouplerKey=>"Sterile finger coupler",
+                "sterile"=>"Sterile procedure kit", _=>QuickName(key)
+            };
+            return SupplyAdvice(Format("No usable {0} in shop stock.",Texts.T(pack)));
+        }
         private bool CriticalPower(CriticalGear gear,double units)
         { return !PhysicalEquipment || DoctorCriticalEquipment.Spend(gear,units); }
         private bool RunPoweredCriticalOperation(CriticalGear gear,double units,Func<bool> commit) =>
@@ -236,13 +245,31 @@ namespace ProbablyStolenDoctor.UI
                 return false;
             }
         }
+        private string CurrentSiteClue() => CompressorChestExamNote ??
+            (_selectedPart == BodyPart.Chest ? _session.TamponadeScanReport ?? _session.ChestDrainScanReport :
+             _selectedPart == BodyPart.Head ? _session.StockRoomEvidence :
+             _selectedPart == BodyPart.Abdomen ? _session.AbdominalUltrasoundResult : null) ??
+            _session.SourceFinding(_selectedPart);
+
+        private void DrawRescueFinding()
+        {
+            if (_selectedPart==BodyPart.None || _session.CompletedBodyExam==null) return;
+            string clue=_session.IsCriticalReferral ?
+                _session.CurrentBleedFinding(_selectedPart) ?? CurrentSiteClue() : "";
+            DrawSiteFinding(new Rect(20,532,466,57),CriticalSiteFinding(clue),_small);
+        }
+
         private void DrawCriticalSite(bool active)
         {
-            string clue = CompressorChestExamNote ??
-                (_selectedPart == BodyPart.Chest ? _session.TamponadeScanReport ?? _session.ChestDrainScanReport :
-                           _selectedPart == BodyPart.Head ? _session.StockRoomEvidence :
-                           _selectedPart == BodyPart.Abdomen ? _session.AbdominalUltrasoundResult : null) ??
-                _session.SourceFinding(_selectedPart);
+            if (_session.CurrentBleedFinding(_selectedPart) is string updated)
+            {
+                // A spreading infection can still have an untreated burn on this arm.
+                if (!DrawBurnFinding(updated,active,true))
+                    DrawSiteFinding(WardSiteField(new Rect(425,293,368,96)),Texts.T(updated),_small);
+                DrawCriticalProcedure(active);
+                return;
+            }
+            string clue = CurrentSiteClue();
             var injury = _session.VisibleInjury(_selectedPart);
             if (DrawWorkOrderSite(clue,injury,active)) return;
             if (DrawCoreSite(active,clue,injury)) return;
@@ -287,7 +314,7 @@ namespace ProbablyStolenDoctor.UI
                 if (clue.Length == 0) clue = CriticalSiteFinding(clue);
             }
             else clue = Texts.T(clue);
-            ReadableLabel(WardSiteField(new Rect(425,293,368,68)),clue,_small);
+            DrawSiteFinding(WardSiteField(new Rect(425,293,368,68)),clue,_small);
             bool hasPaper = _selectedPart == BodyPart.Chest && _session.PrintSamples != null;
             if (hasPaper) DrawReadTwelveLeads(WardSiteField(new Rect(592,368,201,36)),active);
             var care = WardSiteField(new Rect(425,411,368,42));
@@ -302,7 +329,11 @@ namespace ProbablyStolenDoctor.UI
             string caption = Texts.T("Acquire 12-lead");
             if (seconds > 0) caption += " · " + Format("{0}s",seconds);
             string issue = CriticalEquipmentIssue(capture) ?? _session.CriticalActionIssue(capture,BodyPart.Chest);
-            if (ProcedureControl(rect,caption,active,issue,tone:ProcedureTone(capture))) RunCritical(capture);
+            if (ProcedureControl(rect,caption,active,issue,tone:ProcedureTone(capture)))
+            {
+                if (Workflow) _selectedPart=BodyPart.Chest;
+                RunCritical(capture);
+            }
             if (issue != null && rect.Contains(_pointer)) _hoverReason = issue;
         }
         private void DrawChestMonitorActions(Rect ecg,Rect recorder,bool active)
@@ -562,6 +593,7 @@ namespace ProbablyStolenDoctor.UI
                 Control(rect,Texts.T("Open upper-arm cuff"),active,EquipmentIssue(ClinicalAction.MeasureCuff),
                     tone:ControlTone.Assessment))
             {
+                if (Workflow) { WorkCuff(); return; }
                 _selectedPart = _cuffWrappedAt == BodyPart.None ? BodyPart.LeftUpperArm : _cuffWrappedAt;
                 _accessoryFace = AccessoryFace.Cuff;
             }
@@ -622,6 +654,8 @@ namespace ProbablyStolenDoctor.UI
         }
         private string CriticalCaption(CriticalAction a)
         {
+            if (a == CriticalAction.SampleChemistry && (_session.BleedLab || _session.ClotSampleCurrent || _session.ClotFollowUp))
+                return _session.BleedLab ? "Test clotting" : "Recheck clotting";
             if (a == CriticalAction.DrainChest) return ClinicSession.DrainChestCaption;
             if (a == CriticalAction.ServiceCircuit && _session.HasBedsideMaskCheck) return "Refit mask";
             if (a == CriticalAction.AskWitness) return "Ask the witness";
@@ -634,14 +668,34 @@ namespace ProbablyStolenDoctor.UI
         }
         private void DrawCriticalPanel(bool active)
         {
-            if (RoomBedside && _session.View.CprActive)
+            bool dock=Workflow;
+            if (!dock && RoomBedside && _session.View.CprActive)
                 DrawCompressionCue(new Rect(817,514,370,52));
             bool focused = WardFocusedInstrument;
             bool support = _criticalPage == 1 || WardVentilatorFace;
             bool diagnostic = _criticalPage == 0 || WardDiagnosticFace;
-            Frame(new Rect(15,290,785,343));
-            ReadableLabel(new Rect(29,296,519,34),Texts.T(focused ? WardInstrumentName : "Clinical instruments"),_title);
-            if (Control(new Rect(635,296,150,34),Texts.T("Close"),true))
+            Frame(dock ? new Rect(12,99,480,544) : new Rect(15,290,785,343));
+            bool soundControls = WardDiagnosticFace && !IsLesson;
+            string heading = soundControls ? "Monitor" : focused ? WardInstrumentName : "Clinical instruments";
+            bool infusion=dock && WardPumpFace;
+            if (infusion) DrawPumpMiniature(new Rect(23,105,32,51));
+            ReadableLabel(dock ? (infusion ? new Rect(61,105,294,34) : new Rect(25,105,330,34)) :
+                new Rect(29,296,soundControls ? 184 : 519,34),Texts.T(heading),_title);
+            if (soundControls)
+            {
+                if (Control(dock ? new Rect(23,142,78,35) : new Rect(217,296,85,34),Texts.T(_audio.EcgOnly ? "ECG" : "Auto"),active))
+                    _audio.SwitchToneSource();
+                if (Control(dock ? new Rect(105,142,89,35) : new Rect(306,296,103,34),Format("Beat {0}%",(int)(_audio.BeatGain*100)),active))
+                    _audio.BeatGain = _audio.BeatGain <= 0 ? 1 : _audio.BeatGain-.5f;
+                if (Control(dock ? new Rect(198,142,89,35) : new Rect(413,296,105,34),Format("Alert {0}%",(int)(_audio.AlarmGain*100)),active))
+                    _audio.AlarmGain = _audio.AlarmGain <= 0 ? 1 : _audio.AlarmGain-.5f;
+                if (Control(dock ? new Rect(291,142,108,35) : new Rect(522,296,107,34),_audio.QuietSeconds > 0 ?
+                    Format("Resume {0}s",_audio.QuietSeconds) : Texts.T("Quiet 15s"),active))
+                    _audio.ToggleQuiet(_session);
+                if (Control(dock ? new Rect(403,142,76,35) : new Rect(633,296,73,34),Texts.T(_steadyAlarm ? "Steady" : "Blink"),true))
+                    _steadyAlarm=!_steadyAlarm;
+            }
+            if (Control(dock ? new Rect(363,105,116,33) : new Rect(soundControls ? 710 : 635,296,soundControls ? 75 : 150,34),Texts.T("Close"),true))
             {
                 _criticalOpen = false;
                 if (focused) _criticalPage = 0;
@@ -655,8 +709,9 @@ namespace ProbablyStolenDoctor.UI
             if (!focused)
                 for (int i = 0; i < PageNames.Length; i++)
                 {
-                    var tab = new Rect(28 + 190 * i,335,182,34);
-                    if (Control(tab,Texts.T(PageNames[i]),true)) { _criticalPage = i; _selectedTreatment = null; _deviceNotice = ""; }
+                    var tab = dock ? new Rect(23+115*i,144,111,39) : new Rect(28 + 190 * i,335,182,34);
+                string tabName=dock && i==1 ? "More procedures" : PageNames[i];
+                if (Control(tab,Texts.T(tabName),true)) { _criticalPage = i; _selectedTreatment = null; _deviceNotice = ""; }
                     if (i == _criticalPage) Fill(new Rect(tab.x+4,tab.yMax-4,tab.width-8,3),EcgInk);
                 }
             if (WardDiagnosticFace)
@@ -664,42 +719,59 @@ namespace ProbablyStolenDoctor.UI
                 DrawWardMonitorConnectorKeys(active);
                 if (!_criticalOpen || IsLesson) return;
             }
-            if (Control(new Rect(29,373,54,31),"‹",true)) CycleCriticalSite(-1);
-            ReadableLabel(new Rect(94,373,393,31),InteractiveWard ? PartName(_selectedPart) :
-                Texts.T("Body chart")+" · "+PartName(_selectedPart),_label);
-            if (Control(new Rect(493,373,54,31),"›",true)) CycleCriticalSite(1);
+            bool fixedSite = dock && (WardPumpFace || WardVentilatorFace);
+            if (!fixedSite)
+            {
+                if (Control(dock ? new Rect(23,264,44,32) : new Rect(29,373,54,31),"‹",true)) CycleCriticalSite(-1);
+                ReadableLabel(dock ? new Rect(70,264,166,32) : new Rect(94,373,393,31),InteractiveWard ? PartName(_selectedPart) :
+                    Texts.T("Body chart")+" · "+PartName(_selectedPart),_label);
+                if (Control(dock ? new Rect(239,264,44,32) : new Rect(493,373,54,31),"›",true)) CycleCriticalSite(1);
+            }
             if (WardPumpFace)
             {
-                if (Control(new Rect(29,335,365,34),PartName(BodyPart.LeftForearm),active,
+                if (Control(dock ? new Rect(23,168,224,40) : new Rect(29,335,365,34),PartName(BodyPart.LeftForearm),active,
                         _session.ForearmAccessIssue(BodyPart.LeftForearm))) SelectWardAccess(BodyPart.LeftForearm);
-                if (Control(new Rect(407,335,365,34),PartName(BodyPart.RightForearm),active,
+                if (Control(dock ? new Rect(253,168,226,40) : new Rect(407,335,365,34),PartName(BodyPart.RightForearm),active,
                         _session.ForearmAccessIssue(BodyPart.RightForearm))) SelectWardAccess(BodyPart.RightForearm);
+                if (dock && _selectedPart is BodyPart.LeftForearm or BodyPart.RightForearm)
+                    Fill(new Rect(_selectedPart==BodyPart.LeftForearm ? 27 : 257,204,216,3),WorkSelectionInk);
             }
             else if (_criticalPage == 1 || _criticalPage == 2)
             {
-                if (Control(new Rect(560,373,222,31),Texts.T("Forearm port"),true)) { _selectedPart=BodyPart.RightForearm; _deviceNotice=""; }
+                if (Control(dock ? new Rect(288,264,191,32) : new Rect(560,373,222,31),Texts.T("Forearm port"),true)) { _selectedPart=BodyPart.RightForearm; _deviceNotice=""; }
             }
-            else if (_session.PrintSamples != null) DrawReadTwelveLeads(new Rect(560,373,222,31),true);
+            else if (!fixedSite && _session.PrintSamples != null) DrawReadTwelveLeads(dock ? new Rect(288,264,191,32) : new Rect(560,373,222,31),true);
+            if (dock && !soundControls && !infusion)
+            {
+                string detail = WardVentilatorFace ? (_session.VentilatorRunning ? "Ventilator running" : "Open ventilator") :
+                    _selectedPart==BodyPart.None ? "Select a site on the patient." : null;
+                if (detail != null) DrawStatusPlate(new Rect(23,212,456,48),Texts.T(detail));
+            }
             LoadCriticalIcons();
             var controls = focused ? WardInstrumentActions : _session.IsElective && _criticalPage == 3 ? ElectiveActions :
                 _session.NeedsPropertyEntry && _criticalPage == 3 ? PropertyControls :
                 _session.CanOfferChestDrain && _criticalPage == 3 ? ChestProcedureActions : DevicePages[_criticalPage];
-            const float actionsTop = 408, actionPitch = 36, actionHeight = 32;
-            const float extraRow = actionsTop + 3 * actionPitch;
+            float actionsTop = dock ? fixedSite ? 267 : 303 : 408, actionPitch = dock ? 45 : 36, actionHeight = dock ? 40 : 32;
+            Rect DeviceKey(int column,float top) => dock ? new Rect(23+230*column,top,225,actionHeight) :
+                new Rect(29+378*column,top,365,actionHeight);
+            float extraRow = actionsTop + 3 * actionPitch;
             string hoveredMissing = null;
+            string pumpReason=infusion && !_selectedTreatment.HasValue ? RouteReason(_session.ExitDecision.reason) : null;
+            string pumpIssue=null;
+            bool bagAvailable=false;
             for (int i = 0; i < controls.Length; i++)
             {
                 var a = controls[i] == CriticalAction.GiveElectrolyte ? _session.ClearFlowTreatmentAction : controls[i];
                 if (InteractiveWard && a == CriticalAction.InspectExposure) continue;
                 bool blood = a == CriticalAction.Blood || a == CriticalAction.Biogel;
                 if (blood && !WardPumpFace && WardBloodConsole) continue;
-                var rect = new Rect(29 + (i % 2) * 378,actionsTop + (i / 2) * actionPitch,365,actionHeight);
+                var rect = DeviceKey(i%2,actionsTop+(i/2)*actionPitch);
                 string caption = PanelCriticalCaption(a);
                 string text = Texts.T(caption);
                 int left = _session.MachineSeconds(a);
                 if (left > 0) text += "  " + Format("{0} s",left);
                 string missing = CriticalEquipmentIssue(a);
-                BodyPart target = _selectedPart;
+                BodyPart target = Workflow ? WorkTestSite(a) : _selectedPart;
                 if (a == CriticalAction.SecureFragment) target = _session.ExaminedFragmentSite;
                 if (a == CriticalAction.SampleGlucose &&
                     (target != BodyPart.LeftHand && target != BodyPart.RightHand || _session.SiteAbsent(target)))
@@ -710,6 +782,13 @@ namespace ProbablyStolenDoctor.UI
                     _extraMedicineLots != null && _session.ExtraMedicineIssue(key,_selectedPart) == null &&
                     ExtraMedicineLots(key)?.Count > 0;
                 string blocker = extraBlood ? null : missing ?? rule ?? CriticalStockIssue(a,key);
+                if (infusion)
+                {
+                    if (blocker==null) bagAvailable=true;
+                    if (a==CriticalAction.Pump && pumpReason==ClinicSession.InfusionCue ||
+                        a==CriticalAction.Blood && pumpReason is ClinicSession.BloodTransfusionCue or "Recheck pressure and the blood station.")
+                        pumpIssue=blocker;
+                }
                 bool hardwareMissing = missing != null && (a != CriticalAction.SampleGlucose || missing == NeedGlucoseSampler);
                 if (ProcedureControl(rect,text,active,blocker,
                     tone:ProcedureTone(a),hardware:hardwareMissing))
@@ -736,33 +815,55 @@ namespace ProbablyStolenDoctor.UI
                     }
                 }
                 Sprite glyph = missing == null ? CriticalGlyph(a) : null;
-                if (glyph != null && glyph.texture != null) GUI.DrawTexture(new Rect(rect.x+7,rect.y+4,24,24),glyph.texture,ScaleMode.ScaleToFit);
+                if (!dock && glyph != null && glyph.texture != null) GUI.DrawTexture(new Rect(rect.x+7,rect.y+4,24,24),glyph.texture,ScaleMode.ScaleToFit);
                 if (rect.Contains(_pointer))
                 {
                     hoveredMissing = blocker;
                     _hoverReason = hoveredMissing ?? (a == CriticalAction.GiveSupport ? PulseLiftUsesNote : caption);
                 }
                 if (_selectedTreatment == a) Fill(new Rect(rect.x+4,rect.yMax-4,rect.width-8,3),EcgInk);
+                if (a==CriticalAction.Pump && WardPumpFace && active && blocker==null &&
+                    !_selectedTreatment.HasValue && GuideInfusion && Event.current.type==EventType.Repaint && WorkHighlight())
+                    DrawWardFocus(rect,BedsideHighlightInk);
+            }
+            if (infusion)
+            {
+                string detail=_session.MachineSeconds(CriticalAction.Blood)>0 ? Texts.T(ClinicSession.BloodRunningCue) :
+                    _session.MachineSeconds(CriticalAction.Pump)>0 ? Texts.T("ClearFlow infusion is running.") :
+                    _selectedTreatment.HasValue ? Texts.T("Check the arm and confirm.") :
+                    bagAvailable ? Texts.T("Check the forearm, choose a bag and confirm.") :
+                    Texts.T("No bag available. Tap a locked option to see why.");
+                DrawStatusPlate(new Rect(23,212,456,48),detail);
+            }
+            if (infusion && !_selectedTreatment.HasValue &&
+                (_session.PumpSite!=BodyPart.None || _session.BloodSite!=BodyPart.None) &&
+                _session.MachineSeconds(CriticalAction.Pump)==0 && _session.MachineSeconds(CriticalAction.Blood)==0 &&
+                Control(DeviceKey(0,actionsTop+2*actionPitch),Texts.T("Recheck pressure"),
+                    active && !_session.View.CuffMeasuring && !_session.View.HandsBusy,
+                    EquipmentIssue(ClinicalAction.MeasureCuff),tone:ControlTone.Assessment))
+            {
+                WorkCuffReading(CanRepeatCuff);
+                return;
             }
             if (!InteractiveWard && _criticalPage == 0 && _session.HasWitnessSlip &&
-                Control(new Rect(407,extraRow,365,actionHeight),Texts.T("Ask the witness"),active,
+                Control(DeviceKey(1,extraRow),Texts.T("Ask the witness"),active,
                     tone:ControlTone.Assessment))
                 RunCritical(CriticalAction.AskWitness);
             if (_criticalPage == 1 && _session.HasMovingProbe)
             {
                 string issue = _session.CriticalActionIssue(CriticalAction.ReseatProbe,_selectedPart);
-                if (ProcedureControl(new Rect(29,extraRow,365,actionHeight),Texts.T("Refit finger clip"),
+                if (ProcedureControl(DeviceKey(0,extraRow),Texts.T("Refit finger clip"),
                     active,issue,tone:ControlTone.Assessment))
                     RunCritical(CriticalAction.ReseatProbe);
             }
             if (_criticalPage == 1 && _session.IsEquipmentEligible && !_session.HasMovingProbe && !_session.HasPressureNote)
-                DrawChestCompressions(new Rect(29,extraRow,365,actionHeight),active);
+                DrawChestCompressions(DeviceKey(0,extraRow),active);
             if (support && _session.IsEquipmentEligible)
             {
                 bool attached = _session.CapnographyLineAttached;
                 string caption = attached ? "Disconnect CO₂ line" : _session.VentilatorRunning ? "Reconnect CO₂ line" : "Fit CO₂ line";
                 string missing = CriticalEquipmentIssue(CriticalAction.Ventilate,acquiring:false) ?? _session.CapnographyLineIssue;
-                var line = new Rect(407,actionsTop+2*actionPitch,365,actionHeight);
+                var line = DeviceKey(1,actionsTop+2*actionPitch);
                 if (line.Contains(_pointer) && missing != null) hoveredMissing = missing;
                 if (ProcedureControl(line,Texts.T(caption),active,missing,tone:ControlTone.Assessment) &&
                     _session.SetCapnographyLine(!attached))
@@ -770,9 +871,9 @@ namespace ProbablyStolenDoctor.UI
             }
             if (!focused && _criticalPage == 1 && _session.HasPressureNote && !_selectedTreatment.HasValue)
             {
-                bool steady = Control(new Rect(29,extraRow,365,actionHeight),Texts.T("Pressure holding"),
+                bool steady = Control(DeviceKey(0,extraRow),Texts.T("Pressure holding"),
                     active && _session.CanFilePressure,tone:ControlTone.Assessment);
-                bool low = Control(new Rect(407,extraRow,365,actionHeight),Texts.T("Flag low pressure"),
+                bool low = Control(DeviceKey(1,extraRow),Texts.T("Flag low pressure"),
                     active && _session.CanFilePressure,tone:ControlTone.Assessment);
                 if (steady || low)
                 {
@@ -781,7 +882,7 @@ namespace ProbablyStolenDoctor.UI
                 }
             }
             else if (support && !_selectedTreatment.HasValue && _session.CapnogramFinding.Length > 0)
-                ReadableLabel(new Rect(407,extraRow,365,actionHeight),Texts.T(_session.CapnogramFinding),_small);
+                ReadableLabel(DeviceKey(1,extraRow),Texts.T(_session.CapnogramFinding),_small);
             string finding = string.IsNullOrEmpty(_deviceNotice) ? _hoverReason ?? "" : _deviceNotice;
             if (diagnostic)
             {
@@ -789,12 +890,12 @@ namespace ProbablyStolenDoctor.UI
                 if (result == _session.ScanFinding || result == ClinicSession.EcgFiled || result == ClinicSession.EcgSignalMissing || result == "Arterial line zeroed." ||
                     result == "Capture interrupted. Reconnect and repeat.") finding = result;
             }
-            var confirmRect = new Rect(404,590,377,38);
+            var confirmRect = dock ? new Rect(253,578,226,54) : new Rect(404,590,377,38);
             string selectedMissing = _selectedTreatment.HasValue ? CriticalEquipmentIssue(_selectedTreatment.Value) : null;
             string selectedStock = _selectedTreatment.HasValue ? ClinicSession.StockFor(_selectedTreatment.Value) : null;
             bool extraProcedure = _selectedTreatment.HasValue && ExtraProcedureStock(_selectedTreatment.Value);
             var lots = selectedMissing == null ? extraProcedure ? ExtraMedicineLots(selectedStock) : MedicineLots(selectedStock) : null;
-            var lot = DrawMedicineLot(lots,new Rect(407,extraRow,365,actionHeight),active);
+            var lot = DrawMedicineLot(lots,DeviceKey(1,extraRow),active);
             string lotIssue = MissingMedicineLot(lots) ? "Select a current batch before giving it." :
                 lots != null && lot.Pack == null ? "No eligible stock is reserved." : null;
             string confirmIssue = _selectedTreatment is CriticalAction selected ?
@@ -804,8 +905,17 @@ namespace ProbablyStolenDoctor.UI
                 (selectedStock == "redblood" || selectedStock == "blueblood" || selectedStock == "sterile" ? "" :
                     Format("Purity {0}% · Response chance {1}%",lot.Purity,PreviewDoseChance(selectedStock,lot.Purity)) + "\n") + StockQuote(lot.Price) :
                 StockQuote(selectedStock);
-            string notice = hoveredMissing ?? confirmIssue ?? (quote.Length > 0 ? quote : finding);
-            ReadableLabel(new Rect(31,552,752,37),Texts.T(notice),lot.Pack != null ? _small : _label);
+            if (infusion && _selectedTreatment.HasValue && selectedStock!=null)
+            {
+                // Keep the selected arm and pack visible through lot selection; hovering
+                // a different locked product must never cover a pending price.
+                DrawStatusPlate(new Rect(23,451,456,33),PartName(_selectedPart)+" · "+
+                    Format("{0} ×{1}",Texts.T(QuickName(selectedStock)),1));
+                if (!_shopContext && quote.Length==0) quote=Texts.T("Practice · no bill or reputation change.");
+            }
+            string notice = infusion && _selectedTreatment.HasValue ? confirmIssue ?? quote :
+                hoveredMissing ?? confirmIssue ?? pumpIssue ?? (quote.Length > 0 ? quote : finding);
+            ReadableLabel(dock ? new Rect(24,485,454,85) : new Rect(31,552,752,37),Texts.T(notice),lot.Pack != null ? _small : _label,fit:dock);
             if (_selectedTreatment.HasValue)
             {
                 var a = _selectedTreatment.Value;
@@ -814,34 +924,49 @@ namespace ProbablyStolenDoctor.UI
                     string issue = selectedMissing ?? _session.CriticalActionIssue(a,_selectedPart) ??
                         (!HasStock(NativeMedicine.SurgeryToolset) ? "Place a Surgery Toolset in shop stock." :
                          lot.Pack == null ? "A sterile procedure kit is needed for the toolset." : null);
-                    if (ProcedureControl(new Rect(29,extraRow,365,actionHeight),Texts.T("Toolset prep · 8 s"),active,issue))
+                    if (ProcedureControl(DeviceKey(0,extraRow),Texts.T("Toolset prep · 8 s"),active,issue))
                     {
                         _selectedTreatment = null;
                         RunCritical(a,lot.Pack,lot.Price,toolsetAssist:true);
                     }
                 }
-                if (Control(new Rect(30,590,360,38),Texts.T("Cancel"),true)) _selectedTreatment = null;
+                if (Control(dock ? new Rect(23,578,224,54) : new Rect(30,590,360,38),Texts.T("Cancel"),true)) _selectedTreatment = null;
                 if (ProcedureControl(confirmRect,Texts.T("Confirm")+" · "+Texts.T(PanelCriticalCaption(a)),active,
                     confirmIssue,tone:ProcedureTone(a),hardware:selectedMissing != null))
                 {
                     _selectedTreatment = null;
-                    RunCritical(a,lot.Pack);
+                    RunCritical(a,lot.Pack,infusion && lot.Pack!=null ? lot.Price : -1);
                     if (_returnAfterBloodConfirmation && _session.MachineSeconds(a) > 0) _criticalOpen = false;
                     _returnAfterBloodConfirmation = false;
                 }
+                if (a==CriticalAction.Pump && WardPumpFace && active && confirmIssue==null &&
+                    GuideInfusion && Event.current.type==EventType.Repaint && WorkHighlight())
+                    DrawWardFocus(confirmRect,BedsideHighlightInk);
             }
             else
             {
-                string report = diagnostic && _session.ScanAge >= 0 ? Format("Scan · {0}s ago",_session.ScanAge)+"  "+Texts.T(_session.ScanFinding) :
+                string report = diagnostic && _session.LastChemistryAt>=0 && _session.View.Time-_session.LastChemistryAt<8 &&
+                    _session.LastChemistryAt>=_session.LastScanAt ? Texts.T(_session.SampleFinding) :
+                    diagnostic && _session.ScanAge >= 0 ? Format("Scan · {0}s ago",_session.ScanAge)+"  "+Texts.T(_session.ScanFinding) :
                     diagnostic && !double.IsNaN(_session.MeasuredGlucose) ? Format("Glucose · {0:0.0} mmol/L",_session.MeasuredGlucose) :
                     _session.CriticalBusy ? Texts.T("Machine operating. You can continue bedside care.") :
                     Texts.T(_session.SampleFinding);
                 if (support && !InteractiveWard && String.IsNullOrEmpty(report)) report = TransportAirCue(instruments:true) ?? report;
-                ReadableLabel(new Rect(31,590,749,39),report,_small);
+                bool thermalReview = dock && !focused && support && _session.ThermalResponsePending;
+                ReadableLabel(dock ? new Rect(24,573,thermalReview ? 221 : 454,61) : new Rect(31,590,749,39),report,_small,fit:dock);
+                if (thermalReview && Control(confirmRect,Texts.T("Review treatment"),active,tone:ControlTone.Navigation))
+                    OpenWorkRecord(WardChartPage.Care);
             }
 
             string PanelCriticalCaption(CriticalAction action) => (_criticalPage == 2 || WardPumpFace) && action == CriticalAction.Pump ?
                 "ClearFlow infusion" : CriticalCaption(action);
+        }
+
+        private void DrawPumpMiniature(Rect bounds)
+        {
+            if (Event.current.type!=EventType.Repaint) return;
+            var sprite=_wardSprites[Array.IndexOf(WardSpriteNames,"doctor_ward_pump")];
+            if (sprite!=null) GUI.DrawTexture(bounds,sprite,ScaleMode.ScaleToFit);
         }
 
         private void SelectWardAccess(BodyPart site)
@@ -880,15 +1005,19 @@ namespace ProbablyStolenDoctor.UI
             if (!DrawWardPlate(cue)) Fill(cue,Background);
             bool powered = _session.View.PoweredCprActive;
             bool compact = cue.height < 45;
-            float captionWidth = compact ? 145 : 348;
-            ReadableLabel(new Rect(cue.x+12,cue.y+3,captionWidth,23),Texts.T(powered ? "CPR · Compressor" : "CPR · Space"),_label,fit:compact);
-            ReadableLabel(compact ? new Rect(cue.x+162,cue.y+4,195,22) : new Rect(cue.x+12,cue.y+23,348,20),
-                Texts.T(_session.View.CompressionFeedback),_small,fit:compact);
+            bool stacked = cue.width < 300;
+            float width = cue.width-22;
+            var title=stacked ? new Rect(cue.x+10,cue.y+2,width,18) :
+                new Rect(cue.x+12,cue.y+3,compact ? 145 : 348,23);
+            var status=stacked ? new Rect(cue.x+10,cue.y+20,width,17) :
+                compact ? new Rect(cue.x+162,cue.y+4,195,22) : new Rect(cue.x+12,cue.y+23,348,20);
+            ReadableLabel(title,Texts.T(powered ? "CPR · Compressor" : "CPR · Space"),_label,fit:compact || stacked);
+            ReadableLabel(status,Texts.T(_session.View.CompressionFeedback),_small,fit:compact || stacked);
             double since = _session.SecondsSinceCompression;
             float line = cue.yMax-7;
-            Fill(new Rect(cue.x+12,line,348,4),Grid);
-            if (!powered) Fill(new Rect(cue.x+12+348*.53f,line-1,348*.26f,6),EcgInk);
-            Fill(new Rect(cue.x+12+342*(float)Math.Min(1,since),line-2,6,8),WarningInk);
+            Fill(new Rect(cue.x+12,line,width,4),Grid);
+            if (!powered) Fill(new Rect(cue.x+12+width*.53f,line-1,width*.26f,6),EcgInk);
+            Fill(new Rect(cue.x+12+(width-6)*(float)Math.Min(1,since),line-2,6,8),WarningInk);
         }
         private void ReleaseCriticalTextures()
         {

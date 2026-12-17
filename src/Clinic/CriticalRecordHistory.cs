@@ -22,7 +22,7 @@ namespace ProbablyStolenDoctor.Clinic
                     return !_heardWitness && CriticalActionIssue(CriticalAction.AskWitness,BodyPart.None) == null;
                 if (SecondWorkOrderVisit) return ChartWorkOrderActionPending(CriticalAction.WorkOrderWitness);
                 if (!StockRoomExposure && !PatientCanAnswerHistory) return false;
-                if (IsNativeMedicineChart) return IsCriticalAlive && (_nativeHistoryAt < 0 || CanDiscussRecovery ||
+                if (IsNativeMedicineChart) return IsCriticalAlive && (_nativeHistoryAt < 0 || CanDiscussRecovery || RecoveryDosePending ||
                     QuietPurchaseRecheck && !_shoulderRechecked && QuietPurchaseRecheckIssue == null ||
                     FaintingFollowup && !_faintingRechecked && FaintingRecheckIssue == null);
                 return !_view.CprActive && (BuildingSecondOpinionVisit && !_buildingHistoryTaken ||

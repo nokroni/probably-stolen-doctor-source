@@ -59,6 +59,13 @@ namespace ProbablyStolenDoctor.Clinic
                 (injury & PartInjury.Dressed) == 0;
         }
 
+        private bool InjurySupported()
+        {
+            if (_partInjuries!=null)
+                for (int i=1;i<_partInjuries.Length;i++)
+                    if ((VisibleInjury((BodyPart)i)&(PartInjury.Splinted|PartInjury.Reduced))!=0) return true;
+            return false;
+        }
         internal string NativeMedicineIssue(string id,BodyPart site)
         {
             if (IsTerminal || _silva != SilvaEncounter.None || _view.Stage == ClinicStage.AwaitingAdmission || !_hasPulse)
@@ -88,6 +95,8 @@ namespace ProbablyStolenDoctor.Clinic
             }
             if (!NativeMedicine.UsesForearmAccess(id)) return "This action is unavailable now.";
             bool recovery = id == NativeMedicine.Synaprest;
+            if (recovery && _synaprestGiven) return "Synaprest already given.";
+            if (recovery && _restOnly) return "The patient chose to rest without a shot.";
             if (recovery && (!DependenceFollowup || _licenseTier < 3 || !_nativeConsent || _synaprestGiven))
                 return "Discuss the patient's recovery plan before using Synaprest.";
             if (!recovery && _nativePainRelief != null) return "The patient already had pain relief here.";
@@ -101,10 +110,16 @@ namespace ProbablyStolenDoctor.Clinic
                 if (id == NativeMedicine.Oxymore && CriticalCatalog.HasQuietPurchaseHistory(_seed))
                     return "They said the last injector left them drowsy. Choose another option.";
             }
-            if (!(QuietPurchaseVisit || ChestWallVisit || _isolatedDislocation || StoryLimb && !StoryVascular && !ReliefArmRecheck ||
+            if (!(InjurySupported() || QuietPurchaseVisit || ChestWallVisit || _isolatedDislocation || StoryLimb && !StoryVascular && !ReliefArmRecheck ||
                 (VisibleInjury(BodyPart.RightHand) & PartInjury.Fracture) != 0 ||
                 (VisibleInjury(BodyPart.LeftThigh) & PartInjury.Fracture) != 0))
                 return "Use this for assessed injury pain.";
+            if (InjurySupported() || ChestWallVisit)
+            {
+                PatientPressure(out double pressure,out _,out _,out _);
+                if (pressure<90 || !BreathingUnaided || _oxygen<90)
+                    return "Wait for breathing and circulation to settle before pain relief.";
+            }
             if (!MonitorReadable || !_view.OximeterConnected || _view.OxygenSaturation.Validity != MeasurementValidity.Reliable)
                 return "Connect the ECG and finger probe for monitored pain relief.";
             return null;
@@ -137,12 +152,15 @@ namespace ProbablyStolenDoctor.Clinic
                     return Accept("Phagimycin given. Watch how the patient responds.");
                 case NativeMedicine.Synaprest:
                     _synaprestGiven = true;
+                    _synaprestAt = _time;
                     return Accept("Synaprest given. Sit with them and recheck the shaking.");
                 default:
                     _nativePainRelief = id;
                     _nativePainAt = _time;
                     _nativePainStartOxygen = _oxygen;
-                    return Accept("The patient relaxes. Recheck the pain and keep an eye on breathing.");
+                    return Accept(id==NativeMedicine.Oxymore ?
+                        "It hurts less. They look sleepy. Keep an eye on breathing." :
+                        "They relax their grip. Moving still hurts a little.");
             }
         }
 

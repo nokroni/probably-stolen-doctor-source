@@ -52,6 +52,7 @@ namespace ProbablyStolenDoctor.UI
                 ReleasePointer();
                 ClearFastening();
                 previous = gesture;
+                ResetDemonstration();
                 imageValid = false;
             }
             if (gesture == null) return false;
@@ -101,14 +102,19 @@ namespace ProbablyStolenDoctor.UI
                 gesture.Treatment == PartTreatment.Graft ? "Tilapia Skin Graft" :
                 (gesture.Treatment == PartTreatment.CoverBurn || gesture.Treatment == PartTreatment.CoverInfectedWound) ?
                     session.SourceCoverCaption : wrap ? "Apply dressing" : reduce ? "Reduce joint" : "Apply splint");
+            bool selectDressing = woundCare && gesture.PressurePrepared && !gesture.Dragging && choosePressureDressing != null;
+            bool canDemonstrate = !fastening && !selectDressing;
             if (e.type == EventType.Repaint)
             {
+                PrepareGuidance(gesture,canDemonstrate);
                 DrawCanvas(session,gesture,claspProgress);
+                if (canDemonstrate && Demonstrating) DrawDemoPointer(gesture);
                 if (linkedSite) DrawSiteLink(canvas,wardSite.Value);
             }
             string procedure = String.IsNullOrEmpty(site) ? name : name+" · "+site;
-            bool selectDressing = woundCare && gesture.PressurePrepared && !gesture.Dragging && choosePressureDressing != null;
-            string instruction = core ? CoreInstruction(gesture) : woundCare ? WoundInstruction(gesture) : sampling ? (gesture.SampleCollected ? ProcedureGesture.SampleDockHint : ProcedureGesture.SampleStartHint) :
+            string instruction = core ? CoreInstruction(gesture) : woundCare ? WoundInstruction(gesture) : sampling ?
+                !gesture.SampleCollected ? ProcedureGesture.SampleStartHint :
+                gesture.SamplerSelected ? ProcedureGesture.SampleDockHint : ProcedureGesture.SampleReselectHint :
                 drain ? ChestDrainInstruction(gesture) : foreignBody ? BraceInstructions : scar ? "Trace each square in order. Release on the last." : wrap ?
                 fastening ? claspSeated ? "Dressing fastened." : "Fastening the dressing…" : WrapInstruction(gesture) : reduce ?
                 "Drag the rounded bone end into the socket and release." :
@@ -139,6 +145,14 @@ namespace ProbablyStolenDoctor.UI
                 Box(new Rect(heading.x,heading.y,4,heading.height),Frame);
             }
             Rect headingText = wardOverlay ? new Rect(heading.x+8,heading.y,heading.width-48,heading.height) : heading;
+            if (canDemonstrate)
+            {
+                var demo = new Rect(headingText.xMax-114,heading.y,114,heading.height);
+                headingText.width -= 120;
+                string replay = Texts.T("Show demo");
+                observe?.Invoke(demo,"button",replay,GUI.enabled);
+                if (press(demo,replay,button)) StartDemonstration();
+            }
             drawLabel(headingText,procedure,wardOverlay ? small : title);
             if (wrap)
             {
@@ -314,7 +328,7 @@ namespace ProbablyStolenDoctor.UI
                 titleY = instructionY-gap-titleHeight;
             }
             float titleRight = titleY < WardMonitorBottom ? WardMonitorLeft : 1248;
-            float titleWidth=Math.Max(452,work.width);
+            float titleWidth=Math.Max(550,work.width);
             float centered=work.x+(work.width-titleWidth)*.5f;
             heading = new Rect(Math.Max(16,Math.Min(centered,titleRight-titleWidth)),titleY,titleWidth,titleHeight);
             float right = instructionY < WardMonitorBottom ? WardMonitorLeft : 1248;
@@ -339,7 +353,10 @@ namespace ProbablyStolenDoctor.UI
                     PartTreatment.SecureFragment => (ProcedureGesture.ForeignBodyX,ProcedureGesture.ForeignBodyContactY),
                     _ => (ProcedureGesture.PlateTargetX,ProcedureGesture.PlateTargetY)
                 };
-            if (gesture.UsesWrap || gesture.CollectingDebris || gesture.Treatment is PartTreatment.Splint or PartTreatment.Reduce)
+            // Precision gestures share the magnifier. Hold pressure stays directly on the pad.
+            if (gesture.UsesWrap || gesture.CollectingDebris || gesture.IsCoreProcedure ||
+                gesture.Treatment is PartTreatment.Splint or PartTreatment.Reduce or PartTreatment.SecureFragment or
+                PartTreatment.ChestDrain or PartTreatment.MarkScar or PartTreatment.CollectChemistrySample)
             {
                 const float closeWidth=600, pad=16;
                 float centerLimit=Math.Min((site.x-pad)/(float)targetX,(WardWorkBottom-site.y)/(Height-(float)targetY));
@@ -483,6 +500,7 @@ namespace ProbablyStolenDoctor.UI
                 }
                 else if (g.Treatment==PartTreatment.Reduce) DrawJoint(g);
                 else DrawFixation(g,(int)ProcedureGesture.FirstTargetX,(int)ProcedureGesture.SecondTargetX,(int)ProcedureGesture.TargetY);
+                if (_showGuide) DrawGestureGuide(g);
                 for (int y=0;y<Height;y++)
                     for (int x=0;x<Width;x++)
                     {
@@ -649,6 +667,8 @@ namespace ProbablyStolenDoctor.UI
         {
             ReleasePointer();
             if (image!=null) UnityEngine.Object.Destroy(image);
+            if (_demoPointer!=null) UnityEngine.Object.Destroy(_demoPointer);
+            _demoPointer=null;
             foreach (var dressing in siteDressings)
                 if (dressing!=null) UnityEngine.Object.Destroy(dressing);
             Array.Clear(siteDressings,0,siteDressings.Length);

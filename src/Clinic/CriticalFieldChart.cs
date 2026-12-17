@@ -6,7 +6,7 @@ namespace ProbablyStolenDoctor.Clinic
     {
         private bool _heardWitness, _recordedProperty, _repeatExam, _checkedLeg, _sensorReseated;
         private double _breakerLowFlowDebt;
-        internal const string BreakerDiagnosisCue = "Compare your diagnosis with the ECG and wrist findings.";
+        internal const string BreakerDiagnosisCue = "Compare your diagnosis with the ECG and pulse.";
         private double _securedAt = -1;
         internal double WardMovedAt { get; private set; } = -1;
         internal const string MovePatient = "Move the patient onto the porter's cot.";
@@ -175,7 +175,8 @@ namespace ProbablyStolenDoctor.Clinic
                 if (_criticalIndex == CriticalCatalog.LunchDeficit && !_heardWitness) return "Ask when the last label was written.";
             }
             if (BreakerRoom && _lastPrint < 0) return "Acquire the diagnostic tracing.";
-            if (BreakerRoom && _pulseMeasuredAt < _lastPrint && !_criticalConverted) return "Check the wrist after the strip.";
+            if (BreakerRoom && _pulseMeasuredAt < _lastPrint && !_criticalConverted && !MonitorPulse.HasValue)
+                return CheckAfterStrip;
             if (GateLockers && !CriticalSupported) return "Fit the bag and mask at the head.";
             if (GateLockers && (!_exposureChecked || !_heardWitness)) return LockerLabelCue;
             if (GateLockers && !_recordedProperty) return LockerFileCue;

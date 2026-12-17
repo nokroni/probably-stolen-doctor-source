@@ -7,6 +7,35 @@ namespace ProbablyStolenDoctor.UI
 {
     internal sealed partial class WardNativePatient
     {
+        // Practice charts don't carry a store visitor. Keep the same patient for
+        // the life of a chart without consuming an encounter or gameplay RNG roll.
+        internal static string PracticePose(int seed,bool femaleOnly)
+        {
+            uint hash = unchecked((uint)seed * 2654435761u);
+            hash ^= hash >> 16;
+            bool female = femaleOnly || (hash & 1u) == 0;
+            uint pick = (hash >> 1) % (female ? 41u : 33u);
+            if (female)
+                return pick < 14 ? "femaleLower"+(pick+1) :
+                    pick < 28 ? "femaleScav"+(pick-13) : "femaleUpper"+(pick-27);
+            return pick < 11 ? "maleLower"+(pick+1) :
+                pick < 24 ? "maleScav"+(pick-10) : "maleUpper"+(pick-23);
+        }
+
+        internal static WardNativePatient RefinedVisitor(string visitor,int seed,bool femaleOnly,LimbLoss loss,out string pose)
+        {
+            pose = visitor == "doctor_silva_bed" ? "doctor_silva" : visitor;
+            if (!string.IsNullOrEmpty(pose))
+            {
+                var exact = ComposeRefined(pose,loss);
+                if (exact != null) return exact;
+            }
+            // Aliases and visitors added by another mod can lack a matching pose.
+            // Named patients always take priority over the anonymous practice pool.
+            pose = PracticePose(seed,femaleOnly || (visitor?.StartsWith("female",StringComparison.Ordinal) ?? false));
+            return ComposeRefined(pose,loss);
+        }
+
         internal static WardNativePatient ComposeRefined(string key,LimbLoss loss)
         {
             if (string.IsNullOrEmpty(key)) return null;

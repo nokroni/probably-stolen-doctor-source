@@ -131,7 +131,7 @@ namespace ProbablyStolenDoctor.Clinic
             ActiveProcedure = null;
             _completeProcedure = null;
             ResetDefibrillator();
-            SetReviewedSatisfaction(84,SatisfactionReason.ExposureTransfer);
+            SetReviewedSatisfaction(100);
             _view.FeeCredits = 150;
             _view.SettlementNote = OneNameBadgeRecord switch
             {

@@ -1,0 +1,5 @@
+# Keep the release inputs byte-exact across Windows and Linux checkouts.
+*.cs -text
+*.csv -text
+*.png binary
+*.wav binary

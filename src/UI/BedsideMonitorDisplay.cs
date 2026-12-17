@@ -22,6 +22,9 @@ namespace ProbablyStolenDoctor.UI
         private GUIStyle[] _glassReadoutStyles;
         private GUIStyle _glassAlarmReadoutStyle;
         private Rect ActiveMonitorBounds => InteractiveWard ? ProjectWardArt(WardMonitorArt) : MonitorHousing;
+        private const float MonitorReadoutHeight=46, TemperatureColumn=118, MonitorColumnGap=8;
+        private static bool TemperatureOnGlass(int model, ClinicSession monitor) =>
+            model==4 && (monitor.TemperatureRunning || monitor.LastTemperatureMode==ThermometerMode.Continuous);
 
         private void DrawMonitorLabel(Rect rect,string text,GUIStyle style)
         {
@@ -34,12 +37,13 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawBedsideMonitor(ClinicSession monitor,int model,Rect? bounds = null)
         {
+            if (Event.current.type != EventType.Repaint) return;
             Rect housing = bounds ?? ActiveMonitorBounds;
             if (model < 2)
             {
                 if (InteractiveWard) return;
                 Fill(housing,ScreenSeal);
-                DrawMonitorLabel(MonitorPart(housing,20,19,407,27),"MONITOR —",_monitorNote);
+                DrawMonitorLabel(MonitorPart(housing,20,19,407,27),Texts.T("MONITOR —"),_monitorNote);
                 return;
             }
             Rect glass = MonitorGlassBounds(model,housing);
@@ -48,17 +52,18 @@ namespace ProbablyStolenDoctor.UI
             var power = monitor.GetMonitorAlarm(MonitorAlarmChannel.Power);
             string equipmentIssue = rackSession ? MonitorIssue : null;
             bool powered = equipmentIssue == null && power.Level == MonitorAlarmLevel.None;
+            if (powered && InteractiveWard && housing.Equals(ActiveMonitorBounds)) DrawBackupPool(housing);
             DrawMonitorHousing(glass,powered,model,housing);
             if (!powered)
             {
-                DrawMonitorLabel(new Rect(glass.x+10,glass.y+8,glass.width-20,23),"POWER OFF",_monitorWarning);
+                DrawMonitorLabel(new Rect(glass.x+10,glass.y+8,glass.width-20,23),Texts.T("POWER OFF"),_monitorWarning);
                 if (glass.Contains(_pointer)) _hoverReason = equipmentIssue ?? power.Message;
                 return;
             }
 
             int channels = model == 2 ? 2 : model == 3 ? 3 : 4;
-            bool alarmPhase = model >= 3 && Time.unscaledTime % 1f < .5f;
-            float rowHeight = (glass.height-46) / channels;
+            bool alarmPhase = model >= 3 && (_steadyAlarm || Time.unscaledTime % 1f < .5f);
+            float rowHeight = (glass.height-MonitorReadoutHeight) / channels;
             Rect Row(int index) => new Rect(glass.x+6,glass.y+rowHeight*index,glass.width-12,rowHeight);
 
             Rect ecg = Row(0);
@@ -109,8 +114,8 @@ namespace ProbablyStolenDoctor.UI
             }
 
             var bottom = new Rect(glass.x+6,glass.y+rowHeight*channels,glass.width-12,42);
-            bool showTemperature = model == 4 && (monitor.TemperatureRunning || monitor.LastTemperatureMode == ThermometerMode.Continuous);
-            const float temperatureWidth = 118, columnGap = 8;
+            bool showTemperature = TemperatureOnGlass(model,monitor);
+            const float temperatureWidth = TemperatureColumn, columnGap = MonitorColumnGap;
             var cuffRow = bottom;
             if (showTemperature) cuffRow.width -= temperatureWidth+columnGap;
             Fill(new Rect(bottom.x,bottom.y,bottom.width,1),GlassRule);
@@ -123,7 +128,7 @@ namespace ProbablyStolenDoctor.UI
                     _monitorStyles[(int)MonitorChannel.Temperature].CompactLabel);
                 bool measured = !double.IsNaN(monitor.TemperatureCelsius);
                 string status = monitor.TemperatureLive ? "" : measured ? "LAST" : "MEAS";
-                DrawMonitorLabel(new Rect(temperatureLeft+66,bottom.y+2,46,17),status,_monitorNote);
+                DrawMonitorLabel(new Rect(temperatureLeft+66,bottom.y+2,46,17),Texts.T(status),_monitorNote);
                 string temperature = !measured ? "--" :
                     monitor.TemperatureCelsius.ToString("0.0",CultureInfo.InvariantCulture);
                 DrawGlassNumber(new Rect(temperatureLeft,bottom.y+20,104,17),temperature,MonitorChannel.Temperature);
@@ -146,7 +151,7 @@ namespace ProbablyStolenDoctor.UI
                 ((int)Math.Min(999,view.Systolic.Age)).ToString(CultureInfo.InvariantCulture)+" s";
             string status = view.CuffMeasuring ? "MEAS" :
                 view.CuffStatus != null && view.CuffStatus.StartsWith("Could not measure",StringComparison.Ordinal) ? "ERR" : "";
-            DrawMonitorLabel(new Rect(statusX,row.y+2,statusWidth,16),status,_monitorNote);
+            DrawMonitorLabel(new Rect(statusX,row.y+2,statusWidth,16),Texts.T(status),_monitorNote);
             DrawMonitorLabel(new Rect(statusX,row.y+23,statusWidth,16),age,_monitorNote);
         }
 
@@ -179,8 +184,13 @@ namespace ProbablyStolenDoctor.UI
                 }
             }
             Fill(glass,GlassBlack);
-            var lower = MonitorPart(bounds,16,288,124,14);
+            var lower = MonitorPart(bounds,26,288,36,14);
             DrawMonitorLabel(lower,"M"+model,_monitorNote);
+            DrawMonitorLabel(MonitorPart(bounds,68,286,69,16),Texts.T(_audio.BeatGain == 0 ? "OFF" :
+                _audio.PulseTone ? "PR TONE" : "ECG TONE"),_monitorNote);
+            if (_audio.QuietSeconds > 0 || _audio.AlarmGain == 0)
+                DrawMonitorLabel(MonitorPart(bounds,142,286,100,16),_audio.AlarmGain == 0 ? Texts.T("ALM OFF") :
+                    Format("ALM {0} s",_audio.QuietSeconds),_monitorWarning);
             DrawCarmichealPlate(MonitorPart(bounds,249,286,102,14));
             Color light = powered ? EcgInk : ScreenSeal;
             if (model == 2) Fill(MonitorPart(bounds,428,288,10,5),light);
@@ -246,20 +256,10 @@ namespace ProbablyStolenDoctor.UI
             Fill(new Rect(r.x+6,r.y+4,r.width-12,3),model == 2 ? WarningInk : Edge);
             Fill(new Rect(r.x+6,r.y+r.height-9,r.width-12,6),ScreenSeal);
             Fill(new Rect(glass.x-4,glass.y-4,glass.width+8,glass.height+8),ScreenSeal);
-            if (model == 2)
-            {
-                for (int i=0;i<8;i++) Fill(new Rect(r.x+123+i*13,r.y+288,8,4),ScreenSeal);
-            }
-            else if (model == 3)
-            {
-                for (int i=1;i<4;i++) Fill(new Rect(r.x+r.width-75+i*13,r.y+288,6,5),ScreenSeal);
-                Fill(new Rect(r.x+67,r.y+287,108,6),ScreenSeal);
-            }
-            else
-            {
-                Fill(new Rect(r.x+56,r.y+287,105,3),PlethInk);
-                Fill(new Rect(r.x+r.width-43,r.y+288,12,4),ScreenSeal);
-            }
+            // Reserve the bottom bezel for the model, sound source and alarm status.
+            Fill(MonitorPart(r,14,286,230,16),ScreenSeal);
+            if (model==4) Fill(MonitorPart(r,133,4,189,3),PlethInk);
+            for (int i=0;i<4;i++) Fill(MonitorPart(r,362+i*5,291,3,7),ScreenSeal);
         }
 
         private Rect DrawGlassWave(Rect row,string label,WaveformTexture trace,bool connected,MonitorChannel ink,
@@ -269,9 +269,10 @@ namespace ProbablyStolenDoctor.UI
             var graph = SnapTraceRect(new Rect(row.x+2,row.y+17,traceWidth-6,row.height-21));
             DrawMonitorLabel(new Rect(row.x+3,row.y+1,65,18),label,_monitorStyles[(int)ink].CompactLabel);
             string status = alarm.Level == MonitorAlarmLevel.None ? (connected && trace.HasSignal ? null : idle) : GlassAlarmCode(alarm);
+            status = Texts.T(status);
             if (compressionEstimate)
-                status = alarm.Level >= MonitorAlarmLevel.Technical ? "CPR EST   "+status : "CPR EST";
-            if (heldReading) status = "LAST   AWAIT PULSE";
+                status = alarm.Level >= MonitorAlarmLevel.Technical ? Format("CPR EST   {0}",status) : Texts.T("CPR EST");
+            if (heldReading) status = Texts.T("LAST   AWAIT PULSE");
             if (status != null)
                 DrawMonitorLabel(new Rect(row.x+71,row.y+1,traceWidth-78,18),status,
                     alarm.Level == MonitorAlarmLevel.Urgent ? _monitorUrgent :

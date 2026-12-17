@@ -51,6 +51,8 @@ namespace ProbablyStolenDoctor.Clinic
                 if (!_hasPulse || _view.CprActive) return "Restore circulation first.";
                 if (native == NativeMedicine.Phagimycin && !BreathingUnaided) return "Support breathing and recheck the patient.";
             }
+            if (native == NativeMedicine.Synaprest && DependenceFollowup)
+                return NativeMedicineIssue(native,site) ?? "Use the agreed dose in the medicine tray.";
             if (native is NativeMedicine.Synaprest or NativeMedicine.FishRoe && _licenseTier < 3)
                 return "Grade III license required.";
             if (native is NativeMedicine.Oxymore or NativeMedicine.Nomore or NativeMedicine.Phagimycin && _licenseTier < 2)

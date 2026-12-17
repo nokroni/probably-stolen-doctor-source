@@ -139,8 +139,8 @@ namespace ProbablyStolenDoctor.Clinic
             _completeProcedure = null;
             ResetDefibrillator();
             bool honoredPlan = _rideRoute == RideRoute.ApprovedShuttle;
-            SetReviewedSatisfaction(honoredPlan ? 94 : 88,
-                honoredPlan ? SatisfactionReason.ApprovedShuttle : SatisfactionReason.ChangedTransfer);
+            SetReviewedSatisfaction(honoredPlan ? 100 : 88,
+                honoredPlan ? SatisfactionReason.None : SatisfactionReason.ChangedTransfer);
             _view.FeeCredits = honoredPlan ? 200 : 150;
             _view.SettlementNote = _rideRoute == RideRoute.ApprovedShuttle ? "The approved shuttle has the patient and both tracings." :
                 "The staffed ward has the patient and the clinic's findings.";

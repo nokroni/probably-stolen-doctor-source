@@ -296,6 +296,7 @@ namespace ProbablyStolenDoctor.UI
                             "Verified Immunivax in stock. You can book the appointment." :
                             "You can also book with a verified Immunivax in stock."),_label,fit:true);
                 }
+                if (trained) DrawSurgeryReadiness(chart,p,509);
                 return;
             }
             int day=DoctorSentinel.Day, age=chart.DoseAge(p), damage=chart.Damage(p);
@@ -318,10 +319,46 @@ namespace ProbablyStolenDoctor.UI
             if (wardBridge && SentinelKey(new Rect(932,362,288,46),"Use Mara’s ward dose",true,ControlTone.Treatment)) chart.UseWardBridge();
             if (maintenanceOnly) return;
             string issue=chart.Issue(p);
-            ReadableLabel(new Rect(39,431,1188,65),Texts.T("Doctor IV · lab · powered surgery core + immune module · powered monitor · probe, cuff and airway · sterile kit"),_label);
-            ReadableLabel(new Rect(39,500,1188,52),!self ? Texts.T("Bedside assignment: attending doctor")+"  ·  "+Format("Ward cap {0} · Stock used {1}",chart.WardBudget,DoctorSentinel.Get("mara.expense")) : Texts.T(chart.Fee(p)>0 ? "Bedside assignment: hired assistant · 160 Credits at start" : "Bedside assignment: recovery cot attendant"),_label);
+            DrawSurgeryReadiness(chart,p,418);
+            string bill = !self ? Format("Ward cap {0} · Stock used {1}",chart.WardBudget,DoctorSentinel.Get("mara.expense")) :
+                Texts.T(chart.Fee(p)>0 ? "Bedside assignment: hired assistant · 160 Credits at start" : "Bedside assignment: recovery cot attendant");
+            if (_surgeryCost>=0) bill+=" · "+Format("Shop share est. {0}",_surgeryCost);
+            ReadableLabel(new Rect(39,482,1188,35),bill,_label,fit:true);
+            if (!self)
+            {
+                int visit=DoctorSentinel.Get("mara.appointment");
+                ReadableLabel(new Rect(39,520,1188,34),Format(day<visit ?
+                    (DoctorSentinel.Get("mara.rebooked")==day ? "Ward gave a protective dose. Rebooked for day {0}." :
+                    "Ward dose given today. Mara arrives on day {0}.") :
+                    age==0 ? (DoctorSentinel.Get("mara.bridge-ward")==day ? "Ward dose given today · Next due day {0}" :
+                    "Shop dose given today · Next due day {0}") : "Booked day {0} · Maintenance due day {1}",
+                    day<visit || age>0 ? visit : chart.Due(p),chart.Due(p)),_small,fit:true);
+            }
             if (ProcedureControl(new Rect(39,566,478,54),Texts.T("Accept and begin operation"),issue==null)) chart.Start(p);
             ReadableLabel(new Rect(540,563,676,70),Texts.T(issue ?? "Bed, lab, stock and power ready."),_warning);
+        }
+        private string[] _kitStates;
+        private int _surgeryCost;
+        private DoctorSentinel _kitOwner;
+        private SentinelPatient _kitPatient;
+        private float _kitRefresh;
+        private void DrawSurgeryReadiness(DoctorSentinel chart,SentinelPatient patient,float y)
+        {
+            if (_kitOwner!=chart || _kitPatient!=patient || Time.unscaledTime>=_kitRefresh)
+            {
+                _kitStates=chart.SurgeryChecklist(patient,out _surgeryCost);
+                _kitOwner=chart; _kitPatient=patient; _kitRefresh=Time.unscaledTime+.4f;
+            }
+            string[] labels={"Core","Regulator","Lab","Monitor","Probe","Cuff","Bag-mask","Sterile kit"};
+            for (int i=0;i<_kitStates.Length;i++)
+            {
+                var box=new Rect(39+i%4*297,y+i/4*30,290,28);
+                bool ready=_kitStates[i]=="Ready";
+                Fill(new Rect(box.x,box.y+5,4,18),ready ? EcgInk : WarningInk);
+                int inset=i==0 ? 47 : 9;
+                if (i==0) CpImage(5,new Rect(box.x+8,box.y+1,35,26));
+                ReadableLabel(new Rect(box.x+inset,box.y,290-inset,28),Texts.T(labels[i])+" · "+Texts.T(_kitStates[i]),_small,fit:true);
+            }
         }
         private void PrepareSentinelPatient(SentinelProcedure procedure)
         {
@@ -349,10 +386,11 @@ namespace ProbablyStolenDoctor.UI
             if (!ward) DrawRoomImage();
             ReadableLabel(new Rect(22,14,298,32),Texts.T(name),_title);
             if (silvas) DrawSilvaManikinRecorder(ward);
-            ReadableLabel(new Rect(326,12,279,31),Format("Core {0}/90 s  ·  Recovery {1}/45 s",
-                (int)Math.Min(90,procedure.Seconds),(int)Math.Max(0,procedure.Seconds-90)),_small);
+            ReadableLabel(new Rect(326,12,279,31),procedure.Remaining > 0 ?
+                Format("{0} s left · {1}/65 s",procedure.Remaining,(int)procedure.Seconds) :
+                Format("Check · {0}/65 s",(int)procedure.Seconds),_small);
             Fill(new Rect(326,43,279,3),Grid);
-            Fill(new Rect(326,43,(float)(279*procedure.Seconds/135),3),EcgInk);
+            Fill(new Rect(326,43,(float)(279*procedure.Seconds/65),3),EcgInk);
             DrawBedsideMonitor(monitor,practice ? 2 : Math.Max(2,DoctorRack.Model));
             if (_confirmAbort)
             {
@@ -374,7 +412,7 @@ namespace ProbablyStolenDoctor.UI
                     _recoverySite=hit;
             }
             DrawRoomBodyTargets(monitor,ref _recoverySite,GUI.enabled,
-                phase == SentinelPhase.Airway && !view.HandsBusy && (!procedure.Corrected || !monitor.RecoveryWristChecked) ?
+                phase == SentinelPhase.Airway && !view.HandsBusy && (!procedure.Corrected || !monitor.PulseAssessed) ?
                     BodyPart.RightHand : BodyPart.None,
                 phase == SentinelPhase.Airway && !procedure.Corrected ? BodyPart.Chest : BodyPart.None);
             if (AnatomyVisible && Event.current.type==EventType.Repaint)
@@ -477,19 +515,19 @@ namespace ProbablyStolenDoctor.UI
             }
             string reason = action == null || procedure.CanConfirm || procedure.Phase != phase ? null : phase switch
             {
-                SentinelPhase.Airway when !procedure.Corrected => "Check the wrist, finger clip and chest after the move.",
+                SentinelPhase.Airway when !procedure.Corrected => "After the move, check the finger clip and breathing.",
                 SentinelPhase.Airway when !procedure.ChestChecked => "Use Body exam to check all sites.",
                 SentinelPhase.Airway => "Check the wrist for a pulse.",
+                SentinelPhase.Reassess when !procedure.ChestChecked && procedure.FreshPressure => "Pressure recorded. Use Body exam to check chest rise.",
                 SentinelPhase.Reassess when !procedure.ChestChecked => "Repeat Body exam, then take a fresh cuff reading.",
                 _ => "Repeat the cuff pressure before handover."
             };
             string thought = monitor.BodyExamRunning ? ExamThought(monitor) :
                 monitor.View.CuffMeasuring ? CareThought("Measuring blood pressure.") :
                 reason != null ? Texts.T(reason) :
-                phase == SentinelPhase.Airway ? Texts.T("I'll do Body exam, then check the wrist.") :
-                phase == SentinelPhase.Reassess ? Texts.T("I'll repeat Body exam, then take a fresh cuff reading.") :
-                phase == SentinelPhase.Sign && procedure.FreshPressure ?
-                    Format("I've got {0}s before I need a new cuff reading.",procedure.PressureSecondsRemaining) : null;
+                phase == SentinelPhase.Airway ? Texts.T("Confirm transfer checks") :
+                phase == SentinelPhase.Reassess ? Texts.T("Checks complete. File the recovery check.") :
+                procedure.Filed ? Texts.T("Both observations are on file. Review and sign.") : null;
             if (thought != null) DrawDoctorThought(HintBox,thought,_thoughtTop,_thoughtRight);
         }
     }

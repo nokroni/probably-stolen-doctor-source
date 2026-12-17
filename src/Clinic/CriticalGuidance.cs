@@ -19,7 +19,86 @@ namespace ProbablyStolenDoctor.Clinic
         internal const string WardPressureCue = "Take a fresh cuff pressure on the cot.";
         private bool ColdMachineRoomWithoutPulse => IsCriticalReferral && _criticalIndex == CriticalCatalog.ColdMachineRoom && !_hasPulse;
         internal string HandoverDisplayReason => ColdMachineRoomWithoutPulse
-            ? "The crew needs a pulse before transfer." : _view.HandoverReason;
+            ? "The crew needs a pulse before transfer." : CirculationInstruction(_view.HandoverReason);
+
+        // All bedside consumers resolve the same live state. Eligibility still comes
+        // from the case-specific rules (including signatures and local discharge).
+        internal (bool staffed,bool ready,bool busy,bool booked,int eta,string reason) ExitDecision
+        {
+            get
+            {
+                bool localCrew=IsCriticalReferral || ComplicationCrewAvailable;
+                bool booked=localCrew ? CrewBooked : TransferBooked;
+                int eta=booked ? localCrew ? CriticalCrewSeconds : TransferSeconds : 0;
+                bool busy=_view.HandsBusy || HandsOccupied;
+                bool staffed=!busy && StaffedTakeoverOffered;
+                return (staffed,!busy && _view.CanHandover,busy,booked,eta,
+                    staffed || _view.CanHandover ? "" : HandoverDisplayReason);
+            }
+        }
+
+        internal const string WristAgain = "Recheck the wrist and compare it with the rhythm.";
+        internal const string ChooseMode = "Compare wrist, rhythm and pressure before choosing a mode.";
+        internal const string CheckAfterStrip = "Check the wrist after the strip.";
+        internal const string ManualReview = "Compare the ECG with the wrist before choosing a shock.";
+        internal const string NoPulseTransfer = "No pulse felt. Transfer must wait.";
+        internal const string SyncReview = "Open the manual defibrillator and review SYNC.";
+        internal const string RhythmReview = "Check the rhythm on the defibrillator.";
+
+        // Use the signals that are actually on the glass. A blank probe, a held
+        // saturation and a compression-derived waveform say nothing about native
+        // beats. Only the zeroed ABP line can explicitly report a lost pulse.
+        internal bool? MonitorPulse
+        {
+            get
+            {
+                if (!_monitorChannelPowered || MechanicalCpr || IsTerminal ||
+                    _view.Stage==ClinicStage.AwaitingAdmission) return null;
+                if (_arterialConnected)
+                {
+                    if (!double.IsNaN(ArtSystolic)) return true;
+                    if (!double.IsNaN(NonpulsatileArterialPressure)) return false;
+                }
+                var oxygen=_view.OxygenSaturation;
+                var rate=_view.PulseRate;
+                if (OpticalReliable && oxygen.Validity==MeasurementValidity.Reliable &&
+                    rate.Validity==MeasurementValidity.Reliable && !double.IsNaN(oxygen.Value) &&
+                    rate.Value>0 && _time-oxygen.LastUpdated<=1 && _time-rate.LastUpdated<=1)
+                    return true;
+                return null;
+            }
+        }
+        internal bool PulseAssessed => _pulseMeasuredAt>=0 || MonitorPulse.HasValue;
+
+        // Keep the actual wrist result, timestamps and journal untouched. The
+        // monitor counts for assessment and scoring, not as a manual procedure.
+        private void ObserveMonitorCirculation()
+        {
+            bool? pulse=MonitorPulse;
+            if (!pulse.HasValue) return;
+            if (_firstPulseCheck<0) _firstPulseCheck=_time;
+            if (pulse.Value) _complicationPulseAssessed=true;
+            else _absentArterialPulseAt=_time;
+            if (ChaseDispatch) ClosePulseReviewWindow(used:true);
+        }
+
+        internal string CirculationInstruction(string reason)
+        {
+            if (reason is not (WristAgain or ChooseMode or CheckAfterStrip or ManualReview)) return reason;
+            if (_pulseWork > 0) return "Give the wrist check a moment.";
+            if (reason == CheckAfterStrip && !MonitorPulse.HasValue) return CheckAfterStrip;
+            if (!PulseAssessed && !_view.PoweredCprActive) return "Check the wrist for a pulse.";
+            if (!_hasPulse) return NoPulseTransfer;
+            if (_view.CprActive) return "Stop CPR";
+            if (reason == ChooseMode)
+            {
+                if (ManualEcgIssue != null) return ManualEcgIssue;
+                if (_view.CuffMeasuring) return "Measuring blood pressure.";
+                if (!RecentPressure) return BloodPressureCue;
+                if (_view.ManualDefibrillator) return SyncReview;
+            }
+            return RhythmReview;
+        }
 
         internal string ColdMachineRoomCarePrompt(bool bagFitted)
         {

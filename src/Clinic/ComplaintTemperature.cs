@@ -12,8 +12,12 @@ namespace ProbablyStolenDoctor.Clinic
         private ThermometerMode _temperatureActive;
         private bool _mercuryReady, _digitalReady, _continuousReady;
         private bool _continuousSampled;
+        private const double ThermalResponseThreshold = .25;
+        private double ExposureSeconds => CriticalHas(Care.Cold) ? 80 : 64;
         private double ExposureRecovery => _temperatureCareAt < 0 ? 0 :
-            Clamp((_time - _temperatureCareAt) / (CriticalHas(Care.Cold) ? 80 : 64), 0, 1);
+            Clamp((_time - _temperatureCareAt) / ExposureSeconds, 0, 1);
+        internal bool ThermalResponsePending => _thermalCare && _temperatureCareAt >= 0 &&
+            CriticalHas(Care.Heat | Care.Cold) && ExposureRecovery < ThermalResponseThreshold;
         internal double TemperatureCelsius { get; private set; } = double.NaN;
         internal ThermometerMode LastTemperatureMode { get; private set; }
         internal double TemperatureAge => _temperatureTakenAt < 0 ? double.NaN : _time - _temperatureTakenAt;
@@ -85,7 +89,9 @@ namespace ProbablyStolenDoctor.Clinic
             if (!_continuousSampled)
             {
                 RecordBillableMeasurement(ClinicEquipmentUse.Temperature,NeedsTemperatureWorkup,TemperatureCelsius,.8);
-                CareJournal.Filings.Add(ChartFilingKind.Observation);
+                // A continuous probe updates the live display, not the timeline, after its first sample.
+                CareJournal.Add(CareRecordKind.TemperatureReading,_time,BodyPart.Head,
+                    MeasurementValidity.Reliable,TemperatureCelsius);
             }
             _temperatureTakenAt = _time;
             if (DreamDustHyperthermia && TemperatureCelsius >= 38)
@@ -119,6 +125,7 @@ namespace ProbablyStolenDoctor.Clinic
                     _thermalOffset = warm ? .65 : -.65;
                 }
                 RecordBillableTreatment(ClinicEquipmentUse.ThermalCare);
+                CareJournal.Add(CareRecordKind.ThermalCare,_time,value:warm ? 1 : 0);
                 return Accept("Temperature returning toward baseline.");
             }
             if (ThermalCareIndicated(warm ? CriticalAction.Cool : CriticalAction.Warm,temperature))

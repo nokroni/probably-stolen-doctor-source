@@ -126,7 +126,10 @@ namespace ProbablyStolenDoctor.Host
                 pool.Remove(id);
                 offer.Add(id);
             }
-            string first = PickLeastRecent(supplies, random);
+            string rare=DoctorNightDesk.AvailableRareLot(runId,day);
+            supplies.RemoveAll(id=>DoctorNightDesk.RareSupply(id) && id!=rare);
+            var gaps=supplies.FindAll(id=>DoctorSupplies.NightShelfUnits(id)==0);
+            string first = PickLeastRecent(gaps.Count>0 ? gaps : supplies, random);
             offer.Add(first);
             supplies.Remove(first);
             if (random.Next(2) == 0) offer.Add(PickLeastRecent(supplies, random));
@@ -190,6 +193,7 @@ namespace ProbablyStolenDoctor.Host
                 if (DoctorSupplies.PlaceSaleOffer(store, id, client.identifier, day))
                 {
                     placed++;
+                    if (DoctorNightDesk.RareSupply(id)) DoctorNightDesk.MarkDayLot(day);
                     heldPlaced |= id == held;
                     ModHelper.SetModDataInt(DoctorMod.ModId, LastOffered + id, day);
                 }

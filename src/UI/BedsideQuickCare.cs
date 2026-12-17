@@ -26,6 +26,7 @@ namespace ProbablyStolenDoctor.UI
         private struct QuickWrap
         {
             internal DressingKind Kind;
+            internal bool Graft;
             internal GameItem Pack;
             internal int Price;
         }
@@ -37,7 +38,11 @@ namespace ProbablyStolenDoctor.UI
         private string _practicePin = QuickDressing;
         private string _quickNotice;
         private string _quickConfirmExtra;
-        private int _quickStart;
+        private int _quickStart, _suggestedCount;
+        private bool _quickStockOnly, _quickExamHere;
+        private readonly List<string> _quickStockList = new List<string>();
+        private bool _examLinkOffered;
+        private List<string> QuickPage => _quickStockOnly ? _quickStockList : _quickList;
         private readonly Dictionary<string, QuickDose> _quickDoses = new Dictionary<string, QuickDose>();
         private readonly List<string> _quickList = new List<string>();
         private readonly List<BodyPart> _quickSites = new List<BodyPart>();
@@ -96,15 +101,35 @@ namespace ProbablyStolenDoctor.UI
             _quickMedicine = null;
             _quickNotice = null;
             _quickConfirmExtra = null;
-            _quickStart = 0;
+            _quickStart = _suggestedCount = 0;
             _quickDoses.Clear();
             _quickList.Clear();
+            _quickStockList.Clear();
+            _quickStockOnly=_quickExamHere=false;
             _quickSites.Clear();
         }
 
+        private readonly HashSet<string> _lowForBooking=new HashSet<string>();
+        private string _fundItem;
+        private static string StockId(string drug) => drug switch {
+            "redblood"=>DoctorKit.Blood,"blueblood"=>DoctorKit.BlueBlood,"sterile" or "pleuraldrain"=>"doctor_sterile_kit",
+            _=>"doctor_"+drug };
         private void OpenQuickCare(QuickPanel panel, string key = null)
         {
             CloseQuickCare();
+            _lowForBooking.Clear();
+            _fundItem=null;
+            if (_shopContext && HasDayOneVisit && panel is QuickPanel.Medicines or QuickPanel.Dose)
+            {
+                foreach (var item in DoctorNightDesk.ExpectedStock(StoreStation.Instance.dayCounter))
+                    if (DoctorSupplies.NightShelfUnits(item.Key)<=item.Value) _lowForBooking.Add(item.Key);
+                if (RecoveryEncounter!=null)
+                {
+                    string bill="clinic.expense."+RecoveryEncounter;
+                    string item=ModHelper.GetModData(DoctorMod.ModId,bill+".approved","");
+                    if (item.Length>0 && ModHelper.GetModDataInt(DoctorMod.ModId,bill+"."+item,0)==0) _fundItem=item;
+                }
+            }
             _quickEncounter = _session;
             _quickPanel = panel;
             _quickMedicine = key;
@@ -124,9 +149,25 @@ namespace ProbablyStolenDoctor.UI
                 }
                 foreach (string id in NativeMedicine.BedsideItems) medicines.Add(NativeMedicine.CareKey(id));
                 foreach (string drug in medicines) SelectQuickLot(drug,0);
+                // Only promote native medicines after a visible finding or an interview.
+                // Keep urgent shortcuts first. Do not sort by the hidden diagnosis.
+                if (_session.BodyExamAt>=0 && !_session.ShowEpinephrineShortcut && !_session.ChaseDispatch &&
+                    !_session.View.CprActive && !_session.View.HandsBusy)
+                {
+                    foreach (string id in NativeMedicine.BedsideItems)
+                    {
+                        string drug=NativeMedicine.CareKey(id);
+                        if (id==NativeMedicine.Synaprest && _session.CanDiscussRecovery ||
+                            _quickDoses.ContainsKey(drug) && QuickDoseIssue(drug,true,false)==null)
+                            _quickList.Add(drug);
+                    }
+                    _suggestedCount=_quickList.Count;
+                }
                 foreach (bool inStock in new[] { true, false })
                     foreach (string drug in medicines)
-                        if (_quickDoses.ContainsKey(drug) == inStock) _quickList.Add(drug);
+                        if (_quickDoses.ContainsKey(drug)==inStock && !_quickList.Contains(drug)) _quickList.Add(drug);
+                foreach (string drug in _quickList)
+                    if (_quickDoses.ContainsKey(drug)) _quickStockList.Add(drug);
             }
             else if (panel == QuickPanel.Dose) SelectQuickLot(key,0);
             else if (panel == QuickPanel.DressingSite) _quickSites.AddRange(QuickDressingSites());
@@ -147,7 +188,10 @@ namespace ProbablyStolenDoctor.UI
                 bool pressureFirst = sites.Count == 1 && QuickNeedsPressure(sites[0]);
                 string caption = Format("Quick · {0}",Texts.T(pressureFirst ? ClinicSession.HoldPressureCaption : QuickDressingName));
                 if (sites.Count == 1 && TryQuickWrap(sites[0],out var wrap) && wrap.Price >= 0)
+                {
+                    if (wrap.Graft) caption=Format("Quick · {0}",Texts.T("Fish skin"));
                     caption += " · " + Format("{0} Cr",wrap.Price);
+                }
                 if (Control(shortcut,caption,active && sites.Count > 0,tone:ControlTone.Treatment))
                 {
                     if (sites.Count == 1) StartQuickDressing(sites[0]);
@@ -165,9 +209,7 @@ namespace ProbablyStolenDoctor.UI
         private void DrawQuickPinOpening(bool empty)
         {
             float top = empty ? 410 : 601;
-            bool archiveShown = empty && InteractiveWard &&
-                (DoctorHost.SilvaArchiveLessonAvailable(2) || DoctorHost.SilvaArchiveLessonAvailable(3));
-            Rect rect = InteractiveWard ? (empty ? new Rect(39,archiveShown ? 470 : 410,348,36) : CareNavigationBounds) :
+            Rect rect = InteractiveWard ? (empty ? new Rect(216,192,204,38) : CareNavigationBounds) :
                 new Rect(423,top,364,36);
             if (Control(rect,Texts.T("Pin Quick care action"),true)) OpenQuickCare(QuickPanel.Pins);
         }
@@ -197,6 +239,11 @@ namespace ProbablyStolenDoctor.UI
             var treatment = QuickDressingTreatment(part);
             wrap = new QuickWrap { Kind = DressingKind.Included, Price = -1 };
             if (QuickNeedsPressure(part)) return true;
+            if (GraftPractice)
+            {
+                wrap.Kind=DressingKind.Basic;
+                return _session.DressingIssue(part,treatment,wrap.Kind)==null;
+            }
             if (_quote != null)
             {
                 for (var kind = DressingKind.Basic; kind <= DressingKind.Topical; kind++)
@@ -215,7 +262,11 @@ namespace ProbablyStolenDoctor.UI
                     return true;
                 }
             }
-            return _session.DressingIssue(part,treatment,DressingKind.Included) == null;
+            if (_session.DressingIssue(part,treatment,DressingKind.Included) == null) return true;
+            int graftPrice=GraftPrice(part);
+            if (graftPrice<0) return false;
+            wrap=new QuickWrap { Graft=true, Price=graftPrice };
+            return true;
         }
 
         private void StartQuickDressing(BodyPart part)
@@ -231,9 +282,19 @@ namespace ProbablyStolenDoctor.UI
                 return;
             }
             if (!TryQuickWrap(part,out var selected)) return;
+            if (selected.Graft)
+            {
+                if (!_session.TryTreatPart(part,PartTreatment.Graft,SpendGraft)) return;
+                CloseQuickCare();
+                _selectedPart=part;
+                _feedbackUntil=0;
+                RefreshText();
+                return;
+            }
             var treatment = QuickDressingTreatment(part);
             bool SpendExact(BodyPart site,DressingKind kind)
             {
+                if (GraftPractice) return true;
                 var lots = MedicineLots(ClinicSession.DressingKey(site,kind));
                 if (lots == null)
                     return selected.Pack == null && DressingPrice(site,kind) == selected.Price && SpendDressing(site,kind);
@@ -288,7 +349,8 @@ namespace ProbablyStolenDoctor.UI
                 dose.Chance == (dose.Extra ? MedicinePotency.Chance(dose.Purity) : PreviewDoseChance(key,dose.Purity));
         }
 
-        private bool QuickUsesExtra(string key) => _extraMedicineLots != null && !HasCriticalDrill &&
+        private bool QuickUsesExtra(string key) => !(_session.RecoveryVisit && NativeMedicine.CareItem(key) == NativeMedicine.Synaprest) &&
+            _extraMedicineLots != null && !HasCriticalDrill &&
             _session.IsEquipmentEligible && ClinicSession.AllowsExtraDose(key) && QuickIndicationIssue(key) != null;
 
         private IReadOnlyList<(GameItem Pack,int Purity,int Price)> QuickMedicineLots(string key,bool extra) =>
@@ -390,12 +452,29 @@ namespace ProbablyStolenDoctor.UI
             bool chartPins = _wardChartOpen && InteractiveWard && _quickPanel == QuickPanel.Pins;
             bool medicine = _quickPanel == QuickPanel.Medicines || _quickPanel == QuickPanel.Dose;
             float width = medicine ? 480 : 382;
-            var panel = new Rect(chartPins ? WardChartLeft : 801-width,_quickPanel == QuickPanel.Medicines ? 97 : 144,width,height);
+            var panel = new Rect(chartPins ? WardChartLeft : Workflow ? 12 : 801-width,_quickPanel == QuickPanel.Medicines ? 97 : 144,width,height);
             Frame(panel);
             string title = _quickPanel == QuickPanel.Pins ? "Pin Quick care action" :
                 _quickPanel == QuickPanel.DressingSite ? "Choose a wound" :
                 _quickPanel == QuickPanel.Dose ? QuickName(_quickMedicine) : "Medicines";
-            ReadableLabel(new Rect(panel.x+12,panel.y+6,panel.width-67,34),Texts.T(title),_title);
+            bool list=_quickPanel==QuickPanel.Medicines;
+            bool suggestions=list && _suggestedCount>0 && !_quickStockOnly;
+            if (suggestions)
+            {
+                if (QuickUtilityControl(new Rect(panel.x+10,panel.y+7,Workflow ? 139 : 196,31),Texts.T("For this visit"),active && _quickStart>0))
+                    _quickStart=0;
+                if (QuickUtilityControl(new Rect(panel.x+(Workflow ? 154 : 212),panel.y+7,Workflow ? 138 : 200,31),Texts.T("Other medicines"),active && _quickStart==0))
+                    _quickStart=_suggestedCount;
+            }
+            else ReadableLabel(new Rect(panel.x+12,panel.y+6,list ? 276 : panel.width-67,34),Texts.T(title),_title);
+            if (list && Workflow && QuickUtilityControl(new Rect(panel.x+297,panel.y+7,130,31),
+                Texts.T(_quickStockOnly ? "All medicines" : "In stock"),active && (_quickStockOnly || _quickStockList.Count>0)))
+            {
+                _quickStockOnly=!_quickStockOnly;
+                _quickStart=0;
+                _quickConfirmExtra=null;
+                return;
+            }
             if (Button(new Rect(panel.x+panel.width-46,panel.y+6,36,33),_close,true)) { CloseQuickCare(); return; }
 
             if (_quickPanel == QuickPanel.Pins)
@@ -406,37 +485,113 @@ namespace ProbablyStolenDoctor.UI
             if (_quickPanel == QuickPanel.DressingSite)
             {
                 if (sites.Count == 0)
-                    ReadableLabel(new Rect(432,190,356,41),Texts.T("No observed wound has an available dressing."),_small);
+                    ReadableLabel(new Rect(panel.x+13,190,356,41),Texts.T("No observed wound has an available dressing."),_small);
                 for (int i = 0; i < sites.Count; i++)
                 {
                     BodyPart site = sites[i];
-                    if (Control(new Rect(432,190+i*32,356,30),PartName(site),active && TryQuickWrap(site,out _)))
+                    if (Control(new Rect(panel.x+13,190+i*32,356,30),PartName(site),active && TryQuickWrap(site,out _)))
                     { StartQuickDressing(site); return; }
                 }
                 return;
             }
 
             LoadCriticalIcons();
-            DrawQuickAccess(panel,panel.y+54,active);
-            if (_quickPanel == QuickPanel.Dose) DrawQuickMedicineRow(panel,_quickMedicine,240,active);
+            DrawQuickAccess(panel,panel.y+(Workflow ? 68 : 54),active);
+            if (_quickPanel == QuickPanel.Dose)
+            {
+                if (_session.RecoveryVisit && NativeMedicine.CareItem(_quickMedicine) == NativeMedicine.Synaprest)
+                    DrawRecoveryChoice(panel,active);
+                if (QuickCareOpen) DrawQuickMedicineRow(panel,_quickMedicine,Workflow ? 249 : 240,active && !_session.CanDiscussRecovery);
+            }
             else
             {
                 // Keep the row positions fixed while the panel is open, including across a stock update.
-                for (int row = 0; row < QuickRows && row+_quickStart < _quickList.Count && QuickCareOpen; row++)
-                    DrawQuickMedicineRow(panel,_quickList[row+_quickStart],panel.y+95+row*59,active);
+                if (_quickExamHere && !_session.BodyExamRunning)
+                {
+                    _quickExamHere=false;
+                    // The exam can change indications and invalidate an extra-dose preview.
+                    foreach (string drug in _quickList)
+                        if (_quickDoses.TryGetValue(drug,out var old) && old.Extra!=QuickUsesExtra(drug))
+                            SelectQuickLot(drug,0);
+                    _quickConfirmExtra=null;
+                }
+                _examLinkOffered=false;
+                int limit=suggestions && _quickStart==0 ? _suggestedCount : QuickPage.Count;
+                for (int row = 0; row < QuickRows && row+_quickStart < limit && QuickCareOpen; row++)
+                    DrawQuickMedicineRow(panel,QuickPage[row+_quickStart],panel.y+(Workflow ? 105+row*58 : 95+row*59),active);
                 if (QuickCareOpen) DrawQuickPaging(panel,active);
             }
-            if (QuickCareOpen && !String.IsNullOrEmpty(_quickNotice))
+            if (QuickCareOpen && Workflow)
+            {
+                var line=new Rect(panel.x+11,panel.y+41,panel.width-24,25);
+                string note=_quickExamHere ? Texts.T("Body exam in progress.")+"  "+(int)(_session.BodyExamProgress*100)+"%" :
+                    !String.IsNullOrEmpty(_quickNotice) ? Texts.T(_quickNotice) : VisitCostLine();
+                ReadableLabel(line,note,_monitorCaption,fit:true);
+            }
+            else if (QuickCareOpen && !String.IsNullOrEmpty(_quickNotice))
                 ReadableLabel(new Rect(panel.x+11,panel.y+43,panel.width-24,16),Texts.T(_quickNotice),_monitorCaption);
+        }
+
+        private void DrawRecoveryChoice(Rect panel,bool active)
+        {
+            const float xInset = 14;
+            bool stocked = _quickDoses.TryGetValue(_quickMedicine,out var dose);
+            string summary = !_session.RecoveryLicensed ? "Grade III license required." :
+                !stocked ? "No Synaprest in stock. Rest is still an option." :
+                _session.RecoveryDosePending ? "Patient agreed. Choose a forearm and confirm the dose." :
+                "Can you tell me what the shot will cost first?";
+            ReadableLabel(new Rect(panel.x+xInset,308,panel.width-28,40),Texts.T(summary),_small);
+            if (stocked && dose.Price >= 0 && _expense != null)
+            {
+                int expenses = ReceiptExpenses;
+                int score = _session.ReviewedScore(100);
+                var before = ClinicInvoice.ScoredPayment(100,score,_payer,_serviceBase,expenses,_budget);
+                var after = ClinicInvoice.ScoredPayment(100,score,_payer,_serviceBase,expenses+dose.Price,_budget);
+                int grant=0;
+                if (RecoveryKey!=null && ModHelper.GetModDataInt(DoctorMod.ModId,RecoveryKey+".eligible-aid",0)>0)
+                {
+                    int limit=ModHelper.GetModDataInt(DoctorMod.ModId,RecoveryKey+".aid-ceiling",-1);
+                    grant=ClinicInvoice.RecoveryGrant(dose.Price,before.Fee,_budget,expenses+dose.Price,limit<0 ? 80 : limit);
+                }
+                ReadableLabel(new Rect(panel.x+xInset,350,panel.width-28,30),
+                    Format("Room {0} · Shot {1} · Est. extra paid {2}",
+                        Math.Max(0,_budget-before.Fee-expenses),dose.Price,after.Paid+grant-before.Paid),_small);
+                ReadableLabel(new Rect(panel.x+xInset,382,panel.width-28,31),
+                    Format("Estimated total {0} → {1} incl. bonus",before.Paid,after.Paid+grant)+" · "+
+                    Format("Fund {0} · Shop {1}",grant,Math.Max(0,dose.Price-grant-Math.Max(0,_budget-before.Fee-expenses))),_small,fit:true);
+            }
+            var (agree,rest) = QuickColumns(panel,426,44);
+            bool ready = active && LiveCare && !_session.View.HandsBusy;
+            if (_session.CanDiscussRecovery && Control(agree,Texts.T("Ask about Synaprest"),
+                ready && stocked && _session.RecoveryLicensed) && _session.DiscussRecovery())
+            {
+                if (RecoveryKey!=null && ModHelper.GetModDataInt(DoctorMod.ModId,RecoveryKey+".eligible-aid",0)>0 &&
+                    ModHelper.GetModDataInt(DoctorMod.ModId,RecoveryKey+".aid-ceiling",-1)<0)
+                {
+                    int fee=ClinicInvoice.ScoredPayment(100,100,_payer,_serviceBase,ReceiptExpenses,_budget).Fee;
+                    ModHelper.SetModDataInt(DoctorMod.ModId,RecoveryKey+".aid-ceiling",
+                        ClinicInvoice.RecoveryGrant(dose.Price,fee,_budget,dose.Price,80));
+                }
+                _wardHistoryReply = AppendWardNote(_wardHistoryReply,Texts.T(_session.View.ActionFeedback));
+                ShowProcedureResult();
+            }
+            else if (Control(rest,Texts.T("Rest without a shot"),ready) && _session.RestWithoutDose())
+            {
+                _wardHistoryReply = AppendWardNote(_wardHistoryReply,Texts.T(_session.View.ActionFeedback));
+                CloseQuickCare();
+                ShowProcedureResult();
+            }
         }
 
         private void DrawQuickPaging(Rect panel,bool active)
         {
             var (previous,next) = QuickColumns(panel,panel.yMax-37,30);
+            int featured=_quickStockOnly ? 0 : _suggestedCount;
             if (QuickUtilityControl(previous,Texts.T("Previous medicines"),active && _quickStart > 0))
-                _quickStart = Math.Max(0,_quickStart-QuickRows);
-            if (QuickUtilityControl(next,Texts.T("More medicines"),active && _quickStart+QuickRows < _quickList.Count))
-                _quickStart += QuickRows;
+                _quickStart = _quickStart==featured ? 0 : Math.Max(featured,_quickStart-QuickRows);
+            bool first=featured>0 && _quickStart==0;
+            if (QuickUtilityControl(next,Texts.T("More medicines"),active && (first || _quickStart+QuickRows < QuickPage.Count)))
+                _quickStart += first ? featured : QuickRows;
         }
 
         private static (Rect Left,Rect Right) QuickColumns(Rect panel,float y,float height)
@@ -476,11 +631,12 @@ namespace ProbablyStolenDoctor.UI
         private void DrawQuickAccess(Rect panel,float y,bool active)
         {
             var (left,right) = QuickColumns(panel,y,34);
-            if (Control(left,PartName(BodyPart.LeftForearm),active && _quickAccess != BodyPart.LeftForearm))
-            { _quickAccess = BodyPart.LeftForearm; _quickConfirmExtra = null; _quickNotice = null; }
+            if (Control(left,PartName(BodyPart.LeftForearm),active && _quickAccess != BodyPart.LeftForearm,
+                _session.ForearmAccessIssue(BodyPart.LeftForearm)))
+            { if (Workflow) _selectedPart = BodyPart.LeftForearm; _quickAccess = BodyPart.LeftForearm; _quickConfirmExtra = null; _quickNotice = null; }
             if (Control(right,PartName(BodyPart.RightForearm),active && _quickAccess != BodyPart.RightForearm,
                 _session.ForearmAccessIssue(BodyPart.RightForearm)))
-            { _quickAccess = BodyPart.RightForearm; _quickConfirmExtra = null; _quickNotice = null; }
+            { if (Workflow) _selectedPart = BodyPart.RightForearm; _quickAccess = BodyPart.RightForearm; _quickConfirmExtra = null; _quickNotice = null; }
             Rect selected = _quickAccess == BodyPart.LeftForearm ? left : right;
             Fill(new Rect(selected.x+1,y+32,selected.width-2,2),EcgInk);
         }
@@ -536,6 +692,26 @@ namespace ProbablyStolenDoctor.UI
             }
             ReadableLabel(nameRect,stock,nameStyle);
 
+            if (_quickPanel==QuickPanel.Medicines && NativeMedicine.CareItem(key)==NativeMedicine.Synaprest &&
+                _session.CanDiscussRecovery)
+            {
+                ReadableLabel(new Rect(detailX,y+25,detailWidth,30),Texts.T("Ask the patient and review costs."),_monitorCaption);
+                if (QuickUtilityControl(confirm,Texts.T("Discuss"),active))
+                    OpenQuickCare(QuickPanel.Dose,key);
+                return;
+            }
+            if (listed && box.Contains(_pointer) && string.IsNullOrEmpty(_quickNotice) && dose.Price>0 && !extra)
+            {
+                string id=StockId(key);
+                bool needed=_lowForBooking.Contains(id);
+                if (needed || id==_fundItem)
+                {
+                    string alert=(needed ? Texts.T("Needed for a booking") : "")+
+                        (needed && id==_fundItem ? " · " : "")+(id==_fundItem ? Texts.T("First effective pack · fund up to 45") : "");
+                    if (Workflow) _hoverReason=alert;
+                    else ReadableLabel(new Rect(panel.x+11,panel.y+43,panel.width-24,16),alert,_monitorCaption,fit:true);
+                }
+            }
             string issue = QuickDoseIssue(key,count > 0,extra);
             if (issue == null && (!listed || !unchanged)) issue = "Select a current batch before giving it.";
             if (issue != null)
@@ -543,10 +719,29 @@ namespace ProbablyStolenDoctor.UI
                 // The confirmation sits on the title line when blocked so the complete reason can use both columns.
                 confirm = new Rect(confirm.x,y+1,confirm.width,23);
                 var reason = new Rect(detailX,y+25,box.xMax-detailX-4,32);
-                string caption = Texts.T(issue);
-                var style = MeasureTextHeight(_monitorCaption,new GUIContent(caption),reason.width-2)+3 <= reason.height ?
-                    _monitorCaption : _monitorNote;
-                ReadableLabel(reason,caption,style);
+                bool grouped=Workflow && _quickPanel==QuickPanel.Medicines;
+                bool exam=grouped && issue=="Use Body exam to check all sites.";
+                if (exam && !_examLinkOffered)
+                {
+                    _examLinkOffered=true;
+                    var examButton=new Rect(reason.x,reason.y,reason.width,29);
+                    if (ProcedureControl(examButton,Texts.T("Examine before dosing"),active,_session.BodyExamIssue,
+                        tone:ControlTone.Assessment) && _session.TryStartBodyExam())
+                    {
+                        _quickExamHere=true;
+                        _quickNotice=_quickConfirmExtra=null;
+                        _bodyExamReportStart=0;
+                        _showEarlierBodyExam=false;
+                        RefreshText();
+                    }
+                }
+                else
+                {
+                    string caption = Texts.T(exam ? "Exam needed" : issue);
+                    var style = MeasureTextHeight(_monitorCaption,new GUIContent(caption),reason.width-2)+3 <= reason.height ?
+                        _monitorCaption : _monitorNote;
+                    ReadableLabel(reason,caption,style);
+                }
             }
             else if (key == "pulselift" && !extra) DrawPulseLiftDetails(new Rect(detailX,y+25,detailWidth,34),dose);
             else

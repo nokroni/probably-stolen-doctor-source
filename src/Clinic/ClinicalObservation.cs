@@ -95,6 +95,74 @@ namespace ProbablyStolenDoctor.Clinic
         private bool _observationRebleeding;
 
         internal bool ObservationInterrupted => _stabilityObservation.Interrupted;
+        internal int CuffSeconds => (int)Math.Ceiling(_cuffWork);
+        internal int PulseSeconds => (int)Math.Ceiling(_pulseWork);
+        internal bool CheckingPulse => _pulseWork>0 && _examSite==BodyPart.None;
+
+        // This is a read-only projection of the visit's clocks, not a separate timer.
+        // An absent start is different from a completed observation. Never give an
+        // estimated "safe to leave" time while entry conditions are still unmet.
+        internal (double left,double duration) BedsideWatch
+        {
+            get
+            {
+                if (ChaseDispatch) return (ChaseObservationRemaining,ChaseStableFollowupWindow);
+                if (ObservationInterrupted || IsTerminal || _view.CanHandover) return (double.NaN,0);
+                // A response to warming or cooling precedes the stable observation.
+                // Neither the clock nor checking it can restart the treatment.
+                if (ThermalResponsePending)
+                {
+                    double duration=ExposureSeconds*ThermalResponseThreshold;
+                    return (Math.Max(0,duration-(_time-_temperatureCareAt)),duration);
+                }
+                (double,double) From(double start,double seconds) => start < 0 ? (double.NaN,0) :
+                    (Math.Max(0,seconds-StableObservationElapsed(start)),seconds);
+                if (_stabilityObservation.HasRestarted && ObservationStartedAt >= 0 &&
+                    _view.HandoverReason == "Observe the patient a little longer.")
+                    return From(ObservationStartedAt,RestartObservationSeconds);
+                if (PulmonaryTransferVisit && !_pulmonaryRechecked)
+                {
+                    if (PulmonaryFlowRestored) return From(_pulmonaryTeamAt + 12,10);
+                    if (PulmonaryTeamRequested || _pulmonaryShockRecorded || PulmonaryRightHeartFailure)
+                        return (double.NaN,0);
+                    return From(Math.Max(_pulmonaryHeparinAt,_pulmonaryStockReferralAt),10);
+                }
+                if (CoronaryReperfused && !_coronaryWardRequested)
+                {
+                    var after=From(_reperfusedAt,24);
+                    if (CoronaryArrest && _coronaryPulseRestored >= 0)
+                    {
+                        var pulse=From(_coronaryPulseRestored,35);
+                        if (pulse.Item1 > after.Item1) return pulse;
+                    }
+                    return after;
+                }
+                if (CoronaryArrest && _coronaryPulseRestored >= 0 && !IsCriticalReferral)
+                    return From(_coronaryPulseRestored,10);
+                if (StoryVascular) return From(_recoveryStarted,_storyAdjunct ? 45 : 75);
+                if (QuietPurchaseRecheck && BodyExamAt >= 0 && !_shoulderRechecked)
+                {
+                    double assessedAt=Math.Max(_nativeHistoryAt,_criticalExam);
+                    return From(assessedAt,ShoulderRecheckAt-assessedAt);
+                }
+                if (DependenceFollowup) return From(_nativeHistoryAt,RecoveryDuration);
+                if (StimulantOrGlucose || FirstAidFainting) return From(_nativeHistoryAt,NativeConsultRestSeconds);
+                if (IsCriticalReferral)
+                {
+                    if (NeedsLocalCoronaryObservation && CoronaryAssessmentCurrent && !CoronarySettled)
+                        return From(_coronaryObservationAt,6);
+                    return From(UsesLocalTransferObservation ? ObservationStartedAt : _criticalStable,RequiredObservation);
+                }
+                if (AbdominalVisit) return From(_recoveryStarted,_routineComplicationStarted ? DehydrationObservation : AbdominalObservation);
+                if (ChestComplaintVisit) return From(_recoveryStarted,ChestComplaintObservation);
+                if (_medicalCase == MedicalCase.Headache) return From(_recoveryStarted,HeadacheObservationSeconds);
+                if (_medicalCase == MedicalCase.Infection) return From(_packAt,10);
+                if (ChestWallVisit || ScavengerVisit) return From(_recoveryStarted,8);
+                if (UsesLimbHandover) return From(_recoveryStarted,LimbObservationDuration);
+                if (IsMedicalReferral) return (double.NaN,0);
+                return From(_recoveryStarted,Manikin ? 8 : 35);
+            }
+        }
 
         internal double DispositionObservationRemaining
         {
@@ -177,20 +245,28 @@ namespace ProbablyStolenDoctor.Clinic
                     "" : "Observe the patient a little longer.";
             double start = ObservationStartedAt;
             if (!_stabilityObservation.HasRestarted || start < 0) return "";
-            double seconds = ObservationTime;
-            if (CoronaryReperfused) seconds = Math.Max(seconds, CoronaryArrest ? 35 : 24);
-            else if (StoryVascular) seconds = _storyAdjunct ? 45 : 75;
-            else if (QuietPurchaseVisit) seconds = _nativePainAt >= 0 ? 8 : 12;
-            else if (DependenceFollowup) seconds = _synaprestGiven ? 8 : 15;
-            else if (StimulantOrGlucose || FirstAidFainting) seconds = 12;
-            else if (IsCriticalReferral) seconds = RequiredObservation;
-            else if (AbdominalVisit) seconds = AbdominalObservation;
-            else if (ChestComplaintVisit) seconds = ChestComplaintObservation;
-            else if (_medicalCase == MedicalCase.Headache) seconds = HeadacheObservationSeconds;
-            else if (IsMedicalReferral) seconds = _medicalCase == MedicalCase.Infection ? 10 : 8;
-            else if (UsesLimbHandover) seconds = LimbObservationDuration;
-            else seconds = 35;
-            return StableObservationElapsed(start) + 1e-8 < seconds ? "Observe the patient a little longer." : "";
+            return StableObservationElapsed(start) + 1e-8 < RestartObservationSeconds ? "Observe the patient a little longer." : "";
+        }
+
+        private double RestartObservationSeconds
+        {
+            get
+            {
+                double seconds = ObservationTime;
+                if (CoronaryReperfused) seconds = Math.Max(seconds, CoronaryArrest ? 35 : 24);
+                else if (StoryVascular) seconds = _storyAdjunct ? 45 : 75;
+                else if (QuietPurchaseVisit) seconds = _nativePainAt >= 0 ? 8 : 12;
+                else if (DependenceFollowup) seconds = RecoveryDuration;
+                else if (StimulantOrGlucose || FirstAidFainting) seconds = 12;
+                else if (IsCriticalReferral) seconds = RequiredObservation;
+                else if (AbdominalVisit) seconds = AbdominalObservation;
+                else if (ChestComplaintVisit) seconds = ChestComplaintObservation;
+                else if (_medicalCase == MedicalCase.Headache) seconds = HeadacheObservationSeconds;
+                else if (IsMedicalReferral) seconds = _medicalCase == MedicalCase.Infection ? 10 : 8;
+                else if (UsesLimbHandover) seconds = LimbObservationDuration;
+                else seconds = 35;
+                return seconds;
+            }
         }
 
         private string HandoverAfterObservation(string careIssue) => careIssue.Length == 0 ? ObservationDispositionIssue() : careIssue;

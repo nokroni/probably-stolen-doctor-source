@@ -31,12 +31,14 @@ namespace ProbablyStolenDoctor.Host
             cabinet?.Sign(new Rect(18, 127, 89, 8), Texts.T("Resuscitation & fluids"));
             counter?.Sign(new Rect(96, 43, 67, 9), Texts.T("Checkout counter"), true);
             Align();
+            counter?.AddCheckoutGuide();
         }
 
         internal static void Align()
         {
             cabinet?.Align();
             counter?.Align();
+            counter?.UpdateCheckoutGuide(cabinet);
         }
 
         internal static void Hide()
@@ -127,7 +129,7 @@ namespace ProbablyStolenDoctor.Host
                 }
             }
 
-            internal void Sign(Rect plate, string caption, bool centered = false)
+            internal TextMeshProUGUI Sign(Rect plate, string caption, bool centered = false)
             {
                 var obj = new GameObject("engraving", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
                 var rect = (RectTransform)obj.transform;
@@ -138,9 +140,10 @@ namespace ProbablyStolenDoctor.Host
                 var text = obj.GetComponent<TextMeshProUGUI>();
                 var fonts = FontLoader.Instance;
                 if (fonts != null) text.font = Texts.Japanese ? fonts.japaneseFont :
+                    Texts.Korean ? fonts.koreanFont :
                     Texts.Chinese ? fonts.simplifiedChineseFont : fonts.notoSans;
                 text.fontSize = 11;
-                if (Texts.Japanese)
+                if (Texts.Japanese || Texts.Korean)
                 {
                     text.enableAutoSizing = true;
                     text.fontSizeMin = 6;
@@ -152,6 +155,111 @@ namespace ProbablyStolenDoctor.Host
                 text.raycastTarget = false;
                 text.color = new Color32(245, 234, 205, 255);
                 text.text = caption;
+                return text;
+            }
+
+            private TextMeshProUGUI till;
+            private Image tillPlate;
+            private RectTransform chevron;
+            private float nextQuote, motionStarted;
+            private bool showGuide;
+            private bool? priorFilled;
+            private long priorTotal;
+            private bool priorBlocked;
+            private string priorLocale;
+            private static string demonstratedRun;
+
+            private static Image Pixel(RectTransform parent,string name,Color color)
+            {
+                var pixel=new GameObject(name,typeof(RectTransform),typeof(CanvasRenderer),typeof(Image)).GetComponent<Image>();
+                pixel.rectTransform.SetParent(parent,false);
+                pixel.raycastTarget=false;
+                pixel.color=color;
+                return pixel;
+            }
+
+            internal void AddCheckoutGuide()
+            {
+                // A sign above the cells, below Lin's face. Only the filled-basket sign takes
+                // clicks. Both the label and moving arrow are transparent to inventory drags.
+                tillPlate=Pixel(root,"clerk-quote",new Color32(36,52,50,254));
+                var plate=new Rect(82,-10,118,14);
+                var r=tillPlate.rectTransform;
+                r.anchorMin=new Vector2(plate.xMin/artSize.x,1-plate.yMax/artSize.y);
+                r.anchorMax=new Vector2(plate.xMax/artSize.x,1-plate.yMin/artSize.y);
+                r.offsetMin=r.offsetMax=Vector2.zero;
+                till=Sign(new Rect(84,-9,114,12),"",true);
+                till.enableAutoSizing=true;
+                till.fontSizeMax=16;
+                till.fontSizeMin=9;
+                till.gameObject.SetActive(false);
+                tillPlate.gameObject.SetActive(false);
+                var run=DoctorRack.ActiveStore.runID;
+                showGuide=demonstratedRun!=run && (ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.workbench.options",0)&2)==0;
+                if (!showGuide) return;
+                chevron=Pixel(root,"move-to-counter",new Color32(36,52,50,245)).rectTransform;
+                chevron.sizeDelta=new Vector2(25,23);
+                chevron.gameObject.SetActive(false);
+                var yellow=new Color32(255,229,74,255);
+                for (int i=-3;i<=3;i++)
+                {
+                    var part=Pixel(chevron,"step",yellow).rectTransform;
+                    part.sizeDelta=new Vector2(i==0 ? 15 : 4,3);
+                    part.anchoredPosition=new Vector2(i==0 ? 0 : -6+Mathf.Abs(i)*2,i*2);
+                }
+            }
+
+            internal void UpdateCheckoutGuide(Fixture shelf)
+            {
+                if (till==null || root==null || shelf?.root==null || shelf.grid==null || DoctorRack.ActiveStore==null) return;
+                float now=Time.unscaledTime;
+                if (now>=nextQuote)
+                {
+                    nextQuote=now+.12f;
+                    var quote=DoctorNightDesk.BasketQuote();
+                    if (quote.filled || showGuide && !HasGoods(shelf.grid))
+                    {
+                        if (quote.filled) demonstratedRun=DoctorRack.ActiveStore.runID;
+                        showGuide=false;
+                    }
+                    bool visible=quote.filled || showGuide;
+                    if (priorFilled!=quote.filled || priorBlocked!=quote.blocked || priorTotal!=quote.total ||
+                        visible!=till.gameObject.activeSelf || priorLocale!=Texts.Locale)
+                    {
+                        priorLocale=Texts.Locale;
+                        priorFilled=quote.filled;
+                        priorBlocked=quote.blocked;
+                        priorTotal=quote.total;
+                        tillPlate.gameObject.SetActive(visible);
+                        till.gameObject.SetActive(visible);
+                        tillPlate.raycastTarget=quote.filled;
+                        if (quote.filled && tillPlate.GetComponent<Button>()==null)
+                        {
+                            var key=tillPlate.gameObject.AddComponent<Button>();
+                            key.targetGraphic=tillPlate;
+                            key.onClick.AddListener(DoctorNightDesk.OpenTradeTablet);
+                        }
+                        till.color=quote.filled ? new Color32(255,229,74,255) : new Color32(245,234,205,255);
+                        till.text=quote.blocked ? Texts.T("Check the basket") : quote.filled ?
+                            string.Format(Texts.T("Checkout · {0} Credits"),quote.total) : Texts.T("Drag supplies here from the shelf");
+                    }
+                }
+                if (chevron==null) return;
+                if (showGuide && motionStarted==0) motionStarted=now;
+                float age=now-motionStarted;
+                bool moving=showGuide && age<3.2f;
+                if (chevron.gameObject.activeSelf!=moving) chevron.gameObject.SetActive(moving);
+                if (!moving) return;
+                var from=shelf.root.TransformPoint(new Vector3(0,-shelf.root.rect.height*.45f,0));
+                var to=root.TransformPoint(new Vector3(root.rect.width*.69f,-root.rect.height*.37f,0));
+                chevron.position=Vector3.Lerp(from,to,Mathf.SmoothStep(0,1,(age%1.6f)/1.4f));
+            }
+
+            private static bool HasGoods(GameGridInventory shelf)
+            {
+                foreach (GameItem item in shelf.childItems)
+                    if (item!=null && item.IsTag(DoctorNightDesk.TradeStockTag) && !GeneralHelper.IsItemOwned(item)) return true;
+                return false;
             }
 
             internal void Remove()

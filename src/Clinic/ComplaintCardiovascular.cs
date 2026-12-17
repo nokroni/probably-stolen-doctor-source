@@ -110,7 +110,7 @@ namespace ProbablyStolenDoctor.Clinic
             systolic=AorticRuptureVisit ? 94-34*RuptureProgress : AorticSurgeryVisit ? 149 : CardiogenicShockVisit ? 71 : PumpFailureVisit ? 105 : 116;
             diastolic=AorticRuptureVisit ? 59-25*RuptureProgress : AorticSurgeryVisit ? 88 : CardiogenicShockVisit ? 43 : PumpFailureVisit ? 66 : 74;
         }
-        private string CardiacNextResult => _cardiacElectricalConversion ? "Synchronized discharge. Reassess the wrist and pressure." :
+        private string CardiacNextResult => _cardiacElectricalConversion ? "Synchronized discharge. Reassess pulse and pressure." :
             StableSvtVisit ? "Sinus rhythm returned after the coached maneuver." :
             "The ventricular rate has slowed. Atrial fibrillation is still present.";
         internal const string CardiacCtAction="Read transfer scan";

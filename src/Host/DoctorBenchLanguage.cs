@@ -40,6 +40,43 @@ namespace ProbablyStolenDoctor.Host
     {
         private static readonly ConditionalWeakTable<CraftingRecipe,object> BenchRecipes = new ConditionalWeakTable<CraftingRecipe,object>();
         [ThreadStatic] internal static bool RenderingRecipe;
+        private sealed class OutputEstimate
+        {
+            internal int Yield,UnitsPerBatch;
+            internal Func<GameItem,bool>[] Checks;
+        }
+        private static readonly ConditionalWeakTable<CraftingRecipe,OutputEstimate> Estimates=new();
+        internal static void Estimate(CraftingRecipe recipe,int output,params Func<GameItem,bool>[] inputs)
+            => Estimates.Add(recipe,new OutputEstimate{Yield=output,UnitsPerBatch=1,Checks=inputs});
+        internal static void EstimatePairs(CraftingRecipe recipe,int output,Func<GameItem,bool> material)
+            => Estimates.Add(recipe,new OutputEstimate{Yield=output,UnitsPerBatch=2,Checks=new[]{material}});
+
+        // Price and purity callbacks can create real lots. Never invoke a crafting callback to preview.
+        internal static int Possible(CraftingRecipe recipe,List<GameItem> stock)
+        {
+            if (stock==null || stock.Count==0 || !Estimates.TryGetValue(recipe,out var estimate)) return -1;
+            var seen=new HashSet<GameItem>();
+            var counts=new int[estimate.Checks.Length];
+            foreach(var item in stock)
+            {
+                if (item==null || item.unitCount<=0 || !seen.Add(item)) continue;
+                for(int i=0;i<counts.Length;i++)
+                {
+                    if (!estimate.Checks[i](item)) continue;
+                    counts[i]+=item.unitCount;
+                    break; // Each recipe uses disjoint ingredient classes.
+                }
+            }
+            int batches=counts[0];
+            for(int i=1;i<counts.Length;i++) batches=Math.Min(batches,counts[i]);
+            return batches/estimate.UnitsPerBatch*estimate.Yield;
+        }
+        [HarmonyPostfix]
+        internal static void ShowOutput(CraftingRecipe __instance,List<GameItem> __0,RichTextBuilder __result)
+        {
+            int units=Possible(__instance,__0);
+            if (__result!=null && units>=0) __result.AddLine(string.Format(Texts.T("Inputs ready · up to {0} units now"),units));
+        }
 
         internal static void Bind(IEnumerable<CraftingRecipe> recipes)
         {

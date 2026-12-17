@@ -150,7 +150,8 @@ namespace ProbablyStolenDoctor.Host
             return item == null ? Texts.T(issue) : String.Format(Texts.T(issue),Texts.T(item));
         }
 
-        internal static bool RevolutionDressingReady() => CanFinishBandage(null,BodyPart.LeftThigh,false);
+        internal static bool RevolutionDressingReady() => CanFinishBandage(null,BodyPart.LeftThigh,false) ||
+            LooseMedical(PhysicalId(ClinicSession.GraftKey(BodyPart.LeftThigh))) != null;
 
         private static readonly DressingKind[] StockedDressings = { DressingKind.Basic,DressingKind.Hemostatic,DressingKind.Topical };
 
@@ -291,11 +292,31 @@ namespace ProbablyStolenDoctor.Host
             // The shop's retail markup and the contents of unrelated containers are excluded.
             return item == null ? 0 : (int)Math.Min(1000000L,Math.Max(0L,item.GetCurrentValue(false,false,true,false,0)));
         }
+        // The shelf caps recent demand at three. One integer per product stores the
+        // last issue day and five 2-bit counts, newest day in the low pair.
+        internal static int NextDemand(int packed,int day)
+        {
+            if (day<1 || day>(int.MaxValue>>10)) return 0;
+            int age=day-(packed>>10);
+            int counts=age is >=0 and <5 ? (packed<<(age*2))&1023 : 0;
+            return (day<<10) | (counts&1020) | Math.Min(3,(counts&3)+1);
+        }
         private static void PrepareExpense(string encounter, GameItem item, GameItem needle)
         {
             long price = UnitMarketPrice(item) + UnitMarketPrice(needle);
+            // Freeze targets before debit. A retry posts the same ledger values.
+            int day=StoreStation.Instance?.dayCounter ?? 0;
+            void Usage(string id,string field)
+            {
+                int old=ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.night-desk.use5."+id,0);
+                Number(field,NextDemand(old,day));
+            }
+            Usage(item.identifier,".usage");
+            if (needle!=null) Usage(Syringe,".needle-usage"); else Number(".needle-usage",0);
+            Number(".unit-price",UnitMarketPrice(item));
             Number(".bill-target",(int)Math.Min(1000000,Expense(encounter)+price));
             Write(".bill-item",item.identifier);
+            Number(".shot-price",item.identifier==NativeMedicine.Synaprest ? UnitMarketPrice(item) : 0);
             Number(".bill-item-count",ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.expense."+encounter+"."+item.identifier,0)+1);
             Number(".bill-needle-count",needle == null ? 0 :
                 ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.expense."+encounter+"."+Syringe,0)+1);
@@ -305,6 +326,22 @@ namespace ProbablyStolenDoctor.Host
             int target=Number(".bill-target");
             if (target>0) ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.expense."+Read(""),target);
             string item=Read(".bill-item");
+            if (!string.IsNullOrEmpty(item) && StoreStation.Instance!=null)
+            {
+                ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.night-desk.used."+item,StoreStation.Instance.dayCounter);
+                void PostUsage(string id,int target)
+                {
+                    if (target>=1024) ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.night-desk.use5."+id,target);
+                }
+                PostUsage(item,Number(".usage"));
+                PostUsage(Syringe,Number(".needle-usage"));
+                string bill="clinic.expense."+Read("");
+                if (ModHelper.GetModData(DoctorMod.ModId,bill+".approved","")==item &&
+                    Number(".bill-item-count")==1 && Number(".outcome")==1)
+                    ModHelper.SetModDataInt(DoctorMod.ModId,bill+".first-unit",Number(".unit-price"));
+                if (item==NativeMedicine.Synaprest)
+                    ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.expense."+Read("")+".shot",Number(".shot-price"));
+            }
             if (item!="") ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.expense."+Read("")+"."+item,Number(".bill-item-count"));
             int needles = Number(".bill-needle-count");
             if (needles > 0) ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.expense."+Read("")+"."+Syringe,needles);

@@ -37,11 +37,18 @@ namespace ProbablyStolenDoctor.Host
         private static bool IsNativePill(GameItem item) => item.identifier == "birth_control_pill" &&
             item.spriteAtlasPath == "Items/items_medical" && item.spritePath == "items_medical_15";
 
+        // The game owns the Korean wording. Remember only actual Item-table defaults,
+        // separately for each field. Never infer a default from the alphabet of a save.
+        private static readonly System.Collections.Generic.HashSet<(string,string)> KoreanDefaults = new();
         private static string NativeDefault(string saved,string english,string chinese,string japanese,string key)
         {
-            if (saved != english && saved != chinese && saved != japanese) return saved;
             string current = LocHelper.GetLocalizedItem(key);
-            return current == english || current == chinese || current == japanese ? current : saved;
+            if (string.IsNullOrWhiteSpace(current) || current.Contains(key)) return saved;
+            bool nativeKorean = Texts.Korean && Texts.NativeKorean;
+            if (nativeKorean) KoreanDefaults.Add((key,current));
+            if (saved != english && saved != chinese && saved != japanese &&
+                !KoreanDefaults.Contains((key,saved))) return saved;
+            return nativeKorean || current == english || current == chinese || current == japanese ? current : saved;
         }
 
         // Rack windows, medicine quotes and item tooltips use this display name.

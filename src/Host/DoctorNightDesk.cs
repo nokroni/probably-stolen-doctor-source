@@ -27,7 +27,7 @@ namespace ProbablyStolenDoctor.Host
         {
             "Visit the Night Relief Desk from the transit map after closing. Requires a Doctor license. Complex care referrals already includes this introduction.",
             "Hold one rare medical supply for later pickup. Requires the Night Desk introduction.",
-            "Book local clinic referrals through the desk. Requires the introduction and Grade II.",
+            "Book local referrals at the empty bedside. Requires the introduction and Grade II.",
             "Request a signed update on an eligible patient. Requires the introduction and Grade II.",
             "Take a sponsored relief referral. Some cases include a prepaid supply. Requires a fully paid shop, Grade IV and Ward overflow."
         };
@@ -35,9 +35,9 @@ namespace ProbablyStolenDoctor.Host
         {
             "After closing the shop, visit the Night Relief Desk from the transit map.",
             "Open Reserve at the Night Relief Desk. Blood Bag pickup starts at Grade III. Specialist orders open at Grade IV.",
-            "Open Referrals at the Night Relief Desk to book an appointment at your shop.",
+            "Open Receive referrals at the empty bed to take community visits.",
             "Open Ward at the Night Relief Desk to request a signed update when it is available.",
-            "Open Mutual aid at the Night Relief Desk to see tonight’s sponsored referrals."
+            "Open Receive referrals at the empty bed for relief fund offers."
         };
         private static readonly int[] CardCosts = { 180, 280, 425, 550, 450 };
 
@@ -68,6 +68,7 @@ namespace ProbablyStolenDoctor.Host
             {
                 int card = i;
                 string id = Cards[card];
+                if (id == Correspondence) continue;
                 // Saves restore purchase state. Wild builds its menu from separate definitions.
                 var active = ModHelper.GetNetworkUpgrade(id);
                 if (NetworkUpgrade.GetDefinition(id) == null || active == null)
@@ -160,6 +161,35 @@ namespace ProbablyStolenDoctor.Host
         private static string Saved(string key) => ModHelper.GetModData(DoctorMod.ModId,State+key,"");
         private static void Saved(string key,string value) => ModHelper.SetModData(DoctorMod.ModId,State+key,value);
 
+        internal static int CommunityHeld => Number("community-seed");
+        internal static int CommunityDue => Number("community-due");
+        internal static int CheckIn => Number("recheck-pending");
+        internal static bool LocalEligible(int seed,bool repeat)
+        {
+            if (CommunityHeld!=0 || !CommunityReady(seed)) return false;
+            return repeat ? Has(Introduction) && CheckIn!=0 && CheckIn==seed : Has(Community);
+        }
+        internal static int LocalSeed(PlayerStore store,int day,int option)
+        {
+            int local=(int)((uint)ClinicSession.ReferralSeed(day+1,store.runID)%4000)*12;
+            return option switch {
+                0 => ClinicSession.NewMedicalReferralSeed(local+8,4),
+                1 => ClinicSession.NewMedicalReferralSeed(local,5),
+                2 when !StoreReputation.IsPerkUnlocked("REV_BLACKLISTED") => ClinicSession.RevolutionWoundSeed,
+                _ => 0 };
+        }
+        internal static bool BookLocal(PlayerStore store,int day,int seed,bool repeat)
+        {
+            if (store==null || store!=DoctorRack.ActiveStore || StoreStation.Instance?.dayCounter!=day || day<1 || seed==0 ||
+                !LocalEligible(seed,repeat) || !repeat && seed!=LocalSeed(store,day,0) && seed!=LocalSeed(store,day,1) &&
+                seed!=LocalSeed(store,day,2)) return false;
+            Number("community-due",day+1);
+            Number("community-seed",seed);
+            Number("community-recheck",repeat ? 1 : 0);
+            if (repeat) Number("recheck-pending",0);
+            return true;
+        }
+
         internal static int BookedCommunityReferral(int day)
         {
             int seed = Number("community-seed");
@@ -215,13 +245,52 @@ namespace ProbablyStolenDoctor.Host
         internal static string SponsoredDrug(int seed) => CriticalCatalog.IsSponsoredRod(seed) ? "redblood" :
             CriticalCatalog.IndexForSeed(seed) == CriticalCatalog.RedTag ? "broadguard" : null;
 
-        internal const int SponsoredChestPainOption = -1;
+        internal const int SponsoredChestPainOption = -1, PairA=-2, PairB=-3;
+        internal static bool PairPatient(int seed) => CriticalCatalog.IndexForSeed(seed) is
+            CriticalCatalog.GateCrossfire or CriticalCatalog.VentSmoke;
+        internal static bool PairWound(PlayerStore store,int day,int option) =>
+            ((ClinicSession.ReferralSeed(day,store.runID+"/gate-incident")&1)==0)==(option==PairA);
+        internal static bool PairAvailable(PlayerStore store,int day)
+        {
+            if (day<1 || store==null || store!=PlayerStore.Instance || day!=StoreStation.Instance.dayCounter ||
+                DoctorRack.Tier!=4 || !SponsoredSlotOpen || DoctorHost.OrderedDispatch!=0 ||
+                !DoctorReferralNetwork.NightmareUnlocked(store) || Number("pair-next")>day ||
+                ModHelper.GetModDataBool(DoctorMod.ModId,"clinic.disable-pair",false)) return false;
+            return DoctorHost.CanCareForSponsored(SponsoredOfferSeed(store,day,PairA)) ||
+                DoctorHost.CanCareForSponsored(SponsoredOfferSeed(store,day,PairB));
+        }
+        internal static int PairAsked(int day) => Number("pair-day")==day ? Number("pair-asked") : 0;
+        internal static bool AskPair(PlayerStore store,int day,int option)
+        {
+            if (!PairAvailable(store,day) || PairAsked(day)!=0 || option is not (PairA or PairB)) return false;
+            Number("pair-day",day); Number("pair-asked",option);
+            return true;
+        }
+        internal static bool DeclinePair(PlayerStore store,int day)
+        {
+            if (!PairAvailable(store,day)) return false;
+            Number("pair-next",day+7);
+            return true;
+        }
+        internal static void PairReply(int seed,int day)
+        {
+            if (!PairPatient(seed)) return;
+            Number("pair-reply",CriticalCatalog.IndexForSeed(seed));
+            Number("pair-news",day+1);
+        }
+        internal static string OtherPatient(int day) => Number("pair-news")==day ?
+            Number("pair-reply")==CriticalCatalog.GateCrossfire ?
+                "The smoke casualty reached Medbay on breathing support." :
+                "The gate casualty reached surgery. The crew kept the bleeding under control." : null;
 
         internal static bool IsSponsoredChestPain(int seed) => !ClinicSession.IsBuildingSecondOpinion(seed) &&
             ClinicSession.MedicalCaseForSeed(seed) is MedicalCase.ChestDiscomfort or MedicalCase.ChestWall or MedicalCase.Coronary;
 
         internal static int SponsoredOfferSeed(PlayerStore store,int day,int chart)
         {
+            if (chart is PairA or PairB)
+                return CriticalCatalog.Seed(ClinicSession.ReferralSeed(day+1,store.runID+"/gate-pair"),
+                    PairWound(store,day,chart) ? CriticalCatalog.GateCrossfire : CriticalCatalog.VentSmoke);
             if (chart == SponsoredChestPainOption)
                 return SponsoredChestPainSeed(ClinicSession.ReferralSeed(day+1,store.runID+"/mutual-aid-chest"));
             int draw = ClinicSession.ReferralSeed(day+1,store.runID);
@@ -341,7 +410,7 @@ namespace ProbablyStolenDoctor.Host
                 Number("pickup-ready-on",Number("first-pickup"));
                 return true;
             }
-            if (MarketPressure() == StockPressure.Shortage || Quote(item) < 0) return false;
+            if (MarketPressure() == StockPressure.Shortage && day<Number("first-pickup")+2 || Quote(item) < 0) return false;
             Number("pickup-nights-left",2);
             Number("pickup-ready-on",day);
             return true;
@@ -441,62 +510,6 @@ namespace ProbablyStolenDoctor.Host
             else ExplainService(Reserve);
             EndDeskTab();
 
-            var wardReceipts = WardReceipts();
-            BeginDeskTab("Ward");
-            if (wardReceipts.Count > 0)
-                AddWardCorrespondence(builder,store,day,wardReceipts,text => status.SetText(text));
-            else DeskLabel(builder,Texts.T("Your clinic has no transfer slips here yet."),"doctor-night-ward-empty",40);
-            if (!Has(Correspondence)) ExplainService(Correspondence);
-            EndDeskTab();
-
-            int pendingRecheck = Number("recheck-pending");
-            bool hasCommunity = Has(Community);
-            var communityOffers = new List<int>();
-            BeginDeskTab("Referrals");
-            if (pendingRecheck != 0)
-                CommunityOffer(pendingRecheck,"Confirm tomorrow’s follow-up","doctor-night-recheck",true);
-            if (hasCommunity)
-            {
-                int draw = Clinic.ClinicSession.ReferralSeed(day+1,store.runID);
-                // Local clinics keep their factions stable while the case seed varies.
-                int local = (int)((uint)draw % 4000) * 12;
-                CommunityOffer(Clinic.ClinicSession.NewMedicalReferralSeed(local+8,4),
-                    "Dock clinic · a worker hurt lifting freight","doctor-night-community-dock");
-                CommunityOffer(Clinic.ClinicSession.NewMedicalReferralSeed(local,5),
-                    "Canteen nurse · a worker with stomach pain","doctor-night-community-canteen");
-                if (!StoreReputation.IsPerkUnlocked("REV_BLACKLISTED"))
-                    CommunityOffer(Clinic.ClinicSession.RevolutionWoundSeed,
-                        "Relief desk · a private wound check","doctor-night-community-relief");
-            }
-            else ExplainService(Community);
-            if (communityOffers.Count > 0)
-            {
-                var referralIssue = DeskLabel(builder,"","doctor-night-community-state",42);
-                refreshers.Add(() => SetDeskIssue(referralIssue,Number("community-seed") != 0 ?
-                    "The desk is already holding a community referral for your clinic." :
-                    communityOffers.Exists(seed => !CommunityReady(seed)) ? "Check gear and stock for disabled referrals." : null));
-            }
-            EndDeskTab();
-
-            BeginDeskTab("Mutual aid");
-            if (!Has(MutualAid)) ExplainService(MutualAid);
-            else if (sponsor != null)
-            {
-                DeskLabel(builder,Texts.T("Night Desk relief fund · up to 550 Credits. Freight and Red Tag include the listed supply."),"doctor-night-sponsor-terms",52);
-                SponsoredOffer(CriticalCatalog.FallenSupportRod,"Freight rescue · one Blood Bag",
-                    "The crew will bring one sealed Blood Bag with the patient.","doctor-night-sponsor");
-                SponsoredOffer(CriticalCatalog.RedTag,"Red Tag referral · one prefilled BroadGuard (99%)",
-                    "The crew will bring one prefilled BroadGuard. You’ll need a fitted syringe tray.","doctor-night-sponsor-red-tag");
-                SponsoredOffer(SponsoredChestPainOption,"Chest pain referral",
-                    "I’ll send the chest pain referral to your clinic tomorrow.","doctor-night-sponsor-chest");
-                var aidIssue = DeskLabel(builder,"","doctor-night-sponsor-state",38);
-                refreshers.Add(() => SetDeskIssue(aidIssue,SharedSponsoredIssue() ??
-                    (CanCareForSponsoredOffer(CriticalCatalog.FallenSupportRod) && CanCareForSponsoredOffer(CriticalCatalog.RedTag) &&
-                        CanCareForSponsoredOffer(SponsoredChestPainOption) ?
-                        null : "Check gear and stock for disabled referrals.")));
-            }
-            else DeskLabel(builder,Texts.T("I don’t have a sponsored slot your clinic can take tonight."),"doctor-night-sponsor-unavailable",48);
-            EndDeskTab();
             builder.EndTabs();
             builder.AddSeparator(null,1);
             status = DeskLabel(builder,Texts.T("Move supplies from the right shelf to the counter, then open the trade tablet to pay."),"doctor-night-intro",96);
@@ -518,48 +531,6 @@ namespace ProbablyStolenDoctor.Host
                 if (id == MutualAid && MissingRequirement(id,store) is string requirement)
                     DeskLabel(builder,String.Format(Texts.T("Required next · {0}"),Texts.T(requirement)),
                         "doctor-night-service-mutual-requirement",36);
-            }
-
-            void SponsoredOffer(int chart,string label,string accepted,string id)
-            {
-                builder.AddButton(Texts.T(label),() =>
-                {
-                    if (!AtDesk(store,day)) return;
-                    status.SetText(Texts.T(sponsor(store,day,chart) ? accepted :
-                        "I don’t have a sponsored slot your clinic can take tonight."));
-                    Refresh();
-                },id);
-                var button=builder.Last.SetPreferredSize(0,36).SetFlexible(1,0);
-                refreshers.Add(() => button.SetInteractable(SharedSponsoredIssue() == null && CanCareForSponsoredOffer(chart)));
-            }
-
-            string SharedSponsoredIssue()
-            {
-                if (DoctorHost.OrderedDispatch != 0) return "There’s already a dispatch booking for your clinic.";
-                if (!SponsoredSlotOpen || DeskClosed()) return "I don’t have a sponsored slot your clinic can take tonight.";
-                return null;
-            }
-
-            bool CanCareForSponsoredOffer(int chart) => DoctorHost.CanCareForSponsored(SponsoredOfferSeed(store,day,chart));
-
-            void CommunityOffer(int seed,string label,string id,bool recheck = false)
-            {
-                communityOffers.Add(seed);
-                builder.AddButton(Texts.T(label),() =>
-                {
-                    if (!AtDesk(store,day) || Number("community-seed") != 0 || !CommunityReady(seed)) return;
-                    Number("community-due",day+1);
-                    Number("community-seed",seed);
-                    if (recheck)
-                    {
-                        Number("community-recheck",1);
-                        Number("recheck-pending",0);
-                    }
-                    status.SetText(Texts.T("I’ll keep their slip here until your clinic has room."));
-                    Refresh();
-                },id);
-                var button = builder.Last;
-                refreshers.Add(() => button.SetInteractable(Number("community-seed") == 0 && CommunityReady(seed)));
             }
 
             void RequestButton(ReserveFamily family,string label,string id)
@@ -655,9 +626,6 @@ namespace ProbablyStolenDoctor.Host
         {
             var sections = new (string title,string help)[] {
                 ("Reserve","Hold one rare supply here. Buy routine supplies from the cabinet."),
-                ("Ward","The ward keeps signed handoffs here. To receive a patient from a full ward, open Ward transfers at the empty bedside."),
-                ("Referrals","Local clinics send these patients to your shop. Choose a referral here and meet the escort at your counter."),
-                ("Mutual aid","Freight arrives with blood and Red Tag with prefilled BroadGuard. For chest pain, use your clinic’s equipment and supplies. The relief fund pays within its limit.")
             };
             var tabs = new List<(UnityEngine.UI.Button button, TextMeshProUGUI label, FontStyles normal)>();
             foreach (var button in window.root.GetComponentsInChildren<UnityEngine.UI.Button>(true))

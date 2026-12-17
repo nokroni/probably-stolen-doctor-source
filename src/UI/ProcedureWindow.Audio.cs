@@ -16,6 +16,7 @@ namespace ProbablyStolenDoctor.UI
         {
             bool held = g.Dragging, pressedPad = g.HoldingPressure;
             int before = GestureSoundStep(session,g);
+            if (input == ProcedurePointer.Down) BeginGestureAttempt(g,before);
             double wrapAt = g.WrapSignedTravel;
             double looseTurn = g.PartialTurn;
             var origin = MaterialPosition(g,_gripX,_gripY);
@@ -50,6 +51,8 @@ namespace ProbablyStolenDoctor.UI
             }
 
             int after = GestureSoundStep(session,g);
+            if (!g.Dragging && !wrapReleased && !committed && session.ActiveProcedure == g)
+                EndGestureAttempt(g,after);
             string cue = null;
             if (g.UsesWrap && after > before)
             {

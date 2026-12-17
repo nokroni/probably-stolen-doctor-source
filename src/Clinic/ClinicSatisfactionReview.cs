@@ -13,16 +13,17 @@ namespace ProbablyStolenDoctor.Clinic
         ChangedTransfer = 13, StaffedTakeover = 14, AssessmentMissingAtTakeover = 15, SupportMissingAtTakeover = 16,
         DeferredConsultation = 17, UnsuccessfulResuscitation = 18, PrimaryTreatmentFailed = 19,
         GlucoseReferral = 20, UndosedPack = 21, InfectionTakeover = 22, BurnAwaitingInfectionCare = 23,
-        WoundAwaitingInfectionCare = 24, PackNoEffect = 25, BleedingNotControlled = 26, ExposureTransfer = 27
+        WoundAwaitingInfectionCare = 24, PackNoEffect = 25, BleedingNotControlled = 26, ExposureTransfer = 27, UnsafeTreatment = 28
     }
 
     internal sealed partial class ClinicCareJournal
     {
-        private const int SatisfactionReasonLimit = 4;
+        private const int SatisfactionReasonLimit = 5;
         private SatisfactionReason[] _satisfactionReasons = Array.Empty<SatisfactionReason>();
 
         internal int? ReviewSatisfactionScore { get; private set; }
         internal IReadOnlyList<string> SatisfactionReasons { get; private set; } = Array.Empty<string>();
+        internal bool HasUnsafeDeduction => Array.IndexOf(_satisfactionReasons,SatisfactionReason.UnsafeTreatment) >= 0;
 
         internal void RecordSatisfaction(int score,SatisfactionReason[] reasons)
         {
@@ -72,6 +73,7 @@ namespace ProbablyStolenDoctor.Clinic
 
         private static string SatisfactionReasonCaption(SatisfactionReason reason) => reason switch
         {
+            SatisfactionReason.UnsafeTreatment => "Unsafe care: minus 15 per incident, down to zero. See treatment log.",
             SatisfactionReason.PulseUnchecked => "The pulse was not checked.",
             SatisfactionReason.PulseDelayed => "The pulse check was delayed.",
             SatisfactionReason.UnsupportedCirculation => "Time without circulation support reduced the score.",
@@ -108,6 +110,9 @@ namespace ProbablyStolenDoctor.Clinic
         internal bool AssessmentOnlyHandover { get; private set; }
         internal Func<string,bool> HandoverStock { get; set; }
 
+        // Read-only quote for a ready handover. The settlement still revalidates stock.
+        internal bool LimitedHandoverQuote => TreatmentUnavailableAtHandover();
+
         private bool TreatmentUnavailableAtHandover()
         {
             if (AorticSurgeryVisit || _pulmonaryStockReferralAt >= 0 || _glucoseReferred)
@@ -140,8 +145,27 @@ namespace ProbablyStolenDoctor.Clinic
             return false;
         }
 
+        // A declined or ineffective pack affects the service fee. Score only avoidable delays and recorded harm.
+        private bool _limitedService;
+        private void ScoreLimitedService()
+        {
+            _limitedService = true;
+            double request = IsCriticalReferral ? _criticalCrew : _medbayCalledAt;
+            double delay = Math.Max(0,request - 30);
+            int penalty = (int)Math.Round(Math.Min(25,delay / 3));
+            SetReviewedSatisfaction(100 - penalty,penalty > 0 ? SatisfactionReason.TransferRequestDelayed : SatisfactionReason.None);
+        }
+
+        internal int ReviewedScore(int score) => Manikin ? score : Math.Max(0, score - 15 * Math.Min(7, UnsafeCareCount));
+
         private void SetReviewedSatisfaction(int score,params SatisfactionReason[] reasons)
         {
+            if (!Manikin && UnsafeCareCount > 0)
+            {
+                score = ReviewedScore(score);
+                Array.Resize(ref reasons, reasons.Length + 1);
+                reasons[reasons.Length - 1] = SatisfactionReason.UnsafeTreatment;
+            }
             _view.SatisfactionScore = score;
             CareJournal.RecordSatisfaction(score,reasons);
         }

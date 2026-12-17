@@ -43,6 +43,7 @@ namespace ProbablyStolenDoctor.Clinic
         {
             if (!_arterialConnected) return;
             _arterialConnected = false;
+            _absentArterialPulseAt = -1;
             _arterialLinePressure = 0;
             ClearSignalHistory(_arterialHistory);
         }
@@ -53,9 +54,7 @@ namespace ProbablyStolenDoctor.Clinic
             int visible = Math.Min(_historyCount,width - Math.Max(1,width / 48));
             var history = arterial ? (_arterialConnected ? _arterialHistory : null) :
                 (CapnographyConnected ? _co2History : null);
-            for (int back = 0; back < width; back++)
-                samples[(newest - back + width) % width] = back < visible && history != null ?
-                    history[(_historyHead - back - 1 + HistoryCapacity) % HistoryCapacity] : double.NaN;
+            CopySweep(samples,history,newest,visible);
         }
         public bool CriticalBusy { get { return _machineEnd > 0 || _pumpEnd > 0 || _bloodEnd > 0 || _repairEnd > 0; } }
         public int MachineSeconds(CriticalAction action)
@@ -65,6 +64,22 @@ namespace ProbablyStolenDoctor.Clinic
             return end <= 0 ? 0 : Math.Max(1,(int)Math.Ceiling(end - _time));
         }
         private bool ArterialReadingPossible => _arterialConnected && (_hasPulse || MechanicalCpr);
+        // Preserve a newly measured low cuff warning for its result window. Once
+        // that passes a live line takes priority. Never rewrite the recorded NIBP.
+        internal double BedsideWarningSystolic
+        {
+            get
+            {
+                var cuff=_view.Systolic;
+                bool reliable=cuff.Validity==MeasurementValidity.Reliable && !double.IsNaN(cuff.Value);
+                if (_monitorChannelPowered && _arterialConnected && _hasPulse && !MechanicalCpr)
+                {
+                    double live=ArtSystolic;
+                    return reliable && cuff.Age<=4 ? Math.Min(live,cuff.Value) : live;
+                }
+                return reliable && cuff.Age<=30 ? cuff.Value : double.NaN;
+            }
+        }
         public double ArtSystolic { get { if (!ArterialReadingPossible) return double.NaN; PatientPressure(out var s,out _); return Math.Round(s); } }
         public double ArtDiastolic { get { if (!ArterialReadingPossible) return double.NaN; PatientPressure(out _,out var d); return Math.Round(d); } }
         internal double NonpulsatileArterialPressure => _arterialConnected && !ArterialReadingPossible && !EcmoCirculationSupported ?
@@ -110,7 +125,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (_criticalIndex == CriticalCatalog.RanchRelapse && _packGiven && _time >= _responseAt+7) { s = 86; d = 54; }
             ApplyPotassiumRhythmPressure(ref s,ref d);
             ApplyExtremeDispatchPressure(ref s,ref d);
-            double externalLoss = ExternalBleedingPressureLoss();
+            double externalLoss = ExternalBleedingPressureLoss()+BleedDrop;
             s -= externalLoss;
             d -= .64 * externalLoss;
             if (MajorLimbLoss) ApplyLimbPressure(ref s,ref d);
@@ -287,8 +302,8 @@ namespace ProbablyStolenDoctor.Clinic
             if (CriticalHas(Care.Radiation) && !_thermalCare) return "Isolate the exposed kit and send the badge with the crew.";
             if (CriticalHas(Care.Heat | Care.Cold))
             {
-                if (!_thermalCare) return "Provide thermal care after examining the patient.";
-                if (ExposureRecovery < .25) return "Observe the patient a little longer.";
+                if (!_thermalCare) return "Choose warming or cooling in More procedures.";
+                if (ExposureRecovery < ThermalResponseThreshold) return "Observe the patient a little longer.";
             }
             bool infection = CriticalHas(Care.Infect);
             bool oxygenSupport = (_view.AirwaySupported || _ventRunning) && BreathReachesPatient;
@@ -304,7 +319,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (CriticalHas(Care.ART) && !_arterialConnected && !PlatformPressureComparisonDue)
                 return "Connect and zero the arterial transducer.";
             if (CriticalHas(Care.Flow) && !ReadyAfterDrug(_infused,"clearflow",_transfused || PressorBridgeEffect > .1))
-                return "Measure pressure and review the infusion pump.";
+                return InfusionCue;
             if (CriticalHas(Care.Scan) && !_scanAtSource) return "Scan the region that was tender on exam.";
             if (CriticalHas(Care.Blood) && !MajorLimbLoss && !_transfused) return "Recheck pressure and the blood station.";
             string dispatch = ExtremeDispatchCauseIssue();
@@ -489,7 +504,9 @@ namespace ProbablyStolenDoctor.Clinic
                             _scanAtSource = true;
                             _internalBloodSeen |= ActiveInternalBleeding;
                         }
-                        ScanFinding = tamponadeScan ? TamponadeFinding : chaseSealScan ? ChaseSealScanFinding :
+                        bool hiddenBleed=BleedKind==ReturnBleed.Concealed && (BleedScan || BleedPhase==BleedStep.Support) && _scanSite==BodyPart.Abdomen;
+                        if (hiddenBleed && BleedScan) ChangeBleed(BleedStep.Support,null);
+                        ScanFinding = hiddenBleed ? HiddenResult : tamponadeScan ? TamponadeFinding : chaseSealScan ? ChaseSealScanFinding :
                             workOrderRescan != null ? workOrderRescan :
                             thighScan ? WorkOrderThighFragment ? WorkOrderThighScan() : "The scan shows no retained material at the left thigh." :
                             _medicalCase == MedicalCase.AbdominalPain && _scanSite == BodyPart.Abdomen ?
@@ -499,7 +516,7 @@ namespace ProbablyStolenDoctor.Clinic
                             CriticalHas(Care.Blood) ? ExtremeDispatchAbdominalScanFinding() ?? AbdominalFreeFluid :
                             ChestTrauma && ChestDrainPlaced ? ChestDrainNote :
                             ChestTrauma ? PleuralScanFinding : "A fluid pocket beneath the skin.";
-                        RecordBillableMeasurement(ClinicEquipmentUse.Ultrasound,thighScan || source || cardiacScan || tamponadeScan || chaseSealScan ||
+                        RecordBillableMeasurement(ClinicEquipmentUse.Ultrasound,hiddenBleed || thighScan || source || cardiacScan || tamponadeScan || chaseSealScan ||
                             PulmonaryTransferVisit && _scanSite==BodyPart.Chest ||
                             _medicalCase == MedicalCase.AbdominalPain && _scanSite == BodyPart.Abdomen,_repaired || ChestDrainPlaced ? 1 : 0,1);
                         CareJournal.Filings.Add(ChartFilingKind.Imaging);
@@ -572,7 +589,7 @@ namespace ProbablyStolenDoctor.Clinic
                 "No regional elevation. Persistent pressure still needs urgent transfer." :
                 _rhythm == ElectricalRhythm.AF ? "Irregular narrow complexes without consistent P waves." :
                 _rhythm == ElectricalRhythm.SVT ? "Rapid regular narrow complexes with no clear P waves." :
-                _rhythm == ElectricalRhythm.VT ? "Rapid broad complexes. Compare with the wrist." :
+                _rhythm == ElectricalRhythm.VT ? "Rapid broad complexes. Check for a pulse." :
                 "No regional ST elevation on this tracing.";
             if (ChaseDispatch)
             {
@@ -580,7 +597,7 @@ namespace ProbablyStolenDoctor.Clinic
                 if (reperfused && ChaseOrganized) _chaseRecoveryPrintAt = _time;
                 if (!CoronaryBeatReadable) PrintFinding = ChasePolymorphic ?
                     "Wide complexes vary from beat to beat. ST segments cannot be assessed on this tracing." :
-                    "Rapid broad complexes. Compare with the wrist.";
+                    "Rapid broad complexes. Check for a pulse.";
             }
             if (!ChaseDispatch && CoronaryCase && !CoronaryBeatReadable)
                 PrintFinding = "ST segments cannot be assessed on this tracing.";
@@ -602,24 +619,32 @@ namespace ProbablyStolenDoctor.Clinic
             StartShockTrace(); _deliveryCount++;
             int delivery = RecordShockEvidence(_syncEnergy,true);
             Emit(ClinicEventKind.ShockDelivered,"Shock delivered.");
-            if (!_hasPulse || !(SyncRhythm || rhythm == ElectricalRhythm.VT))
+            // SYNC has already waited for a detected complex. Grade the rhythm at delivery.
+            // A VT discharge can change the rhythm even when the pump has stopped.
+            if (rhythm != ElectricalRhythm.VT && !(_hasPulse && SyncRhythm))
             {
                 RecordUnsafeCare("Synchronized shock delivered without an indication.",BodyPart.Chest);
                 ChangeBurden(4);
-                CriticalFeedback("Synchronized discharge. Reassess the wrist and pressure.",finding:true);
+                CriticalFeedback("Synchronized discharge. Reassess pulse and pressure.",finding:true);
                 return;
             }
+            _shockAdvised = false;
             RecordBillableShock();
             if (ShockConverts(_syncEnergy))
             {
                 if (ChaseDispatch) RecordChaseConversion();
-                ConvertPerfusingRhythm();
-                RecordCardiacElectricalConversion(rhythm);
+                if (_hasPulse)
+                {
+                    ConvertPerfusingRhythm();
+                    RecordCardiacElectricalConversion(rhythm);
+                }
+                else ResolveNonPerfusingShockConversion();
                 _adequateFailures = _refractoryFailures = _failedSyncJoules = 0;
-                CriticalFeedback("Synchronized discharge. Reassess the wrist and pressure.",finding:true);
+                CriticalFeedback("Synchronized discharge. Reassess pulse and pressure.",finding:true);
             }
             else
             {
+                _view.LastShockPersisted = true;
                 CareJournal.Add(CareRecordKind.ShockNoConversion,_time,BodyPart.Chest,value:delivery);
                 _failedSyncRhythm = _rhythm;
                 _failedSyncJoules = Math.Max(_failedSyncJoules, _syncEnergy);
@@ -686,7 +711,7 @@ namespace ProbablyStolenDoctor.Clinic
         {
             if (_glucoseReferred)
             {
-                SetReviewedSatisfaction(65,SatisfactionReason.GlucoseReferral);
+                ScoreLimitedService();
                 _view.SettlementNote = GlucoseReferralNote;
                 return;
             }
@@ -695,10 +720,7 @@ namespace ProbablyStolenDoctor.Clinic
             double attention = 25 * Clamp((90 - _criticalExam) / 65,0,1);
             double support = 25 * Clamp((95 - _criticalCrew - _unsupportedCirculationSeconds) / 70,0,1);
             if (_primaryPackMissed || BroadGuardNeedsMedbay || undosed)
-                SetReviewedSatisfaction(65,
-                    _primaryPackMissed ? SatisfactionReason.PrimaryTreatmentFailed : SatisfactionReason.None,
-                    BroadGuardNeedsMedbay ? SatisfactionReason.InfectionTakeover : SatisfactionReason.None,
-                    undosed ? SatisfactionReason.UndosedPack : SatisfactionReason.None);
+                ScoreLimitedService();
             else
             {
                 int score = 50 + (int)Math.Round(attention + support);

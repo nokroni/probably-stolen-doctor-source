@@ -147,7 +147,7 @@ namespace ProbablyStolenDoctor.Clinic
             CareJournal.RecordExam(CompletedBodyExam);
             RecordBillableMeasurement(ClinicEquipmentUse.Exam,true,_hasPulse ? 1 : 0,1);
             Emit(ClinicEventKind.ExamCompleted,"");
-            Accept(readDialysisCard ? SourceFinding(BodyPart.LeftForearm) : "Body exam recorded.",finding:true);
+            Accept(RevealBleed(BodyPart.None) ?? (readDialysisCard ? SourceFinding(BodyPart.LeftForearm) : "Body exam recorded."),finding:true);
         }
 
         private bool CanObserve(BodyPart part) => part != BodyPart.Chest || !_view.CompressorAttached;
@@ -194,8 +194,20 @@ namespace ProbablyStolenDoctor.Clinic
                 else if (_medicalCase == MedicalCase.LowGlucose)
                     observation = OrdinaryGlucose < StableGlucose ? "The arm shakes when they try to hold it up." : "They hold the arm steady.";
             }
+            if (_nativePainRelief!=null && BreathingUnaided && _organs.Brain>=AlertBrainReserve &&
+                ((injury & (PartInjury.Splinted|PartInjury.Reduced))!=0 || ChestWallVisit && part==BodyPart.Chest) &&
+                string.IsNullOrEmpty(observation))
+                observation = _nativePainRelief==NativeMedicine.Oxymore ?
+                    "It hurts less. They look sleepy. Keep an eye on breathing." :
+                    "They relax their grip. Moving still hurts a little.";
+            if (_minorWound && (injury&PartInjury.Bleeding)!=0 && string.IsNullOrEmpty(observation))
+            {
+                if (_nativeRoe) observation="The graft roe has settled evenly over the scrape.";
+                else if (_nativePrep) observation="The skin around the scrape is clean.";
+            }
             bool salveComfort = part == _nativeSalveSite && !Manikin && BreathingUnaided && !_ventRunning &&
                 _organs.Brain >= AlertBrainReserve;
+            if (BleedAlert && BleedSite(part)) observation=BleedFinding;
             return new BodyExamFinding(observation, injury, salveComfort:salveComfort);
         }
 

@@ -25,6 +25,16 @@ namespace ProbablyStolenDoctor.Host
         private void BindDispatchControls()
         {
             bedside.DispatchCommand = DispatchCommand;
+            bedside.ShiftSummary = ShiftSchedule;
+            bedside.AreaInvoice = () => {
+                int seed=AreaDispatchSeed;
+                if (seed==0 && doctorStore!=null && DispatchCalendarDay>0) seed=AreaOffer(DispatchCalendarDay,out _);
+                return seed==0 ? null : string.Format(Texts.T("{0} · limit {1}"),Texts.T(ClinicInvoice.Payer(seed,4)),ClinicInvoice.Budget(seed,4));
+            };
+            bedside.FollowupDate = NextFollowup;
+            bedside.BookSponsor = TryBookSponsoredShift;
+            bedside.SponsorIssue = seed => seed==0 ? Texts.T("Check gear and stock for disabled referrals.") : SponsoredChartIssue(seed);
+            bedside.BookedSponsor = () => OrderedDispatch==SponsoredOrder ? BookedDispatchSeed(DispatchCalendarDay) : 0;
             bedside.OverflowAvailable = () => DoctorReferralNetwork.NightmareUnlocked(doctorStore);
             bedside.ToggleOverflow = ToggleOverflowBooking;
             bedside.DispatchReadiness = DispatchReadiness;
@@ -41,6 +51,70 @@ namespace ProbablyStolenDoctor.Host
                 if (ModHelper.GetModDataBool(DoctorMod.ModId,VisitKey+".night-referral",false)) return Texts.T(CommunityOrigin);
                 return dispatchVisit ? Texts.T(DispatchOrigin(chart)) : null;
             };
+        }
+        // The three keys have different consent and completion rules. Read them without
+        // migrating old appointments, and use the same stable tie-break at the counter.
+        internal static System.Collections.Generic.List<(int date,int kind)> ReturnQueue()
+        {
+            var rows=new System.Collections.Generic.List<(int date,int kind)>(3);
+            void Add(string key,int kind)
+            {
+                int date=ModHelper.GetModDataInt(DoctorMod.ModId,key,0);
+                if (date>0) rows.Add((date,kind));
+            }
+            Add(RecoveryDueKey,0);
+            Add(QuietRecoveryDue,1);
+            if (!ModHelper.GetModDataBool(DoctorMod.ModId,OxymoreFollowupDone,false)) Add(OxymoreFollowupDue,2);
+            rows.Sort();
+            return rows;
+        }
+        private static int NextFollowup()
+        {
+            var rows=ReturnQueue();
+            return rows.Count==0 ? 0 : rows[0].date;
+        }
+        internal static int ReturnSeed(int kind,int draw) => kind==0 ? CriticalCatalog.Seed(draw,CriticalCatalog.HalfShift) :
+            kind==1 ? CriticalCatalog.QuietRecoverySeed(draw) : CriticalCatalog.BoughtOxymoreSeed(draw);
+        internal static int ReturnDelays(int kind) => ModHelper.GetModDataInt(DoctorMod.ModId,DelayKey(kind),0);
+        private static string DelayKey(int kind) => kind==0 ? "clinic.recovery-delays" : "clinic.return-delays."+kind;
+        private int SelectReturn(int draw,ref int desk,out int agreed)
+        {
+            agreed=0;
+            foreach (var row in ReturnQueue())
+            {
+                if (row.date>visitDay) break;
+                int seed=row.kind==0 ? PendingRecovery(draw) : row.kind==1 ? DueQuietRecovery(draw) : DueNativeMedicineFollowup(draw);
+                if (seed==0) continue;
+                int missed=ReturnDelays(row.kind);
+                if (desk!=0 && missed<2)
+                {
+                    ModHelper.SetModDataInt(DoctorMod.ModId,DelayKey(row.kind),missed+1);
+                    return 0;
+                }
+                desk=0;
+                ModHelper.SetModDataInt(DoctorMod.ModId,DelayKey(row.kind),0);
+                if (row.kind==0) agreed=seed;
+                return seed;
+            }
+            return 0;
+        }
+        private static string ShiftSchedule()
+        {
+            int count=0, first=int.MaxValue, today=0;
+            int day=DispatchCalendarDay;
+            void Include(int due)
+            {
+                if (due<=0) return;
+                count++; first=Math.Min(first,due);
+                if (due<=day) today++;
+            }
+            if (OrderedDispatch!=0) Include(ModHelper.GetModDataInt(DoctorMod.ModId,DispatchDue,0));
+            if (AreaDispatchSeed!=0) Include(ModHelper.GetModDataInt(DoctorMod.ModId,AreaDueKey,0));
+            if (DoctorNightDesk.CommunityHeld!=0) Include(DoctorNightDesk.CommunityDue);
+            foreach (var row in ReturnQueue()) Include(row.date);
+            if (DoctorSentinel.Get("mara.cured")==0) Include(DoctorSentinel.Get("mara.appointment"));
+            if (today>0) return string.Format(Texts.T("Today {0} · later {1}"),today,count-today);
+            return count==0 ? null : string.Format(Texts.T("Next · day {0} ({1})"),first,count);
         }
         internal const string WardOrigin = "Ward overflow · The station ward is full. It pays for care and supplies up to the agreed limit.";
         internal const string AreaOrigin = "Area transfer · Another station area sends a patient when it needs help. Your clinic provides the equipment and supplies.";
@@ -67,7 +141,9 @@ namespace ProbablyStolenDoctor.Host
             return Texts.T(DispatchOrigin(order == 0 ? selected : order));
         }
 
-        private static string SponsoredOrigin(int seed) => DoctorNightDesk.IsSponsoredChestPain(seed) ? SponsoredChestPain :
+        private static string SponsoredOrigin(int seed) => DoctorNightDesk.PairPatient(seed) ?
+            (CriticalCatalog.IndexForSeed(seed)==CriticalCatalog.GateCrossfire ? "One bed · injured at the gate" : "One bed · smoke inhalation") :
+            DoctorNightDesk.IsSponsoredChestPain(seed) ? SponsoredChestPain :
             CriticalCatalog.IndexForSeed(seed) == CriticalCatalog.RedTag ? SponsoredRedTag : SponsoredFreight;
 
         private int BookedDispatchSeed(int day)
@@ -90,7 +166,7 @@ namespace ProbablyStolenDoctor.Host
 
         private static string SponsoredChartIssue(int seed)
         {
-            if (DoctorNightDesk.IsSponsoredChestPain(seed)) return Texts.T(DoctorRack.ReferralIssue(seed,DoctorRack.Tier));
+            if (DoctorNightDesk.PairPatient(seed) || DoctorNightDesk.IsSponsoredChestPain(seed)) return Texts.T(DoctorRack.ReferralIssue(seed,DoctorRack.Tier));
             string supplied = DoctorNightDesk.SponsoredDrug(seed);
             if (supplied == null) return Texts.T("The Night Desk supply hold has expired.");
             if (supplied == "broadguard" && !DoctorRack.Mounted(DoctorSupplies.Tray)) return Texts.T("Fit the syringe tray.");
@@ -101,9 +177,11 @@ namespace ProbablyStolenDoctor.Host
         {
             if (store != doctorStore || day < 1 || day != DispatchCalendarDay || DoctorRack.Tier != 4 || dispatchVisit || OrderedDispatch != 0 ||
                 !DoctorReferralNetwork.NightmareUnlocked(store) || !DoctorNightDesk.SponsoredSlotOpen ||
-                chart is not (CriticalCatalog.FallenSupportRod or CriticalCatalog.RedTag or DoctorNightDesk.SponsoredChestPainOption)) return false;
+                chart is not (CriticalCatalog.FallenSupportRod or CriticalCatalog.RedTag or DoctorNightDesk.SponsoredChestPainOption or
+                    DoctorNightDesk.PairA or DoctorNightDesk.PairB)) return false;
+            if (chart is DoctorNightDesk.PairA or DoctorNightDesk.PairB && !DoctorNightDesk.PairAvailable(store,day)) return false;
             int seed=DoctorNightDesk.SponsoredOfferSeed(store,day,chart);
-            if (!CanCareForSponsored(seed)) return false;
+            if (seed==0 || !CanCareForSponsored(seed)) return false;
             DoctorNightDesk.ReserveSponsoredSlot(seed,day);
             ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.dispatch-seed",seed);
             ModHelper.SetModDataInt(DoctorMod.ModId,DispatchDue,day+1);
@@ -686,6 +764,12 @@ namespace ProbablyStolenDoctor.Host
             }
         }
 
+        internal static string ShiftNote(string key,int day)
+        {
+            if (day<1 || ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.note."+key+".day",0)!=day) return null;
+            return ModHelper.GetModData(DoctorMod.ModId,"clinic.note."+key,"");
+        }
+
         private void RecordDispatchFollowup(int seed,VisitDisposition disposition)
         {
             int index=CriticalCatalog.IndexForSeed(seed);
@@ -779,6 +863,13 @@ namespace ProbablyStolenDoctor.Host
                 line="The ward signed for him. We put the gate back up, but his crew says the next shift can wait.";
             }
             else return;
+            if (key is "scar" or "freight")
+            {
+                // Passive thank-yous don't interrupt a sale. Leave legacy queue entries intact.
+                ModHelper.SetModData(DoctorMod.ModId,"clinic.note."+key,line);
+                ModHelper.SetModDataInt(DoctorMod.ModId,"clinic.note."+key+".day",visitDay+delay);
+                return;
+            }
             string portrait=key=="freight" || key=="one-ride" ? SpriteDict.GetClerkSpriteName() :
                 key=="work-order" ? SpriteDict.GetRandomMinerSpriteName() :
                 ModHelper.GetModData(DoctorMod.ModId,VisitKey+".portrait","");

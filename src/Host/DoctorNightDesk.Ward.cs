@@ -107,7 +107,7 @@ namespace ProbablyStolenDoctor.Host
             ModHelper.GetModData(DoctorMod.ModId,receipt+".portrait","").Length>0;
 
         private static bool MayBookRideRecheck(string receipt) => RideRecheckEligible(receipt) &&
-            Number(RideRecheckRead+receipt)>0 && Number(RideRecheckBooked+receipt)==0 && Saved(RideRecheckSource).Length==0;
+            Number(RideRecheckBooked+receipt)==0 && Saved(RideRecheckSource).Length==0;
 
         internal static string PendingRideRecheck(int day)
         {
@@ -118,14 +118,6 @@ namespace ProbablyStolenDoctor.Host
         internal static void AcknowledgeRideRecheck(string receipt)
         {
             if (receipt==Saved(RideRecheckSource)) Saved(RideRecheckSource,"");
-        }
-
-        private static string WardUpdateText(string receipt)
-        {
-            string update = Texts.T(LatestWardLine(receipt));
-            if (!RideRecheckEligible(receipt)) return update;
-            Number(RideRecheckRead+receipt,1);
-            return update+"\n"+Texts.T("He added a note. ‘Can I come by after my next trip upstairs? I’d like to tell you how it went.’");
         }
 
         internal static void RecordRedTagIntake(string receipt,bool sponsored)
@@ -200,6 +192,12 @@ namespace ProbablyStolenDoctor.Host
                     ClinicInvoice.ReadRecordedOutcome(receipt)==VisitDisposition.Transfer &&
                     ModHelper.GetModDataBool(DoctorMod.ModId,receipt+".chase-observed-recovery",false))
                     Number(ChaseWardCall+receipt,day);
+                if (MayBookRideRecheck(receipt))
+                {
+                    Number(RideRecheckDue,day+1);
+                    Number(RideRecheckBooked+receipt,1);
+                    Saved(RideRecheckSource,receipt);
+                }
             }
         }
 
@@ -229,7 +227,7 @@ namespace ProbablyStolenDoctor.Host
         private static bool CanReadWardIntake(string receipt) => HasWardConsent(receipt) && WardIntakeSigned(receipt);
 
         internal static string SignedUpdateForReview(string receipt) =>
-            Number(WardRead+receipt)>0 && CanReadWardIntake(receipt) ? LatestWardLine(receipt) : null;
+            CanReadWardIntake(receipt) ? LatestWardLine(receipt) : null;
 
         private static int ReceiptChart(string receipt) =>
             CriticalCatalog.IndexForSeed(ModHelper.GetModDataInt(DoctorMod.ModId,receipt+".seed",0));
@@ -302,101 +300,5 @@ namespace ProbablyStolenDoctor.Host
             return OneNameBadgeIntake(receipt);
         }
 
-        private static void AddWardCorrespondence(CustomUIBuilder builder,PlayerStore store,int day,List<string> receipts,Action<string> show)
-        {
-            int selected = 0;
-            string Receipt() => receipts[selected];
-            string RequestIssue()
-            {
-                string receipt = Receipt();
-                if (!HasWardConsent(receipt)) return "This slip doesn’t authorize a ward update.";
-                if (!WardIntakeSigned(receipt)) return "The ward hasn’t signed an update for this slip yet.";
-                if (Number(WardRead+receipt) != 0) return "Use Read the transfer reply to see the signed update again.";
-                int opening = DoctorStory.Get("openings");
-                const string wait = "The ward limits requests. Try after a few shop openings.";
-                if (opening <= 0 || opening < Number("ward-next")) return wait;
-                foreach (string entry in receipts)
-                {
-                    int read = Number(WardRead+entry);
-                    if (read > 0 && opening - read < 3) return wait;
-                }
-                return null;
-            }
-
-            var selection = DeskLabel(builder,"","doctor-night-ward-selection",28);
-            CustomUIElement older = null, newer = null, request = null, requestIssue = null, recheck = null;
-            builder.AddButton(Texts.T("Read the transfer reply"),() =>
-            {
-                if (!AtDesk(store,day)) return;
-                string receipt = Receipt();
-                show(Number(WardRead+receipt) != 0 && CanReadWardIntake(receipt) ? WardUpdateText(receipt) : Texts.T(HandoffLine(receipt)));
-                Refresh();
-                ModHelper.PlaySound(DoctorMod.ModId,"doctor-exam-page");
-            },"doctor-night-read-reply");
-            if (receipts.Count > 1)
-            {
-                builder.BeginRow(6);
-                builder.AddButton(Texts.T("Older slip"),() => Move(1),"doctor-night-ward-older");
-                older = builder.Last;
-                builder.AddButton(Texts.T("Newer slip"),() => Move(-1),"doctor-night-ward-newer");
-                newer = builder.Last;
-                builder.End();
-            }
-            if (Has(Correspondence))
-            {
-                builder.AddButton(Texts.T("Request a signed ward update"),() =>
-                {
-                    if (!AtDesk(store,day) || !Has(Correspondence) || RequestIssue() != null) return;
-                    string receipt = Receipt();
-                    Number(WardRead+receipt,DoctorStory.Get("openings"));
-                    show(Texts.T("This is the last signed entry we’re cleared to share.") + "\n" + WardUpdateText(receipt));
-                    Refresh();
-                    ModHelper.PlaySound(DoctorMod.ModId,"doctor-exam-page");
-                },"doctor-night-request-report");
-                request = builder.Last;
-                if (receipts.Exists(RideRecheckEligible))
-                {
-                    builder.AddButton(Texts.T("Book the requested check-in"),() =>
-                    {
-                        string receipt = Receipt();
-                        if (!AtDesk(store,day) || !MayBookRideRecheck(receipt)) return;
-                        Number(RideRecheckDue,day+1);
-                        Number(RideRecheckBooked+receipt,1);
-                        Saved(RideRecheckSource,receipt);
-                        show(Texts.T("I’ll tell him to stop by next time your shop is open. There’s no charge for a chat."));
-                        Refresh();
-                    },"doctor-night-book-ward-recheck");
-                    recheck = builder.Last;
-                }
-                requestIssue = DeskLabel(builder,"","doctor-night-ward-request-state",42);
-            }
-            Refresh();
-
-            void Move(int offset)
-            {
-                int next = selected+offset;
-                if (!AtDesk(store,day) || next < 0 || next >= receipts.Count) return;
-                selected = next;
-                show(Texts.T("Night clerk Lin looks up from the transfer slips."));
-                Refresh();
-            }
-
-            void Refresh()
-            {
-                string receipt = Receipt();
-                int custody = Number(WardCustody+receipt);
-                selection.SetText(custody == 0 ? Texts.T("Older transfer slip") :
-                    String.Format(Texts.T("Transfer slip {0}/{1} · Day {2}"),selected+1,receipts.Count,custody));
-                older?.SetInteractable(selected+1<receipts.Count);
-                newer?.SetInteractable(selected>0);
-                if (request != null)
-                {
-                    string issue = RequestIssue();
-                    request.SetInteractable(Has(Correspondence) && issue == null);
-                    SetDeskIssue(requestIssue,issue);
-                }
-                recheck?.SetInteractable(MayBookRideRecheck(receipt));
-            }
-        }
     }
 }

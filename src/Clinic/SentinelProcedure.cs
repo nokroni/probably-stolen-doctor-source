@@ -12,6 +12,9 @@ namespace ProbablyStolenDoctor.Clinic
         internal readonly SentinelPatient Patient;
         internal SentinelPhase Phase { get; private set; }
         internal double Seconds { get; private set; }
+        internal int Remaining => (int)Math.Ceiling((Phase switch {
+            SentinelPhase.Implant => 20, SentinelPhase.Calibrate => 40, SentinelPhase.Observe => 50,
+            SentinelPhase.FinalWatch => 65, _ => Seconds }) - Seconds);
         internal bool Running { get { return Phase < SentinelPhase.Cured; } }
         internal readonly RecoveryFault Fault;
         internal readonly ClinicSession Monitor;
@@ -19,12 +22,16 @@ namespace ProbablyStolenDoctor.Clinic
         internal bool ChestChecked { get; private set; }
         internal string Finding { get; private set; } = "";
         private double recoveryCheck = -1;
+        // A signed-off recovery reading belongs to the completed watch, not the time spent reading paperwork.
+        private double filedAt = -1;
+        private bool Supported => Monitor.View.AirwaySupported && Monitor.RecoveryProbeGood;
+        internal bool Filed => Phase == SentinelPhase.Sign && filedAt >= 0 && Supported;
         internal bool FreshPressure { get { return recoveryCheck >= 0 && Monitor.LastCuffTime > recoveryCheck &&
             Monitor.FreshHandoverCuff; } }
         internal int PressureSecondsRemaining => FreshPressure ?
             Math.Max(1,(int)Math.Ceiling(ClinicSession.HandoverCuffLifetime - (Monitor.View.Time - Monitor.LastCuffTime))) : 0;
-        internal bool CanConfirm { get { return Phase == SentinelPhase.Airway ? Corrected && ChestChecked && Monitor.RecoveryWristChecked :
-            Phase == SentinelPhase.Reassess ? ChestChecked && FreshPressure : Phase == SentinelPhase.Sign && FreshPressure; } }
+        internal bool CanConfirm { get { return Phase == SentinelPhase.Airway ? Corrected && ChestChecked && Monitor.PulseAssessed :
+            Phase == SentinelPhase.Reassess ? ChestChecked && FreshPressure && Supported : Filed; } }
         internal SentinelProcedure(SentinelPatient patient,RecoveryFault fault=RecoveryFault.BreathingHandoff)
         {
             Patient = patient; Fault = fault; Monitor = ClinicSession.CreateRecoveryMonitor();
@@ -62,15 +69,23 @@ namespace ProbablyStolenDoctor.Clinic
             {
                 ChestChecked = Monitor.View.AirwaySupported;
                 Finding = Monitor.LastBodyFinding(BodyPart.Chest).Observation;
-                if (Phase == SentinelPhase.Reassess) recoveryCheck = Monitor.BodyExamAt;
+            }
+            if (Phase == SentinelPhase.Sign || Phase == SentinelPhase.FinalWatch)
+            {
+                if (!Supported)
+                {
+                    filedAt = -1;
+                    recoveryCheck = Monitor.View.Time;
+                }
+                else if (Phase == SentinelPhase.Sign && filedAt < 0 && FreshPressure) filedAt = Monitor.LastCuffTime;
             }
             double limit;
             switch (Phase)
             {
-                case SentinelPhase.Implant: limit = 45; break;
-                case SentinelPhase.Calibrate: limit = 90; break;
-                case SentinelPhase.Observe: limit = 110; break;
-                case SentinelPhase.FinalWatch: limit = 135; break;
+                case SentinelPhase.Implant: limit = 20; break;
+                case SentinelPhase.Calibrate: limit = 40; break;
+                case SentinelPhase.Observe: limit = 50; break;
+                case SentinelPhase.FinalWatch: limit = 65; break;
                 default: return;
             }
             Seconds = Math.Min(limit, Seconds + seconds);
@@ -83,6 +98,7 @@ namespace ProbablyStolenDoctor.Clinic
                     Monitor.SetRecoverySupport(Fault != RecoveryFault.BreathingHandoff,Fault != RecoveryFault.LooseProbe);
                     Monitor.ResetRecoveryWrist(); ChestChecked = false;
                 }
+                if (Phase == SentinelPhase.Sign && Supported && FreshPressure) filedAt = Monitor.LastCuffTime;
                 if (Phase == SentinelPhase.Observe) Monitor.Emit(ClinicEventKind.CoreLatched,"");
                 if (Phase == SentinelPhase.Reassess) { recoveryCheck=Monitor.View.Time; ChestChecked=false; }
             }

@@ -37,6 +37,20 @@ namespace ProbablyStolenDoctor.Host
         private void ConfigureInvoice()
         {
             string key = EncounterId;
+            bool recovery=CriticalCatalog.IndexForSeed(caseSeed)==CriticalCatalog.HalfShift;
+            bool covered=ModHelper.GetModDataInt(DoctorMod.ModId,VisitKey+".urgent-cover",0)==1;
+            bedside.RecoveryKey=recovery || covered ? VisitKey : null;
+            bedside.RecoveryEncounter=recovery || covered ? key : null;
+            bool initial = recovery && !CriticalCatalog.IsBoughtOxymore(caseSeed) && !CriticalCatalog.IsQuietRecovery(caseSeed)
+                && ModHelper.GetModDataInt(DoctorMod.ModId,VisitKey+".return-kind",0)==0;
+            if (CriticalCatalog.IndexForSeed(caseSeed)==24) bedside.RecoveryKey=VisitKey;
+            bedside.RecoveryDate=(initial || CriticalCatalog.IndexForSeed(caseSeed)==24) &&
+                ModHelper.GetModDataInt(DoctorMod.ModId,RecoveryDueKey,0)==0 ? visitDay+2 : 0;
+            bedside.ReturnAgreed=bedside.RecoveryDate>0 && ModHelper.GetModDataBool(DoctorMod.ModId,VisitKey+".return-agreed",false);
+            if (recovery && VisitPayer=="Clinic patient" && !SponsoredVisit && !dispatchVisit &&
+                (CriticalCatalog.IsBoughtOxymore(caseSeed) || CriticalCatalog.IsQuietRecovery(caseSeed) ||
+                 ModHelper.GetModDataInt(DoctorMod.ModId,VisitKey+".return-kind",0)>0))
+                ModHelper.SetModDataInt(DoctorMod.ModId,VisitKey+".eligible-aid",1);
             bedside.ConfigureInvoice(VisitBudget,() => DoctorSupplies.Expense(key),
                 drug => SponsorHas(drug) ? 0 : DoctorSupplies.PreviewPrice(key,drug),VisitPayer,() =>
                 {
@@ -109,14 +123,18 @@ namespace ProbablyStolenDoctor.Host
                 return AssignCritical(seed,example,sequence);
             }
             int deviceExample=FindDeviceExample(seed,sequence);
-            if (deviceExample>=0) return AssignCritical(seed,deviceExample,sequence);
+            bool postponed=ModHelper.GetModDataBool(DoctorMod.ModId,"clinic.deferred-device",false);
+            if (postponed) ModHelper.SetModDataBool(DoctorMod.ModId,"clinic.deferred-device",false);
+            if (deviceExample>=0 && postponed) return AssignCritical(seed,deviceExample,sequence);
             bool preferInjury = InjuryOpportunity(sequence,mainSequence);
             if (RevolutionCandidate(seed)==seed && TryDrawCalendar(seed,sequence,preferInjury,out int themed,out var active))
             {
+                if (deviceExample>=0) ModHelper.SetModDataBool(DoctorMod.ModId,"clinic.deferred-device",true);
                 calendarOffer=active;
                 return themed;
             }
-            if (referralTier >= 2)
+            if (deviceExample>=0) return AssignCritical(seed,deviceExample,sequence);
+            if (referralTier >= 2 && (ClassicRotation || (ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.last-work",0)&255)!=0x33))
             {
                 int advanced = DrawAdvancedReferral(seed,sequence,mainSequence,preferInjury);
                 if (advanced >= 0) return AssignCritical(seed,advanced,sequence);
@@ -132,7 +150,18 @@ namespace ProbablyStolenDoctor.Host
         }
 
         private const string LastBloodReferral = "clinic.last-blood-referral";
-        private const int BloodReferralInterval = 5;
+        private const int BloodReferralInterval = 5; // Existing calendar cohort cooldown.
+        private static bool ClassicRotation => ModHelper.GetModDataBool(DoctorMod.ModId,"clinic.disable-shift-mix",false);
+        internal static bool BloodOpportunity(int seed,int age)
+        {
+            if (age<=2) return false;
+            // Mix the patient seed to avoid locking onto a calendar or family period.
+            uint x=unchecked((uint)seed+0x9e3779b9u);
+            x=unchecked((x^(x>>16))*0x7feb352du);
+            x=unchecked((x^(x>>15))*0x846ca68bu);
+            int chance=age>=10 ? 100 : age>=8 ? 48 : 25;
+            return (x^(x>>16))%100<chance;
+        }
         private const string LastTraumaReferral = "clinic.last-trauma-referral";
         private const int TraumaReferralInterval = 4;
         private static bool InjuryOpportunity(int sequence,int ordinarySlots)
@@ -153,16 +182,26 @@ namespace ProbablyStolenDoctor.Host
             // Give a working transfusion setup a recurring opportunity at its new license.
             // A failed eligibility check leaves that slot available when the kit is restored.
             int lastBlood = ModHelper.GetModDataInt(DoctorMod.ModId,LastBloodReferral,0);
-            if (referralTier >= 3 && (lastBlood == 0 || sequence-lastBlood >= BloodReferralInterval))
+            if (referralTier >= 3 && (lastBlood == 0 || (ClassicRotation ? sequence-lastBlood>=5 : BloodOpportunity(seed,sequence-lastBlood))))
             {
                 int blood = FindCriticalReferral(seed,sequence,index => NeedsBloodStation(index) && CriticalCatalog.IsNewTrauma(index) &&
                     ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.last-case."+index,0)==0);
                 if (blood < 0) blood = FindCriticalReferral(seed,sequence,NeedsBloodStation);
-                if (blood >= 0) return blood;
+                if (blood>=0)
+                {
+                    if (!ClassicRotation && mainSequence%3==2)
+                        ModHelper.SetModDataBool(DoctorMod.ModId,"clinic.short-slot",true);
+                    return blood;
+                }
             }
             // Leave room for ordinary intake and favor the best available license
             // on the other shifts. Grade IV's dispatches remain separate bookings.
             if (mainSequence % 3 == 2) return -1;
+            if (!ClassicRotation && ModHelper.GetModDataBool(DoctorMod.ModId,"clinic.short-slot",false))
+            {
+                ModHelper.SetModDataBool(DoctorMod.ModId,"clinic.short-slot",false);
+                return -1;
+            }
             int lastTrauma = ModHelper.GetModDataInt(DoctorMod.ModId,LastTraumaReferral,0);
             if (preferInjury && (lastTrauma == 0 || sequence-lastTrauma >= TraumaReferralInterval))
             {
@@ -203,9 +242,25 @@ namespace ProbablyStolenDoctor.Host
             return slot < CriticalCatalog.Count ? slot : slot+CriticalCatalog.LunchPlain-CriticalCatalog.Count;
         }
 
+        private static int ExpectedWork(int chart)
+        {
+            var info=CriticalCatalog.Get(chart);
+            if (info.Has(Care.VF|Care.VT|Care.Arrest|Care.Flat)) return 3;
+            if (info.Has(Care.Wound)) return 1;
+            return info.Has(Care.Glucose|Care.Infect|Care.Allergy|Care.Salts) ? 2 : 0;
+        }
+        internal static int RepeatCost(int history,int next)
+        {
+            if (next==0) next=4;
+            int repeats=0;
+            if ((history&255)==next*17) return 5;
+            for (int i=0;i<6;i++,history>>=4) if ((history&15)==next) repeats++;
+            return repeats>=3 ? 3 : repeats>=2 ? 2 : 0;
+        }
         private int DrawRoutinePatient(int seed,int sequence,bool preferInjury,bool extra=false)
         {
             const int woundFamily = 5;
+            int recent=ClassicRotation ? 0 : ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.last-work",0);
             int medical = MedicalReferralFamilies.Length;
             int total = medical + RoutineCriticalCharts + 1;
             int best = ClinicSession.BasicWoundSeed(seed), bestChart = -1, bestSlot = total-1;
@@ -218,7 +273,8 @@ namespace ProbablyStolenDoctor.Host
                 {
                     if (slot>=13 && referralTier<ClinicSession.CardiovascularGrade(slot-13)) continue;
                     // The urgent chest slot keeps its existing rotation and history keys.
-                    candidate = slot == 10 && referralTier >= 2 && (uint)seed % 9 == 0 ? ClinicSession.NewEsophagealRuptureSeed(seed) :
+                    candidate = slot==3 && referralTier>=2 && (uint)seed%3==1 ? ClinicSession.ScrapeRecheckSeed(seed) :
+                        slot == 10 && referralTier >= 2 && (uint)seed % 9 == 0 ? ClinicSession.NewEsophagealRuptureSeed(seed) :
                         slot == 10 && referralTier >= 4 && (uint)seed % 3 != 0 ? ClinicSession.NewPulmonaryEmbolismSeed(seed) :
                         ClinicSession.NewMedicalReferralSeed(seed,slot);
                     if (extra && ClinicSession.IsUrgentComplaintSeed(candidate)) continue;
@@ -247,6 +303,13 @@ namespace ProbablyStolenDoctor.Host
                 // On injury shifts, normal case history can still put a medical
                 // case first. The other shifts prefer illness with injury as fallback.
                 int priority = injury && !preferInjury ? 1 : 0;
+                if (recent!=0)
+                {
+                    int work=chart<0 ? (slot==total-1 ? 1 : ClinicSession.MedicalCaseForSeed(candidate) is
+                        MedicalCase.LowGlucose or MedicalCase.Infection ? 2 : 0) : ExpectedWork(chart);
+                    priority+=RepeatCost(recent,work);
+                    if (recent==1 && work!=0) priority+=4; // After the courier, prefer a short consultation.
+                }
                 if (priority > bestPriority || priority == bestPriority &&
                     (familyAge > oldestFamily || familyAge == oldestFamily && caseAge >= oldestCase) ||
                     !DoctorRack.ReadyForReferral(candidate,referralTier)) continue;
@@ -303,6 +366,8 @@ namespace ProbablyStolenDoctor.Host
         {
             int oldest=int.MaxValue, chosen=-1, oldestFamily=int.MaxValue;
             bool chosenCooling=false;
+            int history=ClassicRotation ? 0 : ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.last-work",0);
+            int bestWork=int.MaxValue;
             int slots = RoutineCriticalCharts + (referralTier >= 4 ? CriticalCatalog.GradeFourChallengeCount : 0);
             for (int offset=0; offset<slots; offset++)
             {
@@ -312,9 +377,11 @@ namespace ProbablyStolenDoctor.Host
                 int seen=ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.last-case."+index,0);
                 int family=ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.last-family."+CriticalCatalog.Family(index),0);
                 bool cooling=family>0 && sequence-family<=3;
-                if (chosen>=0 && (cooling && !chosenCooling || cooling==chosenCooling && (seen>oldest || seen==oldest && family>=oldestFamily))) continue;
+                int cost=RepeatCost(history,ExpectedWork(index));
+                if (chosen>=0 && (cost>bestWork || cost==bestWork &&
+                    (cooling && !chosenCooling || cooling==chosenCooling && (seen>oldest || seen==oldest && family>=oldestFamily)))) continue;
                 if (!DoctorRack.ReadyForReferral(CriticalCatalog.Seed(seed,index),referralTier)) continue;
-                oldest=seen; oldestFamily=family; chosenCooling=cooling; chosen=index;
+                oldest=seen; oldestFamily=family; chosenCooling=cooling; chosen=index; bestWork=cost;
             }
             return chosen;
         }
@@ -413,10 +480,8 @@ namespace ProbablyStolenDoctor.Host
         private bool CanResumeDosedReferral()
         {
             if (caseSeed==ClinicSession.RevolutionWoundSeed)
-                return DoctorSupplies.CanFinishBandage(EncounterId,BodyPart.LeftThigh,false) ||
-                    SavedTreatment(ClinicSession.DressingKey(BodyPart.LeftThigh,DressingKind.Basic))==DoseResult.Responded ||
-                    SavedTreatment(ClinicSession.DressingKey(BodyPart.LeftThigh,DressingKind.Hemostatic))==DoseResult.Responded ||
-                    SavedTreatment(ClinicSession.DressingKey(BodyPart.LeftThigh,DressingKind.Topical))==DoseResult.Responded;
+                return DoctorSupplies.WoundProductRecorded(EncounterId,BodyPart.LeftThigh) ||
+                    DoctorSupplies.CanFinishBandage(EncounterId,BodyPart.LeftThigh,false);
             int index = CriticalCatalog.IndexForSeed(caseSeed);
             if (index>=0) return CriticalAdmissionRecorded(index) &&
                 (DoctorSupplies.CriticalHeld(EncounterId,index) || DoctorSupplies.CriticalReady(index,SavedTreatment,SponsoredStock,encounter:EncounterId));

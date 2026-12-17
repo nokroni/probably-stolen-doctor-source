@@ -36,7 +36,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (_licenseTier < 3) return "Blue Blood requires a Grade III license.";
             if (_coronaryBlueBloodAt >= 0) return "Blue Blood has already been given.";
             if (!_hasPulse || _view.CprActive) return "Restore circulation first.";
-            if (ChaseDispatch && !ChaseOrganized) return "Compare wrist, rhythm and pressure before choosing a mode.";
+            if (ChaseDispatch && !ChaseOrganized) return CirculationInstruction(ChooseMode);
             if (CoronaryReperfused) return "Action is unavailable.";
             if (!PrintRaised) return "Blue Blood needs documented regional ST elevation.";
             return !MonitorReadable ? "Connect ECG first." : null;
@@ -46,7 +46,7 @@ namespace ProbablyStolenDoctor.Clinic
         {
             if (!CoronaryTreatmentLicensed) return "Grade IV license required.";
             if (!_hasPulse || _view.CprActive) return "Restore circulation first.";
-            if (ChaseDispatch && !ChaseOrganized) return "Compare wrist, rhythm and pressure before choosing a mode.";
+            if (ChaseDispatch && !ChaseOrganized) return CirculationInstruction(ChooseMode);
             if ((IsCoronaryReferral ? _examAt : _criticalExam) < 0) return "Examine the patient first.";
             if (_lastPrint < 0) return "Acquire the diagnostic tracing.";
             if (ChaseDispatch && !_chaseConfirmedStemi) return "Acquire the diagnostic tracing.";
@@ -134,7 +134,7 @@ namespace ProbablyStolenDoctor.Clinic
 
         private void ScoreCoronaryDischarge()
         {
-            SetReviewedSatisfaction(90,SatisfactionReason.FixedDischarge);
+            SetReviewedSatisfaction(100);
             _view.SettlementNote = ChaseDispatch ? "Coronary flow restored. Rhythm stayed stable through observation. Follow-up arranged with the shift clinic." :
                 "Flow restored. The repeat ECG was filed and follow-up arranged.";
         }

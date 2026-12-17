@@ -132,7 +132,7 @@ namespace ProbablyStolenDoctor.UI
         private void QueuePaper(ChartFilingKind kind,int count)
         {
             // Findings still enter the journal immediately. Major results and completed forms also get a moving sheet.
-            if (!ShowsFilingSlip(kind)) return;
+            if (!ShowsFilingSlip(kind) || Workflow && WorkFlag(QuietPaper)) return;
             FilingSlip slip = null;
             foreach (var pending in _waitingPapers)
                 if (pending.Kind == kind) { slip = pending; break; }

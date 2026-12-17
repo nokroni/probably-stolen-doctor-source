@@ -84,7 +84,7 @@ namespace ProbablyStolenDoctor.UI
             for (int grade = 2; grade <= 3; grade++)
             {
                 if (!DoctorHost.SilvaArchiveLessonAvailable(grade)) continue;
-                var rect = new Rect(39,398+(grade-2)*34,348,32);
+                var rect = InteractiveWard ? new Rect(20+(grade-2)*202,235,198,38) : new Rect(39,398+(grade-2)*34,348,32);
                 if (!Control(rect,Texts.T(grade == 2 ? "Archive · ECG workshop" : "Archive · Pressure workshop"),true)) continue;
                 int lesson = grade;
                 var store = DoctorRack.ActiveStore;
@@ -251,7 +251,7 @@ namespace ProbablyStolenDoctor.UI
             }
             if (v.Stage == ClinicStage.Recovery)
             {
-                if (v.PulseFinding.StartsWith("Earlier",StringComparison.Ordinal))
+                if (v.PulseFinding.StartsWith("Earlier",StringComparison.Ordinal) && !_session.MonitorPulse.HasValue)
                     return Suggest(ClinicalAction.AssessPulse,"See that rhythm change? Back to the wrist. Tell me if the pulse is back.");
                 if (!v.OximeterConnected) return Suggest(ClinicalAction.AttachOximeter,"Now clip on the finger probe. Let's see if it picks up the pulse you felt.");
                 if (!v.CuffMeasuring && v.Systolic.Validity != MeasurementValidity.Reliable)
@@ -371,7 +371,7 @@ namespace ProbablyStolenDoctor.UI
             string spoken = Texts.T(words);
             // R3: the status plate keeps the plain statement of the death; the wide line plate names the line
             // that waits for a name.
-            if (ended) spoken += (Texts.EastAsian ? "" : " ") +
+            if (ended) spoken += (Texts.Chinese || Texts.Japanese ? "" : " ") +
                 Texts.T("The last line of his chart is blank, waiting for the name of the doctor on duty.");
             DrawStatusPlate(WardSpokenLine,spoken);
             if (ended || handedOver)

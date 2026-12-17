@@ -15,13 +15,23 @@ namespace ProbablyStolenDoctor.UI
         private const float FindingsLeft = 433, FindingsRight = 799;
         private static readonly Rect FindingsBesidePanel = new Rect(825,484,435,0);
 
-        private Rect BedsideFindingsRail(float left) => new Rect(left,WardUpright ? 100 : 112,FindingsRight-left,0);
+        private Rect BedsideFindingsRail(float left)
+        {
+            // Keep all three columns of action targets and the bedside findings disjoint.
+            if (Workflow) left = Mathf.Max(left,483);
+            return new Rect(left,WardUpright ? 100 : 112,FindingsRight-left,0);
+        }
 
         private void DrawBedsideFindings(float left = FindingsLeft) => DrawBedsideFindings(BedsideFindingsRail(left));
 
         private void DrawCalendarPrep()
         {
             if (string.IsNullOrEmpty(_calendarPrepNotice)) return;
+            if (InteractiveWard && _calendarForecast.Devices.Length>0)
+            {
+                DrawPrepChecklist();
+                return;
+            }
             var plate = BedsideFindingsRail(FindingsLeft);
             string text = Texts.T("Clinic prep") + "\n" + _calendarPrepNotice;
             _statusCaption.text = text;
@@ -54,6 +64,13 @@ namespace ProbablyStolenDoctor.UI
                     Format("+{0} more findings",findings.Count-shown),_small,fit:true);
         }
 
+        private static string FindingCaption(CaseSymptom kind) => kind switch
+            {
+                CaseSymptom.PEA => "PEA",
+                CaseSymptom.NoSpontaneousBreathing => "Apnea",
+                _ => new CaseSymptomInterval(kind,0,0,default).KindLabel
+            };
+
         private void DrawBedsideFinding(Rect area,BedsideFinding item,float progress)
         {
             Color ink = item.Status == FindingStatus.Blocking ? FindingsRed :
@@ -62,12 +79,7 @@ namespace ProbablyStolenDoctor.UI
             Fill(new Rect(area.x,area.y,3,area.height),ink);
             if (progress < 1)
                 Fill(new Rect(area.x+3,area.y,area.width-3,area.height),new Color(ink.r,ink.g,ink.b,.20f*(1-progress)));
-            string label = item.Kind switch
-            {
-                CaseSymptom.PEA => "PEA",
-                CaseSymptom.NoSpontaneousBreathing => "Apnea",
-                _ => new CaseSymptomInterval(item.Kind,0,0,default).KindLabel
-            };
+            string label = FindingCaption(item.Kind);
             _statusLine.fontSize = _small.fontSize;
             ReadableLabel(new Rect(area.x+8,area.y+2,area.width-29,area.height-4),Texts.T(label),_statusLine,fit:true);
             // Hand-painted marks remain legible with the dialogue font in either language.

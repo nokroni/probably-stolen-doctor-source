@@ -73,7 +73,39 @@ namespace ProbablyStolenDoctor.UI
             _ => Texts.T("ECG saved at the bedside")
         };
 
-        private void DrawReviewStrips(float rightInset)
+        private void DrawWorkStrip(float right)
+        {
+            // Keep every hit target clear of the fixed rescue key and exit rail.
+            // The signal area and paper calibration stay identical to the archive.
+            DrawReportPaper(new Rect(23,9,right-23,635));
+            var strips=_reviewJournal.Strips;
+            ReportLabel(new Rect(43,16,206,35),Texts.T("Patient chart"),_reportBody);
+            if (_session.NeedsWorkingDiagnosis && ReportButton(new Rect(255,15,218,36),
+                Texts.T("Select diagnosis"),!Paused && !_session.View.HandsBusy,actionReady:_session.ChartDiagnosisPending))
+            {
+                OpenWorkRecord(WardChartPage.Destination,select:true);
+                return;
+            }
+            if (ReportButton(new Rect(637,15,136,36),Texts.T("Back"),true))
+            {
+                CloseCareReview();
+                return;
+            }
+            bool previous=ReportButton(new Rect(44,57,216,35),Texts.T("Previous strip"),_reviewStripIndex>0);
+            bool next=ReportButton(new Rect(right-242,57,216,35),Texts.T("Next strip"),_reviewStripIndex+1<strips.Count);
+            if (previous || next)
+            {
+                var before=strips[_reviewStripIndex];
+                _reviewStripIndex+=previous ? -1 : 1;
+                var after=strips[_reviewStripIndex];
+                if (!before.TwelveLead || !after.TwelveLead || before.Calibrated!=after.Calibrated)
+                    ResetReviewStripDetail();
+            }
+            ReportLabel(new Rect(329,57,184,35),(_reviewStripIndex+1)+" / "+strips.Count,_reportBody);
+            DrawReviewStrips(1257-right,workStrip:true);
+        }
+
+        private void DrawReviewStrips(float rightInset,bool workStrip=false)
         {
             var strips = _reviewJournal.Strips;
             var strip = strips[_reviewStripIndex];
@@ -150,6 +182,7 @@ namespace ProbablyStolenDoctor.UI
                     _reviewLead = -1;
             }
 
+            if (workStrip) return;
             if (ReportButton(new Rect(45,638,197,42),Texts.T("Previous strip"),_reviewStripIndex > 0))
             { _reviewStripIndex--; ResetReviewStripDetail(); }
             if (ReportButton(new Rect(1019-rightInset,638,206,42),Texts.T("Next strip"),_reviewStripIndex < strips.Count-1))
@@ -206,11 +239,15 @@ namespace ProbablyStolenDoctor.UI
         private void DrawEcgPaper(Rect rect,float millimeter = 6)
         {
             if (Event.current.type != EventType.Repaint || rect.width <= 0 || rect.height <= 0) return;
-            const int cell = 6, tilePixels = cell*5;
-            if (_ecgPaperGrid == null)
+            // Match each rule to about one screen pixel, even on the enlarged lead.
+            // Snap neighboring lead panels to the same tile and keep the calibrated UV span.
+            float pixelsPerMm=millimeter*_canvasScale;
+            if (_ecgPaperGrid == null || Math.Abs(_ecgPaperGrid.width/5f-pixelsPerMm)>.8f)
             {
+                if (_ecgPaperGrid!=null) UnityEngine.Object.Destroy(_ecgPaperGrid);
+                int cell=Math.Max(2,Mathf.RoundToInt(pixelsPerMm)), tilePixels=cell*5;
                 _ecgPaperGrid = new Texture2D(tilePixels,tilePixels,TextureFormat.RGBA32,false)
-                    { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Repeat };
+                    { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Repeat };
                 var pixels = new Color32[tilePixels*tilePixels];
                 for (int y=0; y<tilePixels; y++)
                 for (int x=0; x<tilePixels; x++)

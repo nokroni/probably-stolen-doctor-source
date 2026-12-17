@@ -19,11 +19,11 @@ if (-not (Test-Path -LiteralPath (Join-Path $gameManaged 'Assembly-CSharp.dll'))
 if (-not $OutputDirectory) { $OutputDirectory = Join-Path $projectDirectory 'dist\probably_stolen_doctor' }
 $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 
-$silvaLayers = @('doctor_ward_patch_doctor_silva.png','doctor_ward_sites_doctor_silva.png')
-$wardOutput = Join-Path $OutputDirectory 'WardPatients'
-if (Test-Path -LiteralPath $wardOutput) {
-    $oldLayers = @(Get-ChildItem -LiteralPath $wardOutput -Force | Where-Object { $_.PSIsContainer -or $_.Name -cnotin $silvaLayers })
-    if ($oldLayers.Count) { throw "Previous patient art in $wardOutput. Choose a fresh output directory to preserve the old files privately." }
+# A public source build produces the assembly only. Keep the old -RuntimeOnly
+# switch for existing build commands. Never write into an installed mod.
+if ((Test-Path -LiteralPath (Join-Path $OutputDirectory 'manifest.xml')) -or
+    (Test-Path -LiteralPath (Join-Path $OutputDirectory 'WardPatients'))) {
+    throw 'Choose a separate build directory without an installed Doctor package.'
 }
 
 # PowerShell 7 carries Roslyn: a .NET SDK is not required. Compile against the
@@ -76,77 +76,9 @@ try {
     [IO.File]::WriteAllBytes($dllPath, $assemblyStream.ToArray())
 } finally { $versionResources.Dispose(); $assemblyStream.Dispose() }
 
-function Copy-TreeContents([string]$SourceDirectory, [string]$DestinationDirectory) {
-    $null = [IO.Directory]::CreateDirectory($DestinationDirectory)
-    foreach ($sourceEntry in Get-ChildItem -LiteralPath $SourceDirectory -Force) {
-        $destinationPath = Join-Path $DestinationDirectory $sourceEntry.Name
-        if ($sourceEntry.PSIsContainer) {
-            Copy-TreeContents $sourceEntry.FullName $destinationPath
-        } else { [IO.File]::Copy($sourceEntry.FullName, $destinationPath, $true) }
-    }
-}
-$packagingRoot = Join-Path $projectDirectory 'packaging'
-foreach ($entry in Get-ChildItem -LiteralPath $packagingRoot -Force) {
-    if ($entry.Name -eq 'WardPatients') { continue }
-    $destination = Join-Path $OutputDirectory $entry.Name
-    if ($entry.PSIsContainer) { Copy-TreeContents $entry.FullName $destination }
-    else { [IO.File]::Copy($entry.FullName,$destination,$true) }
-}
-$null = [IO.Directory]::CreateDirectory($wardOutput)
-foreach ($name in $silvaLayers) {
-    [IO.File]::Copy((Join-Path $packagingRoot "WardPatients/$name"),(Join-Path $wardOutput $name),$true)
-}
-# Wild reads Paper sprites. The bedside draws the same clipboard from the raw texture catalog.
-[IO.File]::Copy((Join-Path $OutputDirectory 'Textures/doctor_ward_chart.png'),
-    (Join-Path $OutputDirectory 'Textures/Paper/doctor_ward_correspondence.png'), $true)
-# Earlier builds placed these two images in the raw-texture root. The native
-# card and stage need sprites, so remove only the obsolete packaged copies.
-foreach ($name in 'doctor_night_desk_card.png','doctor_night_desk_room.png') {
-    [IO.File]::Delete((Join-Path $OutputDirectory "Textures/$name"))
-}
-foreach ($assetDirectory in @('Sounds', 'Localization')) {
-    $assetPath = Join-Path $projectDirectory $assetDirectory
-    if (Test-Path -LiteralPath $assetPath) { Copy-TreeContents $assetPath (Join-Path $OutputDirectory $assetDirectory) }
-}
-# The native loader registers only flat Sounds/*.wav assets. Ship each recording
-# once and preserve its attribution once at package root.
-$audioDirectory = Join-Path $projectDirectory 'assets\audio'
-if (Test-Path -LiteralPath $audioDirectory) {
-    $soundOutput = Join-Path $OutputDirectory 'Sounds'
-    $null = [IO.Directory]::CreateDirectory($soundOutput)
-    foreach ($audioFile in Get-ChildItem -LiteralPath $audioDirectory -File -Filter '*.wav') {
-        [IO.File]::Copy($audioFile.FullName, (Join-Path $soundOutput $audioFile.Name), $true)
-    }
-}
-$audioCredits = Join-Path $projectDirectory 'assets\AUDIO-CREDITS.md'
-if (Test-Path -LiteralPath $audioCredits) {
-    [IO.File]::Copy($audioCredits, (Join-Path $OutputDirectory 'AUDIO-CREDITS.md'), $true)
-}
-foreach ($documentName in @('README.md', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md')) {
-    $documentPath = Join-Path $projectDirectory $documentName
-    if (Test-Path -LiteralPath $documentPath) { [IO.File]::Copy($documentPath, (Join-Path $OutputDirectory $documentName), $true) }
-}
-$developmentDocuments = @(
-    'docs/features/story-patients/silva.md', 'docs/features/sentinel-treatment/design.md',
-    'docs/features/story-patients/native-setting.md', 'docs/features/story-patients/native-localization.md',
-    'docs/campaign-release.md', 'docs/features/clinical-care/casualties-comparison.md',
-    'docs/evidence/bedside-cpr.png', 'docs/evidence/elective-marking.png', 'docs/evidence/tank-ladder-ready-zh.png',
-    'docs/evidence/silva-pressure-en.png', 'docs/evidence/ranch-pressure-zh.png', 'docs/evidence/recovery-pressure-en.png',
-    'docs/evidence/vent-smoke-zh.png', 'docs/evidence/ward-cot-zh.png', 'docs/evidence/freight-handover-zh.png',
-    'docs/evidence/clinic-0.16.5-checks.txt', 'docs/evidence/clinic-0.16.6-checks.txt',
-    'docs/evidence/clinic-0.16.7-checks.txt', 'docs/evidence/clinic-0.16.8-checks.txt',
-    'docs/evidence/clinic-0.16.7-native.txt', 'docs/evidence/clinic-0.16.9-checks.txt'
-)
-if (!$RuntimeOnly) {
-    foreach ($relative in $developmentDocuments) {
-        $documentOutput=Join-Path $OutputDirectory $relative
-        $null=[IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($documentOutput))
-        [IO.File]::Copy((Join-Path $projectDirectory $relative),$documentOutput,$true)
-    }
-}
 $buildInfo = [ordered]@{
     modId = 'probably_stolen_doctor'
-    version = ([xml](Get-Content -Raw -LiteralPath (Join-Path $OutputDirectory 'manifest.xml'))).Manifest.ModVersion
+    version = $modVersion
     configuration = $Configuration
     compiler = 'PowerShell bundled Roslyn'
     roslynVersion = [Microsoft.CodeAnalysis.CSharp.CSharpCompilation].Assembly.GetName().Version.ToString()

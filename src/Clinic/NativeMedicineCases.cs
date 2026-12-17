@@ -33,13 +33,19 @@ namespace ProbablyStolenDoctor.Clinic
             get
             {
                 if (!QuietPurchaseRecheck) return null;
-                // The first shoulder assessment starts the clock. An early repeat exam does not restart it.
+                return BodyExamAt < 0 || _time < ShoulderRecheckAt ?
+                    "Examine the shoulder and give them a moment to rest." : null;
+            }
+        }
+
+        // Rechecking early must not restart the shoulder assessment.
+        private double ShoulderRecheckAt
+        {
+            get
+            {
                 double assessedAt = Math.Max(_nativeHistoryAt,_criticalExam);
                 double readyAt = assessedAt + NativeConsultRestSeconds;
-                if (_nativePainAt >= 0)
-                    readyAt = Math.Min(readyAt,Math.Max(_nativePainAt,assessedAt) + 8);
-                return BodyExamAt < 0 || _time < readyAt ?
-                    "Examine the shoulder and give them a moment to rest." : null;
+                return _nativePainAt < 0 ? readyAt : Math.Min(readyAt,Math.Max(_nativePainAt,assessedAt) + 8);
             }
         }
 
@@ -99,7 +105,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (glucoseCase)
                 return glucoseLow ?
                     "The hand is clammy and shakes when held out." : "The hand is steady when held out.";
-            return _nativeHistoryAt < 0 || _time - _nativeHistoryAt < NativeConsultRestSeconds ?
+            return _nativeHistoryAt < 0 || _time - _nativeHistoryAt < (DependenceFollowup ? RecoveryDuration : NativeConsultRestSeconds) ?
                 "Fine shaking when they hold this hand out." : "The hand is steady when held out.";
         }
 
@@ -133,10 +139,28 @@ namespace ProbablyStolenDoctor.Clinic
             return Accept("He opened a bottle of smelling salts. I was already talking by then.");
         }
 
-        internal bool CanDiscussRecovery => DependenceFollowup && _nativeHistoryAt >= 0 && BodyExamAt >= 0 && !_nativeConsent;
+        private double _synaprestAt = -1;
+        private bool _restOnly;
+        private double RecoveryDuration => !_synaprestGiven ? 15 : Math.Min(15, Math.Max(0, _synaprestAt - _nativeHistoryAt) + 8);
+        internal int RecoveryWait => (int)Math.Max(0,Math.Ceiling(_nativeHistoryAt + RecoveryDuration - _time));
+        internal bool RecoveryReturnOffer => IsCriticalAlive && _hasPulse && BodyExamAt>=0 &&
+            (DependenceFollowup && _nativeHistoryAt>=0 || _criticalIndex==24 && HasReversibleOpioidExposure &&
+            _exposureChecked && _view.CanHandover);
+        internal bool RecoveryVisit => DependenceFollowup;
+        internal bool CanDiscussRecovery => DependenceFollowup && _nativeHistoryAt >= 0 && BodyExamAt >= 0 &&
+            !_nativeConsent && !_synaprestGiven && !_restOnly && IsCriticalAlive;
+        internal bool RecoveryDosePending => DependenceFollowup && _nativeConsent && !_synaprestGiven && IsCriticalAlive;
+        internal bool RecoveryLicensed => _licenseTier >= 3;
+        internal bool RestWithoutDose()
+        {
+            if ((!CanDiscussRecovery && !RecoveryDosePending) || HandsOccupied) return false;
+            _nativeConsent = false;
+            RecordHistory(ref _restOnly);
+            return Accept("No shot today, Doc. I'll rest here for a bit.");
+        }
         internal bool DiscussRecovery()
         {
-            if (!CanDiscussRecovery || !IsCriticalAlive || HandsOccupied) return false;
+            if (!CanDiscussRecovery || !RecoveryLicensed || HandsOccupied) return false;
             RecordHistory(ref _nativeConsent);
             return Accept("All right, Doc. I'll try it here. Can I come back if the shaking starts again?");
         }
@@ -178,7 +202,7 @@ namespace ProbablyStolenDoctor.Clinic
             }
             if (QuietPurchaseVisit && !_shoulderRechecked) return QuietPurchaseRecheckIssue ?? "Recheck the left shoulder after rest.";
             if (QuietPurchaseVisit && _oxygen < 92) return "Recheck breathing before discharge.";
-            if (DependenceFollowup && _time - _nativeHistoryAt < (_synaprestGiven ? 8 : 15))
+            if (DependenceFollowup && _time - _nativeHistoryAt < RecoveryDuration)
                 return "Give them a quiet moment, then check how they feel.";
             string diagnosis = QuietPurchaseVisit ? "Shoulder strain" : FirstAidFainting ? "Brief fainting" :
                 DependenceFollowup ? "Substance dependence" :

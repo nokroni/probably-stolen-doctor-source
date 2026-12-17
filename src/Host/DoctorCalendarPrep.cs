@@ -7,7 +7,38 @@ namespace ProbablyStolenDoctor.Host
 {
     internal static class DoctorCalendarPrep
     {
-        internal static string Notice(string separator = "\n")
+        internal enum Readiness { Mounted, InStock, NoPower, Missing, Monitor }
+        internal readonly struct DeviceCheck
+        {
+            internal readonly string Id, Name, Detail;
+            internal readonly Readiness Status;
+            internal DeviceCheck(string id,string name,Readiness status,string detail)
+            {
+                Id=id;
+                Name=Texts.T(name);
+                Status=status;
+                Detail=Format(detail,name);
+            }
+        }
+
+        // Both the condensed checklist and the plain text notice use this one inventory snapshot.
+        internal sealed class Forecast
+        {
+            internal readonly string Outlook, Supplies, Notice;
+            internal readonly DeviceCheck[] Devices;
+            internal Forecast(string outlook,DeviceCheck[] devices=null,string supplies="",string separator="\n")
+            {
+                Outlook=outlook;
+                Devices=devices ?? Array.Empty<DeviceCheck>();
+                Supplies=supplies;
+                Notice=devices==null ? outlook : outlook + separator +
+                    string.Format(Texts.T("Devices · {0}"),string.Join(" · ",devices.Select(d=>d.Detail))) + supplies;
+            }
+        }
+
+        internal static string Notice(string separator = "\n") => Current(separator)?.Notice;
+
+        internal static Forecast Current(string separator = "\n")
         {
             var events = DoctorCalendar.Current(visibleOnly: true);
             var forecast = events.Where(entry => entry.Strength > 0)
@@ -18,7 +49,7 @@ namespace ProbablyStolenDoctor.Host
             if (forecast.Length == 0) return null;
 
             string outlook = string.Join(" · ", forecast.Select(entry => Texts.T(entry.Outlook)));
-            string devices = string.Join(" · ", Priorities(forecast.Select(entry => entry.Devices)).Take(5).Select(Device));
+            var devices = Priorities(forecast.Select(entry => entry.Devices)).Take(5).Select(Device).ToArray();
             string stock = string.Join(" · ", Priorities(forecast.Select(entry => entry.Supplies)).Take(4).Select(Supply));
             string supplies = stock.Length == 0 ? "" : separator + string.Format(Texts.T("Supplies · {0}"), stock);
             string electrical = events.Any(entry => entry.Group == DoctorCalendar.Cohort.Blackout)
@@ -26,7 +57,7 @@ namespace ProbablyStolenDoctor.Host
                     ? "Grid down. Check your Energy Cells."
                     : "Grid power is available at the shop.")
                 : "";
-            return outlook + separator + string.Format(Texts.T("Devices · {0}"), devices) + supplies + electrical;
+            return new Forecast(outlook,devices,supplies+electrical,separator);
         }
 
         private static IEnumerable<string> Priorities(IEnumerable<string[]> recommendations) =>
@@ -109,26 +140,26 @@ namespace ProbablyStolenDoctor.Host
             DoctorSupplies.NightShelfUnits(DoctorKit.Hemostatic) > 0 ? DoctorKit.Hemostatic :
             DoctorSupplies.NightShelfUnits("topical_bandage_item") > 0 ? "topical_bandage_item" : DoctorKit.Dressing;
 
-        private static string Device(string id)
+        private static DeviceCheck Device(string id)
         {
             string name = id == DoctorSupplies.Meter ? "Glucose sampler" : id == DoctorSupplies.Tray ? "Syringe tray" :
                 Array.Find(DoctorRack.Instruments, item => item.Id == id)?.Name;
             if (!DoctorRack.Mounted(id))
-                return Format(DoctorRack.InStock(id) ? "Fit {0}" : "Get {0}", name);
+                return DoctorRack.InStock(id) ? new DeviceCheck(id,name,Readiness.InStock,"Fit {0}")
+                    : new DeviceCheck(id,name,Readiness.Missing,"Get {0}");
 
             var channel = DoctorCriticalEquipment.Channels.FirstOrDefault(gear => DoctorCriticalEquipment.Item(gear) == id);
             if (channel != CriticalGear.None && !DoctorCriticalEquipment.Available(channel))
-                return Format("Check power for {0}.", name);
+                return new DeviceCheck(id,name,Readiness.NoPower,"Check power for {0}.");
 
             string monitor = id == DoctorKit.Probe ? DoctorRack.MonitorId ?? DoctorKit.Monitor : id;
             if ((monitor == DoctorKit.Monitor || monitor == DoctorKit.Monitor3 || monitor == DoctorKit.Monitor4) &&
                 !DoctorPower.MonitorReady(DoctorRack.ActiveStore, monitor))
             {
-                string monitorName = Array.Find(DoctorRack.Instruments, item => item.Id == monitor)?.Name;
-                return Format(id == DoctorKit.Probe ? "{0} needs a powered monitor" : "Check power for {0}.",
-                    id == DoctorKit.Probe ? name : monitorName);
+                return id == DoctorKit.Probe ? new DeviceCheck(id,name,Readiness.Monitor,"{0} needs a powered monitor")
+                    : new DeviceCheck(id,name,Readiness.NoPower,"Check power for {0}.");
             }
-            return Format("{0} ready", name);
+            return new DeviceCheck(id,name,Readiness.Mounted,"{0} ready");
         }
 
         private static string Supply(string id)

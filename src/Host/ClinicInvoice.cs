@@ -155,6 +155,35 @@ namespace ProbablyStolenDoctor.Host
             return (int)Math.Min(Math.Max(0,budget),(long)fee + Math.Max(0,supplies));
         }
 
+        // Only the medicine itself is eligible. Extra procedures cannot displace patient money into the fund.
+        internal static int RecoveryGrant(int shot,int fee,int budget,int expenses,int ceiling)
+        {
+            if (shot<=0 || fee<=0 || expenses<shot || ceiling<=0) return 0;
+            int initial=Math.Max(0,shot-Math.Max(0,budget-fee));
+            int gap=Math.Max(0,Math.Min(shot,fee+expenses-budget));
+            return Math.Min(Math.Min(initial,gap),Math.Min(80,ceiling));
+        }
+        internal static int UrgentGrant(int fee,int budget,int supplies,int first)
+        {
+            if (fee<=0 || first<=0 || first>supplies) return 0;
+            return Math.Min(45,Math.Max(0,first-Math.Max(0,budget-fee)));
+        }
+        internal static int PostedGrant(string visit,string encounter,int fee,int budget,int expenses)
+        {
+            if (String.IsNullOrEmpty(visit) || String.IsNullOrEmpty(encounter)) return 0;
+            if (ModHelper.GetModDataInt(DoctorMod.ModId,visit+".eligible-aid",0)==0)
+                return ModHelper.GetModDataInt(DoctorMod.ModId,visit+".urgent-cover",0)==1 ?
+                    UrgentGrant(fee,budget,expenses,ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.expense."+encounter+".first-unit",0)) : 0;
+            int shot=ModHelper.GetModDataInt(DoctorMod.ModId,"clinic.expense."+encounter+".shot",0);
+            return RecoveryGrant(shot,fee,budget,expenses,ModHelper.GetModDataInt(DoctorMod.ModId,visit+".aid-ceiling",0));
+        }
+
+        internal static int EarnedBonus(int satisfaction,bool assessmentOnly)
+        {
+            int earned = MaxSatisfactionBonus * Math.Min(100,Math.Max(0,satisfaction)) / 100;
+            return assessmentOnly ? earned/2 : earned;
+        }
+
         internal static (int Fee,int? Bonus,int Paid) ScoredPayment(int credits,int satisfaction,string payer,
             int serviceBase,int expenses,int budget,bool assessmentOnly = false)
         {
@@ -169,8 +198,8 @@ namespace ProbablyStolenDoctor.Host
             int fee = credits > 0 ? baseFee + PayerSupplement(payer) : 0;
             if (assessmentOnly && fee > 0) fee = Math.Max(1,fee / 2);
             int ordinary = Pay(fee,expenses,budget);
-            int earned = fee > 0 ? MaxSatisfactionBonus * Math.Min(100,Math.Max(0,satisfaction)) / 100 : 0;
-            int bonus = Math.Min(assessmentOnly ? earned / 2 : earned,Math.Max(0,budget-ordinary));
+            int earned = fee > 0 ? EarnedBonus(satisfaction,assessmentOnly) : 0;
+            int bonus = Math.Min(earned,Math.Max(0,budget-ordinary));
             return (fee,bonus,ordinary+bonus);
         }
 

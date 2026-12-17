@@ -60,6 +60,7 @@ namespace ProbablyStolenDoctor.UI
             return _compressorSupply.Issue(1);
         }
 
+        private string CompressorActionName => Texts.T(_compressorIdentity == -1 ? "Compressor" : "Automatic compressions");
         private void DrawChestCompressions(Rect rect,bool active)
         {
             if (_session.ManualCompressionsAvailable)
@@ -68,7 +69,7 @@ namespace ProbablyStolenDoctor.UI
                 return;
             }
             if (HasCompressorDevice &&
-                Control(rect,Texts.T(_compressorIdentity == -1 ? "Compressor" : "Automatic compressions"),active,
+                Control(rect,CompressorActionName,active,
                     visibleCaption:rect.width < 130 ? Texts.T("Auto") : null,tone:ControlTone.Resuscitation))
                 OpenCompressorPanel();
         }
@@ -83,37 +84,37 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawCompressorPopup(bool active)
         {
-            Frame(new Rect(811,470,454,223));
-            Fill(new Rect(826,519,417,1),CompressorMetal);
-            ReadableLabel(new Rect(826,477,380,39),Texts.T("Chest compressor"),_title);
-            if (Button(new Rect(1210,479,42,36),_close,true)) { _compressorOpen = false; return; }
+            Frame(MobileFace(811,470,454,223));
+            Fill(MobileFace(826,519,417,1),CompressorMetal);
+            ReadableLabel(MobileFace(826,477,380,39),Texts.T("Chest compressor"),_title);
+            if (Button(MobileFace(1210,479,42,36),_close,true)) { _compressorOpen = false; return; }
             bool running = _session.View.PoweredCprActive;
             bool fitted = _session.CompressorAttached;
             bool fitting = _session.CompressorFitting;
-            var drawing = new Rect(830,532,158,101);
+            var drawing = MobileFace(830,532,158,101);
             Fill(drawing,Background);
-            Fill(new Rect(852,546,114,13),CompressorMetal);
-            Fill(new Rect(850,557,10,63),CompressorMetal);
-            Fill(new Rect(958,557,10,63),CompressorMetal);
-            Fill(new Rect(842,617,134,8),CompressorCase);
-            Fill(new Rect(885,556,48,21),CompressorCase);
-            Fill(new Rect(904,576,10,(float)(12 + 9 * _session.View.CompressionDepth)),CompressorMetal);
-            Fill(new Rect(893,(float)(586 + 9 * _session.View.CompressionDepth),32,7),CompressorMetal);
-            Fill(new Rect(924,560,5,5),running ? EcgInk : fitted ? WarningInk : Grid);
+            if (!DrawArchDetail(running,fitting,fitted,CompressorPowerIssue()!=null))
+            {
+                Fill(MobileFace(852,546,114,13),CompressorMetal);
+                Fill(MobileFace(850,557,10,63),CompressorMetal);
+                Fill(MobileFace(958,557,10,63),CompressorMetal);
+                Fill(MobileFace(904,558,10,(float)(18+9*_session.View.CompressionDepth)),CompressorMetal);
+                Fill(MobileFace(893,(float)(576+9*_session.View.CompressionDepth),32,7),CompressorMetal);
+            }
             string supply = _compressorIdentity == -1 ? Format("{0:0.#}/{1} u",_loanCompressorPower,100) :
                 _compressorSupply.RatedOutput >= 0 ? Format("{0} kJ/cycle",_compressorSupply.RatedOutput) :
                 _compressorSupply.IsConverter ? Texts.T(_compressorSupply.Issue(1) == null ? "Grid on" : "Grid off") :
                 _compressorSupply.Capacity > 0 ? Format("{0:0.#}/{1} u",_compressorSupply.Charge,_compressorSupply.Capacity) : Texts.T("No cell");
             if (_compressorSupply.IsShared) supply = Format("Rack power · {0}",supply);
-            ReadableLabel(new Rect(1003,534,240,26),supply,_label);
+            ReadableLabel(MobileFace(1003,534,240,26),supply,_label);
             string issue = _session.CompressorStartIssue ?? CompressorPowerIssue();
             string status = running ? "Chest compressor running." : fitting ? "Fitting the compressor frame." :
                 issue ?? (fitted ? "Frame fitted. Start the motor." : "Fit the frame, then start the motor.");
-            ReadableLabel(new Rect(1003,566,240,64),Texts.T(status),issue == null || running || fitting ? _small : _warning);
+            ReadableLabel(MobileFace(1003,566,240,64),Texts.T(status),issue == null || running || fitting ? _small : _warning);
             if (fitting)
-                Fill(new Rect(830,635,(float)(158 * _session.CompressorFitProgress),3),EcgInk);
+                Fill(MobileFace(830,635,(float)(158 * _session.CompressorFitProgress),3),EcgInk);
             bool removable = fitted || fitting;
-            var primary = new Rect(829,643,removable ? 203 : 414,40);
+            var primary = MobileFace(829,643,removable ? 203 : 414,40);
             if (running)
             {
                 if (ProcedureControl(primary,Texts.T("Stop compressor"),active,tone:ControlTone.Resuscitation))
@@ -131,7 +132,7 @@ namespace ProbablyStolenDoctor.UI
                 else _session.TryFitCompressor();
                 ShowProcedureResult();
             }
-            if (removable && ProcedureControl(new Rect(1040,643,203,40),Texts.T("Remove compressor"),
+            if (removable && ProcedureControl(MobileFace(1040,643,203,40),Texts.T("Remove compressor"),
                 active,_session.CompressorRemovalIssue,tone:ControlTone.Assessment))
             {
                 if (_session.TryRemoveCompressor())

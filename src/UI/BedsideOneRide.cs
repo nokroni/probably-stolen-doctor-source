@@ -29,36 +29,47 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawOneRideReferralPage(bool active)
         {
-            Frame(new Rect(26,84,767,514));
-            ReadableLabel(new Rect(53,111,538,42),Texts.T("Transfer options"),_title);
-            if (Control(new Rect(606,111,162,38),Texts.T("Back"),true)) { _chaseReferralOpen = false; return; }
+            float x=Workflow ? 34 : 192;
+            Rect Field(float y,float h) => new Rect(x,y,422,h);
+            Frame(new Rect(x-18,56,458,581));
+            ReadableLabel(new Rect(x,71,291,42),Texts.T("Transfer options"),_title,fit:true);
+            if (Control(new Rect(x+300,71,122,38),Texts.T("Back"),true)) { _chaseReferralOpen = false; return; }
 
-            ReadableLabel(new Rect(53,170,711,36),Texts.T("Staffed ward · cardiac care on the way"),_label);
-            string ward = Texts.T(_session.CurrentRide == RideRoute.StaffedWard ? "Crew called" : "Call Medbay");
-            if (Control(new Rect(53,211,322,40),ward,active && _session.CurrentRide != RideRoute.StaffedWard,
-                tone:ControlTone.Handover))
+            ReadableLabel(Field(124,35),Texts.T("Staffed ward · cardiac care on the way"),_label,fit:true);
+            if (Workflow && _session.CurrentRide==RideRoute.None)
+                ReadableLabel(Field(164,68),Texts.T("Need monitoring on the way? Use Call Medbay below."),_small,fit:true);
+            else
             {
-                _session.BookOneRide(RideRoute.StaffedWard);
-                _chaseReferralOpen = false;
-                ShowProcedureResult();
+                string ward=Texts.T(_session.CurrentRide==RideRoute.StaffedWard ? "Crew called" :
+                    Workflow ? "Switch to staffed transport" : "Call Medbay");
+                if (Control(Field(161,37),ward,active && _session.CurrentRide!=RideRoute.StaffedWard,
+                    tone:ControlTone.Handover))
+                {
+                    _session.BookOneRide(RideRoute.StaffedWard);
+                    _chaseReferralOpen = false;
+                    ShowProcedureResult();
+                }
+                ReadableLabel(Field(200,46),Texts.T("Call now if they need monitoring during the ride."),_small,fit:true);
             }
-            ReadableLabel(new Rect(381,211,381,41),Texts.T("Call now if they need monitoring during the ride."),_small);
 
-            ReadableLabel(new Rect(53,271,711,36),Texts.T("Building shuttle · east cardiac intake"),_label);
-            string shuttleIssue = _session.CurrentRide == RideRoute.ApprovedShuttle ? "The approved shuttle is on its way." : _session.RideShuttleIssue();
-            if (Control(new Rect(53,310,322,40),Texts.T("Book approved shuttle"),active,shuttleIssue,tone:ControlTone.Handover))
+            Fill(Field(250,1),Grid);
+            ReadableLabel(Field(258,36),Texts.T("Building shuttle · east cardiac intake"),_label,fit:true);
+            string shuttleIssue=ShuttleBooked ? (_session.CriticalCrewSeconds>0 ? "The approved shuttle is on its way." :
+                "Shuttle at the door") : _session.RideShuttleIssue();
+            if (Control(Field(297,40),Texts.T("Book approved shuttle"),active,shuttleIssue,tone:ControlTone.Handover))
             {
                 _session.BookOneRide(RideRoute.ApprovedShuttle);
                 _chaseReferralOpen = false;
                 ShowProcedureResult();
             }
-            ReadableLabel(new Rect(381,304,381,58),Texts.T(shuttleIssue ?? "East intake can receive them. The shuttle has no monitor."),_small);
+            ReadableLabel(Field(341,58),Texts.T(shuttleIssue ?? "East intake can receive them. The shuttle has no monitor."),_small,fit:true);
 
-            ReadableLabel(new Rect(53,386,711,45),Texts.T(_session.RideCanDiscussPayment ?
-                "The building copy shows the visit date and charge. The patient can also pay privately." : "The patient cannot discuss payment right now."),_small);
-            DrawChoice(new Rect(53,435,346,47),1,Format("Building voucher · {0} Cr",ClinicInvoice.RideVoucherCap));
-            DrawChoice(new Rect(419,435,346,47),2,Format("Pay privately · {0} Cr",ClinicInvoice.RideSelfPayCap));
-            ReadableLabel(new Rect(53,495,711,41),Texts.T("The crew can leave while the bill is being arranged."),_small);
+            Fill(Field(404,1),Grid);
+            ReadableLabel(Field(412,63),Texts.T(_session.RideCanDiscussPayment ?
+                "The building copy shows the visit date and charge. The patient can also pay privately." : "The patient cannot discuss payment right now."),_small,fit:true);
+            DrawChoice(Field(479,39),1,Format("Building voucher · {0} Cr",ClinicInvoice.RideVoucherCap));
+            DrawChoice(Field(525,39),2,Format("Pay privately · {0} Cr",ClinicInvoice.RideSelfPayCap));
+            ReadableLabel(Field(568,57),Texts.T("The crew can leave while the bill is being arranged."),_small,fit:true);
 
             void DrawChoice(Rect rect,int payer,string label)
             {

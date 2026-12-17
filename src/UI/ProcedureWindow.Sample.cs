@@ -20,16 +20,17 @@ namespace ProbablyStolenDoctor.UI
         private void ObserveSampleTargets(ProcedureGesture gesture, Action<Rect,string,string,bool> observe)
         {
             if (observe == null) return;
-            observe(SampleHitbox(gesture.SamplerHomeX),"gesture-sampler",Texts.T("Sampler"),GUI.enabled);
+            observe(SampleHitbox(gesture.SamplerHomeX,ProcedureGesture.SamplerBarrel),"gesture-sampler",Texts.T("Sampler"),GUI.enabled);
             observe(SampleHitbox(gesture.SampleDestinationX),"gesture-sample-target",
                 Texts.T(gesture.SampleCollected ? "Analyzer slot" : "Marked contact"),GUI.enabled);
         }
 
-        private Rect SampleHitbox(int x)
+        private Rect SampleHitbox(int x,int left=ProcedureGesture.SampleTolerance)
         {
             float xScale = canvas.width / Width, yScale = canvas.height / Height;
-            return new Rect(canvas.x + (x-16)*xScale,canvas.y + (ProcedureGesture.SampleY-16)*yScale,
-                32*xScale,32*yScale);
+            const int r=ProcedureGesture.SampleTolerance;
+            return new Rect(canvas.x + (x-left)*xScale,canvas.y + (ProcedureGesture.SampleY-r)*yScale,
+                (left+r)*xScale,2*r*yScale);
         }
 
         private void DrawChemistrySample(ProcedureGesture gesture)
@@ -37,7 +38,7 @@ namespace ProbablyStolenDoctor.UI
             int tray = ProcedureGesture.SampleTrayX, contact = ProcedureGesture.SampleContactX;
             int analyzer = ProcedureGesture.SampleAnalyzerX, y = ProcedureGesture.SampleY;
             // Recessed tray, marked surface and a separate analyzer dock.
-            SolidRect(tray-25,y-32,51,65,Steel); SolidRect(tray-22,y-28,45,57,ToolFace);
+            SolidRect(tray-35,y-32,59,65,Steel); SolidRect(tray-32,y-28,53,57,ToolFace);
             SolidRect(analyzer-32,y-36,65,75,Steel); SolidRect(analyzer-29,y-33,59,69,ToolFace);
             SolidRect(analyzer-22,y-28,22,7,TreatmentProgress); SolidRect(analyzer-10,y-8,21,17,0);
             if (gesture.SampleCollected)
@@ -48,7 +49,7 @@ namespace ProbablyStolenDoctor.UI
             {
                 Arc(contact,y,4,0,360,ToolFace); Dot(contact,y,ToolFace);
             }
-            Outline(tray-25,y-32,51,65,1);
+            Outline(tray-35,y-32,59,65,1);
             Arc(contact,y,35,0,360,2);
             Outline(analyzer-32,y-37,65,76,2);
             Outline(analyzer-24,y-30,27,10,1);
@@ -56,23 +57,22 @@ namespace ProbablyStolenDoctor.UI
             Outline(analyzer-12,y-10,25,21,1);
             Line(analyzer-21,y+22,analyzer+21,y+22,1);
 
-            int target = gesture.SampleDestinationX;
-            Corners(target,y,16);
-            if (gesture.SamplerSelected)
+            if (gesture.SampleCollected)
             {
-                int start = gesture.SamplerHomeX + 24;
-                int end = target - 21;
-                Line(start,y,end,y,1,true);
-                Line(end-5,y-4,end,y,1);
-                Line(end-5,y+4,end,y,1);
+                // The draw and the lab run are two distinct actions. Mark only the completed draw.
+                for (int d=0;d<=1;d++)
+                {
+                    Line(tray-9,y+d,tray-3,y+6+d,TreatmentProgress);
+                    Line(tray-3,y+6+d,tray+10,y-8+d,TreatmentProgress);
+                }
             }
             int x = gesture.Dragging ? Round(gesture.SamplerX) : gesture.SamplerHomeX;
             int pointerY = gesture.Dragging ? Round(gesture.SamplerY) : y;
             // The tip makes contact at the exact sampled coordinate, with the barrel trailing the pointer.
-            SolidRect(x-28,pointerY-6,20,13,0); SolidRect(x-27,pointerY-7,19,12,Steel);
-            Line(x-26,pointerY-7,x-10,pointerY-7,1);
-            SolidRect(x-24,pointerY-3,11,5,gesture.SampleCollected ? ExposedTissue : ToolFace);
-            SolidRect(x-9,pointerY-3,6,7,Cloth); Line(x-3,pointerY,x,pointerY,1);
+            Stamp(CpSampler,29,x-28,pointerY-7);
+            SolidRect(x-24,pointerY-2,11,5,gesture.SampleCollected ? WetBlood : ToolFace);
+            for (int tick=0;tick<3;tick++) Line(x-22+tick*4,pointerY-4,x-22+tick*4,pointerY-3,0);
+            Line(x-4,pointerY,x,pointerY,1);
         }
     }
 }

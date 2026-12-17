@@ -125,7 +125,7 @@ namespace ProbablyStolenDoctor.Clinic
             // Use the bedside's actual cuff result and the same action gate used by a wrist check.
             if (!ChaseDispatch || _pulseReviewSuggested) return;
             BodyPart site = PreferredFinger;
-            bool eligible = _pulseReviewAccessible && IsCriticalAlive && !PowerNeedsIsolation && !HandsOccupied && !CprEngaged &&
+            bool eligible = _pulseReviewAccessible && IsCriticalAlive && !PowerNeedsIsolation && !HandsOccupied && !CprEngaged && !MonitorPulse.HasValue &&
                 _latestCuffRecord != 0 && _latestCuffRecord != _lastSeenCuffRecord &&
                 _view.CuffLastAttemptSucceeded && _view.Systolic.Validity == MeasurementValidity.Reliable &&
                 _view.Systolic.Age <= 30 && _view.Systolic.Value < 80 &&
@@ -187,10 +187,12 @@ namespace ProbablyStolenDoctor.Clinic
         // An unavailable pack, a preview and a take-home prescription never start this receipt.
         private bool _doseAwaitingOutcome;
         internal string FindingAfterDose { get; private set; }
+        internal double LastDoseAt { get; private set; } = -1;
 
         private void ShowSpentDose(string key,BodyPart site,DoseResult result,DoseDelivery delivery)
         {
             if (result != DoseResult.Responded && result != DoseResult.NoResponse) return;
+            LastDoseAt = _time;
             _doseAwaitingOutcome = CareDecisions.MedicineFor(key) != CareMedicine.None || IsCompoundKey(key);
             if (delivery != DoseDelivery.InfusionPump && UsesSyringe(key) &&
                 (site == BodyPart.LeftForearm || site == BodyPart.RightForearm) && !SiteAbsent(site))

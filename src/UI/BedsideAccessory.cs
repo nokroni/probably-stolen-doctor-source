@@ -34,7 +34,10 @@ namespace ProbablyStolenDoctor.UI
             if (ProcedureControl(rect,Texts.T("Open pressure cuff"),active,
                 EquipmentIssue(ClinicalAction.MeasureCuff) ?? _session.ClinicalSiteIssue(ClinicalAction.MeasureCuff,_selectedPart),
                 tone:ControlTone.Assessment))
-                _accessoryFace = AccessoryFace.Cuff;
+            {
+                if (Workflow) WorkCuff(_selectedPart);
+                else _accessoryFace = AccessoryFace.Cuff;
+            }
         }
 
         private void DrawThermometerOpener(bool active)
@@ -76,14 +79,12 @@ namespace ProbablyStolenDoctor.UI
         {
             float readout = compact ? 335 : 345;
             float controls = compact ? 399 : 422;
-            // A cuff roll alongside the pump and its backlit readout.
-            Fill(WardAccessoryField(new Rect(441,readout+2,82,59)),Background);
-            Fill(WardAccessoryField(new Rect(445,readout+7,74,49)),InstrumentShade);
-            Fill(WardAccessoryField(new Rect(449,readout+9,44,44)),Grid);
-            for (int i=0;i<5;i++) Fill(WardAccessoryField(new Rect(453+i*7,readout+10,2,40)),InstrumentShell);
-            Fill(WardAccessoryField(new Rect(497,readout+14,18,35)),Background);
-            Fill(WardAccessoryField(new Rect(518,readout+29,46,6)),Background);
-            Fill(WardAccessoryField(new Rect(549,readout+12,10,18)),Background);
+            if (!CpImage(4,WardAccessoryField(new Rect(441,readout+1,110,58)),_session.CuffStroke,7))
+            {
+                Fill(WardAccessoryField(new Rect(441,readout+2,82,59)),Background);
+                Fill(WardAccessoryField(new Rect(445,readout+7,74,49)),InstrumentShade);
+            }
+            Fill(WardAccessoryField(new Rect(548,readout+29,15,5)),Background);
             Fill(WardAccessoryField(new Rect(557,readout,222,compact ? 60 : 66)),Background);
             DrawGlassNumber(WardAccessoryField(new Rect(571,readout+5,196,53)),_bp,MonitorChannel.Cuff);
 
@@ -95,7 +96,18 @@ namespace ProbablyStolenDoctor.UI
                 _cuffWrappedAt = _selectedPart;
                 _audio.EquipmentCue(ClinicEventKind.CuffWrapped);
             }
-            BodyAction(WardAccessoryField(new Rect(606,controls,170,42)),_cuff,active && wrapped && !_session.View.CuffMeasuring,ClinicalAction.MeasureCuff);
+            var start = WardAccessoryField(new Rect(606,controls,170,42));
+            if (Workflow && !wrapped && !compact)
+            {
+                if (ProcedureControl(start,Texts.T("Wrap and measure"),active && !_session.View.CuffMeasuring &&
+                    !_session.View.HandsBusy && MayUse(ClinicalAction.MeasureCuff),issue,tone:ControlTone.Assessment))
+                {
+                    _cuffWrappedAt = _selectedPart;
+                    _audio.EquipmentCue(ClinicEventKind.CuffWrapped);
+                    Act(ClinicalAction.MeasureCuff);
+                }
+            }
+            else BodyAction(start,_cuff,active && wrapped && !_session.View.CuffMeasuring,ClinicalAction.MeasureCuff);
         }
 
         private void DrawThermometerFace(bool active)

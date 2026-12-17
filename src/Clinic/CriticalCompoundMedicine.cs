@@ -15,6 +15,7 @@ namespace ProbablyStolenDoctor.Clinic
         private const double EpinephrineDuration = 39;
         private double _epinephrineAt = -1, _epinephrineLowPressureSeconds, _epinephrineLowArterialSeconds;
         private double _epinephrinePulseAt = -1;
+        private double _absentArterialPulseAt = -1;
         private double _epinephrineEvidenceChangedAt = -1;
         private bool _epinephrinePulseFelt;
         private int _epinephrineAttempts;
@@ -40,7 +41,10 @@ namespace ProbablyStolenDoctor.Clinic
 
         private bool FreshEpinephrinePulse => _pulseWork <= 0 && _epinephrinePulseAt >= 0 &&
             _time - _epinephrinePulseAt <= EpinephrinePulseLifetime;
-        private bool ObservedArrestForEpinephrine => !_hasPulse && FreshEpinephrinePulse && !_epinephrinePulseFelt;
+        private bool ObservedArrestForEpinephrine => !_hasPulse && _pulseWork<=0 &&
+            (FreshEpinephrinePulse && !_epinephrinePulseFelt || MonitorPulse==false ||
+             MechanicalCpr && _arterialConnected && _monitorChannelPowered && _absentArterialPulseAt>=0 &&
+             _time-_absentArterialPulseAt<=EpinephrinePulseLifetime);
         private bool EpinephrinePressureSupport => _hasPulse && !MechanicalCpr;
         private bool ReadableEpinephrineArterial => _monitorChannelPowered && _arterialConnected && !double.IsNaN(ArtSystolic);
         private bool FreshEpinephrineCuff => FreshHandoverCuff &&
@@ -56,6 +60,7 @@ namespace ProbablyStolenDoctor.Clinic
         {
             _adequateWristPulseAt = -1;
             _epinephrinePulseAt = -1;
+            _absentArterialPulseAt = -1;
             _epinephrineEvidenceChangedAt = _time;
             _epinephrineLowPressureSeconds = _epinephrineLowArterialSeconds = 0;
         }
@@ -102,7 +107,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (_circulationRestoredAt >= 0 && _synchronizedAt < _circulationRestoredAt)
                 return double.IsNaN(observedPressure) ? "Take a fresh pressure after the pulse returns." :
                     "Pressure needs to stay low after the pulse returns.";
-            if (double.IsNaN(observedPressure)) return _hasPulse && (FreshEpinephrinePulse || _synchronizedAt >= 0) ?
+            if (double.IsNaN(observedPressure)) return _hasPulse && (FreshEpinephrinePulse || MonitorPulse==true || _synchronizedAt >= 0) ?
                 BloodPressureCue : "Check the wrist for a pulse.";
             return observedPressure < EpinephrinePressureLimit && EpinephrinePressureSupport ?
                 "Watch for sustained low blood pressure." : "Save epinephrine for severe circulatory failure.";

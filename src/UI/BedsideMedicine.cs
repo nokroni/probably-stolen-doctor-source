@@ -79,12 +79,12 @@ namespace ProbablyStolenDoctor.UI
                 float x = side > 0 ? tip.x+from : tip.x-from-width;
                 Fill(new Rect(x,tip.y+y,width,height),ink);
             }
-            Strip(0,0,10,2,outline);
-            Strip(0,0,10,1,steel);
-            Strip(8,-2,5,5,outline);
-            Strip(9,-1,4,3,fluid);
-            Strip(12,-5,20,11,outline);
-            Strip(13,-4,18,9,barrel);
+            if (!CpImage(6,new Rect(side>0 ? tip.x : tip.x-33,tip.y-8,33,16),flip:side<0))
+            {
+                Strip(0,0,10,2,outline);
+                Strip(12,-5,20,11,outline);
+                Strip(13,-4,18,9,barrel);
+            }
             if (piston > 0) Strip(14,-2,piston,5,fluid);
             Strip(14+piston,-3,3,7,outline);
             Strip(17+piston,-1,15,3,steel);
@@ -157,7 +157,7 @@ namespace ProbablyStolenDoctor.UI
             if (_session.PrintSamples!=null) {
                 ModHelper.SetModData(DoctorMod.ModId,key+".strip",_session.PrintFinding);
                 ModHelper.SetModDataInt(DoctorMod.ModId,key+".strip-at",(int)_session.PrintedAt);
-                ModHelper.SetModData(DoctorMod.ModId,key+".strip-samples",ClinicSession.EncodeStrip(_session.PrintSamples));
+                ClinicCareArchive.WriteLegacyPaper(key,ClinicSession.EncodeStrip(_session.PrintSamples));
             }
             else if (_stripTime>=0)
             {
@@ -167,12 +167,32 @@ namespace ProbablyStolenDoctor.UI
                     var strip = strips[i];
                     if (strip.Kind != CareStripKind.Monitor) continue;
                     ModHelper.SetModDataInt(DoctorMod.ModId,key+".strip-at",(int)strip.Time);
-                    ModHelper.SetModData(DoctorMod.ModId,key+".strip-samples",strip.Paper);
+                    ClinicCareArchive.WriteLegacyPaper(key,strip.Paper);
                     break;
                 }
             }
         }
         private Func<string> _billItems;
+        internal string RecoveryKey { get; set; }
+        internal string RecoveryEncounter { get; set; }
+        internal int RecoveryDate { get; set; }
+        internal bool ReturnAgreed { get; set; }
+        internal int RecentWork
+        {
+            get
+            {
+                int result=0;
+                foreach (var entry in _session.CareJournal.Records)
+                {
+                    if (entry.Kind is CareRecordKind.PoweredCompressions or CareRecordKind.ManualCompressions) return 3;
+                    if (entry.Kind==CareRecordKind.Dressing) result=1;
+                    else if (entry.Kind==CareRecordKind.MedicineDose && !entry.HandedOverWithoutDose && result==0) result=2;
+                }
+                return result;
+            }
+        }
+        private int AidPaid(int fee,int supplies) => RecoveryEncounter!=null && _payer=="Clinic patient" ?
+            ClinicInvoice.PostedGrant(RecoveryKey,RecoveryEncounter,fee,_budget,supplies) : 0;
         public void ConfigureInvoice(int budget,Func<int> expense,Func<string,int> quote=null,string payer=null,Func<string> items=null)
             => ConfigureInvoice(budget,expense,quote,payer,items,0);
 
@@ -285,20 +305,28 @@ namespace ProbablyStolenDoctor.UI
             return _administer?.Invoke(key) ?? DoseResult.Unavailable;
         }
         private bool SpendGraft(BodyPart part) { return Administer(ClinicSession.GraftKey(part)) == DoseResult.Responded; }
+        private int GraftPrice(BodyPart part) => _shopContext && _session.CanTreatPart(part,PartTreatment.Graft)
+            ? _quote?.Invoke(ClinicSession.GraftKey(part)) ?? -1 : -1;
         private BodyPart _dressingSite;
         private PartTreatment _dressingTreatment;
 
         private void DrawDressingChoices(Rect row,string caption,PartTreatment treatment,bool active)
         {
-            string key = ClinicSession.GraftKey(_selectedPart);
-            int price = _shopContext && _session.CanTreatPart(_selectedPart,PartTreatment.Graft) ? _quote?.Invoke(key) ?? -1 : -1;
-            if (price >= 0)
+            int price = GraftPrice(_selectedPart);
+            bool practiceGraft = GraftPractice && _session.CanTreatPart(_selectedPart,PartTreatment.Graft);
+            if (price >= 0 || practiceGraft)
             {
                 float split = row.width * .52f;
                 var graft = new Rect(row.x+split+3,row.y,row.width-split-3,row.height);
                 row.width = split-3;
-                LocalTreatment(graft,Texts.T("Fish skin")+" · "+price,PartTreatment.Graft,active);
-                if (active && graft.Contains(_pointer)) _hoverReason = StockQuote(key);
+                LocalTreatment(graft,Texts.T("Fish skin")+(practiceGraft ? "" : " · "+price),PartTreatment.Graft,active);
+                if (!practiceGraft && active && graft.Contains(_pointer)) _hoverReason = StockQuote(ClinicSession.GraftKey(_selectedPart));
+            }
+            if (GraftPractice)
+            {
+                if (ProcedureControl(row,caption,active,_session.DressingIssue(_selectedPart,treatment,DressingKind.Basic)))
+                    StartDressing(_selectedPart,treatment,DressingKind.Basic);
+                return;
             }
             if (!HasDayOneVisit || _quote == null)
             {
@@ -422,6 +450,7 @@ namespace ProbablyStolenDoctor.UI
             }
             if (site==BodyPart.LeftUpperArm || site==BodyPart.RightUpperArm)
                 DrawCuffOpener(third,enabled);
+            if (ForearmLineVisible) WorkTest(first,CriticalAction.Arterial,enabled);
             if (!_session.ScavengerVisit && !_session.IsCoronaryReferral && (site==BodyPart.LeftForearm || site==BodyPart.RightForearm) &&
                 Control(second,Texts.T("Syringe tray"),enabled && !_session.View.HandsBusy,
                     HasStock("tray") ? null : "Fit the syringe tray.",tone:ControlTone.Treatment))

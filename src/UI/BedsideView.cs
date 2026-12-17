@@ -36,7 +36,8 @@ namespace ProbablyStolenDoctor.UI
         private readonly WaveformTexture _ecgTrace = WaveformTexture.FineSweep(EcgInk, MonitorTraceWidth * 2, EcgTraceHeight * 2);
         private readonly WaveformTexture _plethTrace = WaveformTexture.Live(PlethInk, true, MonitorTraceWidth, PlethTraceHeight);
         private float _canvasScale;
-        private double _lastTraceTime;
+        private double _lastTraceSampleTime;
+        private (bool Ecg, bool Pleth, bool Arterial, bool Capnography) _traceChannels;
         private ClinicSession _traceSession;
         private readonly BedsideAudio _audio;
         private bool _recordsDeskAudio;
@@ -111,6 +112,7 @@ namespace ProbablyStolenDoctor.UI
             {
                 if (_visible && !value)
                 {
+                    ReleaseEnergyDial();
                     _lastClosedFrame = Time.frameCount;
                     _caseLibrary = false;
                     if (_confirmReset) { _confirmReset = false; Paused = _pausedBeforeReset; }
@@ -125,6 +127,8 @@ namespace ProbablyStolenDoctor.UI
                     _stripFromPatientFile = false;
                     _chaseReferralOpen = false;
                     _emptyBedNotice = null;
+                    _showReferralUnlock = false;
+                    if (VacantPreferences) _workArea=WorkArea.Site;
                     if (_sentinelOpen) { _sentinel?.Abort(); _sentinelOpen = _confirmAbort = false; }
                 }
                 if (value != _visible) ClearPaperMotion();
@@ -210,14 +214,18 @@ namespace ProbablyStolenDoctor.UI
                     _manualShockConfirmation = false;
                     _audio.AnimationCue(BedsideAudio.DeviceSwitch);
                 }
-                else _defibOpen = false;
+                else { ReleaseEnergyDial(); _defibOpen = false; }
                 RefreshText();
             }
             else if (CloseAccessoryFace()) { }
             else if (_diagnosisOpen) _diagnosisOpen = false;
             else if (_bodyExamListOpen) _bodyExamListOpen = false;
             else if (_wardChartOpen) CloseWardChart();
+            else if (_dispatchOpen) _dispatchOpen=false;
             else if (_wardKitOpen) _wardKitOpen = false;
+            else if (VacantPreferences) _workArea=_workArea==WorkArea.Shortcuts ? WorkArea.Preferences : WorkArea.Site;
+            else if (Workflow && _workArea == WorkArea.Rescue) ResumeWork();
+            else if (Workflow && _workArea != WorkArea.Site) ChooseArea(WorkArea.Site);
             else if (_sittingAtBedside && _session.View.Stage != ClinicStage.DiedPeacefully) _sittingAtBedside = false;
             else Visible = false;
             FinishPress();
@@ -301,6 +309,7 @@ namespace ProbablyStolenDoctor.UI
             if (Visible)
             {
                 _scene.UseUpright = InteractiveWard;
+                SelectWardInterior();
                 Rect viewport = PatientViewport, crop = PatientProjection;
                 _scene.ViewportAspect = viewport.width*crop.height/(viewport.height*crop.width);
             }
@@ -323,8 +332,29 @@ namespace ProbablyStolenDoctor.UI
             }
             if (Application.isFocused || _pendingPlaytestPressure != _session.ActiveProcedure)
                 _pendingPlaytestPressure = null;
-            // Expiring background input pauses the clock. An untouched pad can wait for the next input.
-            if (hostPaused || (!InputAvailable && (_pendingPlaytestPressure == null || _replayHeld))) CancelLocalProcedure();
+            // Losing focus stops the clock and drops gestures, never the passive
+            // page the player was reading. Confirmations require a fresh click.
+            if (!InputAvailable && _session.ActiveProcedure is { UsesWrap: true } wrap)
+            {
+                // A graft is spent only on fastening. Closing its window here would
+                // discard every turn, unlike a cloth roll with saved layers.
+                _replayHeld = false; _replayPressLabel = null;
+                _procedureWindow.ReleasePointer();
+                _procedureWindow.ClearFastening();
+                wrap.DropWrapGrip();
+            }
+            else if (hostPaused) CancelLocalProcedure();
+            else if (!InputAvailable && (_pendingPlaytestPressure == null || _replayHeld))
+            {
+                if (Workflow && _session.ActiveProcedure == null && !_replayHeld)
+                {
+                    ReleaseEnergyDial();
+                    _defibPadSelected = _defibPadPressed = 0;
+                    _defibPadDragging = _manualShockConfirmation = _confirmEcmoWithdrawal = false;
+                    _quickConfirmExtra = null;
+                }
+                else CancelLocalProcedure();
+            }
             if (!InputAvailable) _session.CancelBodyExam();
             if (_locale != Texts.Locale) { _stylesReady = false; RefreshLocalizedCaptions(); RefreshText(); }
             // Closing the overlay does not stop a patient. Game pause/focus loss is handled by the host and this guard.
@@ -356,7 +386,8 @@ namespace ProbablyStolenDoctor.UI
                 BodyPart activeCuff = _session.ActiveCuffSite;
                 BodyPart cuffSite = activeCuff != BodyPart.None ? activeCuff : _fitted[2] ? _cuffWrappedAt : BodyPart.None;
                 _scene.Update(_session.View, _patientSeed, !_shopContext || HasCriticalDrill || HasDayOneVisit || HasSilvaVisit,
-                    VisualPadProgress(1),VisualPadProgress(2),cuffSite,_session.VisibleLimbLoss,_session.VisibleStumpDressed,WardDefibSocket);
+                    VisualPadProgress(1),VisualPadProgress(2),cuffSite,_session.VisibleLimbLoss,_session.VisibleStumpDressed,
+                    WardDefibSocket,ventilatorRunning:_session.VentilatorRunning);
             }
             SettleCompletedVisit();
             if (_padContactPending && DefibPadsAttached)
@@ -364,14 +395,13 @@ namespace ProbablyStolenDoctor.UI
                 _padContactPending = false;
                 if (Visible) _audio.EquipmentCue(ClinicEventKind.PadsSeated);
             }
-            UpdateBedsideAudio(_session,Visible && advancing,!IsLesson && IsObservedLifeThreat(_session.View));
+            UpdateBedsideAudio(_session,Visible && advancing,!IsLesson && IsObservedLifeThreat(_session));
             if (Visible && advancing && !defibPadsWereAttached && DefibPadsAttached)
             {
                 CloseChestPadPlacement(padsConnected:true);
             }
             _uiRefresh -= dt;
-            // Present on every displayed frame. Fractional clinical ticks let
-            // the acquired strip continue scrolling on high-refresh displays.
+            // The live strip advances with acquired samples, including on high-refresh displays.
             if (Visible) RefreshWaveforms(_session);
             UpdatePaperMotion();
             if (_uiRefresh <= 0 || defibPadsWereAttached != DefibPadsAttached ||
@@ -407,6 +437,7 @@ namespace ProbablyStolenDoctor.UI
 
         private void PresentClinicalEvents(ClinicSession monitor, bool running)
         {
+            _audio.SelectBeatSource(monitor);
             while (monitor.DequeueEvent(out var evt))
             {
                 if (monitor == _session && evt.Kind is ClinicEventKind.CuffReleased or ClinicEventKind.CuffInterrupted)
@@ -426,8 +457,8 @@ namespace ProbablyStolenDoctor.UI
                     _skinPrepStarted = Time.unscaledTime;
                     _audio.EquipmentCue(evt.Kind);
                 }
-                else if (evt.Kind == ClinicEventKind.EcgQrs && monitor.CanHearQrs && monitor.View.Time - evt.Time < .25)
-                    _audio.EcgBeat();
+                else if (evt.Kind is ClinicEventKind.EcgQrs or ClinicEventKind.OpticalBeat)
+                    _audio.MonitorBeat(monitor,evt);
                 else if (evt.Kind == ClinicEventKind.Disposition && monitor.View.Stage == ClinicStage.Failed)
                     _audio.Alert(true);
                 else if (evt.Kind == ClinicEventKind.ExamCompleted && monitor.View.Time - evt.Time < .35 && FilingSurface)
@@ -479,7 +510,8 @@ namespace ProbablyStolenDoctor.UI
             ClearDeviceRecord();
             if (HasSilvaVisit) _session = ClinicSession.CreateSilva(_silvaVisit);
             else if (HasDayOneVisit) _session = ClinicSession.CreateReferral(seed, _admissionTier,doubleDiseaseComplications);
-            else if (ClinicSession.IsGrateSeed(seed)) _session = ClinicSession.CreateReferral(seed,1);
+            else if (ClinicSession.IsGrateSeed(seed) || seed == ClinicSession.RevolutionWoundSeed)
+                _session = ClinicSession.CreateReferral(seed,1);
             else if (CriticalCatalog.IndexForSeed(seed) >= 0)
             {
                 _practiceManual = true;
@@ -493,6 +525,13 @@ namespace ProbablyStolenDoctor.UI
                     ClinicSession.MedicalCaseForSeed(seed) == MedicalCase.Stroke ? 3 :
                     ClinicSession.IsUrgentComplaintSeed(seed) ? 2 : 1);
             else _session = ClinicSession.CreatePractice(seed);
+            if (!HasDayOneVisit && !HasSilvaVisit)
+            {
+                for (int i=1;i<=3;i++)
+                    if (seed==CriticalCatalog.Seed(912000+i,CriticalCatalog.GateCrossfire)) _session.BindBleed(i);
+                if (seed==CriticalCatalog.Seed(912004,18)) _session.BindBleed(3);
+            }
+            _receiptSummary=null;
             ClearPaperMotion();
             _injuriesOnChart = _session.VisibleInjury;
             Paused = false;
@@ -528,12 +567,16 @@ namespace ProbablyStolenDoctor.UI
             NewPatient(seed);
         }
 
-        private static bool IsObservedLifeThreat(ClinicView v)
+        private static bool IsObservedLifeThreat(ClinicSession session)
         {
-            if (v.Stage == ClinicStage.Active) return !String.IsNullOrEmpty(v.ClinicalAlert);
+            var v=session.View;
+            // Compression noise can replace the monitor message. Keep an observed
+            // absent wrist pulse visible until the session invalidates or updates it.
+            if (v.Stage == ClinicStage.Active)
+                return !String.IsNullOrEmpty(v.ClinicalAlert) || v.PulseFinding=="No definite pulse felt";
             if (v.Stage != ClinicStage.Recovery) return false;
             bool lowOxygen = v.OxygenSaturation.Validity == MeasurementValidity.Reliable && v.OxygenSaturation.Age <= 10 && v.OxygenSaturation.Value < 88;
-            bool lowPressure = v.Systolic.Validity == MeasurementValidity.Reliable && v.Systolic.Age <= 30 && v.Systolic.Value < 80;
+            bool lowPressure = session.BedsideWarningSystolic < 80;
             return lowOxygen || lowPressure;
         }
 
@@ -567,12 +610,20 @@ namespace ProbablyStolenDoctor.UI
             string account = HasSilvaVisit ? LessonHistory : HasDayOneVisit ? _witnessAccount :
                 _patientSeed == TraumaPracticeSeed || _patientSeed == DislocationPracticeSeed || _session.IsMedicalReferral || _session.IsCriticalReferral ? v.Complaint : ClinicSession.ReferralHistory(_patientSeed);
             _complaint = Texts.T(account);
-            _pulseFinding = Texts.T(v.PulseFinding ?? "Pulse has not been assessed.");
+            // Recovery invalidates an old wrist finding. A live circulation signal
+            // satisfies that recheck without inventing a manual pulse record.
+            _pulseFinding = v.PulseFinding=="Earlier finding is stale - reassess circulation" &&
+                _session.MonitorPulse.HasValue ? "" : Texts.T(v.PulseFinding ?? "Pulse has not been assessed.");
             _aedAdvice = v.ManualDefibrillator || v.AedAnalyzing || v.DefibCharging || v.ChargedJoules > 0 ||
                 String.IsNullOrEmpty(v.AedAdvice) || v.AedAdvice == "Not analyzed" || v.AedAdvice == "Shock delivered - resume the care cycle"
                     ? "" : Texts.T(v.AedAdvice);
-            _observedCritical = IsObservedLifeThreat(v);
+            _observedCritical = IsObservedLifeThreat(_session);
             string clinicalAlert = v.ClinicalAlert;
+            if (clinicalAlert=="Patient deteriorating. Recheck breathing and pulse." &&
+                (_session.MonitorPulse==false || v.PulseFinding=="No definite pulse felt"))
+                clinicalAlert="Absent pulse";
+            if (v.Stage==ClinicStage.Active && String.IsNullOrEmpty(clinicalAlert) &&
+                v.PulseFinding=="No definite pulse felt") clinicalAlert=v.PulseFinding;
             // Routine recovery guidance does not occupy the alert plate.
             if (v.Stage == ClinicStage.Recovery &&
                 (String.IsNullOrEmpty(clinicalAlert) || clinicalAlert == "Continue support and observation."))
@@ -598,6 +649,7 @@ namespace ProbablyStolenDoctor.UI
             _clock = (sec / 60).ToString("00", CultureInfo.InvariantCulture) + ":" + (sec % 60).ToString("00", CultureInfo.InvariantCulture);
             _phaseAndClock = _phase + "   " + _clock;
             _patientCaption = HasSilvaVisit ? Texts.T("Silva’s training manikin") : HasDayOneVisit ? Texts.T("Intake summary") :
+                GraftPractice ? Texts.T(GraftPracticeTitle) :
                 _session.IsCriticalReferral ? Texts.T(_session.CriticalTitle) :
                 _session.CardiovascularVisit ? Texts.T(ClinicSession.CardiovascularTitle(ClinicSession.CardiovascularIndex(_patientSeed))) :
                 _session.PulmonaryTransferVisit ? Texts.T(ClinicSession.PulmonaryPracticeTitle) :
@@ -642,7 +694,7 @@ namespace ProbablyStolenDoctor.UI
                 _receipt = v.SettlementReady && !_receiptPosted ? Texts.T("Settling the bill…") :
                     _expense != null ? InvoiceBreakdown(
                         v.SettlementReady ? settlement.Fee : 0,supplies,EquipmentCharge,_budget,
-                        _receiptPosted ? settlement.Paid : 0) :
+                        _receiptPosted ? settlement.Paid+AidPaid(settlement.Fee,supplies) : 0) :
                     _receiptPosted ? string.Format(CultureInfo.InvariantCulture,
                     Texts.T("Patient satisfaction {0}/100   ·   Fee paid: {1} Credits"), v.SatisfactionScore, v.FeeCredits) :
                     Texts.T("The receipt shows the payment after handover.");
@@ -720,6 +772,7 @@ namespace ProbablyStolenDoctor.UI
             }
             EnsureStyles();
             LoadIcons();
+            PrepareWorkflow();
             Matrix4x4 previous = GUI.matrix;
             Color oldColor = GUI.color;
             bool enabled = GUI.enabled;
@@ -744,6 +797,7 @@ namespace ProbablyStolenDoctor.UI
             bool blockingPanel = procedureWasOpen || chestPadsWereOpen || trayWasOpen || diagnosisWasOpen ||
                 criticalWasOpen || quickWasOpen || referralWasOpen;
             bool coveredWard = InteractiveWard && blockingPanel;
+            bool dockOpen = WorkPanel;
             bool sentinel = _sentinelOpen && _sentinel != null && _sentinel.Current;
             bool wardChart = !sentinel && _wardChartOpen && InteractiveWard;
             bool currentReview = _reviewJournal == _session.CareJournal;
@@ -757,10 +811,14 @@ namespace ProbablyStolenDoctor.UI
             _thoughtTop = 550;
             _thoughtRight = 796;
             BeginInspection(scale,left,top);
+            if (_turningEnergy && (!_defibOpen || _manualShockConfirmation || !DefibPadsAttached ||
+                GUIUtility.hotControl!=DialId || e.type==EventType.MouseUp)) ReleaseEnergyDial();
             _pointer = new Vector2 { x=(e.mousePosition.x-left)/scale, y=(e.mousePosition.y-top)/scale };
             _hoverReason = null;
             _wardHint.text = "";
             _lessonFocus = null;
+            _highlightDrawn=false;
+            _examLinkVisible=false;
             _roomExamSlip = null;
             GUI.matrix = Matrix4x4.TRS(new Vector3(left,top,0),Quaternion.identity,new Vector3(scale,scale,1));
             if (_caseLibrary)
@@ -799,6 +857,10 @@ namespace ProbablyStolenDoctor.UI
                 GUI.enabled = enabled && !_hostPaused && ControlsAvailable;
                 if (wardReview) DrawWardBehindChart(scale,left,top);
                 bool liveStrip = currentStrip && LiveCare;
+                // File the small animated receipt behind the full tracing. It can
+                // still leave the printer, but never obscures the rate or leads.
+                bool filingBehindStrip=liveStrip && e.type==EventType.Repaint;
+                if (filingBehindStrip) DrawPaperMotion();
                 DrawCareReview(currentStrip && (wardReview || liveStrip));
                 if (liveStrip)
                 {
@@ -806,9 +868,10 @@ namespace ProbablyStolenDoctor.UI
                     bool canAct = GUI.enabled && !Paused && !_confirmReset && !LessonReadyToFile;
                     DrawBedsideFindings(FindingsBesidePanel);
                     DrawCoveredWardVisit(canAct,showSupport:false);
-                    DrawOngoingControls(canAct);
+                    if (Workflow) DrawBedsideFooter(false,canAct,false,true);
+                    else DrawOngoingControls(canAct);
                 }
-                FinishGUI(originalType,previous,oldColor,enabled);
+                FinishGUI(originalType,previous,oldColor,enabled,paperAlreadyDrawn:filingBehindStrip);
                 return;
             }
             if (sentinel && !HasSentinelProcedure)
@@ -856,20 +919,20 @@ namespace ProbablyStolenDoctor.UI
                 FinishGUI(originalType,previous,oldColor,enabled);
                 return;
             }
-            if (blockingPanel || _hostPaused)
+            if (blockingPanel && !dockOpen || _hostPaused)
                 GUI.enabled = false;
             if (_silvaVisit == SilvaEncounter.Farewell && (_sittingAtBedside || !LiveCare))
             {
                 DrawSilvaFarewell();
-                DrawDistressEdges();
+                DrawBedsideLamp(AlertLamp);
                 DrawBedsideFooter(false,!Paused && !_hostPaused && ControlsAvailable,false);
                 FinishGUI(originalType, previous, oldColor, enabled);
                 return;
             }
             bool empty = VacantShopBed;
-            ReadableLabel(new Rect(22,15,empty ? 235 : 320,30), Texts.T(IsLesson ? (_archivedSilvaLesson ? "Workshop archive" : "Silva’s workshop") : _shopContext ? "Resuscitation bed" : "Practice bed"), _title);
+            if (!Workflow) ReadableLabel(new Rect(22,15,empty ? 235 : LiveCare ? 194 : 320,30), Texts.T(IsLesson ? (_archivedSilvaLesson ? "Workshop archive" : "Silva’s workshop") : _shopContext ? "Resuscitation bed" : "Practice bed"), _title);
             bool active = !Paused && !_hostPaused && ControlsAvailable && !_confirmReset && LiveCare && !LessonReadyToFile;
-            if (!empty)
+            if (!empty && !Workflow)
             {
                 _headerAlertCaption.text = String.IsNullOrEmpty(_clinicalAlert) ? _technicalAlert : _clinicalAlert;
                 bool hasHeaderAlert = !String.IsNullOrEmpty(_headerAlertCaption.text);
@@ -881,7 +944,8 @@ namespace ProbablyStolenDoctor.UI
                     DrawAlertPlate(header,_headerAlertCaption.text,_observedCritical);
                 }
             }
-            if (!empty && !HasSilvaVisit && _fitted[7] && (_shopContext || _session.Disposition == VisitDisposition.Unknown))
+            if (!empty && !HasSilvaVisit && _fitted[7] && !(Workflow && _session.View.CprActive) &&
+                (_shopContext || _session.Disposition == VisitDisposition.Unknown))
                 DrawPowerSummary(InteractiveWard ? 59 : 16,DoctorKit.Station,_stationPower,_stationCapacity,
                     InteractiveWard ? 438 : 1011,false);
             if (!coveredWard && !_shopContext && _session.Disposition != VisitDisposition.Unknown)
@@ -893,7 +957,12 @@ namespace ProbablyStolenDoctor.UI
                 Control(InteractiveWard ? new Rect(548,58,205,36) : new Rect(1006,11,205,36),
                     Texts.T(_practiceManual ? "Borrow AED" : "Borrow manual defib"),!_confirmReset))
                 SelectPracticeMachine(!_practiceManual);
-            if (!coveredWard && !devicePopupWasOpen && !(empty && _wardKitOpen) &&
+            if (empty && _dispatchOpen && InteractiveWard && _pairDay==0 && _offers.Count==0)
+            {
+                _dispatchOpen=false;
+                _showReferralUnlock=true;
+            }
+            if (!coveredWard && !devicePopupWasOpen && !(Workflow && AccessoryAtSite) && !(empty && (_wardKitOpen || _dispatchOpen)) &&
                 Button(InteractiveWard ? new Rect(755,12,43,33) : new Rect(1221,12,43,33), _close,true))
             {
                 if (FailedCriticalDrill) EndCriticalDrill();
@@ -902,12 +971,20 @@ namespace ProbablyStolenDoctor.UI
                 return;
             }
 
+            if (empty && _dispatchOpen && !coveredWard)
+            {
+                DrawReferralBoard();
+                FinishGUI(originalType,previous,oldColor,enabled);
+                return;
+            }
+            if (!empty) _dispatchOpen=false;
             Rect portrait = WardUpright && !empty ? UprightPatientArea :
                 InteractiveWard && !empty ? WardPatientArea : RoomBedside && !empty ? RoomPatientArea : PatientImageRect;
+            bool settledWard = !empty && InteractiveWard && !HasSilvaVisit && _session.View.SettlementReady;
             bool wardDevices = !empty && !_session.View.SettlementReady && InteractiveWard;
             bool examSlipUnderControls = InteractiveWard && !empty && !coveredWard && !LessonReadyToFile &&
                 e.type == EventType.Repaint && _movingPaper?.Kind == ChartFilingKind.Exam;
-            DrawPatientBed(empty,active && !chestPadsWereOpen,wardDevices,coveredWard,examSlipUnderControls);
+            DrawPatientBed(empty,active && !chestPadsWereOpen,wardDevices,coveredWard,examSlipUnderControls,dockOpen);
             _roomExamSlip = null;
             string beforeMonitorHover = _hoverReason;
             DrawBedsideMonitor();
@@ -919,38 +996,15 @@ namespace ProbablyStolenDoctor.UI
                 FinishGUI(originalType,previous,oldColor,enabled);
                 return;
             }
-            if (!coveredWard && (wardDevices || empty && InteractiveWard))
-                DrawWardMonitorTarget(active && !devicePopupWasOpen && !chestPadsWereOpen && !_wardChartOpen && !_session.PowerNeedsIsolation);
-            if (!empty && !coveredWard) DrawVisitControls(active && !chestPadsWereOpen);
+            if ((!coveredWard || dockOpen) && (wardDevices || empty && InteractiveWard))
+                DrawWardMonitorTarget(active && (dockOpen || !devicePopupWasOpen) && !chestPadsWereOpen && !_wardChartOpen && !_session.PowerNeedsIsolation);
+            if (!empty && !coveredWard && !settledWard) DrawVisitControls(active && !chestPadsWereOpen);
             if (empty && !coveredWard)
             {
                 DrawCalendarPrep();
-                if (!InteractiveWard) DrawMountedKit();
-                else if (_wardKitOpen)
-                {
-                    DrawMountedKit();
-                    if (Control(new Rect(1096,466,161,27),Texts.T("Close"),true)) _wardKitOpen = false;
-                }
-                else if (WardRackCabinet(!_hostPaused && ControlsAvailable && !quickWasOpen))
-                {
-                    _wardKitOpen = true;
-                    if (PhysicalEquipment && DoctorRack.Tier >= 2) ReadReferralStock();
-                }
-                DrawDispatch();
-                DrawReferralReadiness();
-                DrawSilvaArchiveLessons();
-                // R1: no S-17 control before Silva's note is in hand. An affected shopkeeper keeps the maintenance
-                // chart alone under its own label, in the same slot; the other header controls never move.
-                var s17 = DoctorHost.SentinelAccess;
-                if (s17 != DoctorHost.S17Access.Hidden &&
-                    Control(InteractiveWard ? new Rect(39,155,348,38) : new Rect(728,13,238,33),
-                        Texts.T(s17 == DoctorHost.S17Access.Clinic ? "S-17  /  Sentinel clinic" : "Shopkeeper chart"),true))
-                {
-                    if (s17 == DoctorHost.S17Access.ShopkeeperChart) _chartPage = 1;
-                    OpenSentinel();
-                }
-                if (Control(InteractiveWard ? new Rect(39,199,348,38) : new Rect(977,13,222,33),Texts.T("Recent cases"),true)) OpenRecentReports();
-                DrawQuickPinOpening(true);
+                bool available=!_hostPaused && ControlsAvailable && !quickWasOpen;
+                if (VacantPreferences) DrawWorkPreferences(available);
+                else DrawVacantActions(available);
             }
             if (empty)
             {
@@ -965,14 +1019,15 @@ namespace ProbablyStolenDoctor.UI
                 FinishGUI(originalType, previous, oldColor, enabled);
                 return;
             }
-            if (!wardDevices && !HasSilvaVisit) Frame(new Rect(808,506,461,96));
-            if (!devicePopupWasOpen && !coveredWard)
+            if (!InteractiveWard && !HasSilvaVisit) Frame(new Rect(808,506,461,96));
+            if (!devicePopupWasOpen && !coveredWard && !settledWard)
             {
                 if (!HasSilvaVisit && ShowsInstrumentRail && !_session.View.SettlementReady) DrawCriticalRail(active);
                 DrawOperations(active && !_session.PowerNeedsIsolation);
-                if (!HasSilvaVisit && LiveCare) DrawQuickCareRail(active && !_session.PowerNeedsIsolation);
+                if (WorkBleedAtSite) DrawWorkBleedAction(active);
+                else if (!HasSilvaVisit && LiveCare && ContextualQuickCare()) DrawQuickCareRail(active && !_session.PowerNeedsIsolation);
             }
-            if (!coveredWard) DrawChartAndPower(active,criticalWasOpen || trayWasOpen || diagnosisWasOpen || quickWasOpen ||
+            if (!coveredWard && !dockOpen) DrawChartAndPower(active,criticalWasOpen || trayWasOpen || diagnosisWasOpen || quickWasOpen ||
                 referralWasOpen || devicePopupWasOpen || _confirmReset);
             if (!coveredWard && !_shopContext && _session.View.Stage == ClinicStage.AwaitingAdmission && !_confirmReset)
                 DrawQuickPinOpening(false);
@@ -987,20 +1042,21 @@ namespace ProbablyStolenDoctor.UI
             }
             if (!criticalWasOpen && !procedureWasOpen && !trayWasOpen && !quickWasOpen && !_confirmReset)
             {
-                if (defibWasOpen) DrawDefibrillatorPopup(active);
-                else if (compressorWasOpen) DrawCompressorPopup(active);
+                if (defibWasOpen && _defibOpen) DrawDefibrillatorPopup(active);
+                else if (compressorWasOpen && _compressorOpen) DrawCompressorPopup(active);
+                if (dockOpen && (_defibOpen || _compressorOpen)) DrawRescueFinding();
             }
             if (FailedCriticalDrill) DrawFailedCriticalDrill(!_hostPaused && ControlsAvailable && GUI.enabled);
             DrawShockResponse(portrait);
             if (IsLesson) DrawLessonDialogue();
-            DrawDistressEdges();
+            if (!Workflow) DrawBedsideLamp(AlertLamp);
             DrawAnatomyFigure();
             if (!criticalWasOpen && !trayWasOpen && !procedureWasOpen && !quickWasOpen && !devicePopupWasOpen && !_confirmReset)
                 DrawExamReport(active);
-            if (criticalWasOpen || trayWasOpen || diagnosisWasOpen || procedureWasOpen || quickWasOpen || referralWasOpen || _confirmReset) _drawingElements?.Clear();
+            if (!dockOpen && (criticalWasOpen || trayWasOpen || diagnosisWasOpen || procedureWasOpen || quickWasOpen || referralWasOpen || _confirmReset)) _drawingElements?.Clear();
             bool previousEnabled = GUI.enabled;
             bool paperBehindProcedure = false;
-            if (criticalWasOpen)
+            if (criticalWasOpen && _criticalOpen)
             {
                 GUI.enabled = enabled && !_hostPaused && !Paused && ControlsAvailable;
                 DrawCriticalPanel(active);
@@ -1027,6 +1083,7 @@ namespace ProbablyStolenDoctor.UI
                 if (paperBehindProcedure) DrawPaperMotion();
                 BodyPart site = displayedProcedure.Part;
                 Vector2? wardSite = InteractiveWard && TryProjectPatientSite(site,out var anchor) ? anchor : (Vector2?)null;
+                _procedureWindow.HideGuidance = WorkFlag(HideGuidance);
                 if (_procedureWindow.Draw(_session,_pointer,PartName(site),_title,_label,_small,_button,
                     ProcedureButton,DrawBedsideText,
                     _drawingElements != null ? (Action<Rect,string,string,bool>)Observe : null,DrawPressureDressingOptions,wardSite,
@@ -1054,7 +1111,7 @@ namespace ProbablyStolenDoctor.UI
             GUI.enabled = enabled && !_hostPaused && ControlsAvailable;
             if (coveredWard && !procedureWasOpen && !chestPadsWereOpen)
                 DrawCoveredWardVisit(active);
-            if (trayWasOpen || diagnosisWasOpen || quickWasOpen || referralWasOpen)
+            if (trayWasOpen || diagnosisWasOpen || quickWasOpen && !dockOpen || referralWasOpen && !Workflow)
                 DrawBedsideFindings(FindingsBesidePanel);
             else if (!procedureWasOpen)
                 DrawBedsideFindings();
@@ -1130,6 +1187,23 @@ namespace ProbablyStolenDoctor.UI
                 if (e.type == EventType.Repaint && !paperAlreadyDrawn) DrawPaperMotion();
                 GUI.enabled = enabled;
                 DrawHandbookKey();
+            }
+            if (Workflow && !_confirmReset)
+            {
+                GUI.enabled = enabled && !_hostPaused && ControlsAvailable;
+                bool active = GUI.enabled && !Paused;
+                if (!_handbookOpen && !_wardChartOpen && !CareReviewOpen && _session.ActiveProcedure==null &&
+                    !_chestPadsOpen && !_trayOpen && !_diagnosisOpen && !_chaseReferralOpen)
+                {
+                    DrawWorkflowHeader(active);
+                    DrawWorkClocks();
+                    if (!_session.PowerNeedsIsolation) DrawWorkTabs(active);
+                }
+                else if (!_session.PowerNeedsIsolation)
+                {
+                    if (_chestPadsOpen) DrawWorkVitals();
+                    DrawRescueKey(active);
+                }
             }
             if (_drawingElements != null) { _finishedElements = _drawingElements.ToArray(); _drawingElements = null; }
             GUI.matrix = previous; GUI.color = oldColor; GUI.enabled = enabled;
@@ -1251,6 +1325,38 @@ namespace ProbablyStolenDoctor.UI
                 Fill(new Rect(plate.x,plate.y+1,3,plate.height-2),accent);
             }
             ReadableLabel(StatusPlateTextBounds(plate),text,style);
+        }
+
+        private void DrawVacantActions(bool available)
+        {
+            if (!InteractiveWard || _wardKitOpen) DrawMountedKit();
+            else if (WardRackCabinet(available))
+            {
+                _wardKitOpen = true;
+                if (PhysicalEquipment && DoctorRack.Tier >= 2) ReadReferralStock();
+            }
+            DrawDispatch();
+            DrawReferralReadiness();
+            DrawSilvaArchiveLessons();
+            // No S-17 control until Silva's note arrives. The shopkeeper chart uses its slot.
+            var s17 = DoctorHost.SentinelAccess;
+            if (s17 != DoctorHost.S17Access.Hidden &&
+                Control(InteractiveWard ? new Rect(20,149,190,38) : new Rect(728,13,238,33),
+                    Texts.T(s17 == DoctorHost.S17Access.Clinic ? "S-17  /  Sentinel clinic" : "Shopkeeper chart"),true))
+            {
+                if (s17 == DoctorHost.S17Access.ShopkeeperChart) _chartPage = 1;
+                OpenSentinel();
+            }
+            var recent=!InteractiveWard ? new Rect(977,13,222,33) :
+                s17==DoctorHost.S17Access.Hidden ? new Rect(20,149,400,38) : new Rect(216,149,204,38);
+            if (Control(recent,Texts.T("Recent cases"),true)) OpenRecentReports();
+            if (InteractiveWard && Control(new Rect(20,192,190,38),Texts.T("Shortcuts"),available))
+            {
+                _wardKitOpen=false;
+                LoadWorkSettings();
+                ChooseArea(WorkArea.Preferences);
+            }
+            DrawQuickPinOpening(true);
         }
 
         private void DrawPowerSummary(float y, string id, double charge, int capacity, float x=22, bool modules=true, float height=26)
@@ -1397,7 +1503,7 @@ namespace ProbablyStolenDoctor.UI
         private bool DrawBedsideButton(Rect rect,GUIContent content,GUIStyle style,ControlTone? tone = ControlTone.Navigation)
         {
             bool textFace = tone.HasValue && HasTextButtonFace(content.text);
-            if (textFace) DrawControlFace(rect,tone.Value,GUI.enabled,_pointer);
+            if (textFace) DrawControlFace(rect,tone.Value,GUI.enabled,_pointer,workflow:Workflow);
             bool roomInk = style == _button || style == _readyHandover || style == _stopKeyStyle ||
                 style == _roomRailKey || style == _roomDeviceKey || style == _diagnosisButton || style == _quickUtilityButton;
             if (roomInk && GUI.enabled && Event.current.type == EventType.Repaint &&
@@ -1446,7 +1552,7 @@ namespace ProbablyStolenDoctor.UI
         {
             Observe(rect,"button",caption,false);
             string label = visibleCaption ?? caption;
-            if (HasTextButtonFace(label)) DrawControlFace(rect,tone,false,_pointer);
+            if (HasTextButtonFace(label)) DrawControlFace(rect,tone,false,_pointer,workflow:Workflow);
             if (equipmentIssue != null)
             {
                 if (hardware || equipmentIssue == NeedCell) MissingEquipment(rect,equipmentIssue);
@@ -1454,6 +1560,12 @@ namespace ProbablyStolenDoctor.UI
                 {
                     DrawPrerequisiteLock(rect);
                     if (rect.Contains(_pointer)) _hoverReason = equipmentIssue;
+                }
+                if (Workflow && GUI.enabled && rect.Contains(_pointer))
+                {
+                    _hoverReason=WorkIssue(equipmentIssue);
+                    if (Event.current.type==EventType.MouseDown && Event.current.button==0)
+                        WorkNotice(_hoverReason,6);
                 }
                 rect.x += 20; rect.width -= 22;
             }
@@ -1499,24 +1611,30 @@ namespace ProbablyStolenDoctor.UI
 
         private void RefreshWaveforms(ClinicSession monitor)
         {
-            if (_traceSession == monitor && _lastTraceTime == monitor.WaveformTime) return;
+            var view = monitor.View;
+            var channels = (Ecg:view.EcgConnected,Pleth:view.OximeterConnected,
+                Arterial:monitor.ArtConnected,Capnography:monitor.CapnographyConnected);
+            if (_traceSession == monitor && _lastTraceSampleTime == view.Time && _traceChannels == channels) return;
             _traceSession = monitor;
-            monitor.FillSweepWaveforms(_ecg, _pleth);
-            if (monitor.ArtConnected)
+            _traceChannels = channels;
+            _lastTraceSampleTime = view.Time;
+            if (channels.Ecg || channels.Pleth) monitor.FillSweepWaveforms(_ecg, _pleth);
+            if (channels.Ecg) _ecgTrace.Update(_ecg);
+            else _ecgTrace.ClearSignal();
+            if (channels.Pleth) _plethTrace.Update(_pleth);
+            else _plethTrace.ClearSignal();
+            if (channels.Arterial)
             {
                 monitor.FillCriticalSweep(_auxSamples,true);
                 _arterialTrace.Update(_auxSamples);
             }
             else _arterialTrace.ClearSignal();
-            if (monitor.CapnographyConnected)
+            if (channels.Capnography)
             {
                 monitor.FillCriticalSweep(_capnogramSamples,false);
                 _co2Trace.Update(_capnogramSamples);
             }
             else _co2Trace.ClearSignal();
-            _ecgTrace.Update(_ecg);
-            _plethTrace.Update(_pleth);
-            _lastTraceTime = monitor.WaveformTime;
         }
 
         private void DrawSignal(Rect rect, string label, WaveformTexture trace, string equipmentIssue = null,
@@ -1590,6 +1708,7 @@ namespace ProbablyStolenDoctor.UI
             private readonly Color32 _ink;
             private readonly bool _pleth;
             private readonly bool _fineSweep;
+            private float _stroke;
             private readonly bool _fillBelow;
             public bool Pixelated { get; }
             public bool HasSignal { get; private set; }
@@ -1678,6 +1797,10 @@ namespace ProbablyStolenDoctor.UI
 
             private void RasterFine(double[] samples,int offset,int count,float rowsPerMillivolt)
             {
+                // Keep the same samples and centers. Add ink only on enlarged, calibrated
+                // paper so a one-pixel rule cannot swallow a small deflection on a 4K screen.
+                _stroke = _fineSweep ? 1.42f : rowsPerMillivolt > 0
+                    ? Math.Min(2.04f,1.02f+rowsPerMillivolt*.0048f) : .96f;
                 float baseline = (_height - 1) * .5f;
                 float gain = rowsPerMillivolt > 0 ? rowsPerMillivolt : (_height - 1) * .45f;
                 float previousX = 0, previousY = 0;
@@ -1733,15 +1856,13 @@ namespace ProbablyStolenDoctor.UI
 
             private void CoverAt(int major,float minor,bool steep)
             {
-                // The live strip has twice the texture resolution of the device face.
-                // A slightly wider live stroke remains visible when the glass is scaled down.
-                float width = _fineSweep ? 1.42f : .96f;
                 int center = Mathf.RoundToInt(minor);
-                for (int n=center-1; n<=center+1; n++)
+                int reach = _stroke>1.5f ? 2 : 1;
+                for (int n=center-reach; n<=center+reach; n++)
                 {
                     int x = steep ? n : major, y = steep ? major : n;
                     if (x < 0 || y < 0 || x >= _width || y >= _height) continue;
-                    byte alpha = (byte)Mathf.RoundToInt(Mathf.Clamp01(width-Math.Abs(n-minor))*_ink.a);
+                    byte alpha = (byte)Mathf.RoundToInt(Mathf.Clamp01(_stroke-Math.Abs(n-minor))*_ink.a);
                     int pixel = y * _width + x;
                     if (alpha > _pixels[pixel].a) _pixels[pixel] = new Color32 { r = _ink.r, g = _ink.g, b = _ink.b, a = alpha };
                 }
@@ -1756,6 +1877,7 @@ namespace ProbablyStolenDoctor.UI
 
         private static void Fill(Rect rect, Color color)
         {
+            if (Event.current.type != EventType.Repaint) return;
             Color previous = GUI.color;
             GUI.color = color;
             GUI.DrawTexture(rect, Texture2D.whiteTexture);
@@ -1772,6 +1894,7 @@ namespace ProbablyStolenDoctor.UI
             _ownsFont = _font == null;
             if (_ownsFont) _font = Font.CreateDynamicFontFromOSFont(_locale == "ja"
                 ? new[] { "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo" }
+                : _locale == "ko" ? new[] { "Malgun Gothic", "Noto Sans CJK KR", "Apple SD Gothic Neo" }
                 : _chinese ? new[] { "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "SimHei" }
                 : new[] { "Noto Sans Medium", "Noto Sans", "Arial" }, 20);
             _typography.FallbackFont = _font;
@@ -1876,8 +1999,10 @@ namespace ProbablyStolenDoctor.UI
         {
             if (_disposed) return;
             _disposed = true;
+            ReleaseEnergyDial();
             CancelLocalProcedure();
             _procedureWindow.Dispose();
+            _supportLines?.Dispose();
             _audio.Dispose();
             if (_filingPaperTexture != null) UnityEngine.Object.Destroy(_filingPaperTexture);
             _scene.Dispose();
@@ -1888,7 +2013,7 @@ namespace ProbablyStolenDoctor.UI
             _morningFileTrace?.Dispose();
             ReleaseReviewStripTextures();
             ReleaseCriticalTextures();
-            if (_distressEdges != null) UnityEngine.Object.Destroy(_distressEdges);
+
             if (_ownsFont && _font != null) UnityEngine.Object.Destroy(_font);
         }
     }

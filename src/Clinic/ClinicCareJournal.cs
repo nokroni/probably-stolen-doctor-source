@@ -36,7 +36,8 @@ namespace ProbablyStolenDoctor.Clinic
         DefibBlocked, SyncRequested, SyncInterrupted, MedicineDose, ProcedureInterrupted, ShockComplication,
         PulseReviewWindow, RhythmStrip = 80, PatrolWitness = 81, ExposureBadge = 82, AudibleAlarm = 83,
         ProcedureCompleted = 84, WorkingDiagnosis = 85, ShockNoConversion = 86, BagMaskSupport = 87, Rest = 88,
-        RedTagFluidTradeoff = 89, UnsafeCare = 90, PulmonaryCare = 91, EcmoSupport = 92, CardiovascularCare = 93
+        RedTagFluidTradeoff = 89, UnsafeCare = 90, PulmonaryCare = 91, EcmoSupport = 92, CardiovascularCare = 93,
+        TemperatureReading = 94, ThermalCare = 95
     }
 
     internal readonly struct CareRecord
@@ -198,7 +199,8 @@ namespace ProbablyStolenDoctor.Clinic
             CareRecordKind.BodyExam => ChartFilingKind.Exam,
             CareRecordKind.PulseCheck or CareRecordKind.CuffReading when record.Validity == MeasurementValidity.Reliable =>
                 ChartFilingKind.Observation,
-            CareRecordKind.DigitFlow or CareRecordKind.WorkOrderComparison => ChartFilingKind.Observation,
+            CareRecordKind.DigitFlow or CareRecordKind.WorkOrderComparison or CareRecordKind.TemperatureReading =>
+                ChartFilingKind.Observation,
             CareRecordKind.FingerConsent or CareRecordKind.PatrolWitness => ChartFilingKind.History,
             CareRecordKind.ExposureBadge when record.Value != (int)ExposureBadgeHandoff.Unread => ChartFilingKind.Exposure,
             CareRecordKind.WorkingDiagnosis => ChartFilingKind.Diagnosis,
@@ -208,7 +210,7 @@ namespace ProbablyStolenDoctor.Clinic
                 CareRecordKind.ShockDelivery or CareRecordKind.CoreCapture or CareRecordKind.CoreSeal or
                 CareRecordKind.FingerSeated or CareRecordKind.DebrisRemoval or CareRecordKind.Pressure or
                 CareRecordKind.ManualCompressions or CareRecordKind.PoweredCompressions or CareRecordKind.Ventilation or
-                CareRecordKind.BagMaskSupport or CareRecordKind.Rest => ChartFilingKind.Treatment,
+            CareRecordKind.BagMaskSupport or CareRecordKind.Rest or CareRecordKind.ThermalCare => ChartFilingKind.Treatment,
             CareRecordKind.WorkOrderReport => ChartFilingKind.Handover,
             CareRecordKind.Disposition when record.Value != (int)VisitDisposition.Death => ChartFilingKind.Handover,
             _ => null
@@ -322,6 +324,9 @@ namespace ProbablyStolenDoctor.Clinic
                 else if (fields.Length != 7 || type == CareRecordKind.ProcedureCompleted && site == (int)BodyPart.None)
                     return null;
                 if (!ValidDecision(type,ordinal,value,secondaryValue)) return null;
+                if (type == CareRecordKind.TemperatureReading &&
+                    (validity != (int)MeasurementValidity.Reliable || !(value > 0 && value < 100))) return null;
+                if (type == CareRecordKind.ThermalCare && value != 0 && value != 1) return null;
                 if (type == CareRecordKind.RhythmStrip && value != (int)CareStripKind.Monitor && value != (int)CareStripKind.TwelveLead) return null;
                 if (type == CareRecordKind.BagMaskSupport &&
                     (site != (int)BodyPart.Head || !(secondaryValue > 0) || secondaryValue > time)) return null;

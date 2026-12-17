@@ -12,12 +12,15 @@ namespace ProbablyStolenDoctor.UI
                 DrawTamponadeCare(rect,active);
                 return;
             }
+            // A disabled treatment name gives away the case just as readily
+            // as an enabled one. Keep rescue and complication controls separate.
             if (!_session.CoronaryTreatmentLicensed || _session.CoronaryReperfused) return;
             if (_session.CoronaryTreatmentRunning)
             {
                 ReadableLabel(rect,Texts.T("Reperfusion underway. Keep the ECG connected."),_small);
                 return;
             }
+            if (_session.PrintAge < 0) return;
             const CriticalAction action = CriticalAction.Reperfuse;
             string issue = CriticalEquipmentIssue(action) ?? _session.CriticalActionIssue(action,_selectedPart) ??
                 EquipmentIssue(ClinicalAction.ChargeDefibrillator);
@@ -54,7 +57,8 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawCoronaryForearm(Rect rect, bool active)
         {
-            bool showHeparin = _session.CoronaryTreatmentLicensed && !_session.CoronaryReperfused && !_session.CoronaryTreatmentRunning;
+            bool showHeparin = _session.PrintAge >= 0 && _session.CoronaryTreatmentLicensed &&
+                !_session.CoronaryReperfused && !_session.CoronaryTreatmentRunning;
             bool showBlueBlood = _session.ShowCoronaryBlueBlood;
             bool showPulseLift = _session.ShowSlowCoronaryPulseLift;
             Rect adjunct = rect;

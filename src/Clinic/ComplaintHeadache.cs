@@ -90,15 +90,15 @@ namespace ProbablyStolenDoctor.Clinic
             if (UrgentComplaintVisit)
             {
                 double callScore = 25 * Clamp((85 - _medbayCalledAt) / 65, 0, 1);
-                int score = 70 + (int)Math.Round(callScore);
-                SetReviewedSatisfaction(score,SatisfactionReason.UrgentReferralMaximum,
-                    score < 95 ? SatisfactionReason.TransferRequestDelayed : SatisfactionReason.None);
+                int score = 75 + (int)Math.Round(callScore);
+                SetReviewedSatisfaction(score,
+                    score < 100 ? SatisfactionReason.TransferRequestDelayed : SatisfactionReason.None);
                 _view.SettlementNote = _headacheHistoryTaken ?
                     "Medbay received the report of sudden severe headache." :
                     "Medbay received the speech and arm findings.";
                 return;
             }
-            SetReviewedSatisfaction(90,SatisfactionReason.FixedDischarge);
+            SetReviewedSatisfaction(100);
             _view.SettlementNote = "The headache eased after rest and reassessment.";
         }
     }

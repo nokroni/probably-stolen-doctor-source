@@ -12,7 +12,8 @@
   "locales": [
     "en",
     "zh",
-    "ja"
+    "ja",
+    "ko"
   ],
   "item": {
     "id": "probably_stolen_doctor_silva_archive_card",
@@ -68,7 +69,8 @@
             "zh": "医疗舱档案  /  S-17",
             "ja": "メドベイ資料室 / S-17"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_silva_archive_card_letterhead"
         },
         {
           "type": "text",
@@ -88,7 +90,8 @@
             "zh": "第二联",
             "ja": "第 2 炭素"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_silva_archive_card_heading"
         },
         {
           "type": "text",
@@ -108,7 +111,8 @@
             "zh": "诊断：哨兵崩溃综合征。调节器试用中断。床旁记录只写到 01:40 转舱为止，不过记录仪整夜都没停。02:25，波形又变了一次。",
             "ja": "Sentinel Collapse Disorder。レギュレーター試行中断。ベッドサイドチャートは転送 01:40 で終了。レコーダーは夜通し走った。トレースは 02:25 で再び変化した。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_silva_archive_card_paragraph_one"
         },
         {
           "type": "text",
@@ -128,7 +132,8 @@
             "zh": "本档缺术后观察簿。",
             "ja": "このファイルから回復ログが欠落している。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_silva_archive_card_paragraph_two"
         },
         {
           "type": "text",
@@ -148,7 +153,8 @@
             "zh": "01:40 · 02:25 ——她转舱时，是我们签的字。后来谁去看过她？",
             "ja": "01:40 · 02:25 — 私たちは転送を署名した。その後彼女を誰が確認した？"
           },
-          "color": "#23408e"
+          "color": "#23408e",
+          "loc": "paper_silva_archive_card_margin_note"
         }
       ]
     }

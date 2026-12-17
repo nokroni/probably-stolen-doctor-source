@@ -39,7 +39,7 @@ namespace ProbablyStolenDoctor.Clinic
                 if (ManualCompressionsAvailable)
                 {
                     if (_pulseWork > 0) return "Give the wrist check a moment.";
-                    if (_pulseMeasuredAt < 0) return "Check the wrist for a pulse.";
+                    if (!PulseAssessed) return "Check the wrist for a pulse.";
                     if (!_view.CprActive) return "No pulse felt. Start CPR at the chest.";
                 }
                 if (!_view.EcgConnected) return "Attach the ECG at the chest.";
@@ -64,16 +64,21 @@ namespace ProbablyStolenDoctor.Clinic
         internal BodyPart ExaminedFragmentSite => IsCriticalAlive && _criticalExam >= 0 && FragmentNeedsBrace &&
             (!SecondWorkOrderVisit || WorkOrderThighObserved) ? FragmentSite : BodyPart.None;
 
+        internal BodyPart ExaminedSource => IsCriticalAlive && _criticalExam>=0 && _critical!=null ?
+            _critical.Site : BodyPart.None;
+
         internal CriticalAction? LocalProcedure(BodyPart site)
         {
             if (!IsCriticalAlive || PowerNeedsIsolation || _criticalExam < 0) return null;
             if (HasMovingProbe && site == BodyPart.RightHand && FaultAffectsOptics) return CriticalAction.ReseatProbe;
             if (site != BodyPart.None && site == ExaminedFragmentSite) return CriticalAction.SecureFragment;
             if (site != _critical.Site) return null;
+            // A damaged airway insert may need both actions. The order is the same
+            // as CriticalCauseIssue so that the highlighted site has the stated control.
+            if (CriticalHas(Care.Circuit) && !_circuitServiced) return CriticalAction.ServiceCircuit;
             if (CriticalHas(Care.Implant) && !_portReviewed) return CriticalAction.ReviewPort;
             if (Overdose && !_exposureChecked) return CriticalAction.InspectExposure;
             if (CriticalHas(Care.Radiation) && !_thermalCare) return CriticalAction.IsolateExposure;
-            if (CriticalHas(Care.Circuit) && !_circuitServiced) return CriticalAction.ServiceCircuit;
             return null;
         }
         private bool PenetratingWound { get { return Ramp || RodTrauma || IsCriticalReferral && _critical.Title == "Split loading pallet"; } }
@@ -113,6 +118,8 @@ namespace ProbablyStolenDoctor.Clinic
         private bool _ventRunning, _arterialConnected, _scanAtSource, _chemSampled, _glucoseRechecked;
         private double _responseAt = -1, _lastPrint = -1, _scanTime = -1, _glucoseTime = -1;
         private double _machineEnd, _pumpEnd, _bloodEnd, _repairEnd;
+        internal BodyPart PumpSite { get; private set; }
+        internal BodyPart BloodSite { get; private set; }
         private double _printChangedAt = -1;
         private CriticalAction _machine;
         private BodyPart _scanSite;
@@ -143,8 +150,8 @@ namespace ProbablyStolenDoctor.Clinic
         public bool VentilatorRunning => _ventRunning && !IsTerminal;
         public bool ArtConnected { get { return _arterialConnected; } }
         public bool CrewBooked { get { return _criticalCrew >= 0; } }
-        public int CriticalCrewSeconds { get { return CrewBooked ? Math.Max(0,(int)Math.Ceiling((OneRideVisit ? RideWait : CrewWait) - (_time - _criticalCrew))) : 0; } }
-        internal bool StaffedTakeoverOffered => !_view.CanHandover && (ComplicationCrewReady || InfarctStaffedTakeoverReady ||
+        public int CriticalCrewSeconds { get { return CrewBooked ? Math.Max(0,(int)Math.Ceiling((OneRideVisit ? RideWait : PriorityBleedCall ? 10 : CrewWait) - (_time - _criticalCrew))) : 0; } }
+        internal bool StaffedTakeoverOffered => !_view.CanHandover && (BleedInProgress ? BleedCanTransfer : ComplicationCrewReady || InfarctStaffedTakeoverReady ||
             PneumothoraxTakeoverReady ||
             IsCriticalAlive && !ElectricInjury && CrewBooked && CriticalCrewSeconds == 0 &&
             (CriticalCatalog.AllowsStaffedTakeover(_criticalIndex) || OneRideStaffedTakeoverReady || EcmoChestTakeoverReady ||
@@ -160,13 +167,13 @@ namespace ProbablyStolenDoctor.Clinic
             bool supported = ComplicationSupportReady || _time - _lastEstablishedCompression <= takeoverCompressionGrace ||
                 BagMaskDelivering || _ventRunning && BreathReachesPatient || EcmoCirculationSupported || EcmoRunning && _hasPulse;
             bool ecmoChest = EcmoChestTakeoverReady;
-            bool qualify = OneRideStaffedTakeoverReady || ecmoChest || PneumothoraxTakeoverReady ||
+            bool qualify = BleedCanTransfer || OneRideStaffedTakeoverReady || ecmoChest || PneumothoraxTakeoverReady ||
                 PlatformCrewTakeoverReady || PotassiumCrewTakeoverReady || assessed && supported;
-            SetReviewedSatisfaction(qualify ? 65 : 0,SatisfactionReason.StaffedTakeover,
+            SetReviewedSatisfaction(qualify ? 100 : 0,
                 !qualify && !assessed ? SatisfactionReason.AssessmentMissingAtTakeover : SatisfactionReason.None,
                 !qualify && !supported ? SatisfactionReason.SupportMissingAtTakeover : SatisfactionReason.None);
             _view.FeeCredits = qualify ? 100 : 0;
-            _view.SettlementNote = ecmoChest ? EcmoCrewNote : "The crew took over at the bedside.";
+            _view.SettlementNote = BleedCanTransfer ? "Bleeding flagged. The team continued care during transfer." : ecmoChest ? EcmoCrewNote : "The crew took over at the bedside.";
             CancelBodyExam();
             CommitDisposition(VisitDisposition.CrewTakeover);
             _view.Stage = ClinicStage.HandedOver;
@@ -179,7 +186,9 @@ namespace ProbablyStolenDoctor.Clinic
         public string PrintFinding { get; private set; } = "";
         public string ScanFinding { get; private set; } = "";
         public int PrintAge { get { return _lastPrint < 0 ? -1 : (int)(_time - _lastPrint); } }
+        internal double LastScanAt => _scanTime;
         public int ScanAge { get { return _scanTime < 0 ? -1 : (int)(_time - _scanTime); } }
+        internal double LastChemistryAt { get; private set; } = -1;
         public string SampleFinding { get; private set; } = "";
         public string SourceFinding(BodyPart site)
         {
@@ -473,7 +482,8 @@ namespace ProbablyStolenDoctor.Clinic
                         "Confirm opioid exposure and check circulation.";
                 case CriticalAction.Examine:
                     return SecondWorkOrderVisit && site == BodyPart.Chest && !_workOrderJacket ? WorkOrderJacketCue : null;
-                case CriticalAction.BookCrew: return ChaseDispatch ? ChaseNoTransfer :
+                case CriticalAction.BookCrew: return BleedAlert && BleedKind!=ReturnBleed.Loose ? CrewBooked ? "Crew called" : null :
+                    ChaseDispatch ? ChaseNoTransfer :
                     ComplicationCrewAvailable ? CrewBooked ? "Crew called" : null :
                     OneRideVisit ? CurrentRide == RideRoute.StaffedWard ? "Crew called" : null : CanRequestCoronaryWard ? null :
                     DischargeInShop && !UndosedPrimaryPackDue ? "This case can be treated here." : CrewBooked ? "Crew called" : null;
@@ -492,7 +502,8 @@ namespace ProbablyStolenDoctor.Clinic
                 case CriticalAction.ToggleSync: return _waitingForR ? "Waiting for an R wave." :
                     _sync ? null : CareDecisions.BlockerText(SyncSignalBlocker);
                 case CriticalAction.SampleGlucose: return null;
-                case CriticalAction.SampleChemistry: return NonElevationAcsVisit ? CardiacMarkerIssue() : null;
+                case CriticalAction.SampleChemistry: return ClotSampleCurrent ? ClotUnchanged :
+                    NonElevationAcsVisit ? CardiacMarkerIssue() : null;
                 case CriticalAction.ReviewPort: return examined && CriticalHas(Care.Implant) && !_portReviewed ? null : "No port fault recorded here.";
                 case CriticalAction.ServiceCircuit:
                     if (WardCotBreathing) return MaskLeaks && _ventRunning && site == BodyPart.Head &&
@@ -654,6 +665,7 @@ namespace ProbablyStolenDoctor.Clinic
                         return Accept(deterioration,finding:true);
                     }
                     if (site == _critical.Site && _criticalExam < 0) _criticalExam = _time;
+                    if (RevealBleed(site) is string changed) return Accept(changed,finding:true);
                     string sealant = SealantFinding(site,true);
                     if (sealant.Length == 0) RecordFieldExamSite(site);
                     if (CanObserve(site)) ObserveBedsideExam(site,VisibleInjury(site));
@@ -681,11 +693,13 @@ namespace ProbablyStolenDoctor.Clinic
                     return Accept(action == CriticalAction.TwelveLead ? "Acquiring twelve leads. Keep the tracing clear." :
                         action == CriticalAction.Scan ? "Capturing the selected region." : "Connecting and zeroing the arterial line.");
                 case CriticalAction.Pump:
+                    PumpSite = site;
                     _pumpEnd = _time + 8;
                     if (RedTagVisit) StartRedTagInfusion(doseRecord);
                     Emit(ClinicEventKind.InfusionConnected,"");
                     return Accept("Pump running. Recheck the pressure after infusion.");
                 case CriticalAction.Blood:
+                    BloodSite = site;
                     _bloodEnd = _time + TransfusionSeconds;
                     Emit(ClinicEventKind.InfusionConnected,"");
                     return Accept("Screened replacement connected. Watch pressure.");
@@ -719,8 +733,19 @@ namespace ProbablyStolenDoctor.Clinic
                     return Accept("Glucose result entered in the chart.",finding:true);
                 case CriticalAction.SampleChemistry:
                     if (NonElevationAcsVisit) return StartCardiacMarker();
+                    LastChemistryAt = _time;
                     _chemSampled = true;
-                    SampleFinding = ChemistryResult();
+                    if (BleedLab)
+                    {
+                        ChangeBleed(BleedStep.Support,null);
+                        SampleFinding=ClotResult;
+                    }
+                    else if (ClotFollowUp)
+                    {
+                        ChangeBleed(BleedStep.Compared,null);
+                        SampleFinding=ClotImproved;
+                    }
+                    else SampleFinding=ChemistryResult();
                     CareJournal.Filings.Add(ChartFilingKind.Laboratory);
                     return Accept(SampleFinding,finding:true);
                 case CriticalAction.ServiceCircuit:

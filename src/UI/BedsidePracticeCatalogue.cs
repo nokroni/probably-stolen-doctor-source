@@ -10,28 +10,42 @@ namespace ProbablyStolenDoctor.UI
     {
         private int _libraryPage;
         private const int PracticeShortcutsPage = -1;
+        private const int ShortcutCount = 8;
+
+        private static (string Title, int Seed) PracticeShortcut(int slot)
+        {
+            switch (slot)
+            {
+                case 0: return (Texts.T("Sudden collapse"), SuddenCollapsePracticeSeed);
+                case 1: return (Texts.T("Pump-room collapse"), PumpRoomCollapsePracticeSeed);
+                case 2: return (Texts.T("Loading dock fall"), DislocationPracticeSeed);
+                case 3: return (Texts.T("Freight cart accident"), TraumaPracticeSeed);
+                default: return (Texts.T(MedicalPracticeName((MedicalCase)(slot-3))), ClinicSession.NewMedicalReferralSeed(1,slot-4));
+            }
+        }
 
         private void DrawCaseLibrary()
         {
-            Frame(new Rect(242,96,796,552));
-            ReadableLabel(new Rect(263,115,_libraryPage == PracticeShortcutsPage || _titleIndex ? 398 : 227,45),Texts.T(_libraryPage == PracticeShortcutsPage ?
+            int top=_titleIndex ? 61 : 115;
+            Frame(new Rect(242,top-19,796,667-top));
+            ReadableLabel(new Rect(263,top,_libraryPage == PracticeShortcutsPage || _titleIndex ? 398 : 227,45),Texts.T(_libraryPage == PracticeShortcutsPage ?
                 "Doctor practice" : _titleIndex ? "Title index" : "Practice charts"),_title);
-            if (Control(new Rect(893,115,123,42),Texts.T("Close"),true)) { Visible = false; return; }
+            if (Control(new Rect(893,top,123,42),Texts.T("Close"),true)) { Visible = false; return; }
             if (_libraryPage == PracticeShortcutsPage)
             {
                 if (Button(ChartSlot(0),_patientA,true)) RequestPatient(SuddenCollapsePracticeSeed);
                 if (Button(ChartSlot(1),_patientB,true)) RequestPatient(PumpRoomCollapsePracticeSeed);
-                if (Control(ChartSlot(2),Texts.T("Loading dock fall"),true)) RequestPatient(DislocationPracticeSeed);
-                if (Control(ChartSlot(3),Texts.T("Freight cart accident"),true)) RequestPatient(TraumaPracticeSeed);
-                for (int i=0;i<4;i++)
-                    if (Control(ChartSlot(i+4),Texts.T(MedicalPracticeName((MedicalCase)(i+1))),true))
-                        RequestPatient(ClinicSession.NewMedicalReferralSeed(1,i));
+                for (int slot=2;slot<ShortcutCount;slot++)
+                {
+                    var shortcut=PracticeShortcut(slot);
+                    if (Control(ChartSlot(slot),shortcut.Title,true)) RequestPatient(shortcut.Seed);
+                }
                 if (Control(new Rect(263,548,364,54),Texts.T("Practice charts"),true)) _libraryPage = 0;
                 if (_hasTitlePracticePatient && Control(new Rect(647,548,364,54),Texts.T("Resume case"),true))
                     _caseLibrary = false;
                 return;
             }
-            if (Control(new Rect(716,115,158,42),Texts.T("Back"),true)) { BackFromPracticeCatalogue(); return; }
+            if (Control(new Rect(716,top,158,42),Texts.T("Back"),true)) { BackFromPracticeCatalogue(); return; }
             LoadPracticeTitles();
             if (_titleIndex) { DrawPracticeIndex(); return; }
             if (Control(new Rect(497,115,205,42),Texts.T("Title index"),true))
@@ -75,6 +89,10 @@ namespace ProbablyStolenDoctor.UI
             (CriticalCatalog.OneNameMissing,2,"{0} · second shift"),
             (CriticalCatalog.OneNameMissing,6,"{0} · third shift"),
             (CriticalCatalog.PumpRoomCramps,713,"{0} · second shift"),
+            (CriticalCatalog.GateCrossfire,912001,"{0} · loose dressing"),
+            (CriticalCatalog.GateCrossfire,912002,"{0} · hidden bleed"),
+            (CriticalCatalog.GateCrossfire,912003,"{0} · clotting crisis"),
+            (18,912004,"{0} · spreading infection"),
         };
         private const int PracticePageSize = 8;
         private bool _titleIndex, _alphabetical;
@@ -85,13 +103,19 @@ namespace ProbablyStolenDoctor.UI
         private PracticeChart[] _charts, _sortedCharts;
         private readonly List<PracticeChart> _matches = new List<PracticeChart>();
 
+        private const string GraftPracticeTitle = "Fish skin · thigh cut";
+        private bool GraftPractice => !_shopContext && _patientSeed == ClinicSession.RevolutionWoundSeed;
+
         private PracticeChart PracticeChartAt(int entry)
         {
+            if (entry == FirstAdditionalShift + AdditionalShifts.Length)
+                return new PracticeChart(Texts.T(GraftPracticeTitle),ClinicSession.RevolutionWoundSeed);
             if (entry >= FirstAdditionalShift)
             {
                 var shift = AdditionalShifts[entry-FirstAdditionalShift];
                 string caption = Texts.T(CriticalCatalog.Title(shift.Chart));
-                return new PracticeChart(Format(shift.TitleFormat,caption),CriticalCatalog.Seed(shift.Draw,shift.Chart));
+                string code=shift.Draw is >=912001 and <=912004 ? "B"+(shift.Draw-912000)+" · " : "";
+                return new PracticeChart(code+Format(shift.TitleFormat,caption),CriticalCatalog.Seed(shift.Draw,shift.Chart));
             }
             if (entry >= FirstGradeFourChallenge)
             {
@@ -231,9 +255,20 @@ namespace ProbablyStolenDoctor.UI
         {
             if (_charts != null && _catalogueLocale == Texts.Locale) return;
             _catalogueLocale = Texts.Locale;
-            _charts = new PracticeChart[FirstAdditionalShift + AdditionalShifts.Length];
+            _charts = new PracticeChart[FirstAdditionalShift + AdditionalShifts.Length + 1];
             for (int i=0;i<_charts.Length;i++) _charts[i] = PracticeChartAt(i);
-            _sortedCharts = (PracticeChart[])_charts.Clone();
+            // Preserve the existing catalogue pages, but include the home page
+            // when browsing by title. Two different patients can share a title.
+            _sortedCharts = new PracticeChart[_charts.Length + ShortcutCount];
+            _charts.CopyTo(_sortedCharts,0);
+            for (int slot=0;slot<ShortcutCount;slot++)
+            {
+                var shortcut=PracticeShortcut(slot);
+                string title=shortcut.Title;
+                if (Array.Exists(_charts,item=>item.Title==title || item.Alternate==title))
+                    title+=" · "+Texts.T("First cases");
+                _sortedCharts[_charts.Length+slot]=new PracticeChart(title,shortcut.Seed);
+            }
             var comparer = StringComparer.Create(System.Globalization.CultureInfo.GetCultureInfo(_catalogueLocale),true);
             Array.Sort(_sortedCharts,(left,right) =>
             {
@@ -245,12 +280,8 @@ namespace ProbablyStolenDoctor.UI
 
         private string PracticeSelectionTitle(int seed)
         {
-            if (seed == SuddenCollapsePracticeSeed) return Texts.T("Sudden collapse");
-            if (seed == PumpRoomCollapsePracticeSeed) return Texts.T("Pump-room collapse");
-            if (seed == DislocationPracticeSeed) return Texts.T("Loading dock fall");
-            if (seed == TraumaPracticeSeed) return Texts.T("Freight cart accident");
             LoadPracticeTitles();
-            foreach (var item in _charts)
+            foreach (var item in _sortedCharts)
                 if (item.Seed == seed) return item.Alternate == null ? item.Title : item.Title+" · "+item.Alternate;
             return Texts.T(MedicalPracticeName(ClinicSession.MedicalCaseForSeed(seed)));
         }
@@ -293,8 +324,8 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawPracticeIndex()
         {
-            ReadableLabel(new Rect(263,164,145,38),Texts.T("Find by title"),_label);
-            var field = new Rect(414,164,435,38);
+            ReadableLabel(new Rect(263,110,145,38),Texts.T("Find by title"),_label);
+            var field = new Rect(414,110,435,38);
             Fill(field,Edge);
             Fill(new Rect(field.x+2,field.y+2,field.width-4,field.height-4),Background);
             if (_titleField == null || _titleField.font != _label.font)
@@ -304,7 +335,7 @@ namespace ProbablyStolenDoctor.UI
             string edited = GUI.TextField(field,_titleQuery,80,_titleField);
             if (edited != _titleQuery) _compositionFrame=int.MinValue;
             _titleQuery = edited;
-            if (Control(new Rect(863,164,149,38),Texts.T("Clear"),_titleQuery.Length>0)) _titleQuery="";
+            if (Control(new Rect(863,110,149,38),Texts.T("Clear"),_titleQuery.Length>0)) _titleQuery="";
             string query = _titleQuery.Trim();
             if (query.Length == 0)
             {
@@ -319,7 +350,7 @@ namespace ProbablyStolenDoctor.UI
                     int first = i*PracticePageSize;
                     string start = _sortedCharts[first].Title;
                     string end = _sortedCharts[Math.Min(first+PracticePageSize,_sortedCharts.Length)-1].Title;
-                    Rect range = new Rect(263+i%2*384,208+i/2*54,364,53);
+                    Rect range = new Rect(263+i%2*384,154+i/2*54,364,53);
                     string caption = start == end ? start : start+"  –  "+end;
                     string visibleCaption = start == end ? start : start+"\n– "+end;
                     if (Control(range,caption,true,visibleCaption:visibleCaption,captionStyle:_titleRangeStyle))

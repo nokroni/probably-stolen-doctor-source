@@ -46,6 +46,7 @@ namespace ProbablyStolenDoctor.UI
 
         private readonly Dictionary<RunKey, LinkedListNode<(RunKey Key, (Mesh Mesh, Material Material)[] Meshes)>> _runs = new();
         private readonly LinkedList<(RunKey Key, (Mesh Mesh, Material Material)[] Meshes)> _recent = new();
+        private readonly Dictionary<RunKey, float> _measurements = new();
         private readonly Dictionary<Material, Material> _materials = new();
         private readonly Dictionary<RunKey, (RenderTexture Texture,int LastFrame)> _scaledRuns = new();
         private long _rasterBytes;
@@ -83,7 +84,14 @@ namespace ProbablyStolenDoctor.UI
         private void PaintLabel(Rect rect,string text,GUIStyle style,bool chinese,bool display,bool fit,bool outline,bool button,bool device)
         {
             if (Event.current.type != EventType.Repaint || String.IsNullOrWhiteSpace(text)) return;
-            bool fitOverflow = Texts.Japanese && !device;
+            // The final TMP mesh can lose a line even after the width/height
+            // estimate fits. Refit only on actual truncation in any language.
+            bool fitOverflow = !device;
+            // Numerals, channel labels and units keep the instrument face. Status messages
+            // use the matching script font, even on a shared defibrillator trace.
+            if (device && Texts.EastAsian)
+                foreach (char glyph in text)
+                    if (glyph >= '\u3000') { device = false; chinese = Texts.Chinese; break; }
             var font = ResolveFont(chinese,display,button,device);
             if (!chinese && fit && font != null && !HasDisplaySymbols(font,text))
             {
@@ -205,6 +213,11 @@ namespace ProbablyStolenDoctor.UI
         private static string GuiSubscriptFallback(string text, Font font) =>
             text != null && text.IndexOf('₂') >= 0 && (font == null || !font.HasCharacter('₂')) ? text.Replace('₂','2') : text;
 
+        // A missing glyph becomes a space in TMP, skewing the measured width.
+        // Body copy must be measured with the same fallback it is drawn with.
+        private static string BodyCaption(string text, TMP_FontAsset font) =>
+            text != null && text.IndexOf('₂') >= 0 && !font.HasCharacter('₂',true,true) ? text.Replace('₂','2') : text;
+
         private static void FitGuiButton(GUIStyle style, GUIContent content, Rect rect)
         {
             if (!style.wordWrap)
@@ -228,9 +241,7 @@ namespace ProbablyStolenDoctor.UI
             {
                 using (new GuiFace(style,font,FallbackFont)) return style.CalcHeight(content,width);
             }
-            Configure(font,style);
-            return _layout.GetPreferredValues(content.text,Mathf.Max(1,width-style.padding.horizontal),0).y +
-                style.padding.vertical;
+            return PreferredSize(content.text,style,font,Mathf.Max(1,width-style.padding.horizontal)) + style.padding.vertical;
         }
 
         public float MeasureWidth(GUIStyle style, GUIContent content, bool chinese)
@@ -240,14 +251,29 @@ namespace ProbablyStolenDoctor.UI
             {
                 using (new GuiFace(style,font,FallbackFont)) return style.CalcSize(content).x;
             }
+            return PreferredSize(content.text,style,font,0) + style.padding.horizontal;
+        }
+
+        // Repeated bedside captions use the same native layout on successive IMGUI passes.
+        // Store the measurement without padding so a style can reuse the layout at the same content width.
+        private float PreferredSize(string text,GUIStyle style,TMP_FontAsset font,float contentWidth)
+        {
+            var key = new RunKey(text,font,contentWidth,0,style,default,fit:false,button:false,fitOverflow:false);
+            if (_measurements.TryGetValue(key,out float size)) return size;
             Configure(font,style);
-            return _layout.GetPreferredValues(content.text).x + style.padding.horizontal;
+            text = BodyCaption(text,font);
+            size = contentWidth == 0 ? _layout.GetPreferredValues(text).x :
+                _layout.GetPreferredValues(text,contentWidth,0).y;
+            if (_measurements.Count == MaxTextRuns) _measurements.Clear();
+            _measurements.Add(key,size);
+            return size;
         }
 
         private static TMP_FontAsset ResolveFont(bool chinese,bool display,bool button = false,bool device = false)
         {
             var fonts = FontLoader.Instance;
             if (fonts == null) return null;
+            if (Texts.Korean && !device && fonts.koreanFont != null) return fonts.koreanFont;
             if (Texts.Japanese && !device && fonts.japaneseFont != null) return fonts.japaneseFont;
             // Use the native dialogue face for Chinese body text, headings and controls.
             if (chinese) return fonts.simplifiedChineseFont;
@@ -402,8 +428,7 @@ namespace ProbablyStolenDoctor.UI
                 }
                 _layout.fontSize = FitSize(style.fontSize,_layout.GetPreferredValues(text),key.Width,key.Height);
             }
-            else if (text.IndexOf('₂') >= 0 && !key.Font.HasCharacter('₂',true,true))
-                text = text.Replace('₂','2');
+            else text = BodyCaption(text,key.Font);
             _layout.rectTransform.sizeDelta = new Vector2(key.Width,key.Height);
             _layout.alignment = Alignment(key.Alignment);
             _layout.color = key.Ink;
@@ -498,6 +523,7 @@ namespace ProbablyStolenDoctor.UI
             if (_layoutRoot != null) UnityEngine.Object.Destroy(_layoutRoot);
             _runs.Clear();
             _recent.Clear();
+            _measurements.Clear();
             _materials.Clear();
             _scaledRuns.Clear();
             _rasterBytes = 0;

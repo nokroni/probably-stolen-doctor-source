@@ -12,7 +12,8 @@
   "locales": [
     "en",
     "zh",
-    "ja"
+    "ja",
+    "ko"
   ],
   "item": {
     "id": "probably_stolen_doctor_silva_case_note",
@@ -103,7 +104,8 @@
             "zh": "席尔瓦手记",
             "ja": "シルバ医師より / 親展"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_silva_case_note_letterhead"
         },
         {
           "type": "text",
@@ -123,7 +125,8 @@
             "zh": "给今晚值班的你",
             "ja": "当番医師へ"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_silva_case_note_heading"
         },
         {
           "type": "text",
@@ -141,9 +144,10 @@
           "translations": {
             "en": "I looked after the woman in file S-17. Her chart ends when we sent her to recovery, but the recorder went with her. Someone kept a copy of that strip. Ask the man with the parts cart for the S-17 carbon copy.",
             "zh": "S-17 是一份档案，是我以前照看过的一位女病人的。病历只记到她转去留观的那一刻，可是记录仪跟着她一起走了。后来那段记录，有人留了一份。等推器材车的师傅来了，你托他找找 S-17 的复写件吧。",
-            "ja": "S-17 の女性を診た。回復室へ送った時点で記録は終わるが、録音機も一緒に運ばれた。誰かがそのストリップのコピーを保管している。部品運搬車の男に S-17 のコピーを頼めばいい。"
+            "ja": "S-17の女性は、私が診た。診療録は回復室へ送ったところで終わっているが、記録計は彼女と一緒に運んだ。誰かが波形の控えを取ったはずだ。部品台車の男にS-17の複写を頼んでくれ。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "silva_note_plain"
         },
         {
           "type": "text",
@@ -163,7 +167,8 @@
             "zh": "我手里只有交接时的那次血压，一直想知道他们后来量到了多少。退了休的人，调不动病房的记录；四级执照可以。这一层，我该早点跟你说的。看到你把诊所撑起来了，我真的很高兴。谢谢你。——席尔瓦",
             "ja": "引き渡し時に血圧を測った。再検査時の値は知りたい。退役した男には記録室は開かないが、4 級プレートなら開く。それも含めて話すべきだった。クリニックを任めてくれてありがとう。—シルバ"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_silva_case_note_paragraph_two"
         }
       ]
     },
@@ -188,7 +193,8 @@
             "zh": "背面",
             "ja": "オーバーリーフ"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_silva_case_note_overleaf"
         },
         {
           "type": "text",
@@ -208,7 +214,8 @@
             "zh": "——",
             "ja": "—まずそこから診よう"
           },
-          "color": "#23408e"
+          "color": "#23408e",
+          "loc": "paper_silva_case_note_doctor_line"
         }
       ]
     }

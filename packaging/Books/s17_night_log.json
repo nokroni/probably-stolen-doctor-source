@@ -12,7 +12,8 @@
   "locales": [
     "en",
     "zh",
-    "ja"
+    "ja",
+    "ko"
   ],
   "item": {
     "id": "probably_stolen_doctor_s17_night_log",
@@ -68,7 +69,8 @@
             "zh": "医疗舱  /  夜班病房",
             "ja": "メドベイ / 夜間病棟"
           },
-          "color": "#39453d"
+          "color": "#39453d",
+          "loc": "paper_s17_night_log_letterhead"
         },
         {
           "type": "text",
@@ -88,7 +90,8 @@
             "zh": "S-17  •  观察记录",
             "ja": "S-17  •  Observation"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_s17_night_log_heading"
         },
         {
           "type": "text",
@@ -108,7 +111,8 @@
             "zh": "01:40  /  植入装置已停机，调节器信号稳定。记下第一次读数后转舱，监护仪随床一起转运。",
             "ja": "01:40  /  インプラントドライブ停止。レギュレータートレース安定。患者は最初の読み取りで転送。ベッドモニターは彼女と共に。"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_s17_night_log_paragraph_one"
         },
         {
           "type": "text",
@@ -128,7 +132,8 @@
             "zh": "02:25  /  恢复期间血氧下降，辅助呼吸后回升。复测血压，结果稳定。等这两项都确认了，我们才签的字。——J.",
             "ja": "02:25  /  回復期に酸素濃度低下。補助呼吸で戻した。次のカフ読み取りは維持。両方の読み取りを待ってから署名。—J"
           },
-          "color": "#2c3531"
+          "color": "#2c3531",
+          "loc": "paper_s17_night_log_paragraph_two"
         }
       ]
     }

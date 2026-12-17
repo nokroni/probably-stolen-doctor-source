@@ -159,7 +159,7 @@ namespace ProbablyStolenDoctor.Host
         internal static string ReferralIssue(int seed, int tier)
         {
             if (seed == Clinic.ClinicSession.RevolutionWoundSeed)
-                return DoctorSupplies.RevolutionDressingReady() ? null : "Stock one more bandage.";
+                return DoctorSupplies.RevolutionDressingReady() ? null : "Stock a bandage or a tilapia skin graft.";
             int cardiovascular=Clinic.ClinicSession.CardiovascularIndex(seed);
             if (cardiovascular>=0)
             {

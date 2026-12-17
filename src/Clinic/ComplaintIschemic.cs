@@ -24,6 +24,7 @@ namespace ProbablyStolenDoctor.Clinic
         private bool _cardiacIschemicTrace;
 
         internal bool NonElevationAcsVisit => CardiacPresentation is CardiovascularPresentation.Nstemi or CardiovascularPresentation.UnstableAngina;
+        internal int MarkerSeconds => _cardiacMarkerDue<0 ? 0 : Math.Max(1,(int)Math.Ceiling(_cardiacMarkerDue-_time));
         internal bool CardiacMarkerSamplePending => _cardiacMarkerDue >= 0;
         internal bool CardiacMarkerRecorded { get; private set; }
         private bool CardiacMarkerEquipped => CriticalDevice(CriticalGear.Laboratory);
@@ -43,6 +44,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (!CardiacMarkerSamplePending || _time < _cardiacMarkerDue) return;
             _cardiacMarkerDue = -1;
             CardiacMarkerRecorded = true;
+            LastChemistryAt = _time;
             SampleFinding = CardiacPresentation == CardiovascularPresentation.Nstemi ? MarkerElevated : MarkerWithinRange;
             CareJournal.Filings.Add(ChartFilingKind.Laboratory);
             CareJournal.Add(CareRecordKind.CardiovascularCare,_time,diagnosis:SampleFinding);

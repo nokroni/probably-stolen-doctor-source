@@ -12,8 +12,8 @@ namespace ProbablyStolenDoctor.Host
         private const int HardPrice = 350, NightmarePrice = 2000;
         private const string SignIssueDay = "clinic.walk-in-sign-issued-day";
         private const string HardAccess = "Display the Walk-in clinic neon sign beside your license plate to attract up to one more patient a day. Wild can send a complex case if you have the gear and supplies. Visit the Night Relief Desk from the transit map after closing.";
-        private const string NightmareAccess = "Open Ward transfers at the empty bedside. The ward adds 150 Credits for completed care and covers up to 550 Credits including supplies.";
-        private const string AreaAccess = "Regional referrals are free at Grade IV. Open Area transfers at the empty bedside to see if a patient is available. Keep the required equipment and supplies ready.";
+        private const string NightmareAccess = "Open Receive referrals at the empty bedside. The ward adds 150 Credits for completed care and covers up to 550 Credits including supplies.";
+        private const string AreaAccess = "Regional referrals are free at Grade IV. Open Receive referrals at the empty bedside to see if a patient is available. Keep the required equipment and supplies ready.";
         private static bool registered;
 
         internal static string GroupLabel() => Texts.T(Group);
@@ -42,7 +42,7 @@ namespace ProbablyStolenDoctor.Host
             ModHelper.AddNetworkUpgrade(DoctorMod.ModId, Nightmare, NightmarePrice, Group,
                 () => Texts.T("Ward overflow referrals"),
                 () => ServiceDescription(Nightmare,
-                    "Open Ward transfers at the empty bedside to book a patient from a full station ward. The ward adds 150 Credits for completed care and covers up to 550 Credits including supplies. Requires Grade IV, a fully paid shop and Complex care referrals.",NightmareAccess),
+                    "Open Receive referrals at the empty bedside to book a patient from a full station ward. The ward adds 150 Credits for completed care and covers up to 550 Credits including supplies. Requires Grade IV, a fully paid shop and Complex care referrals.",NightmareAccess),
                 null, iconKey: DoctorMod.ModId + ":doctor_second_bed",
                 subtitleLabel: GroupLabel, alreadyBought: () => Texts.T(NightmareAccess));
             ModHelper.AddNetworkUpgrade(DoctorMod.ModId, Area, 0, Group,

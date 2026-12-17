@@ -176,6 +176,16 @@ namespace ProbablyStolenDoctor.Host
             return true;
         }
         // R5 step 4: after her fourth return without an operation the ward keeps her and the chart offers a new booking.
+        internal bool CanDeferMara => CanWork && Get("mara.cured")==0 && Get("mara.appointment")>0 &&
+            Get("mara.appointment")<=Day+1 && Get("mara.deferred")!=Day && store.currentClientInstance==null &&
+            store.storeClientManager!=null && !System.Linq.Enumerable.Any(store.storeClientManager.clientStack,c=>c?.identifier==MaraId);
+        internal void DeferMara()
+        {
+            // Keep her maintenance clock, bill and booked fee. No dose or refund.
+            if (!CanDeferMara) return;
+            Set("mara.appointment",Math.Max(Day,Get("mara.appointment"))+1);
+            Set("mara.deferred",Day);
+        }
         internal static void EndBooking() => Set("mara.appointment",0);
         // R5 step 6: her own preference decides the strip. It is assigned when her follow-up is first scheduled, at the
         // cure (or, on a save cured before 1.0.47, the first time it is read), and kept.
@@ -275,7 +285,7 @@ namespace ProbablyStolenDoctor.Host
             Set("mara.damage",damage); Set("mara.night",day);
             // An unadmitted patient remains under the ward's care. They take over
             // before critical harm and arrange a fresh, stabilized return visit.
-            if (damage >= 15 && age >= 7) { Set("mara.dosed",day+1); Set("mara.appointment",day+2); }
+            if (damage >= 15 && age >= 7) { Set("mara.rebooked",day+1); Set("mara.dosed",day+1); Set("mara.appointment",day+2); }
         }
         internal int Delivery(SentinelPatient patient)
         {
@@ -346,6 +356,31 @@ namespace ProbablyStolenDoctor.Host
         private bool Charged(string device, double units)
         { return device != null && DoctorPower.SupplyIssue(store,device,units) == null; }
         private static int MonitorUnits => CriticalDevice.HasCell(Lab) ? 2 : 3;
+        internal string[] SurgeryChecklist(SentinelPatient patient,out int shopCost)
+        {
+            // Match the spend order and shared hub balance used at the actual point of purchase.
+            int fee = Fee(patient);
+            int cash = Math.Max(0,DoctorRack.Balance - fee);
+            var power = new DoctorPower.Reservation(store,cash);
+            string State(string id,int draw=0)
+            {
+                if (id == null || !DoctorRack.Mounted(id))
+                    return id != null && DoctorSupplies.OwnsShopItem(id) ? "Fit" : "Missing";
+                return draw > 0 && !power.TryAdd(id,draw) ? "Power short" : "Ready";
+            }
+            string core = State(Core,4);
+            string monitor = State(DoctorRack.MonitorId,MonitorUnits);
+            if (DoctorRack.MonitorId == null && (DoctorSupplies.OwnsShopItem(DoctorKit.Monitor4) ||
+                DoctorSupplies.OwnsShopItem(DoctorKit.Monitor3) || DoctorSupplies.OwnsShopItem(DoctorKit.Monitor))) monitor="Fit";
+            string lab = State(Lab,CriticalDevice.HasCell(Lab) ? 1 : 0);
+            var kit = SentinelNative.Unit(false);
+            int excess = patient == SentinelPatient.Mara ?
+                Math.Max(0,Get("mara.expense") + (kit == null ? 0 : SentinelNative.ReplacementPrice(kit)) + WardServiceFee - WardBudget) : 0;
+            shopCost = core=="Power short" || lab=="Power short" || monitor=="Power short" || kit == null ||
+                core!="Ready" || lab!="Ready" || monitor!="Ready" ? -1 : fee + cash - power.Credits + excess;
+            return new[] {core,State(Module),lab,monitor,State(DoctorKit.Probe),State(DoctorKit.Cuff),State(DoctorKit.BagMask),
+                kit != null ? "Ready" : DoctorSupplies.OwnsShopItem("doctor_sterile_kit") ? "Locked" : "Missing"};
+        }
         private string KitIssue(SentinelPatient patient)
         {
             if (!DoctorRack.Mounted(Core))

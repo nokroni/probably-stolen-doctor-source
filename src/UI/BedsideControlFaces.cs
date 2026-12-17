@@ -5,7 +5,7 @@ namespace ProbablyStolenDoctor.UI
 {
     public sealed partial class BedsideView
     {
-        internal enum ControlTone { Navigation, Assessment, Treatment, Resuscitation, Handover, Paper }
+        internal enum ControlTone { Navigation, Assessment, Treatment, Resuscitation, Handover, Paper, Warning }
 
         private static bool HasTextButtonFace(string caption) =>
             !string.IsNullOrWhiteSpace(caption);
@@ -22,7 +22,8 @@ namespace ProbablyStolenDoctor.UI
             _ => ControlTone.Treatment
         };
 
-        internal static void DrawControlFace(Rect rect,ControlTone tone,bool enabled,Vector2 pointer,bool selected = false)
+        internal static void DrawControlFace(Rect rect,ControlTone tone,bool enabled,Vector2 pointer,
+            bool selected = false,bool workflow = false)
         {
             if (Event.current.type != EventType.Repaint) return;
             bool hover = enabled && rect.Contains(pointer);
@@ -40,12 +41,18 @@ namespace ProbablyStolenDoctor.UI
             var (face,edge) = tone switch
             {
                 ControlTone.Assessment => (PaperColor(40,96,83),PaperColor(137,206,183)),
-                ControlTone.Treatment => (PaperColor(111,74,34),PaperColor(233,184,105)),
+                ControlTone.Treatment when workflow => (PaperColor(32,86,89),PaperColor(117,207,199)),
+                ControlTone.Treatment or ControlTone.Warning => (PaperColor(111,74,34),PaperColor(233,184,105)),
                 ControlTone.Resuscitation => (PaperColor(118,56,56),PaperColor(239,158,146)),
                 ControlTone.Handover => (PaperColor(66,91,46),PaperColor(183,212,143)),
                 _ => (PaperColor(52,72,96),PaperColor(166,191,220))
             };
-            if (!enabled)
+            if (!enabled && workflow)
+            {
+                face = PaperColor(54,61,61);
+                edge = PaperColor(124,137,135);
+            }
+            else if (!enabled)
             {
                 face = MixControlColor(face,PaperColor(38,40,42),.38f);
                 edge = MixControlColor(edge,PaperColor(114,122,122),.45f);

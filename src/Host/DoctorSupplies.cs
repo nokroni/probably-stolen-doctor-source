@@ -148,9 +148,11 @@ namespace ProbablyStolenDoctor.Host
             {
                 var recipe = new CraftingRecipe(Texts.T(formula.Name))
                     .AddMaterial(Texts.T(formula.ExtractName), 1, item => CanSeal(formula, item));
+                DoctorBenchMaterialsLanguage.Estimate(recipe,SterileBatchSize,item=>CanSeal(formula,item));
                 recipes.AddRecipe(recipe.SetCraftingFunc((tools, materials) => SealBatch(formula, materials)));
             }
             var syringes = new CraftingRecipe(Texts.T("Sterile syringe")).AddMaterialIdentifier(Crops[2].Harvest, 2);
+            DoctorBenchMaterialsLanguage.EstimatePairs(syringes,SterileBatchSize,item=>item.identifier==Crops[2].Harvest);
             recipes.AddRecipe(syringes.SetCraftingFunc((_, materials) =>
             {
                 var needles = ModHelper.SpawnItem(Syringe);
@@ -166,12 +168,16 @@ namespace ProbablyStolenDoctor.Host
                     item.identifier == "doctor_pulselift" && PackPurity(item)>=90;
             }
             var pain = new CraftingRecipe(Texts.T("PainEase")).AddMaterial(Texts.T("PulseLift · purity 90%+"),1,CleanPulsevine);
+            DoctorBenchMaterialsLanguage.Estimate(pain,1,CleanPulsevine);
             recipes.AddRecipe(pain.SetCraftingConstantFunc("doctor_painease",1));
             var gel = new CraftingRecipe(Texts.T("Clinic Biogel")).AddMaterialIdentifier("tilapia_skin_graft",1)
                 .AddMaterial(Texts.T("Grade IV · PulseLift 90%+"),1,item => DoctorRack.Tier>=4 && CleanPulsevine(item));
+            DoctorBenchMaterialsLanguage.Estimate(gel,1,item=>item.identifier=="tilapia_skin_graft",item=>DoctorRack.Tier>=4 && CleanPulsevine(item));
             recipes.AddRecipe(gel.SetCraftingConstantFunc("doctor_clinic_biogel",1));
             var heparin = new CraftingRecipe(Texts.T("Heparin")).AddMaterialIdentifier("doctor_clearflow",1)
                 .AddMaterial(Texts.T("Grade IV · PulseLift purity 95%+"),1,item => DoctorRack.Tier>=4 && CleanPulsevine(item) && PackPurity(item)>=95);
+            DoctorBenchMaterialsLanguage.Estimate(heparin,1,item=>item.identifier=="doctor_clearflow",
+                item=>DoctorRack.Tier>=4 && CleanPulsevine(item) && PackPurity(item)>=95);
             recipes.AddRecipe(heparin.SetCraftingFunc((tools,materials) =>
             {
                 var pack = ModHelper.SpawnItem(Heparin);

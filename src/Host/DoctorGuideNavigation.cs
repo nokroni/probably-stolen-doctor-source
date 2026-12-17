@@ -16,14 +16,14 @@ namespace ProbablyStolenDoctor.Host
             }
         }
 
-        internal static void BindJapaneseLayout(string id,PaperUI book)
+        internal static void BindTranslatedLayout(string id,PaperUI book)
         {
-            if (!Texts.Japanese || book?.ModId != DoctorMod.ModId) return;
-            book.OnPageShown(FitJapanesePage);
-            FitJapanesePage(book,book.CurrentPage);
+            if (!(Texts.Japanese || Texts.Korean) || book?.ModId != DoctorMod.ModId) return;
+            book.OnPageShown(FitTranslatedPage);
+            FitTranslatedPage(book,book.CurrentPage);
         }
 
-        private static void FitJapanesePage(PaperUI book,int pageIndex)
+        private static void FitTranslatedPage(PaperUI book,int pageIndex)
         {
             UsePrintedSymbols(book,pageIndex);
             var page = book.Data.GetPage(pageIndex);
@@ -31,7 +31,17 @@ namespace ProbablyStolenDoctor.Host
             foreach (var element in page.elements)
             {
                 var field = book.GetBinding(element)?.text;
-                if (field == null || field.enableAutoSizing || element.autoHeight) continue;
+                if (field == null) continue;
+                if (Texts.Korean && !string.IsNullOrEmpty(element.loc))
+                {
+                    // The native reader may still be in the base game's locale.
+                    field.text = Texts.Key(element.loc,field.text);
+                    var face = FontLoader.Instance?.koreanFont;
+                    if (face != null) field.font = face;
+                    if (field.textPreprocessor == null && field.text.IndexOfAny(PrintedSymbols.Characters) >= 0)
+                        field.textPreprocessor = PrintedSymbols.Instance;
+                }
+                if (field.enableAutoSizing || element.autoHeight) continue;
                 float size = field.fontSize;
                 // Native paper uses overflow by default. Keep this translation inside its own box.
                 field.fontSizeMin = System.Math.Min(size,11f);

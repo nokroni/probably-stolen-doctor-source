@@ -12,7 +12,7 @@ namespace ProbablyStolenDoctor.Host
         internal sealed class PostedInvoice
         {
             internal string Heading, Payer;
-            internal int Day, Paid, Equipment, Uncovered, Total, VisitNumber;
+            internal int Aid, Day, Paid, Equipment, Uncovered, Total, VisitNumber;
             internal int? Fee, Supplies, Budget, SatisfactionBonus;
             internal bool AssessmentOnly;
         }
@@ -29,8 +29,8 @@ namespace ProbablyStolenDoctor.Host
                 !Int32.TryParse(fields[2],NumberStyles.None,CultureInfo.InvariantCulture,out int supplies) ||
                 !Int32.TryParse(fields[3],NumberStyles.None,CultureInfo.InvariantCulture,out int budget) ||
                 bonus > ClinicInvoice.MaxSatisfactionBonus || (long)fee+bonus+supplies+bill.Equipment != bill.Total ||
-                (long)ClinicInvoice.Pay(fee,supplies+bill.Equipment,budget)+bonus != bill.Paid ||
-                bill.Paid > budget || (fee == 0 && bonus != 0)) return;
+                (long)ClinicInvoice.Pay(fee,supplies+bill.Equipment,budget)+bonus+bill.Aid != bill.Paid ||
+                bill.Paid-bill.Aid > budget || bill.Aid>supplies || bill.Aid>80 || (fee == 0 && bonus != 0)) return;
             bill.Fee = fee;
             bill.SatisfactionBonus = legacyFlatFee ? (int?)null : bonus;
             bill.AssessmentOnly = assessmentOnly;
@@ -68,7 +68,7 @@ namespace ProbablyStolenDoctor.Host
             long total = (long)paid+uncovered;
             if (String.IsNullOrWhiteSpace(payer) || paid < 0 || equipment < 0 || uncovered < 0 ||
                 total > Int32.MaxValue || equipment > total) return null;
-            var bill = new PostedInvoice { Day=day, Payer=payer, Paid=paid, Equipment=equipment,
+            var bill = new PostedInvoice { Aid=Math.Max(0,ReadLegacyNumber(key,".aid-paid")),Day=day, Payer=payer, Paid=paid, Equipment=equipment,
                 Uncovered=uncovered, Total=(int)total, Heading=heading, VisitNumber=visitNumber };
             bool story = key.StartsWith(DoctorStory.Prefix,StringComparison.Ordinal);
             string scored = ModHelper.GetModData(DoctorMod.ModId,key+ClinicInvoice.ScoredBillKey,"");
@@ -199,7 +199,7 @@ namespace ProbablyStolenDoctor.Host
             var archive=ClinicCareJournal.CreateLegacy(day,receipt==SilvaChart ? "Dr. Silva" : "",ReadLegacyOutcome(receipt),
                 pressureAt>=0 && systolic>=diastolic && diastolic>0 ?
                 new CareRecord(0,CareRecordKind.CuffReading,pressureAt,BodyPart.None,MeasurementValidity.Reliable,systolic,diastolic) : (CareRecord?)null);
-            archive.RestoreLegacyStrip(ModHelper.GetModData(DoctorMod.ModId,receipt+".strip-samples",""),ReadLegacyNumber(receipt,".strip-at"));
+            archive.RestoreLegacyStrip(ReadLegacyPaper(receipt),ReadLegacyNumber(receipt,".strip-at"));
             return archive;
         }
     }

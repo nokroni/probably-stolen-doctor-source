@@ -130,6 +130,7 @@ namespace ProbablyStolenDoctor.UI
                 case CareRecordKind.RedTagFluidTradeoff:
                 case CareRecordKind.DigitFlow:
                 case CareRecordKind.WorkOrderComparison:
+                case CareRecordKind.TemperatureReading:
                 case CareRecordKind.CuffReading:
                 case CareRecordKind.SupportedPressureTradeoff: return 0;
                 case CareRecordKind.ShockDelivery:
@@ -150,6 +151,7 @@ namespace ProbablyStolenDoctor.UI
                 case CareRecordKind.MedicineDose:
                 case CareRecordKind.UnsafeCare:
                 case CareRecordKind.CardiovascularCare:
+                case CareRecordKind.ThermalCare:
                 case CareRecordKind.PulmonaryCare:
                 case CareRecordKind.EcmoSupport:
                 case CareRecordKind.ShockComplication:
@@ -191,6 +193,8 @@ namespace ProbablyStolenDoctor.UI
                 case CareRecordKind.Admission: return Texts.T("Patient admitted.");
                 case CareRecordKind.BodyExam: return Texts.T("Body exam recorded.");
                 case CareRecordKind.Rest: return Texts.T("Asked the patient to rest.");
+                case CareRecordKind.TemperatureReading: return Format("Temp · {0:0.0} °C",record.Value);
+                case CareRecordKind.ThermalCare: return Texts.T(record.Value==1 ? "Warming started." : "Cooling started.");
                 case CareRecordKind.WorkingDiagnosis: return Format("Working diagnosis · {0}",Texts.T(record.Diagnosis));
                 case CareRecordKind.PulseCheck: return CareSiteCaption(Texts.T(record.Value > 0 ? "Pulse felt" : "No definite pulse felt"),record.Site);
                 case CareRecordKind.CuffReading: return CareSiteCaption(record.Validity == MeasurementValidity.Reliable ?
@@ -225,7 +229,9 @@ namespace ProbablyStolenDoctor.UI
                 case CareRecordKind.RedTagFluidTradeoff:
                     return Format("After ClearFlow · systolic +{0:0} mmHg · SpO₂ −{1:0} points",record.Value,record.SecondaryValue);
                 case CareRecordKind.DebrisRemoval: return Format("Loose chip cleared · {0}",PartName(record.Site));
-                case CareRecordKind.Dressing: return Format("Dressing secured · {0}",PartName(record.Site));
+                case CareRecordKind.Dressing: return record.SecondaryValue==1 ?
+                    PartName(record.Site)+" · "+Texts.T("Skin graft secured.") :
+                    Format("Dressing secured · {0}",PartName(record.Site));
                 case CareRecordKind.CompoundDose: return Format(record.SecondaryValue > 0 ? "{0} · dose given" : "{0} · no response",
                     Texts.T(record.Value == 0 ? "Pressor Bridge" : record.Value == 1 ? "Rhythm Buffer" : "Epinephrine"));
                 case CareRecordKind.BridgePressure: return Format("Pressor Bridge supported systolic pressure by {0} mmHg at recheck.",(int)record.Value);
@@ -536,6 +542,11 @@ namespace ProbablyStolenDoctor.UI
         private void DrawCareReview(bool bedsideStrip)
         {
             float paperRight = bedsideStrip ? WardStripPaperRight : 1257;
+            if (bedsideStrip && Workflow && _stripFromPatientFile && _reviewStripIndex>=0)
+            {
+                DrawWorkStrip(paperRight);
+                return;
+            }
             DrawReportPaper(new Rect(23,14,paperRight-23,bedsideStrip ? 675 : 708));
             Fill(new Rect(46,78,paperRight-76,2),ReportRule);
             string title = _reviewInvoice ? "Treatment receipt" : _stripFromPatientFile ? "Patient chart" : _reviewJournal == null ? "Recent cases" :
@@ -661,6 +672,10 @@ namespace ProbablyStolenDoctor.UI
                 {
                     var localized = new List<string>(reasons.Count);
                     foreach (string reason in reasons) localized.Add(Texts.T(reason));
+                    if (_reviewJournal.HasUnsafeDeduction)
+                        foreach (var incident in records)
+                            if (incident.Kind == CareRecordKind.UnsafeCare)
+                                localized.Add(ReviewMarker(incident));
                     details = String.Join("\n",localized);
                 }
             }

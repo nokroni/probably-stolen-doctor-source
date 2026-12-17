@@ -156,7 +156,7 @@ namespace ProbablyStolenDoctor.Clinic
             ActiveProcedure = null;
             _completeProcedure = null;
             ResetDefibrillator();
-            SetReviewedSatisfaction(87,SatisfactionReason.SupportedWardTransfer);
+            SetReviewedSatisfaction(100);
             _view.FeeCredits = 150;
             _view.SettlementNote = "The ward team took over breathing support and the wound.";
             CommitDisposition(VisitDisposition.Transfer);

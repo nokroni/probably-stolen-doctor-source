@@ -28,6 +28,14 @@ namespace ProbablyStolenDoctor.UI
 
         internal void BindBodyExam(string visitKey)
         {
+            string key=visitKey+".rebleed";
+            int bleed=ModHelper.GetModDataInt(DoctorMod.ModId,key,0);
+            if (bleed==-2)
+            {
+                bleed=_session.DrawBleed();
+                ModHelper.SetModDataInt(DoctorMod.ModId,key,bleed);
+            }
+            _session.BindBleed(bleed,value=>ModHelper.SetModDataInt(DoctorMod.ModId,key,value));
             _bodyExamStore = PlayerStore.Instance;
             _bodyExamKey = BodyExamSnapshot.AppointmentKey(visitKey,_patientSeed);
             _priorBodyExam = BodyExamSnapshot.Decode(ModHelper.GetModData(DoctorMod.ModId,_bodyExamKey,""));
@@ -185,12 +193,14 @@ namespace ProbablyStolenDoctor.UI
             if (ShowsTreatmentRecord)
             {
                 ProcedureControl(ExamButton,Texts.T("Body exam"),false,tone:ControlTone.Assessment);
-                string message = ExamButton.Contains(_pointer) ? Texts.T("This encounter has ended.") : BedsideThought(empty);
+                string message = ExamButton.Contains(_pointer) ? Texts.T("This encounter has ended.") :
+                    _receiptPosted && !DoctorHost.FirstCaseThoughtShowing && _session.Disposition!=VisitDisposition.Death &&
+                    !string.IsNullOrEmpty(_receiptSummary) ? _receiptSummary : BedsideThought(empty);
                 DrawDoctorThought(TreatmentRecordHintBox,message,TreatmentRecordHintBox.y,994);
                 return;
             }
             bool gestureOwnsBedside = coveredWard && (_session.ActiveProcedure != null || _chestPadsOpen);
-            if (!gestureOwnsBedside && !(empty && InteractiveWard))
+            if (!gestureOwnsBedside && !(InteractiveWard && (empty || _session.View.SettlementReady)))
             {
                 string issue = ExamIssue(empty,popup);
                 DrawBodyExamButton(_session,issue ?? (!active ? "This action is unavailable now." : null),_session.TryStartBodyExam);
@@ -201,7 +211,16 @@ namespace ProbablyStolenDoctor.UI
             float top = popup ? HintBox.y : chart ? WardChartPaper.yMax+4 : _thoughtTop;
             float right = chart || !InteractiveWard && RoomBedside && LiveCare && _hoverReason != null
                 ? HintBox.xMax : _thoughtRight;
-            DrawDoctorThought(HintBox,IsLesson ? LessonThought() : BedsideThought(empty),top,right);
+            if (Workflow)
+            {
+                string thought=BedsideThought(false);
+                if (_session.ActiveProcedure!=null || _chestPadsOpen) thought=null;
+                else if (ActiveWorkNotice is string note && note.Length>0) thought=note;
+                else if (WorkFlag(HideGuidance) && !_observedCritical && _session.View.Time>=_feedbackUntil)
+                    thought=null;
+                DrawDoctorThought(HintBox,thought,HintBox.y,HintBox.xMax);
+            }
+            else DrawDoctorThought(HintBox,IsLesson ? LessonThought() : BedsideThought(empty),top,right);
             if (!InteractiveWard && !HasSilvaVisit && LiveCare)
                 DrawRoomSupplyControls(active && !popup && !_session.PowerNeedsIsolation);
             if (_hoverReason != null && _session.ActiveProcedure == null && !InteractiveWard)
@@ -214,7 +233,8 @@ namespace ProbablyStolenDoctor.UI
         {
             if (finding.Absent) return Texts.T(finding.Observation ?? "");
             string injury = "";
-            if ((finding.Injury & PartInjury.Bleeding) != 0)
+            if ((finding.Injury & PartInjury.Bleeding) != 0 &&
+                ((finding.Injury & PartInjury.Dressed) == 0 || !ClinicSession.SecondaryArmFinding(finding.Observation)))
                 injury = Texts.T((finding.Injury & PartInjury.Dressed) != 0 ? "Bleeding controlled" : "Bleeding");
             if ((finding.Injury & PartInjury.Fracture) != 0)
                 injury = JoinExamFindings(injury,Texts.T((finding.Injury & PartInjury.Splinted) != 0 ? "Splint in place" : "Fracture"));
@@ -346,7 +366,8 @@ namespace ProbablyStolenDoctor.UI
                 else if (ReportButton(bounds,text,true,row:true))
                 {
                     _selectedPart = part;
-                    CloseWardChart();
+                    if (Workflow) ChooseArea(WorkArea.Site);
+                    else CloseWardChart();
                 }
             }
         }

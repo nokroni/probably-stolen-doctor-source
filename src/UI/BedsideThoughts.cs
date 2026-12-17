@@ -40,6 +40,10 @@ namespace ProbablyStolenDoctor.UI
                     "I can go back to the counter now.");
             }
             if (_session.BodyExamRunning) return ExamThought(_session);
+            if (Workflow && _session.CheckingPulse) return Texts.T("Checking pulse and breathing.");
+            if (UrgentPulse) return Format("In {0}, select {1}.",RescueTarget,Texts.T("Check pulse"));
+            if (EmergencyBeforeSurvey()!=CaseSymptom.None)
+                return Texts.T("I’ll finish the exam once they’re stable.");
             if ((_session.DelayedHypoxiaThought ?? _session.DreamDustThought) is string deterioration)
                 return Texts.T(deterioration);
             if (InteractiveWard && TransportAirCue(instruments:_criticalOpen,thought:true) is string airway) return airway;
@@ -52,20 +56,55 @@ namespace ProbablyStolenDoctor.UI
                 return CareThought(ClinicSession.EsophagealSurgeryCue);
             if (chestStep is ChestTriageStep.BreathingSupport or ChestTriageStep.CallMedbay)
                 return ChestTriageThought(chestStep);
-            if (_session.StaffedTakeoverOffered && !v.HandsBusy)
+            var exit=_session.ExitDecision;
+            if (exit.staffed)
                 return Texts.T(_session.PneumothoraxTakeoverReady ?
                     "Medbay is here. They can keep breathing support going while they treat the chest." :
                     "The crew's here. I can let them take over.");
-            if (v.CanHandover)
+            if (_session.BleedInProgress && v.HandoverReason==_session.BleedCue)
+            {
+                if (_session.BleedNeedsFlow && _session.BleedFlowCue is string flow &&
+                    (flow==ClinicSession.BloodPressureCue ? EquipmentIssue(ClinicalAction.MeasureCuff)==null && !v.CuffMeasuring :
+                        HasStock("clearflow") && CriticalEquipmentIssue(CriticalAction.Pump)==null))
+                    return flow==ClinicSession.InfusionCue ? InfusionThought() : Texts.T(flow);
+                if (_session.BleedPhase is BleedStep.Watch or BleedStep.Recover)
+                    return Format("{0} · {1}s",Texts.T(_session.BleedCue),_session.BleedSeconds);
+                if (_session.BleedScan && CriticalEquipmentIssue(CriticalAction.Scan)!=null ||
+                    _session.BleedLab && CriticalEquipmentIssue(CriticalAction.SampleChemistry)!=null ||
+                    _session.BleedPhase==BleedStep.Support && _session.BleedKind==ReturnBleed.Concealed)
+                    return _session.CrewBooked ? CrewWaitThought(_session.CriticalCrewSeconds) :
+                        Texts.T("Call Medbay. The crew can continue the workup.");
+                return Texts.T(_session.BleedCue);
+            }
+            if (_session.RecoveryVisit && !v.HandsBusy && (v.CanHandover ||
+                v.HandoverReason == "Give them a quiet moment, then check how they feel."))
+            {
+                if (_session.CanDiscussRecovery || _session.RecoveryDosePending)
+                {
+                    if (Workflow) return Texts.T(v.CanHandover ?
+                        "Ready for discharge. I can still offer Synaprest under Interview in the chart." :
+                        "While they rest, I can ask about Synaprest under Interview in the chart.");
+                    return Texts.T(v.CanHandover ? "Ready to go. We can still discuss Synaprest in Chart > History." :
+                        "While they rest, open Chart > History to discuss Synaprest.");
+                }
+                if (!v.CanHandover) return Workflow ? Texts.T("I'll let them rest, then ask how they feel.") :
+                    Format("Resting. {0} s left.",_session.RecoveryWait);
+            }
+            if (exit.ready)
             {
                 if (_session.CurrentRide == RideRoute.ApprovedShuttle)
                     return Texts.T("The shuttle's here. I'll send both ECGs with the patient.");
                 return Texts.T(_session.DischargeInShop ? "They're ready. I can discharge them now." :
                     "The crew can take over. I'll hand them the chart.");
             }
+            if (Workflow && TimedWatch(exit.reason)) return CareThought(exit.reason);
+            if (Workflow && exit.reason==ClinicSession.ObservationPaused)
+                return Texts.T("Once they’re stable, observation resumes on its own.");
             string feedback = v.Time < _feedbackUntil && (!_session.IsChartDiagnosisCue(v.ActionFeedback) || _session.ChartDiagnosisPending) ?
                 CareThought(v.ActionFeedback,procedureResult:_showingProcedureResult) : null;
             if (InteractiveWard && feedback != null) return feedback;
+            if (Workflow && EcmoHandoverIssue(exit.reason))
+                return Texts.T("I’ll check the ECMO console before handover.");
             if (chestStep != ChestTriageStep.None) return ChestTriageThought(chestStep);
             if (_session.BodyExamAt < 0 && !_observedCritical && !_session.CprEngaged &&
                 !_session.NeedsBedsideBag && (!ShowsHandoverReason || String.IsNullOrEmpty(_instruction)))
@@ -74,7 +113,9 @@ namespace ProbablyStolenDoctor.UI
             {
                 if (_session.OneRideVisit && _instruction == "Call the Medbay crew." && _session.RideShuttleIssue() == null)
                     return Texts.T("I've checked both ECGs and their pressure. I'll look at the transfer options.");
-                return CareThought(_instruction) ?? CareThought(_session.HandoverDisplayReason);
+                if (exit.booked && exit.eta>0 && (_instruction=="Call the Medbay crew." || _instruction=="Crew called"))
+                    return CrewWaitThought(exit.eta);
+                return CareThought(_instruction) ?? CareThought(exit.reason);
             }
             return feedback ?? CareThought(_session.HandoverDisplayReason) ?? Texts.T(_instruction);
         }
@@ -160,8 +201,65 @@ namespace ProbablyStolenDoctor.UI
             return Texts.T("I'll watch what changes before I move on.");
         }
 
+        private string CrewWaitThought(int seconds) => Workflow ? Texts.T(seconds>0 ?
+            "The crew's on the way. I'll keep watching the patient." : "I'll watch what changes before I move on.") :
+            Format("Crew ETA · {0}s",seconds);
+
+        private string InfusionDevice => Workflow ? "Pump / blood" :
+            WardFitted(CriticalGear.BloodStation) ? "Blood station" : "Infusion pump";
+
+        private string InfusionThought()
+        {
+            if (_session.MachineSeconds(CriticalAction.Pump)>0) return Texts.T("ClearFlow infusion is running.");
+            if (_session.View.CuffMeasuring) return Texts.T("I'll wait for the cuff to finish.");
+            var arm=Workflow ? WardAccessSite() :
+                _session.SiteAbsent(BodyPart.LeftForearm) ? BodyPart.RightForearm : BodyPart.LeftForearm;
+            if (_session.CriticalActionIssue(CriticalAction.Pump,arm) is string issue) return Texts.T(issue);
+            if (!HasStock("clearflow") || CriticalEquipmentIssue(CriticalAction.Pump)!=null)
+                return _session.CrewBooked ? CrewWaitThought(_session.CriticalCrewSeconds) :
+                    Texts.T("Call Medbay. The crew can continue the workup.");
+            if (Workflow)
+            {
+                if (!_criticalOpen || !WardPumpFace)
+                    return Format("Open {0} and select {1}.",Texts.T(InfusionDevice),Texts.T("ClearFlow infusion"));
+                return _selectedTreatment.HasValue ? Texts.T("Check the arm and confirm.") :
+                    Format("{0} selected · Choose {1}.",PartName(arm),Texts.T("ClearFlow infusion"));
+            }
+            if (!Workflow && (!WardBloodConsole || _criticalOpen && !WardPumpFace && !WardFocusedInstrument))
+                return Texts.T("In Clinical instruments, open Support and select Start infusion.");
+            return Format("Open {0}, choose a forearm, then select {1}.",Texts.T(InfusionDevice),Texts.T("ClearFlow infusion"));
+        }
+
         private string CareThought(string cue,bool procedureResult = false)
         {
+            if (cue==ClinicSession.InfusionCue) return InfusionThought();
+            if (Workflow && cue=="Connect and zero the arterial transducer.")
+                return Format("In {0}, select {1}.",Texts.T("Tests"),Texts.T("Connect / zero ART"));
+            if (cue == ClinicSession.BreakerDiagnosisCue && _session.WorkingDiagnosis != null)
+                return Format("{0} conflicts with the ECG and pulse. Revise the chart diagnosis.",
+                    Texts.T(_session.WorkingDiagnosis));
+            if (Workflow && cue=="Observe the patient a little longer." && _session.ThermalResponsePending && WatchRemaining>0)
+                return Texts.T("I'll watch their temperature first.");
+            if (!Workflow && cue == "Observe the patient a little longer." && _session.DispositionObservationRemaining > 0)
+                return Format("Observing. {0} s of stable readings left.",(int)Math.Ceiling(_session.DispositionObservationRemaining));
+            cue = _session.CirculationInstruction(cue);
+            if (cue == ClinicSession.NoPulseTransfer)
+            {
+                if (Workflow && _session.MonitorPulse==false && !_session.CprEngaged)
+                    return Format("In {0}, select {1}.",RescueTarget,_session.ManualCompressionsAvailable ? _startCpr.text : CompressorActionName);
+                if (!_session.CprEngaged)
+                    return CareThought("No pulse felt. Start CPR at the chest.");
+                if (!_session.View.EcgConnected) return CareThought("Attach the ECG at the chest.");
+                if (!_session.View.ManualDefibrillator) return CareThought("Use the AED to check the rhythm.");
+                cue = ClinicSession.RhythmReview;
+            }
+            if (cue is ClinicSession.SyncReview or ClinicSession.RhythmReview)
+            {
+                if (_session.View.DefibCharging) return Texts.T("Charging. Watch the capacitor and the patient.");
+                if (_session.View.CanShock) return Texts.T("Charge ready. Stand clear and select Deliver.");
+                if (InteractiveWard && !DefibPadsAttached) return Texts.T("Select Chest and attach the defibrillator pads.");
+                return Texts.T(cue);
+            }
             if (cue == ClinicSession.WorkOrderReportCue && !_session.ChartWorkOrderActionPending(CriticalAction.WorkOrderFacts)) return null;
             if (cue == ClinicSession.IschemicDiagnosisTooBroadCue)
                 return Format("{0} is too broad for handover. I'll use Select diagnosis in the chart to match the ECG and troponin results.",
@@ -199,7 +297,8 @@ namespace ProbablyStolenDoctor.UI
                     "I'll use Select diagnosis to update the chart with what I found on the recheck.",
                 "Review the transfer CT and record the working diagnosis." => _session.PulmonaryScanRead ?
                     "I'll use Select diagnosis in the chart and choose Pulmonary embolism (CT confirmed)." :
-                    _session.CanReadPulmonaryScan ? InteractiveWard ? "I'll select Read transfer scan under History in the chart." :
+                    _session.CanReadPulmonaryScan ? Workflow ? "I'll open Interview in the chart and select Read transfer scan." :
+                        InteractiveWard ? "I'll select Read transfer scan under History in the chart." :
                         "I'll select Chest and open Read transfer scan." :
                     "I'll run Body exam and take a closer look at the chest.",
                 "Check for active bleeding before heparin." or
@@ -209,12 +308,12 @@ namespace ProbablyStolenDoctor.UI
                     "I'll select Chest and click Rest upright.",
                 "Recheck the chest before discharge." =>
                     "I'll repeat Body exam and see if their chest still hurts.",
+                ClinicSession.CheckAfterStrip or "Check the wrist for a pulse." when _session.ProbeAcquiring =>
+                    "Oximeter attached. Searching for a pulse signal.",
+                ClinicSession.CheckAfterStrip when CanOfferPulseProbe => "Select a hand. Use the probe or check the pulse.",
+                ClinicSession.CheckAfterStrip => "New strip recorded. Select either hand and check the pulse again.",
                 "Check the wrist for a pulse." or "Check the pulse. Read the finding in the intake notes." =>
-                    "I'll feel for a pulse at the wrist.",
-                "Recheck the wrist and compare it with the rhythm." or "Compare the ECG with the wrist before choosing a shock." =>
-                    "I'll check the wrist again and compare it with the ECG.",
-                "Compare wrist, rhythm and pressure before choosing a mode." =>
-                    "I'll compare the wrist pulse, ECG and pressure before I pick a mode.",
+                    "Select either hand and check the pulse.",
                 "Give the wrist check a moment." =>
                     "I'll keep my fingers there a moment longer.",
                 "No pulse felt. Start CPR at the chest." or
@@ -364,6 +463,8 @@ namespace ProbablyStolenDoctor.UI
                     "I'll check for a response and watch how they're breathing.",
                 ClinicSession.LockerLabelCue =>
                     "I'll read both labels at the head, then ask what they saw.",
+                ClinicSession.LockerFileCue when Workflow =>
+                    "I'll file the account in Procedures under Exposure & transport.",
                 ClinicSession.LockerFileCue =>
                     "I'll file what they saw under Source / transfer in Instruments.",
                 "Check the limb caught in the lift." =>
@@ -413,8 +514,6 @@ namespace ProbablyStolenDoctor.UI
                     "The fragment's braced. I'll take another cuff reading.",
                 ClinicSession.RepeatCapturePressureCue =>
                     "The rod's out. I'll check blood pressure again.",
-                "Measure pressure and review the infusion pump." =>
-                    "I'll check pressure, then see what the pump can do.",
                 ClinicSession.BroadGuardReferralCue =>
                     "I’m out of usable BroadGuard. I’ll call Medbay to take over the infection care.",
                 "Measuring blood pressure." =>
@@ -485,6 +584,7 @@ namespace ProbablyStolenDoctor.UI
                     "The oxygen reading is only one clue. I'll check pressure again.",
                 ClinicSession.WorkOrderDiagnosisCue =>
                     "I'll use Select diagnosis in the chart to record the chest and thigh findings.",
+                ClinicSession.WorkOrderReportCue when Workflow => "I'll open Interview in the chart and choose what to send.",
                 ClinicSession.WorkOrderReportCue => InteractiveWard ? "I'll choose what to send under History in the handover record." :
                     "I'll open the handover record and choose what goes with the patient.",
                 "Control bleeding at the left thigh." =>
@@ -508,7 +608,7 @@ namespace ProbablyStolenDoctor.UI
                 "Let the patient rest and check the shaking again." =>
                     "I'll give them a minute, then see if they're still shaking.",
                 "Give them a quiet moment, then check how they feel." =>
-                    "I'll give them a quiet moment before I ask how they're feeling.",
+                    "Resting. No repeat interview needed.",
                 "Capturing the selected region." =>
                     "I'll give the scanner a moment to finish.",
                 "Pressure is not low. Recheck before giving blood." =>

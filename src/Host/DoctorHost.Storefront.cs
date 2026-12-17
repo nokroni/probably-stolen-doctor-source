@@ -65,9 +65,16 @@ namespace ProbablyStolenDoctor.Host
         private static void PlaceBedsideSign(RectTransform sign)
         {
             var parent = (RectTransform)sign.parent;
+            bool sinkInstalled = EmporiumEntry.IsWaterTapUnlocked();
+            float left = sinkInstalled ? .098f : .126f;
             float top = .463f;
             var display = EmporiumEntry.Instance?.showcaseWindow?.rectTransform;
-            if (display != null && parent.rect.height > 0f)
+            if (sinkInstalled)
+            {
+                // The sink fills the wall under the case. Use the space below it and left of the counter.
+                top = .359f;
+            }
+            else if (display != null && parent.rect.height > 0f)
             {
                 var canvas = parent.GetComponentInParent<Canvas>();
                 Camera canvasCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ?
@@ -84,8 +91,8 @@ namespace ProbablyStolenDoctor.Host
                         top = Mathf.Min(.558f,displayBottom-.022f);
                 }
             }
-            var min = new Vector2(.126f,top-.036f);
-            var max = new Vector2(.218f,top);
+            var min = new Vector2(left,top-.036f);
+            var max = new Vector2(left+.092f,top);
             if (sign.anchorMin != min) sign.anchorMin = min;
             if (sign.anchorMax != max) sign.anchorMax = max;
         }
@@ -98,7 +105,7 @@ namespace ProbablyStolenDoctor.Host
             var rect = (RectTransform)bedsideSign.transform;
             rect.SetParent(ui.inventoryCanvas.transform, false);
             rect.SetAsFirstSibling();
-            // The display grows downward with its upgrades. Keep the sign on the wall below it.
+            // Keep the sign clear of the showcase and sink upgrades.
             PlaceBedsideSign(rect);
             rect.offsetMin = rect.offsetMax = Vector2.zero;
             Image plate = bedsideSign.GetComponent<Image>();
@@ -153,7 +160,8 @@ namespace ProbablyStolenDoctor.Host
             var fonts = FontLoader.Instance;
             if (fonts != null)
             {
-                var font = signLocale == "ja" ? fonts.japaneseFont :
+                var font = signLocale == "ko" ? fonts.koreanFont :
+                    signLocale == "ja" ? fonts.japaneseFont :
                     signLocale == "zh" ? fonts.simplifiedChineseFont : fonts.tektur;
                 if (font != null) signText.font = font;
             }

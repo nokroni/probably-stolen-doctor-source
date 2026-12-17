@@ -311,7 +311,7 @@ bed_locker_airway_instruments,器具を閉じる。[Head] を選択し、気道�
 bed_locker_airway_rack,輸送空気は空。バッグとマスクを床側ラックに装着。
 starter_attendant_poor_rise,バッグで胸の膨らみが悪い。輸送空気：{0}秒。
 starter_attendant_good_rise,バッグで胸が膨らんでいる。輸送空気：{0}秒。
-bed_cold_machine_airway,[Head] を選択し、気道支援。
+bed_cold_machine_airway,「頭」を選んで「気道を確保」を押そう。
 bed_cold_machine_cpr,呼吸を続ける。脈が戻ってくるまで CPR を続けろ。
 bed_cold_machine_transfer,乗組員は脈が戻ってから移転する必要がある。
 guide_doctor_item_name,ドクターになる方法
@@ -426,9 +426,9 @@ charge_ready,準備完了 · {0} J
 charge_ready_compressor,準備完了 · {0} J · 圧迫器作動中
 compressor_button,胸骨圧迫器
 compressor_manual_short,手動心肺蘇生
-compressor_auto_short,自動心肺蘇生
-bedside_open_compressor,圧縮機を開く
-bedside_open_ventilator,換気器を起動
+compressor_auto_short,自動
+bedside_open_compressor,胸骨圧迫器を開く
+bedside_open_ventilator,人工呼吸器を開く
 compressor_automatic_compressions,自動圧迫
 compressor_run_cue,心肺蘇生（圧迫器）
 compressor_missing,圧迫器をラックに取り付け
@@ -891,14 +891,14 @@ trauma_soaking,血が染み出ている。損傷した肢体を確認。
 procedure_cancel,キャンセル
 procedure_wrap,ロールをガイドまで引いて、腕や脚の周りを一周させてください。
 procedure_wrap_taut,たるまないようにガイドに沿って巻きます。1周で1層です。
-procedure_wrap_pull,ロールを外側へ引いて、包帯を張ってください。
+procedure_wrap_pull,たるみが取れるまでロールを外側に引いてください。
 procedure_wrap_ease,ロールを少し内側のガイドへ戻してください。
-procedure_wrap_slack,たるみが取れるまで、包帯に沿ってロールを戻してください。
-procedure_regrip,ロールをつかみ直し、包帯を張ってから続きを巻きます。
-procedure_release,手を離すと包帯を留めます。
-procedure_fastening,包帯を固定中…
-procedure_fastened,包帯を固定しました。
-procedure_wrap_refasten,ロールをつかんでから手を離すと、包帯を留められます。
+procedure_wrap_slack,たるみが取れるまで、巻いたところに沿って戻してください。
+procedure_regrip,ロールをつかみ直し、引っ張りながら続きを巻きます。
+procedure_release,手を離すと固定できます。
+procedure_fastening,固定中…
+procedure_fastened,固定しました。
+procedure_wrap_refasten,ロールをもう一度つかんで離すと固定できます。
 procedure_align,両方の骨の端をドラッグして枠に合わせてください。
 procedure_plate,骨の継ぎ目に固定プレートを置いてください。
 joint_practice,脱臼練習
@@ -917,8 +917,8 @@ joint_ready,転送準備完了。
 joint_phase,監視中
 case_loading_dock,荷役ドックの落下事故
 case_freight_cart,貨物カート事故
-case_pump_room,ポンプ室の崩壊
-case_sudden_collapse,突然の倒壊
+case_pump_room,ポンプ室で倒れた患者
+case_sudden_collapse,突然倒れた患者
 clinic_check_circulation,循環を確認
 clinic_bedside_equipment,ベッドサイド機器
 clinic_close_equipment,機器を閉じる
@@ -978,7 +978,7 @@ clinic_med_sample_finger,指先でグルコースを測定せよ。
 clinic_med_burn_untreated,前腕からブロードガードを投与する。在庫がなければ、やけどの処置をメドベイに頼む。
 clinic_burn_examine,袖の下で右前腕を診察せよ。
 clinic_burn_lift_sleeve,右の袖を上げ、皮膚を診察せよ。
-clinic_burn_cover,火傷を覆う。
+clinic_burn_cover,やけどを覆う
 clinic_burn_cover_hint,右前腕の火傷を覆え。
 clinic_burn_dressed,清潔な包帯が敷かれている。
 clinic_burn_referral,火傷を救急病棟へ転送
@@ -1026,7 +1026,7 @@ clinic_med_crew_eta,医療班到着まで · {0}秒
 clinic_med_glucose_value,血糖値 · {0:0.0} mmol/L
 clinic_med_selection,選択済み · {0}
 clinic_med_administer,選択したパックを投与
-clinic_med_first_cases,最初のケース
+clinic_med_first_cases,基本練習
 clinic_med_more_cases,追加のケース
 clinic_supply_pulsevine,パルスヴィーン
 clinic_supply_moonmoss,ムーンモス
@@ -1086,7 +1086,7 @@ clinic_wild_hard,複雑な症例の紹介
 clinic_wild_hard_desc,グレード II なら、待機患者を誘うために「待機患者用」のネオン看板を表示。{0} の恩恵またはクレジットで、ワイルドが備品と備品があれば複雑なケースを送ってくれる。夜間救急台も閉店後に使える。
 clinic_wild_hard_bought,「待機患者用」のネオン看板をナンバープレートに設置。1 日あたりの患者数を 1 人増やせる。ワイルドが備品と備品があれば複雑なケースを送ってくれる。閉店後、移動マップから夜間救急台へアクセスする。
 clinic_wild_night,満床時の病棟紹介
-clinic_wild_night_desc,空の救急ベッドに転送して、満員なステーションの患者を予約します。治療完了で 150 クレジットが加算され、最大 550 クレジットまで（資材含む）がカバーされます。グレード IV、完全払い済のショップ、複雑なケア転送が必要です。
+clinic_wild_night_desc,空きベッドの「紹介受付」で満床の病棟から患者を受け入れます。診療を終えると150クレジット加算。消耗品込みで上限550。等級IV、店の代金の完済、重症患者の紹介が必要です。
 clinic_wild_night_bought,夜間病棟の満床時紹介先に、あなたの診療所が登録されました。
 clinic_wild_require_doctor,医師免許
 clinic_wild_require_ii,グレード II 医師免許
@@ -1148,7 +1148,7 @@ doctor_infusion_pump_info,密封された液体パックを導線を通じて計
 doctor_ventilator_label,輸送型人工呼吸器
 doctor_ventilator_info,呼吸を支援し、M4 で呼出二酸化炭素を表示。1 個のエネルギーセルを消費。
 doctor_blood_station_label,輸血ステーション
-ui_ward_blood_guide,ベッドの足元にある輸血ステーションを使用。
+ui_ward_blood_guide,右下の輸血ステーションを開く。
 ui_ward_medication_tray,薬剤トレー
 ui_ward_bedside_monitor,ベッドサイドモニター
 doctor_blood_station_info,相性の合った輸血バッグを確認・供給。1 個のエネルギーセルを消費。
@@ -1385,7 +1385,7 @@ bed_critical_026,回路は作動中。胸の上がりと呼気CO₂を確認す�
 clinic_ventilator_extra,回路稼働中。患者は既に十分呼吸していた。
 bed_critical_027,電解質に異常あり。補正用パックを使用できる。
 clinic_clearflow_infusion,ClearFlow 点滴
-clinic_clearflow_infusion_running,ClearFlow 点滴が稼働中。
+clinic_clearflow_infusion_running,ClearFlow を点滴中。
 clinic_clearflow_pressure_adequate,現在の血圧は点滴を要さない。
 clinic_clearflow_given,ClearFlow は既に投与済み。患者を再確認。
 clinic_clearflow_chemistry_normal,化学検査結果は電解質補正を要さない。
@@ -1412,7 +1412,7 @@ bed_critical_041,人工呼吸を始め、胸が上がるか確認する。
 bed_critical_042,診断記録を取得。
 bed_critical_043,搬送班が来るまで、モニターを見続ける。
 bed_critical_044,モードを選ぶ前に、手首の脈・心電図・血圧を見比べる。
-bed_critical_045,患者を診察してから、保温・冷却の処置を選ぶ。
+bed_critical_045,「その他の処置」で保温か冷却を選ぶ。
 bed_critical_046,診察結果と利用可能な治療パックを確認。
 bed_critical_047,動脈トランシーバーを接続しゼロ設定。
 bed_critical_048,血圧を測り、点滴ポンプを確認する。
@@ -1433,9 +1433,9 @@ bed_critical_062,同期を解除。心電図のリズムと手首の脈を再確
 bed_critical_063,II・III・aVFで局所的なST上昇。aVLに対側性変化。
 bed_critical_064,局所的なST上昇なし。胸の締めつけが続くため緊急搬送が必要。
 bed_critical_065,QRSは幅が狭く不規則。一定したP波は見られない。
-bed_critical_066,速く幅広いQRS。手首の脈と照らし合わせる。
+bed_critical_066,幅の広い頻拍。脈の有無を確認。
 bed_critical_067,この波形に局所的なST上昇なし。
-bed_critical_068,同期ショックを実施。手首の脈と血圧を再確認する。
+bed_critical_068,同期通電完了。脈と血圧を再確認。
 bed_critical_069,頻拍が続く。手首の脈と除細動器のモードを見直す。
 bed_critical_070,原因部位は修復済み。再評価の記録を搬送班に引き渡した。
 bed_critical_071,画像と生命維持の記録を搬送班に引き渡し、原因の治療を引き継いだ。
@@ -1460,7 +1460,7 @@ bed_critical_087,患者を冷やす
 bed_critical_088,回路再座定
 bed_critical_089,サービスポートを遮断
 bed_critical_090,同期
-bed_critical_091,検査
+bed_critical_091,追加検査
 bed_critical_092,生命維持
 bed_critical_093,処置トレー
 bed_critical_094,原因・搬送
@@ -1585,25 +1585,25 @@ bed_critical_207,指がつり、脈が飛ぶ。意識は保たれている。
 bed_critical_208,夜間透析
 bed_critical_209,診療所で透析が中止になって。心臓が飛ぶって言ったあと、リフトでぐったりしました。治療カードは左腕に貼ってあります。
 bed_critical_210,カードには透析を一回受けられなかった記録。アクセス部に浸出なし。
-case_dialysis_air,頭部にバッグを装着。脈を腕で確認する。
-case_dialysis_air_booked,左前腕の透析カードを読み取る。
-case_dialysis_card,心肺蘇生を続けたまま、左前腕の化学検査を確認する。
-case_dialysis_chemistry,サンプル採取
-bed_sample_title,サンプラーを印にドラッグするか、順次タップする。
-bed_sample_contact_hint,サンプルをスロットにドラッグするか、順次タップする。
-bed_sample_analyzer_hint,化学検査サンプルを採取
-bed_sample_sampler,[ベッドサンプルサンプラー] サンプラー
-bed_sample_contact,[ベッドサンプルコンタクト] 印付け済みコンタクト
-bed_sample_analyzer,[ベッドサンプルアナライザー] アナライザースロット
-case_dialysis_electrolytes,[ケース透析電解質] 電解質バランス異常。前腕に ClearFlow を使用。CPR を継続。
-case_dialysis_pack,[ケース透析パック] ClearFlow · 電解質
-case_dialysis_given,[ケース透析投与] ClearFlow を投与。圧迫を続け、リズムを再確認。
-case_dialysis_response,[ケース透析反応] ClearFlow が効き始めている。圧迫を続け、脈を監視。
-case_dialysis_crew,[ケース透析クルー] クルーに交代を依頼
-pleural_supported_takeover,[胸膜支持交代] 呼吸支援の交代を Medbay に依頼
-pleural_supported_takeover_thought,[胸膜支持交代思考] Medbay が来た。呼吸支援を続けながら胸を治療する。
-case_dialysis_support,[ケース透析支援] 呼吸支援を続け、クルーの CPR を継続。
-case_dialysis_takeover,[ケース透析交代] Medbay がベッドサイドで蘇生を交代。
+case_dialysis_air,頭にバッグを装着。脈を確認して医療班を呼ぼう。
+case_dialysis_air_booked,頭にバッグを装着して、手首で脈を確かめよう。
+case_dialysis_card,左前腕の透析カードを読もう。
+case_dialysis_chemistry,胸骨圧迫を続けながら、左前腕で生化学検査をしよう。
+bed_sample_title,生化学検査の採血
+bed_sample_contact_hint,採血器を印までドラッグするか、採血器と印を順にタップ。
+bed_sample_analyzer_hint,検体を分析口までドラッグするか、検体と分析口を順にタップ。
+bed_sample_sampler,採血器
+bed_sample_contact,採血の印
+bed_sample_analyzer,分析口
+case_dialysis_electrolytes,電解質に異常。胸骨圧迫を続けながら、前腕からクリアフローを投与しよう。
+case_dialysis_pack,クリアフロー・電解質
+case_dialysis_given,クリアフローを投与した。胸骨圧迫を続けて、もう一度心電図を見よう。
+case_dialysis_response,クリアフローが効いてきた。胸骨圧迫を続けて、脈が戻るか見よう。
+case_dialysis_crew,医療班に引き継ぐ
+pleural_supported_takeover,呼吸管理を医療班に任せる
+pleural_supported_takeover_thought,医療班が来た。呼吸を支えながら胸の処置もしてもらえる。
+case_dialysis_support,医療班に引き継ぐまで、換気と胸骨圧迫を続けよう。
+case_dialysis_takeover,ベッドサイドで蘇生処置を医療班に引き継いだ。
 bed_critical_211,食堂の試供品
 bed_critical_212,新しい業者のパックを試したんです。使い切る前に、発疹が出てきて。
 bed_critical_213,盛り上がった発疹。声がかすれ、手首の脈は弱い。
@@ -1616,17 +1616,17 @@ bed_critical_219,震えがあり、返答が遅い。袖が冷たく濡れてい
 bed_critical_220,シール剤の作業番
 bed_critical_221,右の手袋にシール剤が飛んで、泡を吹いたんです。門に着く頃には、ほとんど声も出なくて。
 bed_critical_222,呼吸が浅く、喘鳴がある。胸に膨疹。
-case_sealant_chest,[シール剤・胸] 胸を確認せよ。息苦しそうだ。
-case_sealant_welts,[シール剤・腫れ物] 腫れ物がグローブを超えている。皮膚は intact（ intact として保持）
-case_sealant_other_welts,[シール剤・他の腫れ物] ここにも腫れ物がある。シール剤が当たった場所からは離れている。
-case_sealant_voice,[シール剤・声] 声は粗く、唇が腫れている。
-case_sealant_medicine,[シール剤・薬] 腫れ物と喘鳴。前腕に PulseLift を使用せよ。
-case_sealant_no_response,[シール剤・反応なし] PulseLift が機能しなかった。換気を続けよ。Medbay に連絡せよ。
-case_sealant_response,[シール剤・反応あり] PulseLift が機能している。換気を続けよ。血圧を再確認せよ。
-case_sealant_vented,[シール剤・換気済み] 換気器で胸が膨らんでいる。腫れ物はまだある。
-case_sealant_improving,[シール剤・改善] 胸の膨らみが均等になっている。腫れ物が薄くなっている。
-case_sealant_goto_chest,[シール剤・胸へ] 胸へ行け
-case_sealant_goto_forearm,[シール剤・前腕へ] PulseLift を前腕で行け
+case_sealant_chest,息が苦しそうだ。胸部を診よう。
+case_sealant_welts,手袋の外まで膨疹が広がっている。皮膚に傷はない。
+case_sealant_other_welts,シール剤がかかっていない所にも膨疹がある。
+case_sealant_voice,声がかすれて、唇が腫れている。
+case_sealant_medicine,膨疹と喘鳴がある。前腕からパルスリフトを投与しよう。
+case_sealant_no_response,パルスリフトが効かない。換気を続けて、医療班を呼ぼう。
+case_sealant_response,パルスリフトが効いてきた。換気を続けて、血圧を測り直そう。
+case_sealant_vented,人工呼吸器に合わせて胸が上がる。膨疹はまだ残っている。
+case_sealant_improving,胸の動きが左右そろってきた。膨疹も引いている。
+case_sealant_goto_chest,胸部を選ぶ
+case_sealant_goto_forearm,前腕を選んでパルスリフト
 bed_critical_223,肩の接続口
 bed_critical_224,先週、肩のソケットを整備したそうです。今は襟がそこに張り付いていて。
 bed_critical_225,インプラントの縁に熱感。敷料に悪臭。
@@ -1722,7 +1722,7 @@ bed_critical_304,処置を見送る
 bed_critical_305,傷あとの表面処置
 bed_critical_306,患者を帰宅させる
 bed_critical_307,四角を順になぞり、最後の四角で離す。
-clinic_market_tray_quote,[市場トレイ] このアイテム {0} · 資材 {1} · 予算 {2}
+clinic_market_tray_quote,この品 {0}  ·  消耗品 {1}  ·  予算 {2}
 bed_critical_308,傷あとの処置
 story_patient_extra_001,院内製バイオジェルの使用を記録。予定の観察時間は45秒になった。
 story_patient_extra_003,ルンの手から力が抜けた。包帯をした側の循環はまだ確認が必要。
@@ -1776,12 +1776,12 @@ quote_eleanor,腕に使う物も入れて、{0} は取ってあるよ。
 eleanor_scrap,スクラップに腕を引っかけたんだ。右の袖を巻いといたけど、ほら、また血がにじんできた。
 eleanor_hot,昨日は右腕の傷が赤かっただけ。今朝は工具を握れなくて、仲間に持って帰ってもらったよ。
 lun_worker_word,襲撃のあと世話になったな。港の連中に、仲間をここへ運べって言ったんだ。フォークリフトに挟まれてな。手を触ってみてくれ。こんなに冷えてる。
-joint_witness,[目撃者]「フォークリフトが彼らを柱に挟んだ。エレベーターまで話しかけていた。その後、耳に近づいて聞き取らなければならなかった。」
-freight_clerk,[貨物係]「貨物係」
-porter_night,[夜勤搬运工]「夜勤搬运工」
-scar_recall_defer,[傷跡回想・延期]「相談用紙を取りに来た。自分で決めることを許してくれてありがとう。」
-scar_recall_small,[傷跡回想・小]「一日中制服を着た。その短いパッチはちょうどよかった。」
-scar_recall_full,[傷跡回想・全]「袖が傷跡を滑り過ぎるようになった。自分で伝えたいと思っていた。」
+joint_witness,フォークリフトと柱の間に挟まれたんです。リフトまではずっと話してたのに、そこからは耳を近づけないと聞こえなくて。
+freight_clerk,貨物係
+porter_night,病棟の搬送係
+scar_recall_defer,相談票をもらいに来ました。自分で決めるまで待ってくれて、ありがとう。
+scar_recall_small,今日は一日、制服で過ごせました。あの短いパッチがちょうどよくて。
+scar_recall_full,もう袖が傷痕に引っかからないんです。どうしても自分で伝えたくて。
 freight_recall,切り欠きのあるバッジは荷役員本人の記録に戻った。給与係も勤務の保留を解除したよ。
 ward_recall,測り直した血圧も患者さんと一緒に届いたよ。夜勤の看護師がどっちも受領にサインしてた。
 field_shift_one,{0} · 早番
@@ -1796,7 +1796,7 @@ s17_chest,胸の上がりを確認
 s17_cuff,カフで血圧測定
 s17_first_ack,搬送時の確認を記録
 s17_repeat_ack,回復時の確認を綴じる
-s17_bedside_sites,移動後に手首の脈、指のクリップ、胸を確認する。
+s17_bedside_sites,移動後に指のセンサーと呼吸を確認。
 s17_bedside_recheck,回復ベッドで胸の上がりを確認し、カフ血圧を測り直す。
 s17_archive_copy,ジャックソン博士の控え：朝の記録、匿名
 s17_morning,夜通し眠れました。これ、今朝取った記録です。
@@ -1839,7 +1839,7 @@ sorting_stroke_diagnosis,血糖は戻ったが左手の握力が弱いまま。�
 sorting_glucose_diagnosis,血糖が戻ると両手の握力も戻った。低血糖と記録。
 sorting_medbay_scan,メドベイで追加の画像検査が必要。血糖と握力の結果も患者に添える。
 field_clock,最後のラベルをいつ書いたか聞こう。
-field_breaker_diagnosis,心電図と手首の所見を照らし合わせて、診断を見直そう。
+field_breaker_diagnosis,心電図と脈を見て、診断を見直そう。
 field_wrist,心電図を記録したら、手首の脈を確かめよう。
 field_locker_first_exam,頭部を選んで反応を確かめよう。呼吸も見ておく。
 field_locker_labels,両方のラベルを読む
@@ -1938,12 +1938,14 @@ care_ward_ask_porter,搬送係に、その血圧をどこで測ったか聞こ�
 care_ward_probe,移し替えたあとで脈波が消えた。右手首の脈と指のセンサーを見よう。
 care_ward_vent,担架に移してから胸がほとんど上がらない。すぐ人工呼吸器を動かそう。
 care_ward_cuff,担架の上で、カフでもう一度血圧を測ろう。
-clinic_graft_item,チリマユウの皮膚移植
+clinic_graft_item,ティラピアの移植用皮膚
 clinic_graft_button,魚の皮
+clinic_graft_practice,魚の皮 · 太ももの切り傷
 clinic_graft_not_indicated,この部位には移植不要。
-clinic_graft_missing,チリマユウの皮膚移植が必要。
+clinic_graft_missing,ティラピアの移植用皮膚が必要だ。
 clinic_graft_in_progress,皮膚移植を施行中。
 clinic_graft_secured,皮膚移植固定完了。
+clinic_graft_or_wrap,包帯かティラピアの移植用皮膚を用意しよう。
 ward_move_done,搬送係が担架のブレーキをかけた。ここでもう一度患者を診よう。
 ward_cot_pressure,担架上の血圧 {0}/{1} · {2:00}:{3:00}
 ward_porter_sign,受け取りは俺がサインするよ。ありがとう、先生。夜勤の看護師が、移したあとの血圧を待ってる。
@@ -1972,7 +1974,7 @@ s17_repeat_practice,ジャックソン博士の練習をやり直す
 s17_transfer_body_sites,右手を選んで手首の脈とクリップを確認。胸の上がりは胸を選んで確認する。
 dx_select,診断を選ぶ
 dx_working,暫定診断
-dx_required,手引きのために診断を選択してください。
+dx_required,カルテで「診断を選ぶ」を押す。
 dx_arrest,心停止
 dx_coronary,冠動脈症候群
 dx_fast,不整脈（速い）
@@ -2227,8 +2229,8 @@ bed_defib_connecting_pads,パッドを接続中…
 bed_defib_place_pads,枠に合わせてパッドを2枚貼ってください。
 bed_defib_pad_one,パッド1
 bed_defib_pad_two,パッド2
-bed_defib_outline_one,[パッド 1 の配置ガイド]
-bed_defib_outline_two,[パッド 2 の配置ガイド]
+bed_defib_outline_one,パッド1の位置
+bed_defib_outline_two,パッド2の位置
 bed_silva_open_defib,除細動器を開いて、操作できるようにしよう。
 bed_silva_attach_pads,人形の胸にパッドを2枚貼って。リード線が落ち着くまで見ていよう。
 bed_silva_wait_pads,パッドが胸にしっかり付くか見ててくれ。
@@ -2236,11 +2238,11 @@ bed_silva_pads_chest,人形の胸を選んで、パッドを付けてみよう�
 bed_silva_pads_guide,片方を輪郭に合わせて付けて。もう片方も同じように。
 clinic_chest_walk_intake,ここへ来る途中で胸が痛くなって。先生、診てもらえます？
 clinic_chest_walk_title,リフトから歩いて
-clinic_dx_reflux,[胃酸逆流（GERD）]
-clinic_dx_pe,[肺塞栓症の疑い]
-clinic_dx_chest_unclear,[胸痛、原因不明]
-clinic_dx_asthma,[喘息発作]
-clinic_dx_pneumonia,[肺炎]
+clinic_dx_reflux,胃食道逆流症（GERD）
+clinic_dx_pe,肺塞栓症の疑い
+clinic_dx_chest_unclear,胸痛（原因不明）
+clinic_dx_asthma,喘息発作
+clinic_dx_pneumonia,肺炎
 clinic_dx_gastroenteritis,胃腸炎
 clinic_dx_kidney,腎臓感染の疑い
 clinic_chest_history_pe,何日も脚を固定したままでした。痛みは急に始まって、息を吸うとズキッとするんです。
@@ -2386,7 +2388,7 @@ silva_ward_pending,病棟からの報告待ち。
 silva_crew_reply,ここからは私たちが引き受けます、先生。病棟が報告書に署名したら、戻ってきます。
 silva_crew_goodbye,診療所を開けて待っています。
 silva_ward_report,病棟の署名入り報告書です。シルバ先生は上に着いてから亡くなりました。最後までそばにいました。先生たっての頼みで、あちらでもう一度血圧を測って、報告書の裏に書いておきました。
-quick_medicines,速効薬
+quick_medicines,投薬
 quick_action,速効アクション · {0}
 quick_pin,応急処置を固定
 quick_no_wound,観察された傷に使用可能な包帯がありません。
@@ -2475,7 +2477,7 @@ native_meds_prev,前の薬品
 native_meds_more,次の薬品
 native_synaprest,シナプレスト注射器
 native_syn_gate,シナプレストを使う前に、薬を断つ段取りを本人と話そう。
-native_syn_given,シナプレストを投与した。そばで少し待って、手の震えを見直そう。
+native_syn_given,注射は終わった。しばらく座ってもらって、手の震えが引くか見ておこう。
 native_kettle,食堂の最後のやかん
 native_kettle_history,食堂にはお湯がやかん一杯しか残ってなくて。夜勤を乗り切ろうと何か口に入れたんですけど、この手ですよ。先生、診てもらえませんか？
 native_kettle_exam,両手に震え。受け答えははっきりしていて、呼吸は安定。
@@ -2502,8 +2504,8 @@ native_expose_mixed,同僚がドリームダストの使用を目撃。破れた
 native_expose_phanta,ファンタの空のアルミ包み。いつ開けたかは同僚にも分からない。
 native_expose_nightmare,ラベルにはナイトメアダスト。びくっと目を覚ますが、すぐ意識が落ちる。
 native_expose_zyanide,空の包みにザヤナイドとある。中身は目撃者にも分からない。搬送時に包みも渡そう。
-native_recovery_discuss,薬を断つ段取りを相談
-native_recovery_consent,分かりました、先生。ここでやってみます。また手が震えたら、来てもいいですか？
+native_recovery_discuss,薬をやめる相談
+native_recovery_consent,じゃあ、ここで打ってもらいます。また手が震えたら、先生に相談してもいいですか？
 native_expose_question,同僚に目撃したことを聞く
 native_expose_question_cue,まず同僚に、何を見たか聞こう。
 native_symptoms_cue,どんなふうに具合が悪くなったか聞こう。
@@ -2700,7 +2702,7 @@ desk_correspondence_card,病棟への経過照会
 desk_mutual_card,医療物資の相互支援協定
 desk_intro_about,医師免許があれば、閉店後に移動マップから夜間救護窓口へ行けます。『複雑な症例の紹介』を開通済みなら、窓口の紹介も付いています。
 desk_reserve_about,希少な医療用品を一点取り置きして、あとで受け取れます。夜間救護窓口の紹介が必要です。
-desk_community_about,窓口で近隣診療所からの紹介を予約できます。窓口の紹介と等級IIの医師免許が必要です。
+desk_community_about,空きベッドの「紹介受付」で近隣の診療所からの紹介を予約できます。窓口の紹介と等級IIが必要です。
 desk_correspondence_about,対象患者の署名入り経過報告を請求できます。窓口の紹介と等級IIの医師免許が必要です。
 desk_mutual_about,救護基金が費用を負担する紹介を受けられます。症例によっては物資一点が支払い済みです。店の完済、グレード IV、満床時の病棟紹介が条件です。
 desk_maintenance,エレベーターメンテナンス
@@ -2802,13 +2804,13 @@ doctor_thought_practice_end,診療録を見直そう。次の症例はメイン�
 doctor_thought_first_look,まず呼吸と脈を確認しよう。
 doctor_thought_silva,もう少し先生を支えられる。そばに座っていてもいい。
 doctor_thought_silva_pillow,このほうが頭が楽そうだ。そばにいよう。
-doctor_thought_silva_crew,医療班が来た。先生を任せてもいい。
+doctor_thought_silva_crew,医療班が来た。あとは任せよう。
 doctor_thought_s17_airway,身体診察の後、手首で脈を取ろう。
 doctor_thought_s17_reassess,もう一度身体診察をして、カフで血圧を測り直そう。
 doctor_thought_s17_pressure,あと{0}秒で、カフの測り直しが必要だ。
 doctor_thought_task,まずは今やっている作業を終わらせる。
 doctor_thought_diagnosis,引き継ぐ前に、診療録の「診断を選ぶ」で見立てを残そう。
-bed_ward_chart,診療録
+bed_ward_chart,カルテ
 doctor_thought_new_diagnosis,再診察で新しい所見があった。診療録の「診断を選ぶ」で更新しよう。
 doctor_thought_pulse,手首で脈を探ろう。
 doctor_thought_rhythm_pulse,手首の脈を取り直して、心電図と照らし合わせよう。
@@ -2842,7 +2844,7 @@ doctor_thought_observe_oxygen,血中酸素が戻るまで、呼吸を見てお�
 doctor_thought_bleeding,まずは出血を止めないと。
 doctor_thought_splint,送り出す前に、けがをした手足を添え木で固定しよう。
 doctor_thought_joint,送り出す前に、外れた関節を元に戻そう。
-doctor_thought_fresh_bleed,包帯にまた血がにじまないか、見ておこう。
+doctor_thought_fresh_bleed,よし、巻けた。また血がにじまないか、少し見ておこう。
 doctor_thought_arm_rest,腕を少し休ませて、様子を見よう。
 doctor_thought_exam_report,「身体診察」で、さっき聞いたところをよく診てみよう。
 doctor_thought_exam_arm,身体診察で、右の袖の下を確認しよう。
@@ -2879,7 +2881,7 @@ doctor_thought_cuff_cot,ベッドに横になったな。カフで血圧を測�
 doctor_thought_cuff_baseline,破片を固定する前に、カフで血圧を測っておこう。
 doctor_thought_cuff_braced,破片は固定できた。カフで血圧をもう一度測ろう。
 doctor_thought_cuff_capture,異物は抜けた。血圧をもう一度測ろう。
-doctor_thought_cuff_pump,血圧を測って、ポンプで何ができるか見よう。
+doctor_thought_cuff_pump,「診療機器」の「生命維持」で「点滴を開始」を選ぼう。
 doctor_thought_chest_compare,何回か呼吸する間、胸の動きとCO₂を見比べよう。
 doctor_thought_ward_slip,胸を診て、搬送票にも目を通そう。
 doctor_thought_ward_porter,どこで血圧を測ったか、搬送係に聞こう。
@@ -3124,7 +3126,7 @@ review_harder,ケアを難しくしたものは何か
 review_dose_nonresponse,投与が使用されましたが、治療反応が見られませんでした。
 review_handover,交代時
 review_shock_harm,投与されたショックが循環の損失を引き起こしました。
-review_unsafe_standing,不安全なケアは、決済時に立ち位置を失う可能性があります。
+review_unsafe_standing,不適切な処置で満足度が15、評判が3下がる。下限あり。
 pressure_injury_recheck,新しい発話や顔の変化の後、身体検査を再確認してください。
 review_dressing_help,この部位で包帯が固定されました。
 review_wrist_window,腕の再確認が利用可能です。
@@ -3583,7 +3585,7 @@ clinic_network_status_requirements,要件待機中
 clinic_network_status_active,サービス稼働中
 clinic_network_status_available,ロック解除可能
 clinic_network_status_funds,資金不足
-clinic_network_overflow_access,空の救急ベッドでオープンワード転送。完了したケアで 150 クレジットが加算され、最大 550 クレジットまで（資材含む）がカバーされる。
+clinic_network_overflow_access,空きベッドの「紹介受付」を開きます。診療を終えると病棟から150クレジット加算。消耗品込みで上限550。
 desk_intro_access,閉店後、移動マップから夜間救護窓口へ。
 desk_reserve_access,夜間救護窓口で『予約』を開く。等級IIIで血液バッグを受け取れ、等級IVで専門物資を注文できる。
 desk_community_access,夜間救護窓口の『紹介患者』で、来店する患者を予約できます。
@@ -3815,7 +3817,7 @@ pe_anticoag_needed,抗凝固療法が未実施である。
 pe_recheck_needed,モニタリング下での転送前に呼吸と循環を再確認する。
 pe_transfer_needed,Medbay へのモニタリング下での転送を依頼する。
 pe_transfer_receipt,Medbay が肺塞栓症の記録を受け取り、モニタリングケアを開始した。
-pe_read_scan,転送スキャンを確認する。
+pe_read_scan,転送CTを見る
 pe_check_bleeding,搬送記録で出血歴を確認
 pe_call_team,肺カテーテルチームを呼ぶ。
 pe_confirmed,肺塞栓症（CT 確認）
@@ -3867,7 +3869,7 @@ referral_scheduled_origin,予約紹介。指定の症例を後日の開店時に
 area_dispatch_origin,エリア転送・支援が必要な別のステーションエリアから患者が送られてきます。あなたのクリニックが設備と備品を提供します。
 area_dispatch_no_offer,今日、エリア転送のオファーはありません。
 area_dispatch_offer,エリア転送の予約が利用可能です。
-area_dispatch_network_about,グレード IV になると地区搬送を無料で受けられます。ベッドが空いているときに「地区搬送」を開いて、受け入れできる患者がいるか確認してください。必要な機器と消耗品もそろえておきましょう。
+area_dispatch_network_about,等級IVで地区搬送を無料で受けられます。空きベッドの「紹介受付」で患者と必要な機器や消耗品を確認できます。
 area_dispatch_arrived,エリア転送があなたのクリニックに到着しました。
 desk_shelf_count,{0} · {1} 残り
 desk_shelf_single_price,1 個購入・{0} クレジット
@@ -4140,3 +4142,688 @@ triage_marker.diagnosis_too_broad,冠動脈の診断が大まかすぎて、ま�
 triage_marker.diagnosis_mismatch,記録した診断が心筋マーカーの結果と合わない。
 triage_marker.revise_broad_thought,「{0}」だけじゃ引き継ぎには大まかすぎる。心電図とトロポニンの結果を見て、診療録の「診断を選ぶ」で見立てを絞ろう。
 triage_marker.revise_mismatch_thought,トロポニンの結果が「{0}」と合わない。引き継ぐ前に、診療録の「診断を選ぶ」で見立てを直そう。
+care22.harm,不適切な処置は1件につき15点減点（下限0点）。診療記録を参照。
+care22.exam,血圧は記録済み。「全身検査」で胸の動きを確かめよう。
+care22.file,確認できた。回復時の記録を提出しよう。
+care22.sign,2回分の観察記録がそろった。確認して署名しよう。
+care22.rest,先生、今日は注射なしで。ここで少し休ませてください。
+care22.given,この注射はもう済んでいる。
+care22.declined,患者は注射をせずに休みたいそうだ。
+care22.tray,相談した薬を投薬トレイから使おう。
+care22.soldout,薬が切れている。今日は休んでもらおう。
+care22.agreed,同意を得た。前腕を選んで投薬を確定しよう。
+care22.howmuch,先生、その注射、いくらかかりますか？
+care22.quote,残り {0} ・ 薬代 {1} ・ 増収見込み {2}
+care22.total,受取見込み {0} → {1}（ボーナス込み）
+care22.ask,注射の同意を得る
+care22.skip,注射せずに休む
+care22.leave,帰ってもらえる。診療録の問診欄で注射の相談もできる。
+care22.wait,休んでいる間に、診療録の問診欄で注射の相談をしよう。
+care22.time,あと{0}秒、休んでもらおう。
+care22.quiet,休んでもらおう。もう聞き直す必要はない。
+care22.diagnosis,「{0}」は心電図と脈に合わない。診療録の「診断を選ぶ」で修正しよう。
+care22.transfer,脈が触れない。まだ引き継げない。
+care22.sync,手動除細動器を開き、同期モードを確認しよう。
+care22.rhythm,除細動器で今の心拍リズムを確認しよう。
+care22.pads,胸部を選んで除細動パッドを貼ろう。
+care22.recheck,心電図を記録した。左右どちらかの手を選んで脈を取り直そう。
+care22.hand,左右どちらかの手を選んで脈を取ろう。
+care22.urgent,！危険
+care22.watch,！注意
+care22.beat,拍動 {0}%
+care22.alert,警報 {0}%
+care22.resume,再開 {0}秒
+care22.silence,消音 15秒
+care22.observe,あと{0}秒、安定が続くか見よう。
+care22.cap,予算の上限により、ボーナス{0}のうち支払いは{1}。
+care23.time,あと{0}秒 · 計{1}/65秒
+care23.stop,確認待ち · 計{0}/65秒
+care23.share,店の負担見込 {0}
+care23.book,病棟で追加投与。来店は{0}日目に変更。
+care23.today,今日は病棟で投与済み。マーラは{0}日目に来店。
+care23.ward,本日病棟で投与 · 次回は{0}日目
+care23.shop,本日店内で投与 · 次回は{0}日目
+care23.appt,予約は{0}日目 · 次回投与は{1}日目
+care23.steady,点灯
+care23.blink,点滅
+care23.fit,未装着
+care23.missing,不足
+care23.power,電力不足
+care23.ready,準備完了
+care23.locked,ロック中
+care23.core,手術コア
+care23.module,調節モジュール
+care23.lab,検査装置
+care23.monitor,モニター
+care23.probe,プローブ
+care23.bag,バッグマスク
+care23.kit,滅菌キット
+care23.hands,今朝は手の震え、どうだった？
+care23.tea,出勤前にお茶をいれたんです。一滴もこぼさずに。
+care24.receive,紹介受付
+care24.from,{0}日目から
+care24.held,予約済み・{0}日目
+care24.cap,{0}・上限 {1}
+care24.cool,次の支援枠を待っています
+care24.fund,支援基金・上限550
+care24.accept,受け入れる
+care24.booked,予約済み
+care24.repeat,再診
+care24.noref,紹介はまだありません。ワイルドの人脈で診療所のサービスを解放できます。
+care24.local,空きベッドの「紹介受付」で地域の患者を受け入れます。
+care24.aid,空きベッドの「紹介受付」で基金の紹介を確認できます。
+care24.funded,基金負担 {0}
+care24.left,基金 {0}・店負担 {1}
+care24.rested,二日休んだら、コップは持てるようになりました。夜勤はまだ早いですか？
+care24.shot,前の注射で震えが止まりました。今度は打たずに働いてみたいんです。
+care24.empty,空の注射器、持ってきました。もうこれに頼りたくないんです。
+care24.returnDay,{0}日目に再診を予約
+care24.schedule,次は{0}日目（計{1}件）
+care24.returnSummary,勤務後の再診。体調とシナプレストの費用を相談する。
+care24.freeSlot,次に空いた一般枠で。注射なしでも可。
+care24.scrapeHistory,昨日、木箱に袖を引っ掛けてさ。右腕の擦り傷がガーゼ越しでも熱いんだ。
+care24.scrapeExam,右前腕の擦り傷が腫れ、ガーゼの外まで赤みが広がっている。
+care24.scrapeBetter,傷の赤みは残っているが、震えは治まってきた。
+care24.painWait,呼吸と循環が安定するまで、鎮痛剤は使えない。
+care24.sleepy,痛みは引いたが、眠そうだ。呼吸を見ておこう。
+care24.relief,握りしめた手が緩んだ。動くとまだ少し痛むらしい。
+care24.roeSkin,擦り傷に魚卵がむらなく密着している。
+care24.cleanSkin,擦り傷の周りはきれいになった。
+care24.visitChoice,今回の候補
+care24.moreChoice,その他の薬
+care24.consentCost,本人の希望と費用を確認。
+care24.discuss,相談する
+shift120.quiet,個別に約束した購入後の再診
+shift120.oxy,オキシモア購入後の再診
+shift120.wait,通常枠は満員。次の空き枠に繰り越します。
+shift120.late,予約日超過・通常枠で優先
+shift120.sentinel,センチネル外来・手術予約
+shift120.power,電力と滅菌用品を確認。
+shift120.stock,予約患者の分を確保
+shift120.missing,{0}・必要 {1}、在庫 {2}
+shift120.clot,血小板減少、凝固時間延長、フィブリノゲン低下。DIC疑い。
+shift120.fluid,腹腔内に新たな液体貯留。血圧を保ち、外科へ搬送を。
+shift120.edge,右前腕の包帯の端が緩んでいる。
+shift120.dry,包帯は乾いている。下腹部に新たな圧痛。
+shift120.pin,穿刺部から血がにじみ、点状出血も出てきた。
+shift120.arms,両腕に点状出血が出て、歯ぐきからも血がにじんでいる。
+shift120.exam,様子が変わった。もう一度全身を調べよう。
+shift120.secure,右前腕を選んで、緩んだ包帯の端を留めよう。
+shift120.scan,腹部エコーを取るか、医療室に外科搬送を頼もう。
+shift120.lab,あちこちに出血がある。凝固検査か、医療室に連絡だ。
+shift120.transfer,エコーで液体貯留を確認。外科搬送を頼もう。
+shift120.pack,DICかも。支給の凝固パックを使って、原因にも対処しよう。
+shift120.ease,出血が減ってきた。血圧を見ておこう。
+shift120.early,早めの処置で感染が落ち着いた。新たな出血はない。
+shift120.marks,腕の点状出血が広がっている。
+shift120.again,先生、また血が出てる！
+shift120.done,新たな出血はない。元のけがや病気の処置を続けよう。
+shift120.saved,包帯の端を留めた。下の層はそのままだ。
+shift120.once,支給の凝固パックを使用。原因も抑えられたか確認しよう。
+shift120.tie,包帯の端を留める
+shift120.use,支給の凝固パックを使う
+shift120.belly,腹部エコー
+shift120.sample,凝固検査
+shift120.eta,{0}・あと{1}秒
+shift120.call,医療室に連絡して、検査を引き継いでもらおう。
+shift120.p1,{0}・包帯の緩み
+shift120.p2,{0}・隠れた出血
+shift120.p3,{0}・凝固異常
+shift120.p4,{0}・広がる感染
+shift120.pairW,空きベッドは一つ・ゲートの負傷者
+shift120.pairS,空きベッドは一つ・煙の吸入
+shift120.replyS,煙を吸った方は、呼吸を補助しながら医療室まで送り届けました。
+shift120.replyW,ゲートの負傷者は手術室に入りました。搬送中に止血できました。
+shift120.reply,空きベッドは一つ・搬送班からの連絡
+shift120.title,空きベッドは一つ・ゲートに負傷者が二人
+shift120.promise,明日一人を受け入れ、もう一人は医療室へ。互助の上限は550。
+shift120.hear,電話に出る
+shift120.voice,ゲートで銃声、廊下は煙だらけです。あと一つだけ聞けます。どちらを受け入れますか？
+shift120.wound,まだ歩けるよ。ちょっと袖を見てくれないか？　なんか濡れてるんだ。
+shift120.smoke,さっきまで平気だって言ってたのに、今じゃ呼んでもろくに返事がないんです。
+shift120.moreW,両脚にも血が付いています。車内にガーゼはあります。
+shift120.moreS,かなり煙を吸っています。車内で呼吸の補助はできます。
+shift120.onceAsk,詳しく聞けるのはどちらか一人です。
+shift120.ask,詳しく聞く
+shift120.takeA,一人目を受け入れる
+shift120.takeB,二人目を受け入れる
+shift120.both,二人とも医療室へ・ペナルティなし
+shift120.estimate,今の材料で最大{0}個作れます
+shift120.paid,前の注射は補助が出たけど、今回はいくら用意すればいい？
+shift120.deferral,一日延期
+shift120.readyCost,準備済み・店負担 {0}
+shift120.pending,・未受取
+shift120.shortage,{0}・在庫 {1}/{2}・不足 {3}
+shift120.msg,受信済み
+shift120.needMore,要補充
+shift120.noReport,追加の連絡なし。
+shift120.coach2,任意練習・メインメニューで経過観察と再診
+shift120.coach3,任意練習・メインメニューで血液の選択
+shift120.coach4,任意練習・メインメニュー B1～B4 再出血
+shift120.payer,支払い {0}・助成 {1}・未補填 {2}
+shift120.main,メインメニューの練習 B{0}
+shift120.courier,持参の包帯を使用。店の在庫は減っていません。
+shift120.max,満点です。予算を使い切ったため加算なし。
+shift120.today,本日 {0}・後日 {1}
+shift120.news,前の勤務への返事
+shift120.warning,予約分と重複
+shift120.fundInfo,初回有効分に最大45補助
+shift120.support,出血を申し送り、搬送中も処置を継続。
+shift120.cold,手が冷たくなってきた。新しい出血斑に気をつけよう。
+shift120.hold,今は止まってる。また血がにじまないか見ておこう。
+shift120.infusion,「{0}」を開いて、左右どちらかの前腕を選び、「{1}」を押そう。
+shift120.compare,前回より凝固時間は短くなり、フィブリノゲンも上昇。血小板はまだ少ない。
+shift120.same,状態に変化なし。前回の結果はカルテにある。
+shift120.retest,凝固の再検査
+paper_guide_contents_letterhead,メドベイ / 店内診療所
+paper_guide_contents_heading,診療マニュアル
+paper_guide_contents_jump_satisfaction,患者満足度と報酬
+paper_guide_contents_jump_first_shift,最初の診療日
+paper_guide_contents_jump_body_actions,ベッドサイド操作
+paper_guide_contents_jump_assessment_tools,問診と検査
+paper_guide_contents_jump_handover,搬送と帰宅
+paper_guide_contents_jump_aed,除細動器
+paper_guide_contents_jump_rhythm,心拍と血液循環
+paper_guide_contents_jump_circulation_tools,循環管理の機器
+paper_guide_contents_jump_chest_pain,胸の違和感
+paper_guide_contents_jump_breathing,息苦しさ
+paper_guide_contents_jump_abdominal,腹部の症状
+paper_guide_contents_jump_neurological,神経症状
+paper_guide_contents_jump_wounds_infection,感染とアレルギー
+paper_guide_contents_jump_environment,高温・低温・曝露
+paper_guide_contents_jump_injuries,外傷
+paper_guide_contents_jump_implants,埋込機器と専門医
+paper_guide_contents_jump_stock,物資と免許
+paper_guide_contents_jump_compounds,調合薬
+paper_guide_contents_jump_native_med,市販薬
+paper_guide_contents_jump_bleeding_care,外傷の処置
+paper_guide_contents_jump_wild_referrals,ワイルドの紹介
+paper_guide_contents_jump_pulmonary_embolism,肺塞栓症
+paper_guide_first_shift_heading,シャッターを開ける
+paper_guide_first_shift_index,目次
+paper_guide_first_shift_paragraph_one,訓練の後、配達員がけがをした同僚を窓口に連れてくる。初日から医師免許証をシャッター左の展示ケースに置いておこう。2日目からは開店後に出しても、その日に飛び込みの患者が来ることがある。この本は書類箱に入れておくこと。
+paper_guide_first_shift_paragraph_two,初日はシャッターを開けてくれ。カウンターに訓練用の人形を持っていくから、ベッドへ運ぶのを手伝ってくれ。君が診察している間、機器は私が操作する。最初の数か月の家賃は店の売り上げで払うんだ。客がまず信じるのは、君より免許証だよ。―シルバ
+paper_guide_rack_heading,診察台と機器ラック
+paper_guide_rack_paragraph_one,店の壁の「診察台」を選ぶ。患者がいなければ機器ラックを開ける。最初からM2、指先センサー、カフ、バッグマスク、AED、血糖計、注射トレー、体温計がある。ラックを閉じるには診察台に戻る。
+paper_guide_rack_paragraph_two,M2とAEDには各100単位の充電済みセルが入っている。機器はラックに設置し、セルは機器に入れる。カーソルを合わせると電力を確認できる。設定を変えるときは診察台で機器を開く。除細動器は胸にパッドを2枚貼ってから開ける。
+paper_guide_body_actions_heart_caption,心電図を接続
+paper_guide_body_actions_heart_detail,胸を選び、通電中の M2 以上を使う。心電図だけでは脈の有無は分からない。
+paper_guide_body_actions_probe_caption,SpO₂センサーを装着
+paper_guide_body_actions_probe_detail,どちらの手でも可。SpO₂ と脈拍数が安定するか、ABP が出れば脈の確認は済む。
+paper_guide_body_actions_wrist_caption,脈を確認
+paper_guide_body_actions_wrist_detail,左右どちらの手でも触診できる。直前の表示値や圧迫による波形は無効。
+paper_guide_cuff_temperature_heading,血圧と体温
+paper_guide_cuff_temperature_cuff_caption,血圧計を巻く
+paper_guide_cuff_temperature_cuff_detail,上腕、「検査」、モニターのNIBPのどこからでもカフを開けます。一度巻けば「カフで血圧測定」で何度でも測れます。
+paper_guide_cuff_temperature_temperature_caption,体温を測る
+paper_guide_cuff_temperature_temperature_detail,頭部。体温計を開く。水銀型は5秒。デジタル型は約1秒でGrade IIIに到着。
+paper_guide_cuff_temperature_thermal_caption,体温プローブを接続
+paper_guide_cuff_temperature_thermal_detail,Grade IVで熱監視器を装着し、M4を電源投入。頭部に接続し、モニターで体温を確認。
+paper_guide_assessment_tools_heading,問診と検査
+paper_guide_assessment_tools_history_caption,身体診察
+paper_guide_assessment_tools_history_detail,必要なら呼吸を補助する。「身体診察」は2.5秒。患者の部位を選び、左の一覧から処置する。迷ったら左下の「自分」の考えを見てみよう。
+paper_guide_assessment_tools_papers_caption,診療録とマニュアル
+paper_guide_assessment_tools_papers_detail,左のクリップボードを開きます。「問診」で本人と付添の話を、「検査」で曝露記録を確認し、「診断・転帰」で診断を記入します。右下の本を読んでいる間も時間は進みます。
+paper_guide_assessment_tools_continued_heading,履歴と検査
+paper_guide_assessment_tools_continued_glucose_caption,血糖値を確認
+paper_guide_assessment_tools_continued_glucose_detail,指先で確認。GlucoRescue後血糖が上昇するので再確認。サンプラーなしなら、提供された場合「Refer」で血糖検査なしで対応。
+paper_guide_assessment_tools_continued_strip_caption,12導線を入手
+paper_guide_assessment_tools_continued_strip_detail,記録計と通電したM3かM4を装備します。胸部に電極をつけて「12誘導心電図を記録」を押すと、印刷後すぐに開きます。
+paper_guide_treatment_tray_heading,キットと再評価
+paper_guide_treatment_tray_tray_caption,投薬
+paper_guide_treatment_tray_tray_detail,左の「投薬」で前腕を選び、ロット、価格、効く確率を確認します。「ショートカット」でよく使う操作を選べます。
+paper_guide_treatment_tray_response_caption,GlucoRescue
+paper_guide_treatment_tray_response_detail,指先血糖を確認。キット後、レベルが上昇する時間を待ち、再確認。持続的な所見はMedbayを必要とする場合がある。
+paper_guide_treatment_tray_infection_caption,BroadGuard
+paper_guide_treatment_tray_infection_detail,【指示に従って火傷を包帯で覆う。BroadGuardが不足している場合は、火傷を救急室へ転送し、クルーに連絡する。
+paper_guide_monitor_heading,【心電図を読み解く
+paper_guide_monitor_paragraph_one,【両方の波形は左から右へ走ります。隙間は最新の信号を示します。心電図は電気活動、脈波は指に到達する血流を示します。ビープ音と腕時計が矛盾する場合、両方を比較してください。
+paper_guide_monitor_paragraph_two,【M2も脈拍数、酸素飽和度、袖口圧を示します。袖口の完了を待ち、最後の読み取りが画面に残ります。破線や信号が悪い場合は、患者、プローブ、電源を確認してください。
+paper_guide_aed_heading,脈がないとき
+paper_guide_aed_compress_caption,胸骨圧迫を開始
+paper_guide_aed_compress_detail,胸を選び、「胸骨圧迫を開始」してSpaceキーを押す。圧迫器に電源があれば、自動圧迫を選んで装着・開始。呼吸補助は頭から。
+paper_guide_aed_pads_caption,胸にパッドを貼る
+paper_guide_aed_pads_detail,胸を選び、パッド2枚を枠に合わせる。ベッド脇のAEDを開き、「心電図を解析」を選ぶ。
+paper_guide_aed_deliver_caption,ショック
+paper_guide_aed_deliver_detail,AEDの指示に従う。手で圧迫中なら画面下のボタンで停止。圧迫器は動かしたままでよい。オレンジの稲妻を押し、患者を再確認。
+paper_guide_manual_defib_heading,手動除細動器
+paper_guide_manual_defib_manual_caption,除細動器を開く
+paper_guide_manual_defib_manual_detail,等級IIから。セルとパッドを装着。ダイヤルを設定し、青緑のボタンで充電。離れてオレンジの稲妻を2回押す。
+paper_guide_manual_defib_sync_caption,SYNCを有効にする
+paper_guide_manual_defib_sync_detail,心電図、脈、血圧を確認。必要なら SYNC をオン。規則的な上室頻拍は低め、心房細動は中程度が目安。
+paper_guide_manual_defib_energy_caption,充電
+paper_guide_manual_defib_energy_detail,心室細動には高い設定が有効だが、充電に時間がかかる。50 Jにつき1単位消費。低出力で効かなければ、設定を上げる前に再評価。
+paper_guide_handover_heading,搬送する？ 帰宅させる？
+paper_guide_handover_call_caption,メドベイを呼ぶ
+paper_guide_handover_call_detail,脳卒中、肺塞栓症、急性冠症候群の疑いがあるときや、一か所の腹痛が続くときは下の「メドベイを呼ぶ」を押します。先に問診や診察が必要な場合もあります。
+paper_guide_handover_continued_handoff_caption,メドベイへ引き継ぐ
+paper_guide_handover_continued_handoff_detail,到着を待ちながら治療と再評価を続け、「診断・転帰」に診断を記入します。画面下の保留理由を押すと次の手順を確認できます。準備ができたら引き継ぎます。
+paper_guide_handover_continued_discharge_caption,患者を帰宅させる
+paper_guide_handover_continued_discharge_detail,軽症ならもう一度診察します。持ち帰り薬の選択肢があれば本人に勧め、準備ができたら帰宅させます。終了後に経過を振り返れます。
+paper_guide_cells_heading,細胞とモジュール
+paper_guide_cells_paragraph_one,ネイティブエネルギーセルを装着するか、コンバーターを起動。コンバーターは使用時にクレジットを消費し、停電時は停止する。
+paper_guide_cells_paragraph_two,グレードIV。メディカルパワーハブを同じラックに装着し、エネルギーセルを挿入。装着された機器はハブから優先的に電力を引く。
+paper_guide_cells_recharge_and_modules,電源付きリチャージャーは1晩に3ユニット追加し、ショップアップグレード後には6ユニット。M4、マニュアルデフィブレーション、ステーションはモジュールで速度・効率・品質を向上。
+paper_guide_circulation_tools_heading,循環器具
+paper_guide_circulation_tools_arterial_caption,接続/ゼロ化（ART）
+paper_guide_circulation_tools_arterial_detail,等級IIから。変換器を付けてM3かM4を起動。「検査」かモニターで接続・ゼロ調整すると脈波の下にABPが出ます。
+paper_guide_circulation_tools_pump_caption,点滴開始
+paper_guide_circulation_tools_pump_detail,ポンプの電源を入れ、クリアフローを用意。点滴できる側の前腕を選び、終わったらもう一度血圧を測ります。
+paper_guide_circulation_tools_blood_caption,スクリーニング済み血液
+paper_guide_circulation_tools_blood_detail,グレードIIIでは、電源付き血液ステーションと互換性のある血液バッグを使用。ソースをスキャンし、低圧を最初に記録。
+paper_guide_other_machines_heading,スキャンとサポート
+paper_guide_other_machines_scan_caption,超音波撮像
+paper_guide_other_machines_scan_detail,診察で気になった部位を選び、超音波装置を取り付けて電源を入れます。画像が不鮮明だと原因を絞れないことも。
+paper_guide_other_machines_breaths_caption,換気装置起動
+paper_guide_other_machines_breaths_detail,CO2ラインをサポート下に装着し、数呼吸を観察。魚の鰭のように上昇する波は排気遅延を示唆。速く短い波なら胸の動きと両側聴診。波が低いが形を保つなら脈拍と血圧も確認。平坦になるラインは換気と機器点検を。
+paper_guide_other_machines_continued_heading,撮像とサポート
+paper_guide_other_machines_continued_repair_caption,自動修復
+paper_guide_other_machines_continued_repair_detail,原因を特定後、必要なサポートを装着し手順を確認。手術コアを使用。継続して監視する。
+paper_guide_other_machines_continued_jump_ecmo_support,ECMO 支援
+paper_guide_chest_pain_heading,胸部不快感
+paper_guide_chest_pain_reflux_caption,胃酸逆流（GERD）
+paper_guide_chest_pain_reflux_detail,食後や寝たきりで燃えるような痛みは逆流を示唆。問診と検査後、直立休息を選択。退院前に再確認。
+paper_guide_chest_pain_wall_caption,胸壁筋痛
+paper_guide_chest_pain_wall_detail,押したり動かすと特定の箇所に痛み。歴史と検査を比較。見解が安心するなら休息と再評価。
+paper_guide_chest_pain_continued_coronary_caption,急性冠症候群・心筋梗塞
+paper_guide_chest_pain_continued_coronary_detail,12誘導心電図をとり、VT・VFに注意。等級IIIでは、ST上昇型心筋梗塞を確認したらブルーブラッドでつなぎ、受け入れ先を手配。
+paper_guide_chest_pain_continued_infarct_trace,重い心筋梗塞ではSTが墓石のように盛り上がる。血流が戻るとSTが下がり、II・III・aVF誘導のT波が反転する。
+paper_guide_chest_pain_continued_pe_caption,肺塞栓症が疑われるとき
+paper_guide_chest_pain_continued_pe_detail,長く動けなかった後の突然の息苦しさや、息を吸うときの痛みは肺塞栓症の手がかり。免許の等級が低いうちは、所見を記録して搬送する。
+paper_guide_chest_pain_continued_jump_pulmonary_embolism,肺塞栓症の評価
+paper_guide_chest_pain_continued_jump_pe_treatment,肺塞栓症の治療
+paper_guide_chest_critical_heading,胸部の緊急所見
+paper_guide_chest_critical_trauma_caption,気胸・血胸
+paper_guide_chest_critical_trauma_detail,胸のけがをスキャンし、空気や血液がたまっていれば記録。呼吸を補助し、使えるなら胸腔ドレナージを行う。出血源の修復が必要なら、メドベイへ。
+paper_guide_chest_critical_continued_watch_caption,冠動脈の再灌流（等級IV）
+paper_guide_chest_critical_continued_watch_detail,診察と12誘導の後、ヘパリンを確認して再灌流。心停止に注意し、再度12誘導でST・T波を比較。安定したら帰宅か病棟へ。
+paper_guide_chest_critical_continued_unclear_caption,心電図で判断できないとき
+paper_guide_chest_critical_continued_unclear_detail,単誘導や初回の正常な心電図だけでは、胸痛の原因が分からないこともある。病歴、バイタルの推移、所見を確認。疑いが残るなら暫定診断を添えて引き継ぐ。
+paper_guide_chest_critical_continued_jump_ecmo_support,ECMO補助
+paper_guide_breathing_heading,咳と呼吸困難
+paper_guide_breathing_dust_caption,塵刺激
+paper_guide_breathing_dust_detail,仕事と曝露を問う。呼吸を点検。軽症なら休んで退院。呼吸支援し、悪化すれば転送。
+paper_guide_breathing_asthma_caption,喘息発作
+paper_guide_breathing_asthma_detail,喘鳴と苦しい呼吸は再評価が必要。気道支援と PulseLift パックを使用。転送前に反応を確認。
+paper_guide_breathing_pneumonia_caption,肺炎 / 胸部感染症
+paper_guide_breathing_pneumonia_detail,湿咳、発熱、呼吸浅くは胸部点検と酸素チェック。重症は BroadGuard と換気支援で Medbay へ。
+paper_guide_airway_heading,気道と曝露
+paper_guide_airway_smoke_caption,煙や吸入損傷
+paper_guide_airway_smoke_detail,歴史と呼吸を確認。支援装置装着時はマスクシールと呼出 CO₂を点検。漏れがあればマスク再装着。呼吸支援で転送。
+paper_guide_airway_hose_caption,ホースか回路の故障
+paper_guide_airway_hose_detail,各アシスト呼吸が胸に届くか確認。折れたラインを再接続するか、インプラントポートを確認してから呼ぶ。
+paper_guide_airway_exposure_caption,鎮静剤や混合投与
+paper_guide_airway_exposure_detail,呼吸を支援。フェンタニルパッチやオキシモールの使用を確認してからナロキソンを投与。2つのバッグが同時に届いたら、目撃者の証言を記録。
+paper_guide_abdominal_heading,腹痛と嘔吐
+paper_guide_abdominal_fluid_caption,胃腸炎／軽度脱水
+paper_guide_abdominal_fluid_detail,腹部のけいれんや嘔吐、広い範囲の圧痛は、水分と休息で和らぐことがあります。帰す前にもう一度お腹を診て、水が飲めるか確かめます。
+paper_guide_abdominal_appendix_caption,疑わしい盲腸炎
+paper_guide_abdominal_appendix_detail,痛みは臍から右下腹へ移動。必要に応じて検査を繰り返す。持続的な局所触痛は、暫定的な救急室転送を支持。
+paper_guide_abdominal_continued_kidney_caption,疑わしい腎臓感染症
+paper_guide_abdominal_continued_kidney_detail,排尿痛、寒気、側腹の触痛は感染症を暗示。救急室へ連絡。必要に応じてブラッドガードとクリアフローを使用。
+paper_guide_abdominal_continued_other_caption,他の重大な原因
+paper_guide_abdominal_continued_other_detail,打撃後の痛みは出血を意味する。上腹部の圧迫と発汗は心臓由来。適切な検査と機器を使用。
+paper_guide_neurological_heading,頭痛と弱気
+paper_guide_neurological_familiar_caption,再発する頭痛
+paper_guide_neurological_familiar_detail,いつ始まったか尋ねよ。慣れたゆっくり増える頭痛で、検査も安心できるなら、静かに休んで落ち着く。退院前に再確認を。
+paper_guide_neurological_sudden_caption,突然の頭痛/出血疑い
+paper_guide_neurological_sudden_detail,急に激しく痛んだり、新たに左右差が出たりしたら医療区画を呼び、発症時の様子と所見を記録。初めは言葉や動きに異常が出ないこともあります。
+paper_guide_neurological_continued_stroke_caption,脳卒中疑い
+paper_guide_neurological_continued_stroke_detail,会話、動き、血糖を調べよ。早期に医務室へ呼べ。床辺の所見が支持するなら、等級III 以上は前腕にブルーブラッドを投与せよ。
+paper_guide_neurological_continued_sugar_caption,低血糖
+paper_guide_neurological_continued_sugar_detail,発汗や混乱があれば、指血糖を調べよ。必要ならグルコレスキューを確認し再測定せよ。持続する欠損は医務室へ引き継げ。
+paper_guide_wounds_infection_heading,感染症とアレルギー
+paper_guide_wounds_infection_burn_caption,火傷や傷の感染症
+paper_guide_wounds_infection_burn_detail,皮膚を確認し、包帯で覆う。熱傷・腫れにはBroadGuard。失敗や欠品時は再確認・転送。
+paper_guide_wounds_infection_sepsis_caption,全身性感染症／敗血症
+paper_guide_wounds_infection_sepsis_detail,感染源と循環・呼吸・意識不良は深刻。適当な包帯とサポートを装着し、必要なら転送。
+paper_guide_wounds_infection_allergy_caption,アレルギー反応
+paper_guide_wounds_infection_allergy_detail,曝露後、かぶれ・声・胸の動き・腕を確認。チャートの呼吸・PulseLiftに従い。不安定ならMedbayを準備。
+paper_guide_environment_heading,熱・冷・電力・放射線
+paper_guide_environment_thermal_caption,熱・冷への曝露
+paper_guide_environment_thermal_detail,作業履歴と皮膚を確認。温度計があれば測定。温め・冷やしながら再測定し、傾向を追う。
+paper_guide_environment_electric_caption,電気傷
+paper_guide_environment_electric_detail,患者に触れる前にケーブルを切断。接触部を確認し、脈・心電図・リズムを治療。 Collapse 後は再確認。
+paper_guide_environment_radiation_caption,放射線曝露
+paper_guide_environment_radiation_detail,作業員と曝露バッジを照合。キットの隔離指示に従い。傷を確認し、対応するバッジと所見を乗せ、乗組員に送る。
+paper_guide_injuries_heading,手足の外傷
+paper_guide_injuries_dressing_caption,包帯を巻く
+paper_guide_injuries_dressing_detail,普通の包帯は切り傷・やけど用。薬剤入りは浅い傷向きだが、出血が多い傷にも使える。止血包帯なら出血が多くても少ない回数で巻ける。適応する傷ややけどには魚皮も使える。
+paper_guide_injuries_splint_caption,骨折を固定
+paper_guide_injuries_splint_detail,骨の両端をドラッグして枠に合わせ、継ぎ目にプレートを置く。診療を終える前に血液循環を確認。
+paper_guide_injuries_joint_caption,脱臼を整復
+paper_guide_injuries_joint_detail,脱臼部位を選び、枠に合わせて整復。患部を確認し直し、診断と転帰を記録する。
+paper_guide_bleeding_care_heading,出血と傷口の破片
+paper_guide_bleeding_care_step_1_caption,圧迫止血
+paper_guide_bleeding_care_step_1_detail,浅い切り傷はすぐ巻ける。出血が多いときはリングが埋まるまで傷にパッドを押し当てる。手を離して包帯を選ぶ。
+paper_guide_bleeding_care_step_2_caption,傷口の破片を除去
+paper_guide_bleeding_care_step_2_detail,まず「身体診察」で患部を出す。傷口の破片を一つずつ受け皿へ移し、それから圧迫。金属が刺さっているなら深い外傷のページへ。
+paper_guide_bleeding_care_step_3_detail,包帯を選び、ロールをつかんで傷の周りに巻く。1周で1層。表示に従って手を離し、包帯を留める。残りのロールは取っておく。
+paper_guide_limb_loss_heading,大規模な肢体喪失
+paper_guide_limb_loss_step_1_caption,圧迫を続ける
+paper_guide_limb_loss_step_1_detail,患者の残肢を選択。傷口に圧力をかけ、包帯を固定。他の怪我も個別に確認。
+paper_guide_limb_loss_step_2_caption,上腕の血圧計を開放
+paper_guide_limb_loss_step_2_detail,健全な腕と指先で測定。包帯固定後、新鮮な圧力をかけ。低圧時はスクリーニング血液も必要。
+paper_guide_limb_loss_step_3_caption,メドベイに連絡
+paper_guide_limb_loss_step_3_detail,肢喪失を記録し、転送を調整。密封された組織カセットがあれば、乗組員と共に送る。組織がなくても乗組員は患者を運ぶ。
+paper_guide_deep_injuries_heading,内出血と破片
+paper_guide_deep_injuries_depth_caption,内出血
+paper_guide_deep_injuries_depth_detail,清潔な服と腹部の圧痛、低灌注は内出血を隠す。圧痛のある部分をスキャン。適合した血液を使用し、出血源を制御。
+paper_guide_deep_injuries_continued_fragment_caption,貫通傷
+paper_guide_deep_injuries_continued_fragment_detail,両方のブレースを枠内のスロットに挿入して破片を固定。圧力を再確認し、修復や転送前に深部傷をスキャン。
+paper_guide_deep_injuries_continued_repair_caption,出血源制御と回復
+paper_guide_deep_injuries_continued_repair_detail,乗組員を予約して深部傷を治療するか、チャートが許す場合は動力手術コアを使用。ブルー・ブラッドは選択された回復症例に効果的。
+paper_guide_surgery_core_procedures_heading,手術コア
+paper_guide_surgery_core_procedures_step_1_caption,異物を固定する
+paper_guide_surgery_core_procedures_step_1_detail,傷を診てカフで血圧を測る。患部を選び、異物の左右に固定具をドラッグする。搬送前に血圧を測り直す。
+paper_guide_surgery_core_procedures_step_2_caption,手術コアで異物を回収する
+paper_guide_surgery_core_procedures_step_2_detail,等級IV。超音波で部位を確かめ、血液補充を済ませて循環を確認。回収カセットを装着し、ガイドを合わせ、駆動部をスライドしてロックする。
+paper_guide_surgery_core_procedures_step_3_caption,手術コアで傷を閉じる
+paper_guide_surgery_core_procedures_step_3_detail,回収後は滅菌キットで傷を閉じ、血圧を再測定。コアが使えなければ圧迫包帯を固定し、異物は取り除いたとメドベイに伝える。
+paper_guide_microscope_cradle_heading,指の再接着
+paper_guide_microscope_cradle_step_1_caption,カセットを確認し、同意を得る
+paper_guide_microscope_cradle_step_1_detail,等級IV。左手を診察し、カセットの表示を確認して、患者の同意を得る。搬送するなら傷を包帯で保護し、カセットも一緒に送る。
+paper_guide_microscope_cradle_step_2_caption,顕微鏡台に指をセット
+paper_guide_microscope_cradle_step_2_detail,通電した手術コアの隣に顕微鏡台を置く。滅菌カプラーを用意。カセットを装着して指とカプラーを合わせ、台をロック。
+paper_guide_microscope_cradle_step_3_caption,指先の血流を確認
+paper_guide_microscope_cradle_step_3_detail,台が安定するまで待つ。指先の血流を2回確認し、両方の所見をメドベイへ。長期の経過は病棟が見る。
+paper_guide_rhythm_heading,リズムと循環
+paper_guide_rhythm_arrest_caption,心停止
+paper_guide_rhythm_arrest_detail,脈を触り、呼吸を支援。脈がなければ心肺蘇生。AEDの指示に従い、原因を治療。脈が戻ったら、血圧と酸素飽和度を再確認。
+paper_guide_rhythm_tachy_caption,心房細動 / 速いリズム
+paper_guide_rhythm_tachy_detail,心電図、脈、血圧を確認。安定していれば経過観察。脈があって不安定なら、適応を見て SYNC を使う。
+paper_guide_rhythm_continued_slow_caption,脈拍低下 / 低血圧
+paper_guide_rhythm_continued_slow_detail,心電図と血圧を確認。感染治療中に不整脈や低血圧を支援するには、脈増強剤を使用。投与後に再確認。
+paper_guide_rhythm_continued_salt_caption,電解質異常
+paper_guide_rhythm_continued_salt_detail,左前腕を診察。化学検査をチェックし、サンプルを採取してドック。結果に従って治療。脈がなければ心肺蘇生を続け、医務室に連絡。
+paper_guide_rhythm_continued_pulselift_caption,パルスリフト
+paper_guide_rhythm_continued_pulselift_detail,感染治療中の不整脈や低血圧に加え、気管支痙攣やアレルギー反応による喘息にも効果。投与後に再確認。
+paper_guide_implants_heading,インプラントと専門ケア
+paper_guide_implants_port_caption,インプラント故障または感染
+paper_guide_implants_port_detail,サービスポートを点検。所見は回路ケア、抗菌治療、リズムサポートを要す。転送中の変化を監視。
+paper_guide_implants_ward_caption,病棟転送と回復
+paper_guide_implants_ward_detail,病棟メモと現在の所見を比較。故障するプローブを再装着し、必要なら呼吸を支援し、回復ベッドへ移動後圧力を再確認。
+paper_guide_implants_scar_caption,選択的瘢痕修復
+paper_guide_implants_scar_detail,傷を確認し、患者の希望を話し合う。同意を確認し、合意した線図をマークし、手術コアを使用する。拒否された場合は延期する。
+paper_guide_specialists_heading,専門家の予約
+paper_guide_specialists_paragraph_one,グレードIVなら、空のベッドから呼び出しを予約。練習ならタイトル画面のオープンクリニックを使用。プレートを表示し、明日の到着のために装備と在庫を準備。窓で延期可能。選択的な瘢痕修復では、合意した線図をマークし、適合した手術コアを実行し、再確認する。
+paper_guide_specialists_jump_wild_referrals,ワイルドの紹介をロック解除する方法
+paper_guide_ward_heading,病棟記録
+paper_guide_ward_paragraph_one,グレードIVのライセンスがあれば、医療サプライヤーに古い病棟記録の追跡を依頼できる。コピーをファイルボックスに保管。ページが欠落している場合は、空のベッドで依頼する。
+paper_guide_ward_paragraph_two,メンテナンス日、密封インジェクター、予約アシスタントを確認。本番前に練習を。チャートには必要な機器と清潔セットが記載。回復チェックまで留守。
+paper_guide_stock_heading,供給箱とライセンス
+paper_guide_stock_paragraph_one,医療ベイ供給箱から装備を入手可能。サイズに合えば3回に1回。そのうち70%がM2（袖付き）またはAED。23%がM3または手動除細動。6%がM4。1%がステーション。セルを装着し、ステーション用ならM4を。
+paper_guide_stock_paragraph_two,物資と装備後、スペースがあれば箱から1回に1回でパック、注射器、予備ツールが。6、18、40回手渡りでアップグレード。費用は125、150、175クレジット。1週間延期可能。
+paper_guide_stock_jump_counter,カウンターでの購入方法
+paper_guide_purchase_heading,診療所の在庫購入
+paper_guide_purchase_paragraph_one,BroadGuard、GlucoRescue、2本の注射器から始め。販売者は2番シフトから訪れ、Grade IIIの血袋を運ぶ。カウンタースペースを確保し、純度を確認。ベッドでは、キャビネット、ショップ、裏部屋、カウンターディスプレイの在庫を使用可能。
+paper_guide_purchase_paragraph_two,最後のバッグとマスクを失った？グレードIIの次のディーラーが提供する。ワイルドに紹介して、元農夫に種を頼め。元化学者が、農法と化学を知らせてから、滅菌ベンチを売る。最初の取引はカウントされる。
+paper_guide_invoice_heading,患者が払える額
+paper_guide_invoice_paragraph_one,受け入れ時に予算を確認。基本料は免許の等級と支払者で決まる。初回の配達員の見積もりには15クレジットのボーナス枠がある。投薬前にトレーの小計を確認。効かなかったときも薬と注射器は消費する。
+paper_guide_invoice_paragraph_two,品薄なら値上がりし、余れば値下がりする。水道水の検査紙は一般家庭向けの価格。すでに計上した料金は変わらない。請求額の上限は患者の予算。練習は無料。明細が出たらカウンターに戻り、返事を聞こう。
+paper_guide_growing_heading,最初のバッチの成長
+paper_guide_growing_paragraph_one,水でパワード水耕法ユニットにシュガーポッドを育て。育て手を確認して収穫し、特性を継承する種を保管。1粒を25mLシリンダーに混ぜ、2mLの滅菌クリアーファーマを追加。ローに65°Cまで加熱。
+paper_guide_growing_paragraph_two,清潔な水サーバーにコットン布を入れ、加熱した液を注ぐ。サーバーを化学仕上げ機にセットし、「設定」を選択。グルコレスキュー抽出液を選び、「出力」を選択。1回あたり2mL使用。不織布で2パックに密封し、滅菌ベンチに保管。
+paper_guide_heating_heading,加熱プレートの上
+paper_guide_heating_paragraph_one,ブラッドガード用には、ムーンモス葉を混ぜる。赤いボトルの酸性液1mLを加える。より清浄なロットにするなら、加熱前に滅菌クリアー2mLを加える。プレートを「低」に設定し、45°Cまで待つ。
+paper_guide_heating_paragraph_two,パルスリフト用には、清潔な円筒にパルスヴィン先端を混ぜる。青いボトルの塩基性液1mLを加え、「低」で55°Cまで加熱。収量を増やすなら、加熱前にパルスステビライザー2mLを加える。抽出液を仕上げ、密封する。
+paper_guide_drying_heading,乾燥と在庫管理
+paper_guide_drying_paragraph_one,クリアフロー用には、フロストケルプ条とシュガーポッド種を混ぜる。収量を増やすなら、パルスステビライザー2mLを加える。「低」でケルプ塩分が40°Cで析出するまで加熱し、円筒をプレートから外す。通常のロットは蒸発器へ直接送る。
+paper_guide_drying_paragraph_two,給食シリンダーを容器に、空のシリンダーを蒸留器へ、充電セルを電池へ。夜通し放置。最初のシリンダーの乾き残りを化学完成器へ。新しいフロッストケルプ2枚も、滅菌ベンチで2枚の注射器を作る。
+paper_guide_purity_heading,バッチを確認
+paper_guide_purity_paragraph_one,医療品（共通・制限）をダブルクリックして2本の10mL瓶を用意。1mL滴下器で試薬を計量。密封前に完成した抽出液を確認。両方のパックは、そのバッチの純度印字を維持する。
+paper_guide_purity_paragraph_two,初回投与の成功率は、純度50%〜99%で10%〜100%。失敗後、同じ薬の再投与で確率を足す。2つの70%パックがあれば、患者が待てば反応は保証される。
+paper_guide_bench_heading,診療所用品を完成
+paper_guide_bench_paragraph_one,滅菌ベンチで、純度90%以上の完成品PulseLiftパックを使ってPainEase錠を1枚作る。植物は密封前に通常の化学処理を通過する。
+paper_guide_bench_paragraph_two,グレードIVなら、同じ洗練されたパックと1枚のチリマユウの皮膚移植でクリニックバイオゲルを作る。魚の養殖業者が移植を提供できる。血管のフォローアップには、このゲルやスポンサーのブルーブラッドを使用可能。通常のドナー血液は別項目。
+paper_guide_compounds_heading,昇圧剤ブリッジ
+paper_guide_compounds_paragraph_one,等級III。無菌調製台で、精製パルスヴァイン、安定化フロストケルプ、無菌清澄剤1本を合わせる。清澄剤は医療用品を開けると手に入る。植物成分は化学仕上げ機で抽出する。
+paper_guide_compounds_paragraph_two,脈があり、直近の測定で血圧が低ければ『投薬』から投与。効果が続く間に血圧と心電図を見直す。血圧が一時的に上がるので、その間に原因を処置する。
+paper_guide_rhythm_buffer_heading,抗不整脈剤
+paper_guide_rhythm_buffer_paragraph_one,等級IV。精製パルスヴァインとムーンモスの成分に、脈安定剤1本と無菌カートリッジを合わせる。カートリッジは密封された医療用品の箱を無菌調製台で加工する。
+paper_guide_rhythm_buffer_paragraph_two,紹介元の心電図を確認し、心電図モニターを装着する。薬で発作までの時間を稼げるが、血圧が下がることもある。血圧を測り直し、患者と診療録を受け入れ班に引き継ぐ。
+paper_guide_rhythm_buffer_jump_epinephrine,アドレナリン ›
+paper_guide_epinephrine_heading,アドレナリン
+paper_guide_epinephrine_paragraph_one,等級IV。薬品商から買うか、無菌調製台で作る。精製したパルスヴァインとシュガーポッドの成分を、無菌清澄剤1本と無菌カートリッジに合わせる。
+paper_guide_epinephrine_paragraph_two,脈を確認。脈がないか、測り直したカフ血圧や連続の動脈圧が低ければ、『投薬』か前腕から投与する。適応のある投与は有料診療の請求に入る。追加は薬が切れてから、計2回まで。血圧を測り直し、原因を処置する。
+paper_guide_native_medicines_heading,【目次
+paper_guide_native_medicines_wounds,軽傷ならまず傷跡を確認。ナイトンゲールのサールブは optional。傷の周りをアルコールで拭き、包帯で覆い再確認。
+paper_guide_native_medicines_monitored,等級II。局所感染を記録し、処置後にファガミシンを投与。痛み止めは心電図と指プローブを装着してからオキシモアやノモア。呼吸を再評価。
+paper_guide_native_medicines_exposure,等級III。依存症フォローアップ前にシナプレスト投与を尋ね。暴露疑念なら呼吸を支援。同僚が持ち込んだものを確認し、内容を確認。
+paper_guide_native_medicines_graft_roe,等級III。軽傷には未受精のグラフトロエを使用し、その後包帯で覆う。
+paper_guide_supplier_counter_heading,カウンターで買う
+paper_guide_supplier_counter_paragraph_one,売り手が品出しを待て。棚から商品を、その下の薄緑の作業台にドラッグして置け。タブレットを開け。合計がまだ0なら、作業台に空きがあるか、商品が着地したか確認しなさい。
+paper_guide_supplier_counter_paragraph_two,左 Ctrl キーを押しながらクリックも可能。キー設定が変わったなら、インベントリへの移動に設定されたキーを使え。これで全スタックが移動する。タブレットで商品、数量、合計を確認し、[買う]を押せ。
+paper_guide_wild_referrals_phone,店の電話の短縮ダイヤルでジョー・ワイルドの助手を呼ぶ。未登録ならカードにある8376へ。「ワイルドのサービスを見る」を選ぶ。
+paper_guide_wild_referrals_complex,グレード II。免許証の隣にネオン看板を置くと、患者が1日に最大1人増える。ワイルドの「基本」→「医師」で複雑な症例の紹介（350）を申し込むと、夜間救護窓口も利用できる。
+paper_guide_wild_referrals_overflow,"グレード IV。店を完済し、複雑な症例の紹介を開通したら「基本」→「医師」で満床時の病棟紹介（2,000）を申し込む。空のベッドで「病棟搬送」を開いて予約。"
+paper_guide_wild_referrals_quote,表示額を支払う。先に好感度を使い、残りはクレジット。
+paper_guide_satisfaction_care_caption,何で点が下がる？
+paper_guide_satisfaction_care_detail,脈の確認やメドベイへの連絡が遅れたり、出血が長引いたりすると減点。手足の外傷では、回復に入るまでの時間も関係する。
+paper_guide_satisfaction_reason_caption,最後のマーカーを確認
+paper_guide_satisfaction_reason_detail,「症例の振り返り」で最後の「転帰」を選ぶと点数が出る。必要な処置ができず搬送になると、診療費とボーナスは半額。
+paper_guide_satisfaction_bonus_caption,支払われるボーナス
+paper_guide_satisfaction_bonus_detail,点数の15％を切り捨て。80/100なら12クレジット。診療費・消耗品代・処置代を引いて予算が5しか残らなければ、受取額は5。
+paper_guide_pulmonary_embolism_heading,肺塞栓症
+paper_guide_pulmonary_embolism_care_caption,聴診し、診察する
+paper_guide_pulmonary_embolism_care_detail,最近の不活動と呼吸時の痛みを尋ね。両側に等しい空気入りの速い呼吸を調べる。
+paper_guide_pulmonary_embolism_reason_caption,血圧と吐き気CO₂
+paper_guide_pulmonary_embolism_reason_detail,大きな血栓は血圧と末梢CO₂を低下させる。胸部超音波では右心室の負荷を示す。
+paper_guide_pulmonary_embolism_bonus_caption,転送スキャンを読み取る
+paper_guide_pulmonary_embolism_bonus_detail,問診と診察の後、「問診」か胸部で「転送CTを見る」を選びます。胸部で出血歴も確認し、診断が未記入ならCTで確認した肺塞栓症を記録します。
+paper_guide_pe_treatment_heading,肺塞栓症の治療
+paper_guide_pe_treatment_care_caption,ヘパリン投与前
+paper_guide_pe_treatment_care_detail,適応があれば肘静脈へ。出血中は中止。安定して在庫切れなら、ヘパリンなしで「転送」を選択。
+paper_guide_pe_treatment_reason_caption,塞栓を治療する
+paper_guide_pe_treatment_reason_detail,確認された肺塞栓とショックなら、胸部で肺塞栓チームを呼べ。出血中でも血栓を除去できる。
+paper_guide_pe_treatment_bonus_caption,転送前に再評価する
+paper_guide_pe_treatment_bonus_detail,安定したケースでヘパリン投与後、またはショックで血栓除去後、10ゲーム秒観察。転送前に胸部検査を繰り返す。
+paper_guide_ecmo_support_care_caption,等級IVの装置を取り付ける
+paper_guide_ecmo_support_care_detail,装置をラックの4×3マスに置き、電源をつなぎます。右下のECMOか「生命維持」から開けます。停電で回路が遮断されます。
+paper_guide_ecmo_support_reason_caption,VVかVAを選ぶ
+paper_guide_ecmo_support_reason_detail,脈があって肺が働かないならVVで酸素化を補助。心臓が血液を送れないなら、VAで酸素化と循環の両方を補助する。
+paper_guide_ecmo_support_bonus_caption,ECMOを外す
+paper_guide_ecmo_support_bonus_detail,原因を治療し、脈・血圧・酸素化を再確認。外せる状態になったら装置を開き、「ECMOを外す」を選ぶ。装置はラックに残る。
+paper_jackson_slip_letterhead,S-17 / 02:25
+paper_jackson_slip_paragraph_one,レギュレーターは私のもの。彼は 01:40 に署名。私は 02:25 に署名。1 デック、45 分隔て、その 2 つの紙片は隣合わせにならなかった。最初のものだけが downstairs に下りたので、審判はそこで止まった。彼女はその病棟から一人で外に出た。ログは夜勤病棟から出なかった。彼が来て尋ねたなら、私は彼に言ったはずだ。
+paper_jackson_slip_paragraph_two,練習ベッドは準備完了。移動後、私がしたようにもう一度確認。—J
+paper_s17_night_log_letterhead,メドベイ / 夜間病棟
+paper_s17_night_log_heading,S-17  •  Observation
+paper_s17_night_log_paragraph_one,01:40  /  インプラントドライブ停止。レギュレータートレース安定。患者は最初の読み取りで転送。ベッドモニターは彼女と共に。
+paper_s17_night_log_paragraph_two,02:25  /  回復期に酸素濃度低下。補助呼吸で戻した。次のカフ読み取りは維持。両方の読み取りを待ってから署名。—J
+paper_silva_archive_card_letterhead,メドベイ資料室 / S-17
+paper_silva_archive_card_heading,第 2 炭素
+paper_silva_archive_card_paragraph_one,Sentinel Collapse Disorder。レギュレーター試行中断。ベッドサイドチャートは転送 01:40 で終了。レコーダーは夜通し走った。トレースは 02:25 で再び変化した。
+paper_silva_archive_card_paragraph_two,このファイルから回復ログが欠落している。
+paper_silva_archive_card_margin_note,01:40 · 02:25 — 私たちは転送を署名した。その後彼女を誰が確認した？
+paper_silva_case_note_letterhead,シルバ医師より / 親展
+paper_silva_case_note_heading,当番医師へ
+paper_silva_case_note_paragraph_two,引き渡し時に血圧を測った。再検査時の値は知りたい。退役した男には記録室は開かないが、4 級プレートなら開く。それも含めて話すべきだった。クリニックを任めてくれてありがとう。—シルバ
+paper_silva_case_note_overleaf,オーバーリーフ
+paper_silva_case_note_doctor_line,—まずそこから診よう
+glass_none,モニターなし
+glass_power_off,電源オフ
+glass_leads_off,電極外れ
+glass_probe_off,プローブ外れ
+glass_no_signal,信号なし
+glass_weak,信号微弱
+glass_pulse_wait,脈拍待ち
+glass_held,前回値　脈拍待ち
+glass_sample_wait,採取待ち
+glass_line_off,回路外れ
+glass_cpr_noise,圧迫ノイズ
+glass_cpr_est,圧迫中の推定値
+glass_cpr_alarm,圧迫中　{0}
+glass_restore,復帰中
+glass_zero,ゼロ調整中
+glass_measuring,測定中
+glass_error,エラー
+glass_low,! 低値
+glass_low_urgent,!! 低下
+glass_high,! 高値
+glass_high_urgent,!! 上昇
+glass_pulseless,!! 脈拍なし
+glass_apnea,!! 無呼吸
+glass_rhythm,!! 不整脈
+glass_last,前回
+glass_off,オフ
+glass_pr_tone,脈拍音
+glass_ecg_tone,心電音
+glass_muted,消音
+glass_silence,消音 {0} 秒
+flow_resus,蘇生中
+flow_reassessment,再評価
+flow_treat,処置中
+flow_focused,重点検査
+flow_initial,初期評価
+flow_emergency,救命処置
+flow_back,作業に戻る
+flow_shortcuts,ショートカット
+flow_back_care,診療に戻る
+flow_tests,検査
+flow_procedures,処置
+flow_site,部位の処置
+flow_treat_site,ここを処置
+flow_pump,輸液・輸血
+flow_more,その他の処置
+flow_exposure,曝露・搬送
+flow_emergency_controls,救命機器と応急処置
+flow_fit_defib,ベッド脇のラックに除細動器を置こう。
+flow_fit_ecmo,ベッド脇のラックに ECMO を置こう。
+flow_medicine,薬品一覧
+flow_nibp,NIBP・血圧カフ
+flow_scan,超音波検査
+flow_lab,生化学検査
+flow_empty,空き
+flow_slot,ショートカット {0} を選ぶ
+flow_slots,変更したい枠を選んでください。
+flow_manual,救命画面・手動
+flow_auto,救命画面・自動
+flow_guideoff,操作ガイド・オフ
+flow_guideon,操作ガイド・オン
+flow_fixed,応急処置・固定
+flow_context,応急処置・状況に応じて
+flow_animoff,記録演出・オフ
+flow_animon,記録演出・オン
+flow_reset,初期設定に戻す
+flow_done,完了
+flow_vent_on,人工呼吸器作動中
+flow_view_chart,カルテを開く
+flow_ecmo_support,ECMO 補助
+flow_overview,概要
+flow_interview,問診
+flow_care,治療
+flow_dx,診断・転帰
+flow_next,次の手順を確認
+flow_nobill,練習では請求も評判の変化もありません。
+flow_settle,診療終了後に料金が表示されます。
+flow_cost,{0}・使用額 {1} Cr・上限 {2} Cr
+flow_practice,振り返りで処置の経過と満足度を確認できます。
+flow_flat,今回は定額です。診療後に満足度を確認できます。
+flow_reduced,現状では初期評価のみの扱いで、診療費と追加報酬が下がります。
+flow_bonus,満足度による追加報酬は最大 {0} Cr で、支払い上限内に限ります。避けられた遅れや患者への負担があると減額されます。
+flow_crew_ready,搬送班に引き継げます。
+flow_handover_ready,引き継げます。
+flow_revise,「{0}」を再確認・{1}
+flow_exam_where,左下の「全身検査」を選びます。
+flow_blocked,保留中・{0}
+flow_local,店内で対応
+flow_medbay,医療区画
+flow_plan_cost,転帰と費用
+flow_aed,自動除細動器
+paper_guide_contents_jump_ecmo_support,ECMO
+flow_pump_path,「{0}」で「{1}」を選ぼう。
+flow_locker_path,「処置」の「曝露・搬送」に目撃者の話を記録しよう。
+flow_report_path,カルテの「問診」で、患者に添える記録を選ぼう。
+flow_ct_path,カルテの「問診」で「転送CTを見る」を選ぼう。
+flow_discuss,休んでもらっている間に、カルテの「問診」でシナプレストの相談をしよう。
+flow_discuss_leave,もう帰れる。今ならまだ、カルテの「問診」でシナプレストの相談ができる。
+flow_still,観察中断・{0}
+flow_defer,値が安定すると、観察時間は自動で数え直します。
+flow_timed,経過観察・あと{0}秒
+flow_team_due,処置中・あと{0}秒
+flow_after_pe,あと{0}秒観察し、胸部を再診察しよう。
+flow_recover,値が変わった。酸素飽和度と血圧を見よう。安定すれば観察が再開する。
+flow_rest_done,再評価できます
+flow_check_oxygen,酸素飽和度を確認
+flow_check_bp,血圧を再測定
+flow_cost_detail,費用を見る
+flow_rack_help,{0}機器棚で取り付けよう。足りない機器は医療業者から買える。
+flow_stock_help,{0}店の在庫を確認しよう。足りなければ夜間救護窓口へ。
+flow_cell_help,{0}機器棚でこの機器の電池スロットを確認しよう。
+flow_empty_lot,店に使える「{0}」がない。
+flow_case_alt,{0}下のボタンで医療室を呼ぶ手もある。
+flow_checklead,胸部か「検査」で心電図の電極をつけよう。
+flow_review_dressing,包帯の記録を見る
+flow_review_pressure,血圧の記録を見る
+flow_review_dose,投薬記録を見る
+flow_review_scan,超音波の結果を見る
+flow_review_treatment,処置記録を見る
+flow_review_pulse,脈拍記録を見る
+flow_shuttle_eta,送迎車到着まで {0} 秒
+flow_shuttle_here,送迎車が到着
+flow_shuttle_handover,送迎車に引き渡す
+flow_shuttle_change,医療班の搬送に切替
+flow_medbay_below,移動中も監視が必要なら、下のボタンで医療班を呼べます。
+flow_shuttle_ready,送迎車が来た。心電図を2枚とも渡そう。
+flow_budget_preview,診療費は{0} Cr。経費を含めると満足度ボーナスは最大{1} Crです。対応が遅れたり患者を傷つけたりすると減ります。
+flow_budget_full,診療費は{0} Cr。経費を合わせると支払い上限に達し、ボーナスは出ません。
+flow_budget_limited,今回は初期評価のみで引き継ぐため、診療費は{0} Cr、満足度ボーナスは最大{1} Crに下がります。
+flow_pump_select,前腕を選んで「{0}」。
+flow_pump_confirm,腕と点滴を確かめてから確定。
+flow_pump_need,補液が必要 · {0}
+flow_art_path,「{0}」で「{1}」を選ぼう。
+flow_infusing,点滴中
+flow_transfusing,輸血中
+flow_emergency_block,{0}・{1}を開く
+flow_urgent_exam,容体が落ち着いたら、診察を続けよう。
+flow_ecmo_review,引き継ぎの前にECMOの状態を確認しよう。
+flow_thermal_time,体温の変化を確認・あと{0}秒
+flow_thermal_thought,まず体温の変化を見よう。
+flow_before_discharge,帰宅前・{0}
+flow_review_temperature,検温記録を見る
+flow_warming,保温を開始。
+flow_cooling,冷却を開始。
+flow_ecg_live,心電図を接続した。
+flow_pulse_options,{0} または {1}
+flow_pulse_hand,手を選び、センサーを付けるか脈を取ろう。
+guide_core_01,巻いて測定
+guide_core_02,NIBP · 再測定
+guide_core_03,同期オン
+guide_core_04,通電済み · 頻拍持続
+guide_core_05,パッドを選ぶかドラッグ
+guide_core_06,パッド{0} · 同じ番号の枠へ
+guide_core_07,全検査
+guide_core_08,この部位のみ
+guide_core_09,{0}に切り替え
+guide_core_10,投薬前に全身診察
+guide_core_11,診察待ち
+guide_core_12,在庫あり
+guide_gestures_01,お手本
+guide_gestures_02,採取できた。右のスロットを押して検査しよう。
+guide_core_13,すべての薬
+guide_exit_01,救急操作を開く
+guide_exit_02,輸液・輸血を開く
+guide_exit_03,全身診察を始める
+guide_exit_04,仮診断が未記入 · 記録する
+guide_exit_05,記録した診断を見直す
+guide_exit_06,左の一覧から仮診断を選んでください。
+guide_exit_07,左の一覧からバッグを選んでください。
+guide_exit_08,経過観察中 · 残り{0}秒 · 操作不要
+guide_exit_09,少し休んでもらってから、具合を聞こう。
+guide_exit_10,容体が安定すれば、経過観察は自動で再開する。
+guide_exit_11,{0}を選択中。「{1}」を選ぼう。
+guide_exit_12,前腕を確認し、バッグを選んで投与を確定。
+guide_core_14,検査結果を確認
+guide_devices_01,機器名
+guide_devices_02,非表示
+guide_devices_03,設置済み
+guide_devices_04,モニター確認
+guide_devices_05,この機器は医療機器の業者から仕入れよう。
+guide_devices_06,手持ちの機器をラックに入れよう。
+guide_devices_07,ラックを開いて、この機器の電源を確認しよう。
+guide_devices_08,設置済み。下のラックで黄色い枠が付いているよ。
+guide_devices_09,会計 · 合計 {0} クレジット
+guide_devices_10,商品を確認
+guide_devices_11,右の棚から商品をここへ
+guide_core_15,使えるバッグがありません。鍵の付いた項目を押すと理由を確認できます。

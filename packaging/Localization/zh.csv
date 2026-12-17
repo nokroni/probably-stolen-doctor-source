@@ -889,16 +889,16 @@ trauma_recheck,血止住了。我再摸一次脉搏，量一下血压。
 trauma_watch,病人能自主呼吸。
 trauma_soaking,血已经渗出来了。我得看看四肢到底是哪里在出血。
 procedure_cancel,取消
-procedure_wrap,把绷带卷往外拉到虚线，再沿着虚线绕过伤处。
-procedure_wrap_taut,沿虚线拉紧绷带，缠满一圈算一层。
-procedure_wrap_pull,把绷带卷往外拉，拉紧绷带。
-procedure_wrap_ease,把绷带卷往里收一点，回到虚线。
-procedure_wrap_slack,沿着松开的绷带往回走，直到绷带拉直。
-procedure_regrip,重新拿起绷带卷，拉紧后接着缠。
-procedure_release,松开绷带卷，固定敷料。
+procedure_wrap,把敷料卷拉到虚线处，再沿虚线绕着伤处缠。
+procedure_wrap_taut,拉紧敷料，沿虚线缠满一圈算一层。
+procedure_wrap_pull,把敷料卷往外拉，绷紧一点。
+procedure_wrap_ease,往里收一点，回到虚线上。
+procedure_wrap_slack,顺着松开的那一段往回绕，直到拉直。
+procedure_regrip,拿起敷料卷，拉紧后接着缠。
+procedure_release,松手，固定敷料。
 procedure_fastening,正在固定敷料…
 procedure_fastened,敷料已固定。
-procedure_wrap_refasten,按住绷带卷再松手，固定敷料。
+procedure_wrap_refasten,按住敷料卷再松手，就能固定了。
 procedure_align,把两段骨头分别拖进各自对应的虚线轮廓里。
 procedure_plate,把方形的固定板拖到两段骨头接上的地方。
 joint_practice,脱臼练习
@@ -1086,7 +1086,7 @@ clinic_wild_hard,复杂病例转诊
 clinic_wild_hard_desc,二级起，展示接诊霓虹招牌就能多接一位患者。花 {0} 点恩惠或信用点开通转诊后，器材和药品够用时，王尔德也会转来复杂病例。打烊后还能去夜班交接站。
 clinic_wild_hard_bought,把接诊霓虹招牌和执照牌一起展示，每天最多多来一位患者。器材和药品备齐时，王尔德也会转来复杂病例。打烊后可从交通图去夜班交接站。
 clinic_wild_night,夜班病房转诊
-clinic_wild_night_desc,站内病房满员时，可在空床旁打开「病房转诊」预约。完成诊疗后病房另付 150 信用点，诊费和耗材合计最多报销 550 信用点。开通需要四级医生执照，付清店款，并开通复杂病例转诊。
+clinic_wild_night_desc,空床旁点「接收转诊」，可预约站内病房送来的患者。完成诊疗后病房另付 150 信用点，诊费和耗材合计最多报销 550 信用点。需要四级执照、付清店款并开通复杂病例转诊。
 clinic_wild_night_bought,夜班病房已经把你的诊所加进转诊名单了。
 clinic_wild_require_doctor,医生执照
 clinic_wild_require_ii,二级医生执照
@@ -1148,7 +1148,7 @@ doctor_infusion_pump_info,接好管路以后，它会按设定的速度输液。
 doctor_ventilator_label,转运呼吸机
 doctor_ventilator_info,可以辅助呼吸；接上 M4 的话，还能看到呼气末二氧化碳。需要装一块电池。
 doctor_blood_station_label,输血台
-ui_ward_blood_guide,点床尾的输血台。
+ui_ward_blood_guide,点右下方的输血台。
 ui_ward_medication_tray,给药托盘
 ui_ward_bedside_monitor,床旁监护仪
 doctor_blood_station_info,先核对血袋，核对好了再输血。需要装一块电池。
@@ -1412,7 +1412,7 @@ bed_critical_041,我先启动机械通气，再看看胸廓有没有起伏。
 bed_critical_042,得采一份诊断用的心电图。
 bed_critical_043,医疗队已经在路上了，我继续盯着监护仪。
 bed_critical_044,得先把脉搏、心律和血压对照着看一遍，然后再选模式。
-bed_critical_045,先检查病人，再看情况保暖或者降温。
+bed_critical_045,在「其他处置」选保暖或降温。
 bed_critical_046,我结合查体的结果，看看哪种药包适用。
 bed_critical_047,得先接上动脉压力传感器，再调零。
 bed_critical_048,先量一下血压，再检查输液泵。
@@ -1433,9 +1433,9 @@ bed_critical_062,同步已经取消了，我得复查心律和腕部脉搏。
 bed_critical_063,II、III、aVF 导联 ST 段抬高，aVL 有对应改变。
 bed_critical_064,没看到局部抬高，可胸闷一直没缓解，还是需要紧急转运。
 bed_critical_065,窄波群间期不齐，没有一致的 P 波。
-bed_critical_066,这是快速的宽波群，请对照腕部脉搏来看。
+bed_critical_066,宽波心动过速。确认有没有脉搏。
 bed_critical_067,本次记录未见局部 ST 段抬高。
-bed_critical_068,同步放电完成了，我再复查脉搏和血压。
+bed_critical_068,同步放电完成。复查脉搏和血压。
 bed_critical_069,心律还是很快，请复查一下脉搏和模式。
 bed_critical_070,病灶已经修复了，复查记录会跟着医疗队一起转交。
 bed_critical_071,医疗队已经接手处理病灶，超声和支持的记录他们也收到了。
@@ -1460,7 +1460,7 @@ bed_critical_087,降温
 bed_critical_088,重接气道回路
 bed_critical_089,隔离植入体端口
 bed_critical_090,同步
-bed_critical_091,检查
+bed_critical_091,辅助检查
 bed_critical_092,支持
 bed_critical_093,治疗托盘
 bed_critical_094,病灶与转运
@@ -1796,7 +1796,7 @@ s17_chest,观察胸廓起伏
 s17_cuff,袖带测压
 s17_first_ack,确认转运检查
 s17_repeat_ack,签收复查结果
-s17_bedside_sites,把人移到床上以后，我得再摸一次腕脉，还要看看指夹夹没夹好、胸廓有没有起伏。
+s17_bedside_sites,挪床后，检查指夹和呼吸。
 s17_bedside_recheck,人到了恢复床上，我得重新看一遍呼吸，然后再量一次血压。
 s17_archive_copy,杰克逊留存 · 次晨记录，姓名已隐去
 s17_morning,昨晚我一觉就睡到了天亮。给，这是他们今天早上给我测的。
@@ -1839,7 +1839,7 @@ sorting_stroke_diagnosis,血糖已经恢复，左手还是握不稳笔。诊断�
 sorting_glucose_diagnosis,血糖回升后，两只手都能握稳笔了。诊断记为低血糖。
 sorting_medbay_scan,医疗舱那边还要再做进一步的影像检查。所以转运的时候，得把血糖和握力的记录一起带上。
 field_clock,得问清楚，上一张标签是什么时候写的。
-field_breaker_diagnosis,我得把心电图和摸脉的结果放在一起看，再核对一遍诊断对不对。
+field_breaker_diagnosis,对照心电图和脉搏，核对诊断。
 field_wrist,心电图记完以后，还得再摸一次腕脉。
 field_locker_first_exam,我先选头部，看看病人有没有反应，再看看呼吸怎么样。
 field_locker_labels,查看两张标签
@@ -1940,10 +1940,12 @@ care_ward_vent,移床以后，胸口几乎看不到起伏了。我得马上把�
 care_ward_cuff,病人换到担架上了，我得再量一次血压。
 clinic_graft_item,罗非鱼植皮片
 clinic_graft_button,鱼皮敷料
+clinic_graft_practice,鱼皮敷料 · 大腿割伤
 clinic_graft_not_indicated,这处伤口用不着鱼皮敷料。
 clinic_graft_missing,我手边没有罗非鱼植皮片了。
 clinic_graft_in_progress,正在包扎鱼皮敷料。
 clinic_graft_secured,鱼皮敷料已固定。
+clinic_graft_or_wrap,备一卷绷带或一片罗非鱼植皮片就行。
 ward_move_done,搬运员踩下了担架的脚刹。我再看看病人怎么样。
 ward_cot_pressure,担架上测得的血压 {0}/{1} · {2:00}:{3:00}
 ward_porter_sign,这个我来签收。谢了，大夫，夜班护士等的就是这次换床以后量的血压。
@@ -1972,7 +1974,7 @@ s17_repeat_practice,再做一次杰克逊的练习
 s17_transfer_body_sites,我先点右手，查查腕脉和指夹，然后再点胸部，看看起伏。
 dx_select,记录诊断
 dx_working,初步诊断
-dx_required,得先选好初步诊断，然后才能交接。
+dx_required,先在病历里点「记录诊断」。
 dx_arrest,心脏骤停
 dx_coronary,急性冠脉综合征
 dx_fast,快速心律失常
@@ -2386,7 +2388,7 @@ silva_ward_pending,正在等病房那边的消息。
 silva_crew_reply,医生，人就先交给我们吧。等病房那边签了报告，我再过来告诉您。
 silva_crew_goodbye,我会把这家诊所一直开下去的。
 silva_ward_report,这是病房签好的报告。席尔瓦医生送到楼上以后，还是没能挺过来。我们一直都陪着他。他让我们到了楼上再量一回血压，我给您写在报告背面了。
-quick_medicines,药品
+quick_medicines,用药
 quick_action,急用 · {0}
 quick_pin,设置急用操作
 quick_no_wound,目前查出来的伤口，手边没有能用的绷带。
@@ -2475,7 +2477,7 @@ native_meds_prev,上一组药品
 native_meds_more,更多药品
 native_synaprest,赛纳普斯注射器
 native_syn_gate,先和病人商量好怎么戒，再决定用不用赛纳普斯。
-native_syn_given,赛纳普斯已经给了。我陪病人坐一会儿，然后再看看手还抖不抖。
+native_syn_given,赛纳普斯打好了。让他坐一会儿，看看手抖能不能缓下来。
 native_kettle,食堂的最后一壶水
 native_kettle_history,食堂就剩最后一壶热水了。我吃了点东西，本来想着能撑完夜班，结果手却抖成了这样。大夫，您给我看看吧。
 native_kettle_exam,两只手在发抖，不过回答问题很清楚，呼吸也平稳。
@@ -2502,8 +2504,8 @@ native_expose_mixed,同伴确认他们用了梦尘。旁边还有撕开的芬太
 native_expose_phanta,芬太片的锡纸包装已经空了。工友也说不清，这是什么时候打开的。
 native_expose_nightmare,标签上写的是梦魇尘。病人猛地抽动了一下，惊醒过来，可没一会儿又睡过去了。
 native_expose_zyanide,空包装上写着山奈德。可工友也不知道里面原先装的是什么。所以交接的时候，我得把这个包装一起带上。
-native_recovery_discuss,商量戒断安排
-native_recovery_consent,那行，我就听您的，在这儿试试看。大夫，要是回头手又抖起来了，我还能再回来找您吗？
+native_recovery_discuss,谈谈戒断办法
+native_recovery_consent,那我愿意试试赛纳普斯。大夫，要是手又抖起来，还能来找您吗？
 native_expose_question,问工友看见了什么
 native_expose_question_cue,得先问工友看见了什么。
 native_symptoms_cue,得先问问发病经过。
@@ -2700,7 +2702,7 @@ desk_correspondence_card,病房回访联络
 desk_mutual_card,医疗互助协议
 desk_intro_about,打烊以后，可以从交通图前往夜班交接站，不过得有医生执照才行。另外，开通「复杂病例转诊」的时候，也会顺带拿到这项引荐。
 desk_reserve_about,交接站可以替你留一件稀缺物资。需要先拿到夜班交接站引荐。
-desk_community_about,附近诊所送来的患者，可以在交接站预约。不过得有引荐，还要有二级医生执照。
+desk_community_about,附近诊所的患者可以在空床旁点「接收转诊」预约。需要引荐和二级执照。
 desk_correspondence_about,患者授权过的签字回访单，可以在这儿申请查阅。不过得有引荐，还要有二级医生执照。
 desk_mutual_about,可接由救济基金付费的转诊，部分病例会预付一份耗材。需要先付清店款、拿到四级医生执照，再开通夜班病房转诊。
 desk_maintenance,货梯检修
@@ -2808,7 +2810,7 @@ doctor_thought_s17_reassess,"我再做一次全身检查，然后重新量一下
 doctor_thought_s17_pressure,"这次的血压读数，还能再用 {0} 秒。"
 doctor_thought_task,"我先把手头这一步做完再说。"
 doctor_thought_diagnosis,交接前，我先在病历里点「记录诊断」。
-bed_ward_chart,病例
+bed_ward_chart,病历
 doctor_thought_new_diagnosis,复查有新发现，我去病历里点「记录诊断」，把诊断改一下。
 doctor_thought_pulse,"我先摸一下腕脉吧。"
 doctor_thought_rhythm_pulse,"我再摸一次腕脉，跟心电图对照着看。"
@@ -2842,7 +2844,7 @@ doctor_thought_observe_oxygen,"我得盯着病人的呼吸，等血氧慢慢回�
 doctor_thought_bleeding,"我得先把血止住才行。"
 doctor_thought_splint,"病人走之前，我得先把受伤的那条肢体固定好。"
 doctor_thought_joint,"我得先把脱臼的关节复位。"
-doctor_thought_fresh_bleed,"我得盯一下绷带，看看还会不会往外渗血。"
+doctor_thought_fresh_bleed,"伤口包好了。我再看看还会不会渗血。"
 doctor_thought_arm_rest,"先让这条胳膊歇一会儿吧。"
 doctor_thought_exam_report,"我先做个全身检查，重点看看他们说的那个部位。"
 doctor_thought_exam_arm,"我来做个全身检查，重点看看右边袖子底下。"
@@ -2879,7 +2881,7 @@ doctor_thought_cuff_cot,"病人已经换到转运床上了，所以我得再用�
 doctor_thought_cuff_baseline,"我先用袖带量个血压，然后再去固定碎片。"
 doctor_thought_cuff_braced,"碎片已经固定好了，我再用袖带量一次血压。"
 doctor_thought_cuff_capture,"金属杆已经取出来了，我再量一次血压看看。"
-doctor_thought_cuff_pump,"我先量血压，然后再看看输液泵能用什么。"
+doctor_thought_cuff_pump,打开「床旁仪器」，在「支持」里点「开始输液」。
 doctor_thought_chest_compare,"我再多看几次呼吸，把胸口的起伏跟二氧化碳的读数放在一起对照。"
 doctor_thought_ward_slip,"我先看看胸口，然后再读一下转运单。"
 doctor_thought_ward_porter,"我得问问搬运员，刚才那次血压是在哪儿量的。"
@@ -3124,7 +3126,7 @@ review_harder,哪些情况让病情变重
 review_dose_nonresponse,已经用了一份药，可病人并没有出现预期的反应。
 review_handover,交接时
 review_shock_harm,这次放电让病人失去了自主循环。
-review_unsafe_standing,处置不当的话，结算的时候可能会扣声望。
+review_unsafe_standing,本次处置不当，满意度扣 15 分，声望扣 3 点，最低扣到下限。
 pressure_injury_recheck,刚刚出现了口齿不清或者嘴角歪斜，得再做一次全身检查。
 review_dressing_help,这个部位的敷料已经固定好了。
 review_wrist_window,当时其实还有时间，可以再复查一次腕部脉搏。
@@ -3583,7 +3585,7 @@ clinic_network_status_requirements,尚未满足条件
 clinic_network_status_active,已开通
 clinic_network_status_available,可开通
 clinic_network_status_funds,可用点数不足
-clinic_network_overflow_access,在空床旁打开「病房转诊」。完成诊疗后病房另付 150 信用点，诊费和耗材合计最多报销 550 信用点。
+clinic_network_overflow_access,在空床旁点「接收转诊」。完成诊疗后病房另付 150 信用点，诊费和耗材合计最多报销 550 信用点。
 desk_intro_access,打烊后，从交通图前往夜班交接站。
 desk_reserve_access,到夜班交接站选「预留」。三级执照可以取血袋，四级执照可以预订专用物资。
 desk_community_access,到夜班交接站选「转诊」，预约患者来店里就诊。
@@ -3867,7 +3869,7 @@ referral_scheduled_origin,预约转诊 · 为之后的营业日预约指定病�
 area_dispatch_origin,区域转诊 · 站内其他区域需要支援时会送病人过来。器材和耗材由本诊所提供。
 area_dispatch_no_offer,今天没有区域转诊请求。
 area_dispatch_offer,有一位区域转诊患者可以预约。
-area_dispatch_network_about,区域转诊在四级开放，无需付费。到空床旁点「区域转诊」，看看有没有患者可接。记得备齐器材和耗材。
+area_dispatch_network_about,四级免费开通区域转诊。到空床旁点「接收转诊」，查看可接的患者和要备的器材、耗材。
 area_dispatch_arrived,区域转诊患者已到诊所。
 desk_shelf_count,{0} · 剩 {1} 件
 desk_shelf_single_price,买 1 件 · {0} 信用点
@@ -4140,3 +4142,688 @@ triage_marker.diagnosis_too_broad,病历里的冠脉诊断太笼统，暂不能�
 triage_marker.diagnosis_mismatch,病历里的诊断和心肌标志物结果对不上。
 triage_marker.revise_broad_thought,「{0}」太笼统，暂不能交接。我结合心电图和肌钙蛋白结果，在病历里点「记录诊断」。
 triage_marker.revise_mismatch_thought,肌钙蛋白结果和「{0}」对不上。我得在病历里点「记录诊断」，改好再交接。
+care22.harm,处置不当，每次扣 15 分，最低 0 分。详情见诊疗记录。
+care22.exam,血压量好了。点「全身检查」，看看胸口两边起伏是否一致。
+care22.file,都查完了，可以提交复查记录了。
+care22.sign,两次观察都记下了。核对完就能签字。
+care22.rest,大夫，今天先不打了。我在这儿歇会儿。
+care22.given,已经用过赛纳普斯了。
+care22.declined,患者想先歇会儿，今天不打针。
+care22.tray,按约定从给药托盘给药。
+care22.soldout,赛纳普斯没货了。可以先让患者休息。
+care22.agreed,患者同意了。选好前臂，再点「确认」。
+care22.howmuch,大夫，能先告诉我这针得花多少钱吗？
+care22.quote,预算还剩 {0} · 药费 {1} · 预计多收 {2}
+care22.total,预计实收 {0} → {1}（含奖金）
+care22.ask,问他愿不愿打赛纳普斯
+care22.skip,先休息，不打针
+care22.leave,可以离诊了。还能在「病历」的「病史」里谈谈赛纳普斯。
+care22.wait,趁他休息，打开「病历」的「病史」，谈谈赛纳普斯。
+care22.time,再歇 {0} 秒就好。
+care22.quiet,让患者再歇会儿，不用再问一次。
+care22.diagnosis,「{0}」和心电、脉搏对不上。打开病历，点「记录诊断」修改。
+care22.transfer,没摸到脉搏，暂时不能转交。
+care22.sync,打开手动除颤仪，查看同步模式。
+care22.rhythm,打开除颤仪，看一下现在的心律。
+care22.pads,选「胸部」，点「贴上胸部电极片」。
+care22.recheck,刚打了心电图。选左手或右手，再摸一次脉搏。
+care22.hand,选左手或右手，检查脉搏。
+care22.urgent,！危重
+care22.watch,！注意
+care22.beat,节拍 {0}%
+care22.alert,警报 {0}%
+care22.resume,恢复 {0}秒
+care22.silence,静音 15 秒
+care22.observe,继续留观，还要稳定 {0} 秒。
+care22.cap,预算不足，奖金应得 {0}，实收 {1}。
+care23.time,本段还剩 {0} 秒 · {1}/65 秒
+care23.stop,暂停核对 · {0}/65 秒
+care23.share,预计店内承担 {0}
+care23.book,病房已补针，改约第 {0} 天来店。
+care23.today,病房今天已给药，玛拉第 {0} 天来店。
+care23.ward,今天由病房给药 · 下次第 {0} 天
+care23.shop,今天已在店内给药 · 下次第 {0} 天
+care23.appt,预约第 {0} 天 · 下次维持第 {1} 天
+care23.steady,常亮
+care23.blink,闪烁
+care23.fit,待装
+care23.missing,缺货
+care23.power,缺电
+care23.ready,就绪
+care23.locked,已锁定
+care23.core,手术机
+care23.module,调节模块
+care23.lab,实验室
+care23.monitor,监护仪
+care23.probe,血氧夹
+care23.bag,气囊面罩
+care23.kit,无菌包
+care23.hands,今早起来，手还抖吗？
+care23.tea,上班前我给自己倒了杯茶。一滴都没洒。
+care24.receive,接收转诊
+care24.from,第 {0} 天起
+care24.held,已约第 {0} 天
+care24.cap,{0} · 上限 {1}
+care24.cool,互助名额暂未恢复
+care24.fund,互助基金 · 上限 550
+care24.accept,接单
+care24.booked,已预约
+care24.repeat,复诊
+care24.noref,暂无转诊。可在王尔德的人脉网开通诊所服务。
+care24.local,在空床点「接收转诊」，接社区患者。
+care24.aid,在空床点「接收转诊」，查看互助病例。
+care24.funded,基金补贴 {0}
+care24.left,基金补 {0} · 店内承担 {1}
+care24.rested,我歇了两天，现在拿杯子稳了。夜班还能接吗？
+care24.shot,上回打完针，手就不抖了。这次我想试试不打针就上班。
+care24.empty,空针管我带来了。我不想再靠它过日子了。
+care24.returnDay,约第 {0} 天复诊
+care24.schedule,最近第 {0} 天 · 共 {1} 项
+care24.returnSummary,轮班后复诊，聊聊恢复情况和赛纳普斯的费用。
+care24.freeSlot,排在下一个空闲的普通门诊时段，可以只谈不打针。
+care24.scrapeHistory,昨天搬箱子，袖子挂住了。右胳膊蹭破那块儿，隔着纱布都烫手。
+care24.scrapeExam,右前臂的擦伤肿了，纱布边上也红了一圈。
+care24.scrapeBetter,伤口还红着，人已经不怎么打哆嗦了。
+care24.painWait,呼吸和循环还不稳，暂时不能用止痛针。
+care24.sleepy,没那么疼了，人有点犯困。得留意呼吸。
+care24.relief,手松开了。动起来还有点疼。
+care24.roeSkin,鱼卵已经贴住擦伤的地方了。
+care24.cleanSkin,擦伤周围已经清理干净。
+care24.visitChoice,本次可用与待确认
+care24.moreChoice,其他药品
+care24.consentCost,先问本人意愿，核对费用。
+care24.discuss,谈一谈
+shift120.quiet,私下约好的购药回访
+shift120.oxy,购药后复诊 · 奥克西莫
+shift120.wait,普通号已满，预约顺延。
+shift120.late,已过预约日，优先安排普通号
+shift120.sentinel,哨兵门诊 · 手术预约
+shift120.power,核对电量和无菌耗材。
+shift120.stock,给预约患者留好耗材
+shift120.missing,{0} · 需要 {1}，现有 {2}
+shift120.clot,血小板少，凝血时间延长，纤维蛋白原低。考虑 DIC。
+shift120.fluid,腹腔出现积液。稳住血压，联系外科转运。
+shift120.edge,右前臂的绷带松了一角。
+shift120.dry,绷带上没血，按下腹时患者喊疼。
+shift120.pin,针眼在渗血，皮肤上多了些小出血点。
+shift120.arms,两边胳膊都多了些出血点，牙龈也在渗血。
+shift120.exam,情况有变，我得再做一次全身检查。
+shift120.secure,选右前臂，把松开的绷带边固定好。
+shift120.scan,选腹部做超声，或呼叫医疗舱转外科。
+shift120.lab,好几处出血。查凝血，或呼叫医疗舱。
+shift120.transfer,超声发现积液，呼叫医疗舱转外科。
+shift120.pack,可能是 DIC。先用随诊凝血包，别忘了处理病因。
+shift120.ease,出血少了，我再盯一会儿血压。
+shift120.early,感染及时控制住了，没再出血。
+shift120.marks,胳膊上的出血点越来越多了。
+shift120.again,大夫，怎么又有血了？
+shift120.done,没再出血，原先的伤病还得接着处理。
+shift120.saved,绷带边固定好了，里面几层没动。
+shift120.once,随诊凝血包已用。还得看看病因控制住了没有。
+shift120.tie,固定绷带边
+shift120.use,用随诊凝血包
+shift120.belly,腹部超声
+shift120.sample,凝血检查
+shift120.eta,{0} · {1} 秒
+shift120.call,我得呼叫医疗舱，让接诊队接着查。
+shift120.p1,{0} · 绷带松脱
+shift120.p2,{0} · 隐藏出血
+shift120.p3,{0} · 凝血危机
+shift120.p4,{0} · 感染扩散
+shift120.pairW,一张床 · 外闸伤者
+shift120.pairS,一张床 · 烟雾吸入
+shift120.replyS,吸入浓烟的那位已经送到医疗舱了，路上一直有人帮他通气。
+shift120.replyW,外闸那位已经送进手术室了。路上接诊队把血止住了。
+shift120.reply,一张床 · 接诊队回信
+shift120.title,只空了一张床 · 外闸有两名伤者
+shift120.promise,明天接一位，另一位由医疗舱接走。互助报销上限 550。
+shift120.hear,接听来电
+shift120.voice,外闸响了枪，走廊里全是烟。来得及再问一句，您接哪位？
+shift120.wound,我还能走。能帮我看看袖子吗？怎么湿了？
+shift120.smoke,刚还说自己没事呢。现在我叫他，他都不怎么答应了。
+shift120.moreW,两条腿上也有血。车上备了敷料。
+shift120.moreS,他吸了不少烟，车上能帮他通气。
+shift120.onceAsk,两位里只能选一位追问。
+shift120.ask,再问一句
+shift120.takeA,接第一位
+shift120.takeB,接第二位
+shift120.both,两位都交给医疗舱 · 不扣声望
+shift120.estimate,现有材料最多可做 {0} 份
+shift120.paid,上回那针有人帮我垫了。这回我得留多少钱？
+shift120.deferral,改到后一天
+shift120.readyCost,已备齐 · 店内支出 {0}
+shift120.pending, · 需自提
+shift120.shortage,{0} · 库存 {1}/{2} · 缺 {3}
+shift120.msg,已收到
+shift120.needMore,待补货
+shift120.noReport,对方没再补充。
+shift120.coach2,选修 · 主菜单「练习病历」里练留观和复查
+shift120.coach3,选修 · 主菜单「练习病历」里练血源选择
+shift120.coach4,选修 · 主菜单「练习病历」B1–B4 再出血
+shift120.payer,付款方 {0} · 救助 {1} · 未覆盖 {2}
+shift120.main,主菜单练习 B{0}
+shift120.courier,这次用的是随诊绷带，没动店里的货。
+shift120.max,满意度满分，预算用完了，没余钱发奖金。
+shift120.today,今天 {0} · 后续 {1}
+shift120.news,上个班的回信
+shift120.warning,预约患者也要用
+shift120.fundInfo,首份生效可补，最多 45
+shift120.support,已交代出血情况，接诊队在路上继续处理。
+shift120.cold,手越来越凉了。我得留意有没有新出血点。
+shift120.hold,敷料暂时压住了。看看还会不会渗血。
+shift120.infusion,打开「{0}」，选一侧前臂，再点「{1}」。
+shift120.compare,比起上次，凝血快了些，纤维蛋白原回升了。血小板还是偏低。
+shift120.same,情况没变，不用再抽血。上次的结果在病历里。
+shift120.retest,复查凝血
+paper_guide_contents_letterhead,医疗舱  /  店铺诊所
+paper_guide_contents_heading,医生值班手册
+paper_guide_contents_jump_satisfaction,满意度和奖金
+paper_guide_contents_jump_first_shift,第一次值班
+paper_guide_contents_jump_body_actions,床旁操作
+paper_guide_contents_jump_assessment_tools,问诊与检查
+paper_guide_contents_jump_handover,转诊与离诊
+paper_guide_contents_jump_aed,除颤器
+paper_guide_contents_jump_rhythm,心律与循环
+paper_guide_contents_jump_circulation_tools,循环支持
+paper_guide_contents_jump_chest_pain,胸痛
+paper_guide_contents_jump_breathing,呼吸困难
+paper_guide_contents_jump_abdominal,腹部症状
+paper_guide_contents_jump_neurological,神经症状
+paper_guide_contents_jump_wounds_infection,感染与过敏
+paper_guide_contents_jump_environment,冷热、暴露与电击
+paper_guide_contents_jump_injuries,创伤
+paper_guide_contents_jump_implants,植入体与专科
+paper_guide_contents_jump_stock,药品与执照
+paper_guide_contents_jump_compounds,复方药
+paper_guide_contents_jump_native_med,原有药品
+paper_guide_contents_jump_bleeding_care,创伤操作
+paper_guide_contents_jump_wild_referrals,王尔德转诊
+paper_guide_contents_jump_pulmonary_embolism,肺栓塞
+paper_guide_first_shift_heading,开门接诊
+paper_guide_first_shift_index,目录
+paper_guide_first_shift_paragraph_one,练完以后，会有个送件员带着受伤的工友来窗口找你。今天就把医生执照牌摆进卷帘左边的展示柜。往后就算开门后才摆出，当天也可能有病人上门。手册看完可以收进档案箱。
+paper_guide_first_shift_paragraph_two,头一天开诊，记得先把卷帘拉开。我会带着假人到窗口找你。到时候搭把手，咱俩一起把它抬上床。开关我来管，检查你来做。铺面的租金，头几个月靠柜台的买卖撑着。病人先认牌子，再认人。——席尔瓦
+paper_guide_rack_heading,找到抢救床
+paper_guide_rack_paragraph_one,先点店铺墙上的「抢救床」。病床空着的时候，再点「打开床旁器材架」。架上有 M2、指夹、袖带、呼吸囊面罩、AED、血糖仪、注射盘和体温计。看完了，点「回到床旁」就能把器材架关上。
+paper_guide_rack_paragraph_two,M2 和 AED 各有一块满电的 100 格电池。把设备装上器材架，再装电池。鼠标停在设备上能看供电情况。要调哪台设备，就点床边那台机器。除颤仪要先在胸前贴好两片电极，才能打开面板。
+paper_guide_body_actions_heart_caption,接上心电导联
+paper_guide_body_actions_heart_detail,选胸部。用通电的 M2 或更高级的监护仪。只看心电图，不能确认有没有脉搏。
+paper_guide_body_actions_probe_caption,夹上血氧探头
+paper_guide_body_actions_probe_detail,左右手都能夹。血氧和脉率读数稳定，或已有实时 ABP，就算查过脉搏了。
+paper_guide_body_actions_wrist_caption,检查脉搏
+paper_guide_body_actions_wrist_detail,选任一只手可摸脉。断信号后暂留的数值、按压产生的波形都不算。
+paper_guide_cuff_temperature_heading,血压与体温
+paper_guide_cuff_temperature_cuff_caption,绑上袖带
+paper_guide_cuff_temperature_cuff_detail,点上臂、「检查」或监护仪上的 NIBP 都能打开袖带。绑好后点「测血压」，复测不用重新绑。
+paper_guide_cuff_temperature_temperature_caption,量体温
+paper_guide_cuff_temperature_temperature_detail,先选头部，再点「打开体温计」。水银体温计要等五秒才出结果。三级的电子体温计快得多，大约一秒就能读数。
+paper_guide_cuff_temperature_thermal_caption,接上体温探头
+paper_guide_cuff_temperature_thermal_detail,到了四级，先装好体温监测仪，再给 M4 供上电。然后在头部接上探头，体温就会显示在监护仪上了。
+paper_guide_assessment_tools_heading,问诊与检查
+paper_guide_assessment_tools_history_caption,全身检查
+paper_guide_assessment_tools_history_detail,需要辅助呼吸时先顾呼吸。「全身检查」要两秒半。点病人身上的部位，再到左侧选要做的检查或处理。拿不准时，看左下角的「我」。
+paper_guide_assessment_tools_papers_caption,病历夹和手册
+paper_guide_assessment_tools_papers_detail,点左边的病历夹。「问诊」里有患者和陪同人员的说法，「检查」能看暴露记录，在「诊断与去向」里记诊断。右下角能翻手册，翻书时照常计时。
+paper_guide_assessment_tools_continued_heading,问诊与检查
+paper_guide_assessment_tools_continued_glucose_caption,测血糖
+paper_guide_assessment_tools_continued_glucose_detail,先在指尖测血糖。补糖以后血糖会慢慢回升，要记得复测。要是缺采血器，可以按提示选「无法测血糖，转诊」。
+paper_guide_assessment_tools_continued_strip_caption,采集十二导联
+paper_guide_assessment_tools_continued_strip_detail,装好记录仪，给 M3 或 M4 供电。点胸部接上心电导联，再点「采集十二导联」。打印完会自动展开。
+paper_guide_treatment_tray_heading,药包与复查
+paper_guide_treatment_tray_tray_caption,用药
+paper_guide_treatment_tray_tray_detail,点左侧「用药」，选好前臂，核对批次、价格和生效几率。在上方「快捷设置」里能选常用操作。
+paper_guide_treatment_tray_response_caption,补糖包
+paper_guide_treatment_tray_response_detail,先查一下指尖血糖。给了补糖包以后，要等血糖回升了再复测一次。要是异常一直没好，就考虑转交给医疗舱。
+paper_guide_treatment_tray_infection_caption,广谱抗感染包
+paper_guide_treatment_tray_infection_detail,烧烫伤先按提示盖好。要是抗感染包缺货，病历上又出现了「请医疗舱接治烫伤」，就用这个选项把接诊人员叫来。
+paper_guide_monitor_heading,看懂监护仪
+paper_guide_monitor_paragraph_one,两条波形都从左往右扫，缺口旁边是刚采到的信号。心电图看的是心脏的电活动，指尖的脉搏波跟着血流起伏。提示音和摸到的脉搏对不上，就把两条波形对照着看。
+paper_guide_monitor_paragraph_two,除了波形，M2 还会显示脉率、血氧饱和度和袖带血压。血压要等袖带测完了再读。屏幕上会留着上一次的血压，还会注明是几秒前测的。要是出现横线，或者信号不稳，先看看患者，然后再查探头和电量。
+paper_guide_aed_heading,摸不到脉搏时
+paper_guide_aed_compress_caption,开始心肺复苏
+paper_guide_aed_compress_detail,先选胸部，点「开始心肺复苏」，再一下一下按空格。按压机有电，点「自动按压」就能装架启动。要辅助通气就选头部。
+paper_guide_aed_pads_caption,贴上胸部电极片
+paper_guide_aed_pads_detail,先选胸部，点「贴上胸部电极片」，再把两片电极分别拖到各自的轮廓上。贴好以后，点床边的 AED 图标，选「分析心律」。
+paper_guide_aed_deliver_caption,放电
+paper_guide_aed_deliver_detail,跟着 AED 的提示做。要是在手动按压，得先点底部的「停止按压」。按压机可以边运行边放电。按了橙色闪电键以后，记得复查。
+paper_guide_manual_defib_heading,手动除颤器
+paper_guide_manual_defib_manual_caption,打开除颤器
+paper_guide_manual_defib_manual_detail,二级可用。装好电池，在胸部贴好两片电极。打开设备，选档后按蓝绿色键充电。所有人离开病人后，按橙色闪电两次。
+paper_guide_manual_defib_sync_caption,开启同步
+paper_guide_manual_defib_sync_detail,对照心电图、脉搏和血压。需要同步时选「开启同步」。规则室上速常用低能量，房颤多用中档。
+paper_guide_manual_defib_energy_caption,充电
+paper_guide_manual_defib_energy_detail,室颤用高档更容易转复，但充电较慢。未装模块时，每 50 J 耗一格电。低档无效时，先复查心电和脉搏，再考虑升档。
+paper_guide_handover_heading,转诊，还是离诊？
+paper_guide_handover_call_caption,呼叫医疗舱
+paper_guide_handover_call_detail,怀疑中风、肺栓塞、急性冠脉综合征，或同一处腹痛一直不缓解时，点底部「呼叫医疗舱」。有时需要先问诊或查体。
+paper_guide_handover_continued_handoff_caption,转交医疗舱
+paper_guide_handover_continued_handoff_detail,等人时可以继续治疗和复查。诊断写在「诊断与去向」。交接不了就点底部的原因，看看还缺哪一步。准备好后点「转交医疗舱」。
+paper_guide_handover_continued_discharge_caption,办理离诊
+paper_guide_handover_continued_discharge_detail,轻症患者先复查。有带药选项时可以问问患者，确认后点「办理离诊」。结束后可以复盘。
+paper_guide_cells_heading,电池与模块
+paper_guide_cells_paragraph_one,给机器供电有两种办法：要么在机器里装能量电池，要么装上电流转换器并把它打开。不过转换器一用电就要扣信用点，而且停电的时候它供不了电。
+paper_guide_cells_paragraph_two,到了四级，可以在器材架上装一台医疗电源总站，然后再给总站装上能量电池。这样架上的机器会优先用总站的电，需要的时候再切回各自的电源。
+paper_guide_cells_recharge_and_modules,充能器通上电以后，每晚能充 3 格；店铺供电升级以后，每晚能充 6 格。另外，M4、手动除颤器和工作站控制模块，都支持提速、省电和品质模块。
+paper_guide_circulation_tools_heading,循环支持器材
+paper_guide_circulation_tools_arterial_caption,接动脉管并调零
+paper_guide_circulation_tools_arterial_detail,二级执照起可用。装好传感器，给 M3 或 M4 供电。在「检查」或监护仪里接动脉管并调零，脉搏波下方会出现 ABP。
+paper_guide_circulation_tools_pump_caption,开始输液
+paper_guide_circulation_tools_pump_detail,先装好有电的输液泵，再备好补液包。输液要在符合条件的那侧前臂上操作，输完以后记得复查血压。
+paper_guide_circulation_tools_blood_caption,已筛查血液
+paper_guide_circulation_tools_blood_detail,到了三级，先装好有电的输血站，再备上相容的血袋。输血之前，要先把出血源找出来，还要把低血压记录下来。
+paper_guide_other_machines_heading,检查与生命支持
+paper_guide_other_machines_scan_caption,采集超声
+paper_guide_other_machines_scan_detail,检查提示你看哪个部位，就选哪个部位，然后用有电的超声仪扫一下。要是图像看不清，可以先保留初步诊断。
+paper_guide_other_machines_breaths_caption,启动呼吸机
+paper_guide_other_machines_breaths_detail,在「支持」里接上 CO₂ 采样管，先看几次呼吸。要是波形像鱼鳍一样慢慢爬高，可能是气呼不出来。要是波形又快又短，就看看两侧胸廓怎么动，再听听呼吸音。要是波形还完整，但一直偏低，也要摸脉、量血压。要是管子明明接着，波形却突然变平了，就赶紧查看病人的呼吸和设备。
+paper_guide_other_machines_continued_heading,检查与生命支持
+paper_guide_other_machines_continued_repair_caption,自动修复
+paper_guide_other_machines_continued_repair_detail,先找出是哪个部位出了问题，把需要的支持都接好，确认没问题了再启动手术核心。手术过程中，监护不能停。
+paper_guide_other_machines_continued_jump_ecmo_support,ECMO 支持
+paper_guide_chest_pain_heading,胸痛
+paper_guide_chest_pain_reflux_caption,胃食管反流
+paper_guide_chest_pain_reflux_detail,要是饭后或平躺时胸口灼痛，可能是反流。先问诊、检查，再点「坐直休息」，复查好了才离诊。
+paper_guide_chest_pain_wall_caption,胸壁拉伤
+paper_guide_chest_pain_wall_detail,要是按住一个点疼，或者一动就更疼，先问清经过再检查。情况平稳的话，歇一会儿再复查。
+paper_guide_chest_pain_continued_coronary_caption,急性冠脉综合征／心梗
+paper_guide_chest_pain_continued_coronary_detail,先做十二导联，同时留心室速和室颤。三级起，要是确认是 ST 段抬高型心梗，可以在安排后续治疗的这段时间里，用蓝血支持循环。
+paper_guide_chest_pain_continued_infarct_trace,部分重症心梗的 ST 段呈墓碑样隆起。血流恢复后，II、III、aVF 导联的 ST 段逐渐回落，T 波倒置。
+paper_guide_chest_pain_continued_pe_caption,疑似肺栓塞
+paper_guide_chest_pain_continued_pe_detail,久坐不动后突然气短、吸气胸痛，要想到肺栓塞。记下病史和查体。低级诊所可转交医疗舱。
+paper_guide_chest_pain_continued_jump_pulmonary_embolism,肺栓塞评估
+paper_guide_chest_pain_continued_jump_pe_treatment,肺栓塞处置
+paper_guide_chest_critical_heading,需紧急处理的胸部体征
+paper_guide_chest_critical_trauma_caption,气胸或血胸
+paper_guide_chest_critical_trauma_detail,先扫描受伤的那一侧，记下来里面是积气还是积血。然后先把呼吸支持住，等条件齐备了，再做胸腔引流。要是出血还需要处理，就联系医疗舱。
+paper_guide_chest_critical_continued_watch_caption,四级冠脉再灌注
+paper_guide_chest_critical_continued_watch_detail,查体、做十二导联，确认肝素后开始再灌注。看监护仪上的心律，留意骤停。复查十二导联，对照 ST 段和 T 波。稳定后可离诊或转医疗舱。
+paper_guide_chest_critical_continued_unclear_caption,心电结果不明确时
+paper_guide_chest_critical_continued_unclear_detail,就算单条心律记录或者第一张心电是正常的，胸痛也可能还没查明白。所以要把病史、体征和读数的变化结合起来看。要是还有疑虑，就带着初步诊断转交出去。
+paper_guide_chest_critical_continued_jump_ecmo_support,ECMO 支持
+paper_guide_breathing_heading,咳嗽与气短
+paper_guide_breathing_dust_caption,粉尘刺激
+paper_guide_breathing_dust_detail,先问问工作环境和接触史，再用「全身检查」看看呼吸。要是症状轻，歇一会儿就好转了，可以让病人离诊。要是呼吸一直不好，就辅助呼吸，然后转诊。
+paper_guide_breathing_asthma_caption,哮喘急性发作
+paper_guide_breathing_asthma_detail,喘鸣和呼吸费力不能只看一次，要反复评估。先辅助通气，再按病历提示用循环支持包。转交之前，还要看看呼吸有没有变化。
+paper_guide_breathing_pneumonia_caption,肺炎／胸部感染
+paper_guide_breathing_pneumonia_detail,要是病人湿咳、发热，胸廓起伏又弱，就查一查胸部和血氧。重症的话，按提示用上抗感染包和呼吸机，然后再转交给医疗舱。
+paper_guide_airway_heading,气道与吸入暴露
+paper_guide_airway_smoke_caption,烟雾吸入
+paper_guide_airway_smoke_detail,先问清楚是怎么吸进去的，再看看胸廓的起伏。接上辅助设备以后，要检查面罩和呼出 CO2。要是漏气，就把面罩重新戴好。等通气稳住了，再转交。
+paper_guide_airway_hose_caption,呼吸囊或回路故障
+paper_guide_airway_hose_detail,辅助通气的时候，要看着胸部有没有起伏。然后把被夹住的管路理顺，再检查一下植入接口，最后才判断是不是呼吸衰竭。
+paper_guide_airway_exposure_caption,镇静剂或混合药物接触
+paper_guide_airway_exposure_detail,先辅助呼吸，然后再核对标签。要是确认病人用了芬太尼贴剂或者奥克西莫，就可以用纳洛通。要是一起送来的有两个人的包，就问问同伴看见了什么，把这些话记下来，交给医疗舱。
+paper_guide_abdominal_heading,腹痛与呕吐
+paper_guide_abdominal_fluid_caption,胃肠炎／轻度脱水
+paper_guide_abdominal_fluid_detail,要是肚子绞痛、呕吐，压痛又比较分散，可以先补水休息。复查好转了，水也喝得下，再办离诊。
+paper_guide_abdominal_appendix_caption,疑似阑尾炎
+paper_guide_abdominal_appendix_detail,疼可能先在肚脐周围，再移到右下腹。检查后按需复查。一处老是压着疼，可记初步诊断，转交医疗舱。
+paper_guide_abdominal_continued_kidney_caption,疑似肾盂肾炎
+paper_guide_abdominal_continued_kidney_detail,要是尿痛、寒战，侧腰一按还疼，可能是肾脏感染。先呼叫医疗舱，再按提示用抗感染包或补液包。
+paper_guide_abdominal_continued_other_caption,其他需留意的原因
+paper_guide_abdominal_continued_other_detail,挨撞以后肚子疼，要提防内出血。上腹像被压着、还冒冷汗，也可能是心脏问题。按体征选检查和设备。
+paper_guide_neurological_heading,头痛与无力
+paper_guide_neurological_familiar_caption,复发性头痛
+paper_guide_neurological_familiar_detail,先问什么时候开始疼的。要是和以前一样慢慢加重，检查也没异常，可先安静歇着。复查好转了再离诊。
+paper_guide_neurological_sudden_caption,突发头痛／疑似出血
+paper_guide_neurological_sudden_detail,要是突然剧痛，或者两边新出现了不对称，就呼叫医疗舱。把起病经过和检查情况记下来。要注意，头一回查言语和动作，也可能是正常的。
+paper_guide_neurological_continued_stroke_caption,疑似卒中
+paper_guide_neurological_continued_stroke_detail,先查言语、动作和血糖，尽早呼叫医疗舱。三级起，床旁检查符合条件的话，可以直接从前臂用蓝血。
+paper_guide_neurological_continued_sugar_caption,低血糖
+paper_guide_neurological_continued_sugar_detail,要是出汗或意识不清，先测指尖血糖。符合提示就用补糖包，用完再复测。异常还在，就转交医疗舱。
+paper_guide_wounds_infection_heading,感染与过敏
+paper_guide_wounds_infection_burn_caption,烧伤或伤口感染
+paper_guide_wounds_infection_burn_detail,先检查皮肤，把烧伤盖好。要是局部又热又肿，就按提示用抗感染包。要是药包不管用，或者缺货，就先复查，再考虑转诊。
+paper_guide_wounds_infection_sepsis_caption,全身感染／脓毒症
+paper_guide_wounds_infection_sepsis_detail,要是找到了感染的地方，同时病人的循环、呼吸或者反应还在变差，就要提防是重症了。这时候用合适的药包和已经装好的设备支持着，再看情况转交。
+paper_guide_wounds_infection_allergy_caption,过敏反应
+paper_guide_wounds_infection_allergy_detail,病人接触过东西以后，要查皮疹、声音、胸廓起伏和腕部脉搏。然后按病历提示，辅助通气或者用循环支持包。要是还不稳定，就请医疗舱来接手。
+paper_guide_environment_heading,冷热、电击与辐射
+paper_guide_environment_thermal_caption,高温或低温暴露
+paper_guide_environment_thermal_detail,先问清楚干活的经过，再检查皮肤。手边有体温计的话，就先测一次。然后看情况给病人保暖或者降温，过后再测一次体温，看看有没有变化。
+paper_guide_environment_electric_caption,电击伤
+paper_guide_environment_electric_detail,一定要先把带电的线缆断开，然后才能碰患者。接着检查接触的部位、脉搏和心电，是什么心律就按什么心律处理。要是病人又倒下了，就得重新评估。
+paper_guide_environment_radiation_caption,辐射暴露
+paper_guide_environment_radiation_detail,先核对哪枚剂量牌属于哪个工人。按提示隔离受污染的物品，检查伤处，再把对应的剂量牌和记录交给医疗舱。
+paper_guide_injuries_heading,四肢创伤
+paper_guide_injuries_dressing_caption,包扎止血
+paper_guide_injuries_dressing_detail,基础绷带能包割伤和烧伤。外用药膏绷带适合浅伤，碰上大出血也能应急包一下。止血绷带包得更快。合适的烧伤和浅伤，可以用罗非鱼植皮片盖上。
+paper_guide_injuries_splint_caption,夹板固定
+paper_guide_injuries_splint_detail,把两端断骨分别拖进轮廓，再把夹板拖到接缝上。结案前复查肢端血运。
+paper_guide_injuries_joint_caption,关节复位
+paper_guide_injuries_joint_detail,先选脱位的关节，照着引导把它复位。然后复查一下伤处，再把初步诊断和处置结果记下来。
+paper_guide_bleeding_care_heading,止血与清理碎屑
+paper_guide_bleeding_care_step_1_caption,加压止血
+paper_guide_bleeding_care_step_1_detail,浅伤口可以直接包扎。出血很急时，先选中伤处，按住敷垫直到进度环亮满。松手后选绷带，再逐圈包扎。
+paper_guide_bleeding_care_step_2_caption,清理松动碎屑
+paper_guide_bleeding_care_step_2_detail,先做全身检查，把伤处露出来。然后把松动的碎屑一片一片放进托盘，放完再按压止血。要是金属杆还扎在里面，就去看「隐匿出血与异物」那一页。
+paper_guide_bleeding_care_step_3_detail,选好绷带，按住绷带卷，绕伤口转一整圈就多一层。看到固定提示再松手。剩下的绷带能留着下次用。
+paper_guide_limb_loss_heading,肢体离断
+paper_guide_limb_loss_step_1_caption,加压止血
+paper_guide_limb_loss_step_1_detail,先点病床上患者的残端，按住伤口止血，然后把绷带固定好。别的伤处也要一处一处检查过去。
+paper_guide_limb_loss_step_2_caption,打开上臂血压袖带
+paper_guide_limb_loss_step_2_detail,袖带要放在没受伤的那侧上臂，探头要夹在还完整的手指上。包扎好以后，再测一次血压。要是血压偏低，可以考虑用筛查合格的血袋。
+paper_guide_limb_loss_step_3_caption,呼叫医疗舱
+paper_guide_limb_loss_step_3_detail,先把肢体离断记录下来，再安排转运。要是有随患者一起送来的密封组织盒，就一并交给接应人员。就算离断的那一段还没找到，也可以先把患者转运走。
+paper_guide_deep_injuries_heading,隐匿出血与异物
+paper_guide_deep_injuries_depth_caption,内出血
+paper_guide_deep_injuries_depth_detail,要是衣服上没血，可是腹部有压痛，循环也在变差，那就可能有内出血。这时候先扫一下压痛的地方，再按提示输相容的血，并且处理出血源。
+paper_guide_deep_injuries_continued_fragment_caption,穿透伤
+paper_guide_deep_injuries_continued_fragment_detail,先把两块固定垫放进轮廓里，把异物稳住。然后复测血压，再用超声查一查深部有没有损伤。查清楚了，再决定是自己处理还是转交。
+paper_guide_deep_injuries_continued_repair_caption,处理伤源与恢复
+paper_guide_deep_injuries_continued_repair_detail,深部的伤可以交接给医疗舱处理。要是条件合适，也可以用有电的手术核心自己做。至于蓝血，只用在特定的恢复期病例上。
+paper_guide_surgery_core_procedures_heading,手术机取物
+paper_guide_surgery_core_procedures_step_1_caption,固定异物
+paper_guide_surgery_core_procedures_step_1_detail,检查伤口，量一次血压。点受伤部位，选「固定异物」，把两块支架分别拖到异物两侧。转运前再测一次血压。
+paper_guide_surgery_core_procedures_step_2_caption,用手术机取出异物
+paper_guide_surgery_core_procedures_step_2_detail,这一步要四级。先用超声确认异物的位置，把血输完，再评估一下循环。然后装上密封取物盒，对齐导轨，把滑块一直拖到底，最后按锁定。
+paper_guide_surgery_core_procedures_step_3_caption,用手术机封合
+paper_guide_surgery_core_procedures_step_3_detail,异物取出来以后，可以用无菌包把伤口封合，然后再测一次血压。要是手术机用不了，就加压包扎。交接的时候要说清楚，异物已经取出来了。
+paper_guide_microscope_cradle_heading,断指接合
+paper_guide_microscope_cradle_step_1_caption,检查组织盒并征求同意
+paper_guide_microscope_cradle_step_1_detail,这一步要四级。先检查左手，确认组织盒的指示正常，然后再征求患者同意。要是选择转运，就先包扎，组织盒要跟着患者一起走。
+paper_guide_microscope_cradle_step_2_caption,在显微托架上接合断指
+paper_guide_microscope_cradle_step_2_detail,先把显微托架装在通电的手术机旁边，再准备一套无菌接合件。然后放上组织盒，把手指和接合件对齐，最后把托架锁定。
+paper_guide_microscope_cradle_step_3_caption,检查指尖血流
+paper_guide_microscope_cradle_step_3_detail,先等托架稳定下来，然后检查两次指尖的血流，两次的结果都要告诉医疗舱。至于手指以后能恢复到什么程度，就交给医疗舱继续观察了。
+paper_guide_rhythm_heading,心律与循环
+paper_guide_rhythm_arrest_caption,心搏骤停
+paper_guide_rhythm_arrest_detail,先查脉搏，同时辅助通气。要是没有脉搏，就做心肺复苏，跟着 AED 的提示做，同时处理病因。等脉搏回来了，还要继续复查血压和血氧。
+paper_guide_rhythm_tachy_caption,房颤／快速心律
+paper_guide_rhythm_tachy_detail,对照心电图、脉搏和血压。稳定时留观。有脉但病情不稳，符合条件时可开启同步。
+paper_guide_rhythm_continued_slow_caption,慢心律／低血压
+paper_guide_rhythm_continued_slow_detail,先查心电和血压。慢心律或治疗感染的时候，要是血压低了，可以按提示用循环支持包。用完记得复查。
+paper_guide_rhythm_continued_salt_caption,电解质紊乱
+paper_guide_rhythm_continued_salt_detail,先查左前臂，打开「床旁生化」。采样后放进分析仪，照结果处置。没脉搏就继续按压，并呼叫医疗舱。
+paper_guide_rhythm_continued_pulselift_caption,循环支持包
+paper_guide_rhythm_continued_pulselift_detail,除了慢心律和治疗感染时血压低，气道痉挛引起的喘鸣、过敏反应也能用它。用完记得复查。
+paper_guide_implants_heading,植入体与专科诊疗
+paper_guide_implants_port_caption,植入体故障或感染
+paper_guide_implants_port_detail,先检查接口。根据体征来看，可能要处理回路，也可能要处理感染或者心律。准备转交的这段时间，也要继续观察。
+paper_guide_implants_ward_caption,病房转运与恢复
+paper_guide_implants_ward_detail,把病房的记录和现在的体征对照着看。要是探头有问题，就重新戴好；有必要的话，就辅助通气。等病人移到恢复床上以后，再测一次血压。
+paper_guide_implants_scar_caption,择期疤痕修复
+paper_guide_implants_scar_detail,先检查疤痕，问清楚病人想改哪里。然后征得同意，把范围标出来，再用手术核心。要是病人不愿意做，就延期。
+paper_guide_specialists_heading,专科预约
+paper_guide_specialists_paragraph_one,四级诊所可以在空床边预约出诊。想练手，回主菜单点「打开诊所」。摆好执照牌，备齐器材和药品，病人最快次日到店，也可在窗口改约。做疤痕修复时，先描出病人同意的轮廓，再启动手术机，术后复查。
+paper_guide_specialists_jump_wild_referrals,怎样开通王尔德的转诊服务
+paper_guide_ward_heading,病房档案
+paper_guide_ward_paragraph_one,拿到四级执照以后，可以托器材商调病房的旧档案。收到的复写件放进档案箱。要是缺了页，到空床边去调。
+paper_guide_ward_paragraph_two,先记下维持治疗的日期，核对好针剂，再安排助手。正式做之前，先练一回。手术要用什么设备、什么无菌包，病历上都列着呢。做完手术，还要留观一阵。
+paper_guide_stock_heading,物资箱和执照升级
+paper_guide_stock_paragraph_one,不管什么职业，都能从「医疗舱物资箱」里开出器材。大约每三箱里有一箱会尝试放入器材，不过箱里得有空位。抽中以后，70% 是 M2 配袖带或 AED，23% 是 M3 或手动除颤器，6% 是 M4，1% 是工作站。装好电池、放进器材架就能用。工作站得配上 M4 才行。
+paper_guide_stock_paragraph_two,货物和器材装完箱以后，要是还有空位，有四分之一的机会会再放进药包、针或者备用工具。执照这边，交接满 6、18、40 次就可以依次升级，分别要交 125、150、175 信用点。要是暂时不想升，也可以请审核员下周再来。
+paper_guide_stock_jump_counter,怎么在柜台买货
+paper_guide_purchase_heading,平时找谁补货
+paper_guide_purchase_paragraph_one,开诊的时候，会先发给你一份广谱抗感染包、一份补糖包和两支注射器。从第二个班次起，药商就可能上门了；到了三级，药商还可能带血袋来。所以柜台上要留些空位，买药之前也要先看看纯度。药不管放在收纳箱、店面、后仓还是柜台展示箱里，在床旁都能用。
+paper_guide_purchase_paragraph_two,从二级起，会有器材商上门。要是你最后一套呼吸囊和面罩丢了，器材商下次进货的时候会给你补一套。想买种子的话，可以找王尔德，让他引荐退休农夫。等你学会了农耕和化学，退休化学家就会卖无菌配制台给你。开局就选了这两门专精的，也算学会了。
+paper_guide_invoice_heading,病人付得起多少
+paper_guide_invoice_paragraph_one,接诊时问清预算。基础诊费看执照等级和付款方。第一位快递员的报价里有 15 信用点是奖金。给药前先看托盘小计，药没起效也会用掉药包和针筒。
+paper_guide_invoice_paragraph_two,短缺时物价上涨，过剩时下跌。自来水试纸按日用品计价。已经入账的费用照原价算，整单实收不超过预算。演练免费。看完收据，回窗口听对方怎么说。
+paper_guide_growing_heading,自己做第一批药
+paper_guide_growing_paragraph_one,先给水培机装好电池、供上水，然后种下糖荚。看机器的提示来收成，收的时候把继承了性状的种子留下。接着拿一只空的 25 mL 量筒，搅一份糖荚仁。要是想提高产量，可以加 2 mL 无菌澄清液。最后用低档加热到 65 °C。
+paper_guide_growing_paragraph_two,先把韧棉织物装进干净的水罐，再把加热过的原料从量筒倒进水罐里过滤。然后把水罐装进化学制剂成型机，点「配置」，选「补糖剂提取物」，再点「输出」，每次用 2 mL。一份合格的提取物送到无菌配制台以后，可以封成两包药。
+paper_guide_heating_heading,用加热板配药
+paper_guide_heating_paragraph_one,要做广谱抗感染包，先搅碎一份月苔叶，再加 1 mL 红瓶里的酸性溶液。要是想提高纯度，就在加热之前加 2 mL 无菌澄清液。然后把加热板调到低档，一直等到 45 °C。
+paper_guide_heating_paragraph_two,要做循环支持包，先用干净的量筒搅一份脉藤嫩梢，再加 1 mL 蓝瓶里的碱性溶液，然后用低档加热到 55 °C。要是想多出一份提取物，就在加热之前再加 2 mL 脉稳载液。等反应完成了，到成型机上选对应的提取物，再送去封装。
+paper_guide_drying_heading,蒸干原料，备好库存
+paper_guide_drying_paragraph_one,要做补液包，霜藻条和糖荚仁各取一份，放在一起搅碎。要是想多做几包，就加 2 mL 脉稳载液，再用低档加热到 40 °C。一看到结盐的提示，就把量筒取下来。要是没加载液，也可以直接拿去蒸干。
+paper_guide_drying_paragraph_two,把装着原料的量筒放进蒸发器的「容器」槽，再把一只空量筒放进「馏出液」槽，然后装上有电的电池。过一夜以后，取出第一只量筒，把里面的干料送去成型。另外，再拿两份新鲜霜藻条放进无菌配制台，还能做出两支注射器。
+paper_guide_purity_heading,先看这批药的纯度
+paper_guide_purity_paragraph_one,双击「医疗用品（普通）」或者「医疗用品（管制）」，就能拆出两瓶试剂，每瓶 10 mL。量的时候，用 1 mL 的滴管照着配方取。封装之前，先看一眼提取物的纯度，因为同一批封出来的两包药，纯度都是这个数。
+paper_guide_purity_paragraph_two,纯度是 50%、60%、70%、80%、90%、99% 的时候，第一剂起效的概率依次是 10%、25%、50%、75%、90%、100%。同一个患者用同一种药的时候，要是这一剂没起效，没起效的那部分概率会加到下一剂的累计起效机会里。举个例子，两包纯度 70% 的对症药，最迟第二包就会起效。
+paper_guide_bench_heading,制作诊所耗材
+paper_guide_bench_paragraph_one,一包纯度至少 90% 的循环支持包，能在无菌配制台上做成一片舒痛片。如果手里还是植物，就先做提取物，再封成药包。
+paper_guide_bench_paragraph_two,到了四级以后，用同样的高纯度药包，再加一份罗非鱼植皮片，就能做出诊所生物凝胶。植皮片这类耗材，可以靠植皮罗非鱼来供应。血管复诊的时候，可以用凝胶，也可以用随病人一起送来的蓝血。不过输血还是得用普通的供血袋。
+paper_guide_compounds_heading,升压桥接剂
+paper_guide_compounds_paragraph_one,这一步要三级。先用化学制剂成型机做出精制脉藤和稳定霜藻提取物。然后把这两份提取物，连同一满瓶无菌澄清液，一起放进无菌配制台。澄清液可以从医疗用品里拆出来。
+paper_guide_compounds_paragraph_two,先确认病人有脉搏，而且刚量出来的血压偏低，然后再打开「用药」给药。趁着药效还在，赶紧复查血压和心电，同时抓紧把病因处理掉。
+paper_guide_rhythm_buffer_heading,稳律缓冲剂
+paper_guide_rhythm_buffer_paragraph_one,这一步要四级。在无菌配制台里放进精制脉藤和月苔提取物、一满瓶脉稳载液，再加一个无菌药筒。要是没有药筒，未拆封的医疗用品也可以在配制台上做成药筒。
+paper_guide_rhythm_buffer_paragraph_two,先看转诊记录里的心电条，然后再接上心电导联。这种药能把两次发作之间的间隔拉长，不过用了以后血压也可能会降。所以要重新量一次血压，然后再把病人和病历一起交给接诊队。
+paper_guide_rhythm_buffer_jump_epinephrine,肾上腺素 ›
+paper_guide_epinephrine_heading,肾上腺素
+paper_guide_epinephrine_paragraph_one,这一步要四级。药贩有时候会带成品来卖。你也可以自己做：在无菌配制台上，把精制脉藤、精制糖荚提取物、一满瓶无菌澄清液和一个无菌药筒配成一包。
+paper_guide_epinephrine_paragraph_two,先查脉搏。摸不到脉搏，或刚用袖带量出低血压、看到动脉压持续偏低，都可以从「用药」或前臂用药。付费病例符合这些条件就会计费。要补用，等药效过了再给，最多两包。记得一边复查血压，一边处理病因。
+paper_guide_native_medicines_heading,原有药品
+paper_guide_native_medicines_wounds,擦伤要先检查伤处。南丁格尔软膏可以让病人舒服一些。要注意，医用酒精清理的是伤口周围完好的皮肤。处理完了先包扎，然后再看看伤处。
+paper_guide_native_medicines_monitored,这一步要二级。先把局部感染记录下来，包扎好，然后才可以用噬菌霉素。要是病人受伤以后需要用奥克西莫或者奥克莫吸，就先接好心电和血氧指夹，用完以后再复查呼吸。
+paper_guide_native_medicines_exposure,这一步要三级。病人因为依赖来复诊的时候，先问问病人愿不愿意用赛纳普斯。要是怀疑病人用过药，就先辅助呼吸。要是同事带来了药袋或者饭盒，就先问问当时的情况，再检查袋子或者饭盒。
+paper_guide_native_medicines_graft_roe,三级起。浅表的擦伤，可以先敷上未受精的植皮鱼卵，然后再包扎。
+paper_guide_supplier_counter_heading,怎么在柜台买货
+paper_guide_supplier_counter_paragraph_one,先等商人把货摆好，再把你要买的东西从货架拖到正下方那块浅绿色的台面上，那块台面就是谈判柜台。然后打开平板看报价。要是总计还是 0，就先看看台面上有没有空位，再看看东西是不是真的拖到位了。
+paper_guide_supplier_counter_paragraph_two,也可以按住左 Ctrl 再点货物。要是你改过键位，就用设置里「快速移入物品栏」对应的那个键。不过要留意，这一步可能会把一整叠货都移过来。所以先在平板上核对好货名、件数和总价，然后再点「购买」。
+paper_guide_wild_referrals_phone,先拿起店里的电话，在「快捷拨号」里选「乔·王尔德的助手」。要是第一次找不到这个联系人，就照着王尔德的名片拨 8376。接通以后，点「[浏览王尔德的服务]」。
+paper_guide_wild_referrals_complex,二级起，把霓虹招牌摆到执照牌旁，每天最多多接一位患者。在王尔德「基础」的「医生」分组开通复杂病例转诊（基础价 350），就能接复杂病例，打烊后也能去夜班交接站。
+paper_guide_wild_referrals_overflow,"四级起，付清店款并开通复杂病例转诊后，可在「基础」的「医生」分组开通「夜班病房转诊」（基础价 2,000）。回到空床旁打开「病房转诊」预约。"
+paper_guide_wild_referrals_quote,实际开通价要看人脉网的报价。先扣恩惠，要是不够，差的部分就用信用点补。
+paper_guide_satisfaction_care_caption,哪些情况会扣分
+paper_guide_satisfaction_care_detail,脉搏查晚了，伤口迟迟没止住血，该叫医疗舱时没及时叫，这些都可能扣分。肢体受伤的病例还要看病人什么时候开始恢复。
+paper_guide_satisfaction_reason_caption,在哪里看原因
+paper_guide_satisfaction_reason_detail,结案后打开「病例复盘」，点「转归」最后一个标记可查看评分原因。缺药或缺设备而只能评估转诊时，诊费和奖金减半。
+paper_guide_satisfaction_bonus_caption,收据上的奖金
+paper_guide_satisfaction_bonus_detail,满意度乘以 15%，舍去小数就是应得奖金。80 分可得 12 信用点。扣掉诊费、耗材和操作费后，预算只剩 5 点，就实收 5 点奖金。
+paper_guide_pulmonary_embolism_heading,肺栓塞
+paper_guide_pulmonary_embolism_care_caption,问病史、查胸部
+paper_guide_pulmonary_embolism_care_detail,问病人最近是否久坐不动，吸气时胸口疼不疼。检查胸部，两侧都进气，呼吸仍可能很快。
+paper_guide_pulmonary_embolism_reason_caption,看血压和呼气末二氧化碳
+paper_guide_pulmonary_embolism_reason_detail,大血栓可使血压和呼气末二氧化碳一起下降。做胸部超声，有时能看到右心负荷增重。
+paper_guide_pulmonary_embolism_bonus_caption,查看转诊影像
+paper_guide_pulmonary_embolism_bonus_detail,问诊、查体后，点胸部或在病历的「问诊」页点「查看转诊 CT」。再点胸部核对出血史。还没记诊断的话，记下 CT 已证实的肺栓塞。
+paper_guide_pe_treatment_heading,肺栓塞的处置
+paper_guide_pe_treatment_care_caption,用肝素之前
+paper_guide_pe_treatment_care_detail,符合条件时在前臂用肝素。有活动性出血时勿用。病情稳定但诊所没有肝素，可在前臂选择不使用肝素转诊。
+paper_guide_pe_treatment_reason_caption,解除梗阻
+paper_guide_pe_treatment_reason_detail,确诊肺栓塞并出现休克时，在胸部点「呼叫肺栓塞介入组」。即使病人因活动性出血不能用肝素，仍可机械取栓。
+paper_guide_pe_treatment_bonus_caption,复查后交接
+paper_guide_pe_treatment_bonus_detail,稳定病例用肝素后，休克病例取栓后，都要留观 10 个游戏秒。复查胸部，确认呼吸和循环情况，再联系医疗舱。
+paper_guide_ecmo_support_care_caption,安装四级设备
+paper_guide_ecmo_support_care_detail,把占 4×3 格的主机放进器材架，接通电源。点右下方的 ECMO，或从「支持」进入。断电会夹闭回路。
+paper_guide_ecmo_support_reason_caption,选择 VV 或 VA
+paper_guide_ecmo_support_reason_detail,肺功能衰竭但仍有自身脉搏时，选 VV 辅助氧合。心脏已无法有效泵血时，选 VA 辅助氧合和循环。
+paper_guide_ecmo_support_bonus_caption,撤除 ECMO
+paper_guide_ecmo_support_bonus_detail,继续治疗病因，复查脉搏、血压和血氧。打开主机面板，达到撤机条件后点「撤除 ECMO」。撤机后主机仍留在器材架上。
+paper_jackson_slip_letterhead,S-17  /  02:25
+paper_jackson_slip_paragraph_one,调节器是我做的。01:40 是他签的，02:25 是我签的。隔着一层楼、四十五分钟，这两张单子从没放到一块儿过。下楼的只有头一张，试用就这么停了。她后来是自己走出病房的。观察簿从没出过夜班病房。他要是来问过我，我早就告诉他了。
+paper_jackson_slip_paragraph_two,训练床备好了。移床以后，照我那晚的做法再查一遍。——J.
+paper_s17_night_log_letterhead,医疗舱  /  夜班病房
+paper_s17_night_log_heading,S-17  •  观察记录
+paper_s17_night_log_paragraph_one,01:40  /  植入装置已停机，调节器信号稳定。记下第一次读数后转舱，监护仪随床一起转运。
+paper_s17_night_log_paragraph_two,02:25  /  恢复期间血氧下降，辅助呼吸后回升。复测血压，结果稳定。等这两项都确认了，我们才签的字。——J.
+paper_silva_archive_card_letterhead,医疗舱档案  /  S-17
+paper_silva_archive_card_heading,第二联
+paper_silva_archive_card_paragraph_one,诊断：哨兵崩溃综合征。调节器试用中断。床旁记录只写到 01:40 转舱为止，不过记录仪整夜都没停。02:25，波形又变了一次。
+paper_silva_archive_card_paragraph_two,本档缺术后观察簿。
+paper_silva_archive_card_margin_note,01:40 · 02:25 ——她转舱时，是我们签的字。后来谁去看过她？
+paper_silva_case_note_letterhead,席尔瓦手记
+paper_silva_case_note_heading,给今晚值班的你
+paper_silva_case_note_paragraph_two,我手里只有交接时的那次血压，一直想知道他们后来量到了多少。退了休的人，调不动病房的记录；四级执照可以。这一层，我该早点跟你说的。看到你把诊所撑起来了，我真的很高兴。谢谢你。——席尔瓦
+paper_silva_case_note_overleaf,背面
+paper_silva_case_note_doctor_line,——
+glass_none,未装监护仪
+glass_power_off,电源关闭
+glass_leads_off,导联脱落
+glass_probe_off,探头脱落
+glass_no_signal,无信号
+glass_weak,信号弱
+glass_pulse_wait,等待脉搏信号
+glass_held,上次读数　等待脉搏
+glass_sample_wait,等待采样
+glass_line_off,管路断开
+glass_cpr_noise,按压干扰
+glass_cpr_est,按压估值
+glass_cpr_alarm,按压估值　{0}
+glass_restore,信号恢复中
+glass_zero,调零中
+glass_measuring,测量中
+glass_error,失败
+glass_low,! 偏低
+glass_low_urgent,!! 过低
+glass_high,! 偏高
+glass_high_urgent,!! 过高
+glass_pulseless,!! 未测到脉搏
+glass_apnea,!! 呼吸暂停
+glass_rhythm,!! 心律异常
+glass_last,上次
+glass_off,关闭
+glass_pr_tone,脉搏音
+glass_ecg_tone,心电音
+glass_muted,报警静音
+glass_silence,静音 {0} 秒
+flow_resus,抢救中
+flow_reassessment,复评
+flow_treat,治疗
+flow_focused,针对性检查
+flow_initial,初评
+flow_emergency,抢救
+flow_back,回到上一步
+flow_shortcuts,快捷设置
+flow_back_care,继续看诊
+flow_tests,检查
+flow_procedures,处置
+flow_site,查看该部位
+flow_treat_site,处理选中部位
+flow_pump,输液与输血
+flow_more,其他处置
+flow_exposure,暴露与转运
+flow_emergency_controls,抢救设备与急救措施
+flow_fit_defib,先把除颤仪放进床旁器材架。
+flow_fit_ecmo,先把 ECMO 放进床旁器材架。
+flow_medicine,药品清单
+flow_nibp,NIBP · 血压袖带
+flow_scan,超声
+flow_lab,生化检验
+flow_empty,留空
+flow_slot,选择快捷操作 {0}
+flow_slots,点下面任意一格，换成常用的操作。
+flow_manual,抢救页 · 手动打开
+flow_auto,抢救页 · 危重时自动打开
+flow_guideoff,操作引导 · 关
+flow_guideon,操作引导 · 开
+flow_fixed,急用 · 固定显示
+flow_context,急用 · 按病情显示
+flow_animoff,归档动画 · 关
+flow_animon,归档动画 · 开
+flow_reset,恢复默认
+flow_done,完成
+flow_vent_on,呼吸机运行中
+flow_view_chart,打开病历
+flow_ecmo_support,ECMO 支持
+flow_overview,概览
+flow_interview,问诊
+flow_care,治疗
+flow_dx,诊断与去向
+flow_next,看下一步
+flow_nobill,练习病例不结算，也不影响声望。
+flow_settle,看诊结束后会列出费用。
+flow_cost,{0} · 已用 {1} 信用点 · 上限 {2} 信用点
+flow_practice,复盘时能看到治疗经过和满意度。
+flow_flat,这次按固定费用结算。看诊结束后可以查看满意度。
+flow_reduced,目前只能按初评结算，诊费和能拿到的奖金都会少一些。
+flow_bonus,满意度奖金最高 {0} 信用点，总额不超过付款上限。耽误治疗或造成额外伤害都会影响奖金。
+flow_crew_ready,接诊人员已到，可以交接。
+flow_handover_ready,可以交接了。
+flow_revise,复核「{0}」· {1}
+flow_exam_where,点左下角的「全身检查」。
+flow_blocked,暂不能交接 · {0}
+flow_local,店内处理
+flow_medbay,医疗舱
+flow_plan_cost,去向与费用
+flow_aed,自动除颤仪
+paper_guide_contents_jump_ecmo_support,ECMO
+flow_pump_path,点「{0}」，选「{1}」。
+flow_locker_path,我点「处置」，在「暴露与转运」里记下目击者的说法。
+flow_report_path,我得翻到病历的「问诊」页，选好交给医疗舱的资料。
+flow_ct_path,我到病历的「问诊」页，点「查看转诊 CT」。
+flow_discuss,趁患者休息，我可以在病历的「问诊」页问问要不要用赛纳普斯。
+flow_discuss_leave,可以离诊了。病历的「问诊」页还能问问患者要不要用赛纳普斯。
+flow_still,留观中断 · {0}
+flow_defer,等读数稳定，留观会自动重新计时。
+flow_timed,留观中 · 还需 {0} 秒
+flow_team_due,处置进行中 · 还需 {0} 秒
+flow_after_pe,再观察 {0} 秒，然后复查胸部。
+flow_recover,读数有变化，看看血氧和血压。稳定后留观会重新计时。
+flow_rest_done,可以复查了
+flow_check_oxygen,查看血氧
+flow_check_bp,复测血压
+flow_cost_detail,查看费用
+flow_rack_help,{0}去器材架装好，缺设备就找医疗供应商。
+flow_stock_help,{0}先查店里库存，缺货可以去夜班交接站补。
+flow_cell_help,{0}检查器材架上这台机器的电池槽。
+flow_empty_lot,店里没有可用的{0}。
+flow_case_alt,{0}也可以点下方的「呼叫医疗舱」。
+flow_checklead,点胸部或打开「检查」，接上心电导联。
+flow_review_dressing,查看包扎记录
+flow_review_pressure,查看血压记录
+flow_review_dose,查看用药记录
+flow_review_scan,查看超声结果
+flow_review_treatment,查看处置记录
+flow_review_pulse,查看脉搏记录
+flow_shuttle_eta,班车还有 {0} 秒到
+flow_shuttle_here,班车已到
+flow_shuttle_handover,交给班车接送
+flow_shuttle_change,改叫医疗舱接人
+flow_medbay_below,途中需要监护？点下方「呼叫医疗舱」。
+flow_shuttle_ready,班车到了。交接时带上两张心电图。
+flow_budget_preview,诊费 {0} 信用点。算上已用的药品和耗材，满意度奖金最多还能拿 {1} 点。耽误治疗或造成额外伤害，奖金会减少。
+flow_budget_full,诊费 {0} 信用点。加上已用的药品和耗材，已达到付款上限，拿不到奖金。
+flow_budget_limited,这次转交只能按初评结算。诊费降为 {0} 信用点，满意度奖金最多 {1} 点。
+flow_pump_select,选好前臂，点「{0}」。
+flow_pump_confirm,核对前臂和补液包，再点确认。
+flow_pump_need,需要补液 · {0}
+flow_art_path,点「{0}」里的「{1}」。
+flow_infusing,输液中
+flow_transfusing,输血中
+flow_emergency_block,{0}，查看{1}
+flow_urgent_exam,等病情稳定了，我再接着查体。
+flow_ecmo_review,交接前，我得先看一眼 ECMO 控制台。
+flow_thermal_time,观察体温变化 · 还需 {0} 秒
+flow_thermal_thought,我先看看体温有没有好转。
+flow_before_discharge,离诊前 · {0}
+flow_review_temperature,查看体温记录
+flow_warming,已开始保暖。
+flow_cooling,已开始降温。
+flow_ecg_live,心电已接通。
+flow_pulse_options,{0}或{1}
+flow_pulse_hand,选一只手，夹上血氧探头或摸脉。
+guide_core_01,绑好并测压
+guide_core_02,NIBP · 复测血压
+guide_core_03,同步已开
+guide_core_04,已放电 · 心律未转复
+guide_core_05,点选或拖动电极片
+guide_core_06,电极片 {0} · 点同号框
+guide_core_07,全部检查
+guide_core_08,只看该部位
+guide_core_09,切到{0}
+guide_core_10,先做全身检查
+guide_core_11,待查体
+guide_core_12,有库存
+guide_gestures_01,看示范
+guide_gestures_02,已取样。点右侧插槽送检。
+guide_core_13,全部药品
+guide_exit_01,打开抢救面板
+guide_exit_02,打开输液与输血
+guide_exit_03,开始全身检查
+guide_exit_04,还差初步诊断 · 去记录
+guide_exit_05,核对已记录的诊断
+guide_exit_06,请在左侧选择初步诊断。
+guide_exit_07,请在左侧选择要输注的液袋。
+guide_exit_08,留观中 · 还需 {0} 秒 · 无需操作
+guide_exit_09,先让病人歇一会儿，待会儿再问问感觉怎么样。
+guide_exit_10,等病情稳定了，留观会自动恢复。
+guide_exit_11,已选{0}，再点「{1}」。
+guide_exit_12,核对前臂，选好液袋后确认输注。
+guide_core_14,查看化验结果
+guide_devices_01,认设备
+guide_devices_02,收起图签
+guide_devices_03,已安装
+guide_devices_04,检查监护仪
+guide_devices_05,还缺这台设备，找医疗器械商进货。
+guide_devices_06,已有这件器材，打开器材架把它放进去。
+guide_devices_07,打开器材架，检查这件设备的供电。
+guide_devices_08,已装好，下方黄框标出了它的位置。
+guide_devices_09,结账 · 共 {0} 信用点
+guide_devices_10,核对柜台物品
+guide_devices_11,把右边的货拖到柜台上
+guide_core_15,暂无可用液袋。点带锁的选项查看原因。

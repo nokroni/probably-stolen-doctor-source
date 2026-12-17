@@ -203,12 +203,13 @@ namespace ProbablyStolenDoctor.UI
         private string ManualDefibrillatorStatus(ClinicView v)
         {
             if (_session.WaitingForR) return Texts.T("Waiting for an R wave.");
-            if (v.DefibCharging) return Format("Charging · {0:0.0}s",v.ChargeSecondsRemaining);
-            if (v.ChargedJoules > 0) return Format("Stored · {0} J",v.ChargedJoules);
+            string mode = _session.SyncEnabled ? Texts.T("SYNC on") + " · " : "";
+            if (v.DefibCharging) return mode + Format("Charging · {0:0.0}s",v.ChargeSecondsRemaining);
+            if (v.ChargedJoules > 0) return mode + Format("Stored · {0} J",v.ChargedJoules);
             if (v.LastShockTime >= 0 && (v.SettlementReady || v.Time - v.LastShockTime < 3))
-                return Texts.T("Shock delivered.");
+                return mode + Texts.T(v.LastShockPersisted ? "Shock delivered · no conversion" : "Shock delivered.");
             if (DefibPowerIssue(v.SelectedJoules / 50.0) != null) return Texts.T("Insufficient energy");
-            return Format("Selected · {0} J",v.SelectedJoules);
+            return mode + Format("Selected · {0} J",v.SelectedJoules);
         }
 
         private string AedStatus(ClinicView v)
@@ -219,7 +220,7 @@ namespace ProbablyStolenDoctor.UI
             if (v.ChargedJoules > 0 && v.CprActive && !v.PoweredCprActive)
                 return Format("{0} J stored · stop CPR",v.ChargedJoules);
             if (v.ChargedJoules == 0 && v.LastShockTime >= 0 && (v.SettlementReady || v.Time - v.LastShockTime < 3))
-                return Texts.T(v.ActionFeedback == ClinicSession.ManualShockPulseLost || v.ActionFeedback == ClinicSession.ShockFailed ?
+                return Texts.T(v.LastShockPersisted ? "Shock delivered · no conversion" : v.ActionFeedback == ClinicSession.ManualShockPulseLost || v.ActionFeedback == ClinicSession.ShockFailed ?
                     v.ActionFeedback : "Shock delivered.");
             if (v.ChargedJoules > 0) return Format("READY · {0} J",v.ChargedJoules);
             bool canCharge = v.CanCharge && EquipmentIssue(ClinicalAction.ChargeDefibrillator) == null;

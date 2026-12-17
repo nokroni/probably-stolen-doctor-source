@@ -15,8 +15,7 @@ namespace ProbablyStolenDoctor.UI
             DrawChaseObservation(VisitStatus);
             if (Control(VisitSupportAction,Texts.T("Referring chart"),active))
             {
-                _session.ReadChaseReferral();
-                _chaseReferralOpen = true;
+                OpenReferringChart();
             }
         }
 
@@ -29,19 +28,21 @@ namespace ProbablyStolenDoctor.UI
 
         private void DrawChaseReferralPage()
         {
-            Frame(new Rect(26,84,767,514));
-            ReadableLabel(new Rect(53,111,707,42),CriticalCatalog.ChaseTitle,_title);
-            ReadableLabel(new Rect(53,163,707,36),Texts.T("Luo Ming"),_label);
-            ReadableLabel(new Rect(53,208,707,57),Texts.T(_session.ChaseReferralEvidence),_label);
-            ReadableLabel(new Rect(53,267,707,48),Texts.T(_session.ChasePriorRhythms),_label);
-            ReadableLabel(new Rect(53,318,707,49),Texts.T(_session.ChaseChartNote),_small);
-            if (Control(new Rect(53,387,346,46),Texts.T("Patient chart"),_session.ChaseFiledPriorStrips > 0))
+            var paper=Workflow ? new Rect(16,39,458,570) : new Rect(26,84,767,514);
+            Frame(paper);
+            Rect Field(float y,float h) => new Rect(paper.x+20,paper.y+y,paper.width-40,h);
+            ReadableLabel(Field(22,43),Texts.T(CriticalCatalog.ChaseTitle),_title,fit:true);
+            ReadableLabel(Field(72,36),Texts.T("Luo Ming"),_label);
+            ReadableLabel(Field(116,82),Texts.T(_session.ChaseReferralEvidence),_label,fit:true);
+            ReadableLabel(Field(207,73),Texts.T(_session.ChasePriorRhythms),_label,fit:true);
+            ReadableLabel(Field(289,68),Texts.T(_session.ChaseChartNote),_small,fit:true);
+            if (Control(Field(367,46),Texts.T("Patient chart"),_session.ChaseFiledPriorStrips > 0))
             {
                 OpenCurrentStrips(CareStripKind.ReferringClinic);
                 ShowReviewStrip(_session.CareJournal.Strips[_reviewStripIndex].EventOrdinal);
                 return;
             }
-            if (Control(new Rect(561,531,207,41),Texts.T("Back"),true)) _chaseReferralOpen = false;
+            if (Control(Field(436,41),Texts.T("Back"),true)) _chaseReferralOpen = false;
         }
     }
 }
