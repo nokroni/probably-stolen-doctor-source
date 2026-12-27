@@ -15,7 +15,7 @@ namespace ProbablyStolenDoctor.UI
         {
             int price = _quote==null ? -1 : _quote(key);
             if (rect.Contains(_pointer) && price>=0) _hoverReason=StockQuote(key);
-            else if (rect.Contains(_pointer) && key=="water-strip") _hoverReason="Place a fresh Water Test Strip on a shop shelf.";
+            else if (rect.Contains(_pointer) && key=="water-strip") _hoverReason="Stock an AquaScan, a chemical scanner or a fresh Water Test Strip.";
             return Control(rect,Texts.T(caption),enabled && price>=0,
                 tone:key == "water-strip" ? ControlTone.Assessment : ControlTone.Treatment);
         }

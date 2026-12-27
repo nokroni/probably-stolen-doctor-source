@@ -1751,10 +1751,10 @@ clinic_pure_lot,펄스리프트 · 순도 90% 이상
 clinic_pure_graft,4등급 · 펄스리프트 90% 이상
 clinic_score_receipt,처치 기록 · 만족도 {0}/100
 story_water_test,수돗물 검사
-story_water_filed,수질 시험지 보관 완료
-story_water_result,수돗물 검사 완료. 사용한 시험지를 차트에 끼웠다.
-story_water_shelf,새 수질 시험지를 가게 선반에 놓으세요.
-story_water_handover,의료실에 차트와 수질 시험지를 전달했다.
+story_water_filed,수질 검사 결과 기록 완료
+story_water_result,수질 검사를 마치고 결과를 차트에 기록했다.
+story_water_shelf,"수질 스캐너, 화학 스캐너, 새 수질 시험지 중 하나를 준비하세요."
+story_water_handover,의료실에 차트와 수질 검사 결과를 전달했다.
 payer_east,동부 화물 기금
 payer_ward,야간 병동
 payer_voucher,의료실 바우처
@@ -3441,7 +3441,7 @@ chase_ward_waiting,오빠 차트는 이송팀이 가져갔어요. 아직 병동�
 chase_ward_signed,병동에서 오빠랑 차트를 인수하고 서명했어요. 그 뒤론 아무 소식도 없어요.
 chase_sister_called_strips,"오빠가 직접 전화했어요! 첫마디가 근무 일지는 냈냐는 거 있죠. 선생님, 심전도를 차트에 넣어 주셔서 감사해요."
 chase_sister_called,오빠가 직접 전화했어요! 제일 먼저 근무 일지는 냈냐고 하더라고요. 우리 오빠답죠.
-desk_restricted_item,의료 물품(제한)
+desk_restricted_item,화학 용품 (제한)
 desk_stock_shortage,이번에 들어온 건 병동에서 거의 다 가져갔어요. 진료소 몫으로 붕대 하나는 남겨 뒀어요.
 desk_stock_surplus,야간 화물 승강기로 한 짐 더 들어왔어요. 가게로 돌아가기 전에 선반 좀 둘러보세요.
 desk_stock_arrived,주문한 물건 왔어요. 성함 적어서 카운터 뒤에 뒀어요.
@@ -4562,16 +4562,16 @@ paper_guide_invoice_heading,환자가 낼 수 있는 돈
 paper_guide_invoice_paragraph_one,접수할 때 예산을 확인하세요. 면허 등급과 지불처에 따라 기본 진료비가 정해집니다. 첫 배달원의 견적에는 보너스 15 크레딧이 포함됩니다. 투약 전 트레이에서 소계를 보세요. 효과가 없어도 약품과 주사기는 소모됩니다.
 paper_guide_invoice_paragraph_two,물자가 부족하면 값이 오르고 남으면 내립니다. 수돗물 검사지는 가정용 요율을 씁니다. 이미 청구한 금액은 그대로이며 총액은 예산을 넘지 못합니다. 연습은 무료입니다. 영수증을 본 뒤 계산대로 돌아가 답변을 들으세요.
 paper_guide_growing_heading,첫 재료 재배
-paper_guide_growing_paragraph_one,물과 전기가 공급되는 수경 재배기에 설탕꼬투리를 키우세요. 수확 시기를 살피고 형질이 이어지는 씨앗을 챙기세요. 빈 25 mL 실린더에 알맹이 하나를 갈아 넣고 수율을 높이려면 멸균 청징제 2 mL를 더하세요. 약불로 65 °C까지 데우세요.
+paper_guide_growing_paragraph_one,물과 전기가 공급되는 수경 재배기에 설탕꼬투리를 키우세요. 수확 시기를 살피고 형질이 이어지는 씨앗을 챙기세요. 빈 25 mL 실린더에 알맹이 하나를 갈아 넣고 수율을 높이려면 멸균 청징제 2 mL를 더하세요. 강불로 65 °C까지 데우세요.
 paper_guide_growing_paragraph_two,깨끗한 물병에 코튼 천을 넣고 가열한 용액을 부으세요. 화학 정제기에 물병을 끼우세요. 설정에서 글루코레스큐 추출물을 고르고 출력을 누르세요. 한 번에 2 mL를 씁니다. 멸균 조제대에서 알맞은 추출물 하나를 두 팩으로 밀봉하세요.
 paper_guide_heating_heading,가열판 사용
 paper_guide_heating_paragraph_one,브로드가드는 달이끼 잎 하나를 갈고 빨간 병의 산성 용액 1 mL를 넣으세요. 더 깨끗하게 만들려면 가열 전 멸균 청징제 2 mL를 더하세요. 가열판을 약불로 놓고 45 °C가 될 때까지 기다리세요.
-paper_guide_heating_paragraph_two,펄스리프트는 깨끗한 실린더에 맥박덩굴 순 하나를 갈아 넣고 파란 병의 염기성 용액 1 mL를 더한 뒤 약불로 55 °C까지 데우세요. 수율을 높이려면 가열 전 맥박 안정제 2 mL를 더하세요. 알맞은 추출물로 정제한 뒤 밀봉하세요.
+paper_guide_heating_paragraph_two,펄스리프트는 깨끗한 실린더에 맥박덩굴 순 하나를 갈아 넣고 파란 병의 염기성 용액 1 mL를 더한 뒤 강불로 55 °C까지 데우세요. 수율을 높이려면 가열 전 맥박 안정제 2 mL를 더하세요. 알맞은 추출물로 정제한 뒤 밀봉하세요.
 paper_guide_drying_heading,건조와 비축
 paper_guide_drying_paragraph_one,클리어플로는 서리다시마 조각 하나와 설탕꼬투리 알맹이 하나를 같이 가세요. 수율을 높이려면 맥박 안정제 2 mL를 더하세요. 약불로 데워 40 °C에서 소금 결정이 생기면 실린더를 내리세요. 첨가제가 없으면 바로 증발기에 넣어도 됩니다.
 paper_guide_drying_paragraph_two,"원액 실린더는 용기 칸에, 빈 실린더는 증류액 칸에, 충전한 전지는 전지 칸에 끼워 밤새 두세요. 첫 실린더에 남은 건조물을 화학 정제기에 넣으세요. 멸균 조제대에서는 신선한 서리다시마 조각 두 개로 주사기 두 개도 만들 수 있습니다."
 paper_guide_purity_heading,제조분 확인
-paper_guide_purity_paragraph_one,일반 또는 제한 의료 물자를 두 번 누르면 10 mL 병 두 개가 나옵니다. 1 mL 스포이트로 시약을 재세요. 밀봉 전 추출물을 확인하세요. 두 팩 모두 해당 제조분에 표시된 순도를 유지합니다.
+paper_guide_purity_paragraph_one,의료 용품이나 화학 용품을 더블 클릭하면 시약 두 병을 각각 10 mL씩 얻는다. 1 mL 스포이트로 계량한다. 밀봉 전에 추출물의 순도를 확인하자. 두 팩 모두 같은 순도를 유지한다.
 paper_guide_purity_paragraph_two,"순도가 50%, 60%, 70%, 80%, 90%, 99%일 때 첫 투여 반응 확률은 각각 10%, 25%, 50%, 75%, 90%, 100%입니다. 실패 후 같은 약을 쓰면 확률이 더해집니다. 환자가 기다릴 수 있다면 순도 70% 두 팩으로 반드시 반응이 옵니다."
 paper_guide_bench_heading,진료 물품 마무리
 paper_guide_bench_paragraph_one,멸균 조제대에서 순도 90% 이상인 펄스리프트 완제품 한 팩으로 페인이즈 한 알을 만듭니다. 팩을 밀봉하려면 식물 원료부터 평소대로 정제해야 합니다.
@@ -4827,3 +4827,7 @@ guide_devices_09,결제 · 총 {0} 크레딧
 guide_devices_10,물품 확인
 guide_devices_11,오른쪽 물건을 계산대로 드래그하세요
 guide_core_15,사용할 수 있는 팩이 없습니다. 잠긴 항목을 눌러 이유를 확인하세요.
+pump_arrest_high,칼륨 수치가 높다. 가슴 압박을 계속하며 주입 펌프로 교정하자.
+pump_arrest_low,칼륨 수치가 낮다. 가슴 압박을 계속하며 주입 펌프로 교정하자.
+pump_aftercare_air,"가슴 압박을 계속하면서 응급 패널에서 백 마스크 환기를 시작하자."
+pump_aftercare_finished,"수액 주입이 끝나 전해질 이상이 교정됐다."

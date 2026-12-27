@@ -464,6 +464,9 @@ namespace ProbablyStolenDoctor.Clinic
         {
             LosePulse();
             _rhythm = rhythm; _criticalArrested = true; _criticalStable = -1;
+            // A pre-arrest lab can no longer recommend measuring pressure.
+            if (PumpRoomPotassiumVisit && _chemSampled && !_saltsGiven)
+                SampleFinding = PotassiumChemistryResult();
             _waitingForR = _sync = false;
             _view.AirwaySupported = false;
         }
@@ -529,7 +532,8 @@ namespace ProbablyStolenDoctor.Clinic
                 _infused = true;
                 if (_chemSampled && CriticalHas(Care.Salts)) _saltsGiven = true;
                 RecordBillableTreatment(ClinicEquipmentUse.Pump);
-                CriticalFeedback("Infusion complete. Compare the next pressure.",finding:true);
+                CriticalFeedback(PumpRoomNoPulse ? PumpRoomCorrected :
+                    "Infusion complete. Compare the next pressure.",finding:true);
             }
             if (FinishMachine(ref _bloodEnd,CriticalGear.BloodStation))
             {

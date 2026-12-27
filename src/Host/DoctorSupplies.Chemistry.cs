@@ -197,35 +197,49 @@ namespace ProbablyStolenDoctor.Host
                 var slot = MachineHelper.GetBodyStorage(machine, 1) as GameSlotInventory;
                 var vessel = slot?.childItem;
                 if (vessel == null) continue;
-                double temperature = vessel.GetTagReadonly(ChemicalHelper.CONTAINER_TEMP_TAG).GetDouble();
-                if (temperature >= 40 && temperature < 65) StabilizeKelp(vessel);
-                foreach (var formula in Formulas)
-                {
-                    if (formula.Heat == 0 || temperature < formula.Heat) continue;
-                    int sap = Part(vessel, formula.Sap);
-                    if (sap <= 0) continue;
-                    int needed = formula.Catalyst == null ? 0 : 1 + (sap - 1) / 5;
-                    int additive = needed == 0 ? 0 : Part(vessel, formula.Catalyst);
-                    if (additive < needed) continue;
-                    // The matching carrier binds only during heating. Excess or unrelated liquids
-                    // stay in the vessel and are measured by the finisher and bench.
-                    int carrier = formula.Carrier == null ? 0 : Part(vessel, formula.Carrier);
-                    int bound = (int)Math.Min(carrier, (long)sap * 4 / 5);
-                    ChemicalHelper.SetChemContentUL(vessel, formula.Sap, 0);
-                    // A measured carrier can bind the small surplus left by a full native dropper.
-                    int buffered = Math.Min(additive - needed, bound / 4);
-                    if (needed > 0) ChemicalHelper.SetChemContentUL(vessel, formula.Catalyst, additive - needed - buffered);
-                    if (bound > 0) ChemicalHelper.SetChemContentUL(vessel, formula.Carrier, carrier - bound);
-                    int debris = formula.Catalyst == null ? sap / 5 : 0;
-                    if (debris > 0) ChemicalHelper.AddChemContentUL(vessel, "debris", debris);
-                    ChemicalHelper.AddChemContentUL(vessel, formula.Active, sap + needed + buffered - debris);
-                    if (bound > 0) ChemicalHelper.AddChemContentUL(vessel, formula.Bound, bound);
-                    WaterFeatureHelper.OnLiquidChanged(vessel, true);
-                    var overlay = OverlayHandler.current;
-                    if (overlay != null && overlay.logElement != null)
-                        overlay.AppendLog(debris > 0 ? Texts.T("The Sugarpod has clarified. Pour it through clean Kotton Fabric.") :
-                            string.Format(Texts.T("{0} is ready for the finisher."), Texts.T(formula.ExtractName)), true);
-                }
+                ReactAtTemperature(vessel);
+            }
+        }
+
+        // Native heating supplies the actual slot, including plates in a machine bay.
+        internal static void OnPlateHeated(GameSlotInventory slot, int setting, GameItem plate)
+        {
+            if (setting <= 0 || slot?.childItem == null || plate == null ||
+                !StockAvailable(chemistryStore) || !CanManufacture(chemistryStore) ||
+                !GeneralHelper.IsItemOwned(plate) || plate.IsTag("ITEM_BEHIND_LOCK_TAG")) return;
+            ReactAtTemperature(slot.childItem);
+        }
+
+        private static void ReactAtTemperature(GameItem vessel)
+        {
+            double temperature = vessel.GetTagReadonly(ChemicalHelper.CONTAINER_TEMP_TAG).GetDouble();
+            if (temperature >= 40 && temperature < 65) StabilizeKelp(vessel);
+            foreach (var formula in Formulas)
+            {
+                if (formula.Heat == 0 || temperature < formula.Heat) continue;
+                int sap = Part(vessel, formula.Sap);
+                if (sap <= 0) continue;
+                int needed = formula.Catalyst == null ? 0 : 1 + (sap - 1) / 5;
+                int additive = needed == 0 ? 0 : Part(vessel, formula.Catalyst);
+                if (additive < needed) continue;
+                // The matching carrier binds only during heating. Excess or unrelated liquids
+                // stay in the vessel and are measured by the finisher and bench.
+                int carrier = formula.Carrier == null ? 0 : Part(vessel, formula.Carrier);
+                int bound = (int)Math.Min(carrier, (long)sap * 4 / 5);
+                ChemicalHelper.SetChemContentUL(vessel, formula.Sap, 0);
+                // A measured carrier can bind the small surplus left by a full native dropper.
+                int buffered = Math.Min(additive - needed, bound / 4);
+                if (needed > 0) ChemicalHelper.SetChemContentUL(vessel, formula.Catalyst, additive - needed - buffered);
+                if (bound > 0) ChemicalHelper.SetChemContentUL(vessel, formula.Carrier, carrier - bound);
+                int debris = formula.Catalyst == null ? sap / 5 : 0;
+                if (debris > 0) ChemicalHelper.AddChemContentUL(vessel, "debris", debris);
+                ChemicalHelper.AddChemContentUL(vessel, formula.Active, sap + needed + buffered - debris);
+                if (bound > 0) ChemicalHelper.AddChemContentUL(vessel, formula.Bound, bound);
+                WaterFeatureHelper.OnLiquidChanged(vessel, true);
+                var overlay = OverlayHandler.current;
+                if (overlay != null && overlay.logElement != null)
+                    overlay.AppendLog(debris > 0 ? Texts.T("The Sugarpod has clarified. Pour it through clean Kotton Fabric.") :
+                        string.Format(Texts.T("{0} is ready for the finisher."), Texts.T(formula.ExtractName)), true);
             }
         }
 
@@ -242,6 +256,18 @@ namespace ProbablyStolenDoctor.Host
             var overlay = OverlayHandler.current;
             if (overlay != null && overlay.logElement != null)
                 overlay.AppendLog(Texts.T("Kelp salts formed. Move the cylinder to the evaporator."), true);
+        }
+
+        // Native water grades describe water, not the contents of a sealed reagent.
+        // A refilled or mixed bottle must go back through the ordinary assay.
+        internal static string PureReagentLabel(GameItem item)
+        {
+            string liquid = item?.identifier == DoctorMedicalCrate.ClarifierBottle ? ClarifierLiquid :
+                item?.identifier == DoctorMedicalCrate.StabilizerBottle ? StabilizerLiquid : null;
+            if (liquid == null || !item.IsTag("LIQUID_CONTAINER_TAG")) return null;
+            int amount = Part(item,liquid);
+            return amount > 0 && amount == WaterHelper.GetTotalVolume(item) ?
+                Texts.T(liquid == ClarifierLiquid ? "Sterile Clarifier" : "Pulse Stabilizer") : null;
         }
 
         private static int Part(GameItem item, string liquidId)

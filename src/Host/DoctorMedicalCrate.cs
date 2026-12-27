@@ -51,7 +51,8 @@ namespace ProbablyStolenDoctor.Host
 
         private static bool IsSupply(GameItem item)
         {
-            return item != null && (item.identifier == "common_medical" || item.identifier == "restricted_medical");
+            return item != null && (item.identifier == "common_medical" || item.identifier == "restricted_medical" ||
+                item.identifier == "common_chemical" || item.identifier == "restricted_chemical");
         }
 
         private static bool CanOpen(GameItem item, GameInventory grid, SlotMarker slot)

@@ -1751,10 +1751,10 @@ clinic_pure_lot,PulseLift · purity 90%+
 clinic_pure_graft,Grade IV · PulseLift 90%+
 clinic_score_receipt,Treatment record · Satisfaction {0}/100
 story_water_test,Test tap-water sample
-story_water_filed,Tap-water strip filed
-story_water_result,Tap water tested. The used strip is clipped to the chart.
-story_water_shelf,Place a fresh Water Test Strip on a shop shelf.
-story_water_handover,Medbay received the tap-water strip with the chart.
+story_water_filed,Water result filed
+story_water_result,Water tested. The result is in the chart.
+story_water_shelf,"Stock an AquaScan, a chemical scanner or a fresh Water Test Strip."
+story_water_handover,Medbay received the water test result with the chart.
 payer_east,East freight fund
 payer_ward,Night ward
 payer_voucher,Medbay voucher
@@ -3441,7 +3441,7 @@ chase_ward_waiting,The transport crew has my brother's chart. I'm still waiting 
 chase_ward_signed,The ward signed him in and took his chart. I haven't heard anything since.
 chase_sister_called_strips,"He called me himself! First thing he asked was whether I'd turned in his logbook. Thanks for putting those ECGs in his chart, Doc."
 chase_sister_called,He called me himself! First thing he asked was whether I'd turned in his logbook. That's my brother for you.
-desk_restricted_item,Medical Supplies (Restricted)
+desk_restricted_item,Chemical Supplies (Restricted)
 desk_stock_shortage,The ward took most of the delivery. I kept one bandage for the clinic.
 desk_stock_surplus,The night freight lift brought an extra load. Have a look at the shelves before you head back to your shop.
 desk_stock_arrived,Your order is here. I've set it behind the counter with your name on it.
@@ -4562,16 +4562,16 @@ paper_guide_invoice_heading,What the patient can pay
 paper_guide_invoice_paragraph_one,Check the budget at intake. The grade and payer set the base fee. The first courier's quote includes a 15-Credit bonus allowance. Check the tray subtotal before dosing. A failed dose still uses the pack and syringe.
 paper_guide_invoice_paragraph_two,"Shortages raise prices and surpluses lower them. Tap-water strips use the household rate. Earlier charges stay fixed. The budget caps the whole bill. Practice is free. After the receipt, return to the counter for the reply."
 paper_guide_growing_heading,Growing your first batch
-paper_guide_growing_paragraph_one,"Grow Sugarpod in a powered hydroponic unit with water. Check the grower for harvest and keep the seed, which inherits its traits. Blend one kernel into an empty 25 mL cylinder. Add 2 mL of Sterile Clarifier for extra yield. Heat on Low to 65 °C."
+paper_guide_growing_paragraph_one,"Grow Sugarpod in a powered hydroponic unit with water. Check the grower for harvest and keep the seed, which inherits its traits. Blend one kernel into an empty 25 mL cylinder. Add 2 mL of Sterile Clarifier for extra yield. Heat on High to 65 °C."
 paper_guide_growing_paragraph_two,"Put Kotton Fabric in a clean Water Pitcher. Pour the heated batch into that pitcher. Fit the pitcher in the Chem Finisher. Select Configure, choose GlucoRescue extract, then select Output. Each run uses 2 mL. Seal one suitable extract into two packs at the sterile bench."
 paper_guide_heating_heading,On the heating plate
 paper_guide_heating_paragraph_one,"For BroadGuard, blend one Moonmoss frond. Add 1 mL of acidic solution from the red bottle. For a cleaner batch, add 2 mL of Sterile Clarifier before heating. Set the plate to Low and wait for 45 °C."
-paper_guide_heating_paragraph_two,"For PulseLift, blend one Pulsevine tip in a clean cylinder, add 1 mL from the blue bottle of basic solution and heat on Low to 55 °C. For extra yield, add 2 mL of Pulse Stabilizer before heating. Finish the matching extract, then seal it."
+paper_guide_heating_paragraph_two,"For PulseLift, blend one Pulsevine tip in a clean cylinder, add 1 mL from the blue bottle of basic solution and heat on High to 55 °C. For extra yield, add 2 mL of Pulse Stabilizer before heating. Finish the matching extract, then seal it."
 paper_guide_drying_heading,Drying and stocking
 paper_guide_drying_paragraph_one,"For ClearFlow, blend one Frostkelp strip with one Sugarpod kernel. For extra yield, add 2 mL of Pulse Stabilizer. Heat on Low until the kelp salts form at 40 °C, then take the cylinder off the plate. A plain batch can go straight to the evaporator."
 paper_guide_drying_paragraph_two,"Put the feed cylinder in Container, an empty cylinder in Distillate and a charged cell in Battery. Leave it overnight. Put the dry residue from the first cylinder in the Chem Finisher. Two fresh Frostkelp strips also make two syringes at the sterile bench."
 paper_guide_purity_heading,Checking a batch
-paper_guide_purity_paragraph_one,Double-click Medical Supplies (Common or Restricted) for two 10 mL bottles. Measure the reagent with the 1 mL dropper. Read the finished extract before sealing. Both packs keep the purity printed on that batch.
+paper_guide_purity_paragraph_one,Double-click Medical or Chemical Supplies for two 10 mL bottles. Use the 1 mL dropper. Check the extract before sealing. Both packs keep its purity.
 paper_guide_purity_paragraph_two,"First-dose chances at 50%, 60%, 70%, 80%, 90% and 99% purity are 10%, 25%, 50%, 75%, 90% and 100%. After a failed dose, another dose of the same medicine adds its chance. Two 70% packs guarantee a response if the patient can wait."
 paper_guide_bench_heading,Finishing clinic supplies
 paper_guide_bench_paragraph_one,"On the sterile bench, use a finished PulseLift pack with at least 90% purity to make one PainEase tablet. The plant still goes through the usual chemistry route before you can seal the pack."
@@ -4827,3 +4827,7 @@ guide_devices_09,Checkout · {0} Credits
 guide_devices_10,Check the basket
 guide_devices_11,Drag supplies here from the shelf
 guide_core_15,No bag available. Tap a locked option to see why.
+pump_arrest_high,Potassium is high. Use the ClearFlow pump during CPR.
+pump_arrest_low,Potassium is low. Use the ClearFlow pump during CPR.
+pump_aftercare_air,"Keep CPR going. Open Emergency controls and choose Bag-mask."
+pump_aftercare_finished,"Infusion complete. Electrolytes corrected."

@@ -1751,10 +1751,10 @@ clinic_pure_lot,パルスリフト · 純度 90%+
 clinic_pure_graft,グレード IV · パルスリフト 90%+
 clinic_score_receipt,治療記録 · 患者満足度 {0}/100
 story_water_test,水道水の試料を検査
-story_water_filed,水道水の試験紙を綴じた
-story_water_result,水道水を検査した。使用した試験紙は診療録に留めてある。
-story_water_shelf,未使用の水質試験紙を店の棚に置く。
-story_water_handover,メドベイは診療録と水質試験紙を受け取った。
+story_water_filed,水質検査を記録済み
+story_water_result,水質検査が終わった。結果はカルテに記入した。
+story_water_shelf,水質スキャナー、化学スキャナー、新しい水質試験紙のどれかを用意する。
+story_water_handover,医療室にカルテと水質検査の結果を渡した。
 payer_east,東部貨物基金
 payer_ward,夜勤病棟
 payer_voucher,診察室の領収書
@@ -3441,7 +3441,7 @@ chase_ward_waiting,兄の診療録は搬送班が持っていきました。病�
 chase_ward_signed,病棟が兄を受け入れて、診療録も引き取ったそうです。それからは何も聞いてません。
 chase_sister_called_strips,兄から電話が来たんです！ 開口一番、日誌を返したかって。先生、あの心電図を診療録に入れてくださって、ありがとうございます。
 chase_sister_called,兄から電話が来たんです！ 開口一番、日誌を返したかって。まったく、兄らしいですよね。
-desk_restricted_item,医療用品（制限あり）
+desk_restricted_item,化学用品（規制品）
 desk_stock_shortage,入荷分はほとんど病棟に回ったよ。診療所の分に包帯を1つ取っておいた。
 desk_stock_surplus,夜の貨物便で予定より多く入ったよ。店へ戻る前に棚を見ていきな。
 desk_stock_arrived,頼まれてた品、来たよ。名前を付けてカウンターの裏に置いてある。
@@ -4562,16 +4562,16 @@ paper_guide_invoice_heading,患者が払える額
 paper_guide_invoice_paragraph_one,受け入れ時に予算を確認。基本料は免許の等級と支払者で決まる。初回の配達員の見積もりには15クレジットのボーナス枠がある。投薬前にトレーの小計を確認。効かなかったときも薬と注射器は消費する。
 paper_guide_invoice_paragraph_two,品薄なら値上がりし、余れば値下がりする。水道水の検査紙は一般家庭向けの価格。すでに計上した料金は変わらない。請求額の上限は患者の予算。練習は無料。明細が出たらカウンターに戻り、返事を聞こう。
 paper_guide_growing_heading,最初のバッチの成長
-paper_guide_growing_paragraph_one,水でパワード水耕法ユニットにシュガーポッドを育て。育て手を確認して収穫し、特性を継承する種を保管。1粒を25mLシリンダーに混ぜ、2mLの滅菌クリアーファーマを追加。ローに65°Cまで加熱。
+paper_guide_growing_paragraph_one,水でパワード水耕法ユニットにシュガーポッドを育て。育て手を確認して収穫し、特性を継承する種を保管。1粒を25mLシリンダーに混ぜ、2mLの滅菌クリアーファーマを追加。「高」で65°Cまで加熱。
 paper_guide_growing_paragraph_two,清潔な水サーバーにコットン布を入れ、加熱した液を注ぐ。サーバーを化学仕上げ機にセットし、「設定」を選択。グルコレスキュー抽出液を選び、「出力」を選択。1回あたり2mL使用。不織布で2パックに密封し、滅菌ベンチに保管。
 paper_guide_heating_heading,加熱プレートの上
 paper_guide_heating_paragraph_one,ブラッドガード用には、ムーンモス葉を混ぜる。赤いボトルの酸性液1mLを加える。より清浄なロットにするなら、加熱前に滅菌クリアー2mLを加える。プレートを「低」に設定し、45°Cまで待つ。
-paper_guide_heating_paragraph_two,パルスリフト用には、清潔な円筒にパルスヴィン先端を混ぜる。青いボトルの塩基性液1mLを加え、「低」で55°Cまで加熱。収量を増やすなら、加熱前にパルスステビライザー2mLを加える。抽出液を仕上げ、密封する。
+paper_guide_heating_paragraph_two,パルスリフト用には、清潔な円筒にパルスヴィン先端を混ぜる。青いボトルの塩基性液1mLを加え、「高」で55°Cまで加熱。収量を増やすなら、加熱前にパルスステビライザー2mLを加える。抽出液を仕上げ、密封する。
 paper_guide_drying_heading,乾燥と在庫管理
 paper_guide_drying_paragraph_one,クリアフロー用には、フロストケルプ条とシュガーポッド種を混ぜる。収量を増やすなら、パルスステビライザー2mLを加える。「低」でケルプ塩分が40°Cで析出するまで加熱し、円筒をプレートから外す。通常のロットは蒸発器へ直接送る。
 paper_guide_drying_paragraph_two,給食シリンダーを容器に、空のシリンダーを蒸留器へ、充電セルを電池へ。夜通し放置。最初のシリンダーの乾き残りを化学完成器へ。新しいフロッストケルプ2枚も、滅菌ベンチで2枚の注射器を作る。
 paper_guide_purity_heading,バッチを確認
-paper_guide_purity_paragraph_one,医療品（共通・制限）をダブルクリックして2本の10mL瓶を用意。1mL滴下器で試薬を計量。密封前に完成した抽出液を確認。両方のパックは、そのバッチの純度印字を維持する。
+paper_guide_purity_paragraph_one,医療用品か化学用品をダブルクリックすると、試薬が各10 mL手に入る。1 mLのスポイトで量る。封入前に抽出物の純度を確認しよう。両方のパックにその純度が引き継がれる。
 paper_guide_purity_paragraph_two,初回投与の成功率は、純度50%〜99%で10%〜100%。失敗後、同じ薬の再投与で確率を足す。2つの70%パックがあれば、患者が待てば反応は保証される。
 paper_guide_bench_heading,診療所用品を完成
 paper_guide_bench_paragraph_one,滅菌ベンチで、純度90%以上の完成品PulseLiftパックを使ってPainEase錠を1枚作る。植物は密封前に通常の化学処理を通過する。
@@ -4827,3 +4827,7 @@ guide_devices_09,会計 · 合計 {0} クレジット
 guide_devices_10,商品を確認
 guide_devices_11,右の棚から商品をここへ
 guide_core_15,使えるバッグがありません。鍵の付いた項目を押すと理由を確認できます。
+pump_arrest_high,高カリウム。胸骨圧迫を続けながら輸液ポンプで補正する。
+pump_arrest_low,低カリウム。胸骨圧迫を続けながら輸液ポンプで補正する。
+pump_aftercare_air,"胸骨圧迫を続けながら、救急パネルでバッグマスク換気を始めよう。"
+pump_aftercare_finished,"輸液が終わり、電解質異常が改善した。"

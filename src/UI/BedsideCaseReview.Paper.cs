@@ -170,7 +170,7 @@ namespace ProbablyStolenDoctor.UI
             if (_session.WardMovedAt >= 0 && view.Stage == ClinicStage.HandedOver)
                 note = Format("Cot BP {0}/{1} · {2:00}:{3:00}",(int)view.Systolic.Value,(int)view.Diastolic.Value,
                     (int)view.Systolic.LastUpdated/60,(int)view.Systolic.LastUpdated%60);
-            if (_session.WaterSampleFiled) note += "\n" + Texts.T("Medbay received the tap-water strip with the chart.");
+            if (_session.WaterSampleFiled) note += "\n" + Texts.T("Medbay received the water test result with the chart.");
             ReportLabel(new Rect(616,607,426,43),note,_reportSmall);
 
             string details = _billItems?.Invoke();

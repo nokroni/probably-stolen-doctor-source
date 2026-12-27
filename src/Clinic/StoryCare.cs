@@ -59,7 +59,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (!MayTestWaterSample || _storyUse==null || !_storyUse("water-strip")) return false;
             WaterSampleFiled=true;
             CareJournal.Filings.Add(ChartFilingKind.BedsideTest);
-            return Accept("Tap water tested. The used strip is clipped to the chart.");
+            return Accept("Water tested. The result is in the chart.");
         }
         private bool ReliefArmRecheck => _story == StoryVisit.CharityFollowup;
         internal bool StoryLimb { get { return _story == StoryVisit.WoundedLun || _story == StoryVisit.WoundedMan || _story == StoryVisit.Aftercare || ReliefArmRecheck ||

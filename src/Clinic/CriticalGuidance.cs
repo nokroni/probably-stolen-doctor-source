@@ -88,7 +88,7 @@ namespace ProbablyStolenDoctor.Clinic
             if (_pulseWork > 0) return "Give the wrist check a moment.";
             if (reason == CheckAfterStrip && !MonitorPulse.HasValue) return CheckAfterStrip;
             if (!PulseAssessed && !_view.PoweredCprActive) return "Check the wrist for a pulse.";
-            if (!_hasPulse) return NoPulseTransfer;
+            if (!_hasPulse) return PumpRoomRescueCue ?? NoPulseTransfer;
             if (_view.CprActive) return "Stop CPR";
             if (reason == ChooseMode)
             {

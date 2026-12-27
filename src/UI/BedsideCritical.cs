@@ -831,11 +831,12 @@ namespace ProbablyStolenDoctor.UI
                 string detail=_session.MachineSeconds(CriticalAction.Blood)>0 ? Texts.T(ClinicSession.BloodRunningCue) :
                     _session.MachineSeconds(CriticalAction.Pump)>0 ? Texts.T("ClearFlow infusion is running.") :
                     _selectedTreatment.HasValue ? Texts.T("Check the arm and confirm.") :
+                    !bagAvailable && _session.PumpRoomCorrectedByPump ? Texts.T(ClinicSession.PumpRoomCorrected) :
                     bagAvailable ? Texts.T("Check the forearm, choose a bag and confirm.") :
                     Texts.T("No bag available. Tap a locked option to see why.");
                 DrawStatusPlate(new Rect(23,212,456,48),detail);
             }
-            if (infusion && !_selectedTreatment.HasValue &&
+            if (infusion && !_selectedTreatment.HasValue && !_session.PumpRoomNoPulse &&
                 (_session.PumpSite!=BodyPart.None || _session.BloodSite!=BodyPart.None) &&
                 _session.MachineSeconds(CriticalAction.Pump)==0 && _session.MachineSeconds(CriticalAction.Blood)==0 &&
                 Control(DeviceKey(0,actionsTop+2*actionPitch),Texts.T("Recheck pressure"),
@@ -884,6 +885,11 @@ namespace ProbablyStolenDoctor.UI
             else if (support && !_selectedTreatment.HasValue && _session.CapnogramFinding.Length > 0)
                 ReadableLabel(DeviceKey(1,extraRow),Texts.T(_session.CapnogramFinding),_small);
             string finding = string.IsNullOrEmpty(_deviceNotice) ? _hoverReason ?? "" : _deviceNotice;
+            // The last device click and the recorded lab finding outlive the running infusion.
+            // Show live follow-up guidance here, leaving the original lab in the chart.
+            bool pumpCourse = infusion && (_session.PumpRoomInfusing || _session.PumpRoomCorrectedByPump);
+            if (pumpCourse && !_selectedTreatment.HasValue)
+                finding = _session.PumpRoomAftercare ?? "";
             if (diagnostic)
             {
                 string result = _session.View.ActionFeedback;
@@ -950,7 +956,7 @@ namespace ProbablyStolenDoctor.UI
                     diagnostic && _session.ScanAge >= 0 ? Format("Scan · {0}s ago",_session.ScanAge)+"  "+Texts.T(_session.ScanFinding) :
                     diagnostic && !double.IsNaN(_session.MeasuredGlucose) ? Format("Glucose · {0:0.0} mmol/L",_session.MeasuredGlucose) :
                     _session.CriticalBusy ? Texts.T("Machine operating. You can continue bedside care.") :
-                    Texts.T(_session.SampleFinding);
+                    pumpCourse ? "" : Texts.T(_session.SampleFinding);
                 if (support && !InteractiveWard && String.IsNullOrEmpty(report)) report = TransportAirCue(instruments:true) ?? report;
                 bool thermalReview = dock && !focused && support && _session.ThermalResponsePending;
                 ReadableLabel(dock ? new Rect(24,573,thermalReview ? 221 : 454,61) : new Rect(31,590,749,39),report,_small,fit:dock);

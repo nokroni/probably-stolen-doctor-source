@@ -1,10 +1,10 @@
-# Doctor · Shop Clinic 1.3.3
+# Doctor · Shop Clinic 1.3.4
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3845472417) · [Change notes](https://steamcommunity.com/sharedfiles/filedetails/changelog/3845472417) · [English wiki](https://nokroni.github.io/probably-stolen-doctor-wiki/) · [中文指南](https://nokroni.github.io/probably-stolen-doctor-wiki/zh-cn/)
 
-医生专精 · 店内诊所 1.3.3 的公开源码。这里提供完整的 C# 代码、四种语言的译文和非人物资源。公开版不含人物立绘、患者身体图层、替代图和带人物的场景图。要游玩完整版本，请从上方的 Steam 创意工坊订阅。
+医生专精 · 店内诊所 1.3.4 的公开源码。这里提供完整的 C# 代码、四种语言的译文和非人物资源。公开版不含人物立绘、患者身体图层、替代图和带人物的场景图。要游玩完整版本，请从上方的 Steam 创意工坊订阅。
 
-This source snapshot matches the Doctor 1.3.3 Workshop release for Probably Stolen. It includes the C# code, localization tables, books, equipment, and sound effects. Character art, substitute bodies, and scenes containing characters are excluded. Use the Workshop link above for the playable mod.
+This source snapshot matches the Doctor 1.3.4 Workshop release for Probably Stolen. It includes the C# code, localization tables, books, equipment, and sound effects. Character art, substitute bodies, and scenes containing characters are excluded. Use the Workshop link above for the playable mod.
 
 ## Rebuild the DLL
 
@@ -16,9 +16,9 @@ If your game is outside the default Steam folder, add `-GameDirectory "<game fol
 
 | Release input or output | Reference |
 | --- | --- |
-| Source revision | `539169c0c2ecf809a108ce8403e254c1ec16e4ac` |
-| Workshop DLL SHA-256 | `6be164d3361aff90525bf4171b89588751187dab416f4f28921cff1081512eb0` |
-| Game Assembly-CSharp.dll SHA-256 | `7598102f5a971575cc74d57dcbb3ad89b4d71a515a860d2b8286f7c1ca5cb673` |
+| Source revision | `9cffff86cf293a278e38bd1a9911e0c2696d38f5` |
+| Workshop DLL SHA-256 | `43c5dd72c47b363f6f702c071dc61b6129a4413a273e9231855249318b2c8350` |
+| Game Assembly-CSharp.dll SHA-256 | `ef911b18e4a8e918078a73750544035380c96faf4bac3d828c209fccc89cde59` |
 
 ## Translations
 

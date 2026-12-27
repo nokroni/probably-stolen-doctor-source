@@ -3,7 +3,7 @@ namespace ProbablyStolenDoctor.Host
     internal static class DoctorMedicineCabinet
     {
         internal const string Id = "doctor_medicine_cabinet";
-        internal const int Width = 18, Height = 12;
+        internal const int Width = 22, Height = 16;
 
         internal static void Register(ModItemDirectory directory)
         {

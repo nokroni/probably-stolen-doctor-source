@@ -262,7 +262,7 @@ namespace ProbablyStolenDoctor.UI
                 if (_session.MayTestWaterSample && StorySupplyButton(third,"Test tap-water sample","water-strip",permitted))
                 { if (_session.TestWaterSample()) ShowProcedureResult(); }
                 else if (_session.WaterSampleFiled)
-                    ReadableLabel(third,Texts.T("Tap-water strip filed"),_small);
+                    ReadableLabel(third,Texts.T("Water result filed"),_small);
                 if (_selectedPart==BodyPart.RightHand || _selectedPart==BodyPart.LeftHand ||
                     _selectedPart==BodyPart.RightFoot || _selectedPart==BodyPart.LeftFoot)
                 {

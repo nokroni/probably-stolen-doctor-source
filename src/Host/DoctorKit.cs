@@ -48,7 +48,7 @@ namespace ProbablyStolenDoctor.Host
         internal const string SpacedRackTag = "DOCTOR_RACK_SPACED_V1";
         private const string LicenseSerial = "clinic.license-plate-serial";
         private const int MainRackWidth = 18, MainRackHeight = 12;
-        internal const int RackWidth = MainRackWidth + 6, RackHeight = 18;
+        internal const int RackWidth = MainRackWidth + 10, RackHeight = 18;
         private const int LegacyRackWidth = 8, LegacyRackHeight = 6;
         private const int FirstStarterConsumable = 6;
         private static readonly string[] Starter = { Rack, Monitor, Probe, Cuff, BagMask, Aed, Dressing, Dressing, Hemostatic, Antibiotic };
@@ -550,14 +550,16 @@ namespace ProbablyStolenDoctor.Host
         internal static GameItem MountedItem(PlayerStore store, string key)
         {
             if (!Ready(store) || !IsMachine(key)) return null;
-            GameItem fitted = null;
+            GameItem fitted = null, spare = null;
+            // One traversal. Rack placement wins even if the bay is encountered first.
             FindStockItem(item =>
             {
-                if (item.identifier != Rack || !AccessibleStock(item)) return false;
-                fitted = FindFitted(item, key);
+                if (item.identifier != Rack && item.identifier != "hypertech_bay" || !AccessibleStock(item)) return false;
+                if (item.identifier == Rack) fitted = FindFitted(item,key);
+                else if (spare == null) spare = FindFitted(item,key);
                 return fitted != null;
             });
-            return fitted;
+            return fitted ?? spare;
         }
 
         public static bool Mount(PlayerStore store, string key)
@@ -671,8 +673,10 @@ namespace ProbablyStolenDoctor.Host
         {
             GameInventory slots = device?.parentInventory;
             GameItem rack = slots?.GetParentItem();
-            return rack?.identifier == Rack && RackGrid(rack) == slots &&
-                GeneralHelper.IsItemOwned(rack) && GeneralHelper.IsItemOwned(device);
+            if (rack == null || !AccessibleStock(rack) || !AccessibleStock(device)) return false;
+            foreach (var grid in EquipmentGrids(rack))
+                if (grid == slots) return true;
+            return false;
         }
 
         internal static GameItem FittedAlongside(GameItem device, string key)
@@ -680,13 +684,21 @@ namespace ProbablyStolenDoctor.Host
             return StaysFitted(device) ? FindFitted(device.parentInventory.GetParentItem(),key) : null;
         }
 
+        private static IEnumerable<GameInventory> EquipmentGrids(GameItem rack)
+        {
+            if (rack?.identifier == Rack && RackGrid(rack) is GameInventory main) yield return main;
+            if (rack?.identifier != "hypertech_bay" ||
+                !(rack.contentWindow?.childElement is MachineryPanelRow panels) ||
+                !(panels.GetPanel("storage")?.content is MachineryTabs tabs)) yield break;
+            // Only the bay's native storage pages, never a nested bag or a machine socket.
+            for (int i=0; tabs.GetTabInventory(i) is GameInventory grid; i++) yield return grid;
+        }
+
         private static GameItem FindFitted(GameItem rack, string key)
         {
-            GameInventory slots = RackGrid(rack);
-            if (slots == null) return null;
-            // Only immediate rack occupants can match. The full graph also walks their modules.
-            foreach (GameItem item in slots.childItems)
-                if (item.parentInventory == slots && item.identifier == key && GeneralHelper.IsItemOwned(item)) return item;
+            foreach (var slots in EquipmentGrids(rack))
+                foreach (GameItem item in slots.childItems)
+                    if (item.parentInventory == slots && item.identifier == key && AccessibleStock(item)) return item;
             return null;
         }
 

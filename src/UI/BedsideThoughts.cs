@@ -42,6 +42,9 @@ namespace ProbablyStolenDoctor.UI
             if (_session.BodyExamRunning) return ExamThought(_session);
             if (Workflow && _session.CheckingPulse) return Texts.T("Checking pulse and breathing.");
             if (UrgentPulse) return Format("In {0}, select {1}.",RescueTarget,Texts.T("Check pulse"));
+            if (_session.PumpRoomAftercare is string aftercare) return Texts.T(aftercare);
+            if (_session.PumpRoomRescueCue is string rescue)
+                return rescue == ClinicSession.InfusionCue ? InfusionThought() : Texts.T(rescue);
             if (EmergencyBeforeSurvey()!=CaseSymptom.None)
                 return Texts.T("I’ll finish the exam once they’re stable.");
             if ((_session.DelayedHypoxiaThought ?? _session.DreamDustThought) is string deterioration)

@@ -335,7 +335,7 @@ namespace ProbablyStolenDoctor.Host
         private enum ReserveFamily { None=0, Dressings=1, Antibiotics=2, Restricted=3, Blood=4, BlueBlood=5, Cassette=6, Coupler=7 }
 
         private const string Dressing = DoctorKit.Dressing, Hemostatic = DoctorKit.Hemostatic,
-            Antibiotic = DoctorKit.Antibiotic, Restricted = "restricted_medical", CommonMedical = "common_medical";
+            Antibiotic = DoctorKit.Antibiotic, Restricted = "restricted_chemical", CommonMedical = "common_medical";
 
         private static string SupplyLabel(string item) => Texts.T(item switch
         {
@@ -348,7 +348,7 @@ namespace ProbablyStolenDoctor.Host
             DoctorKit.BlueBlood => "Blue Blood",
             "doctor_capture_cassette" => "Sealed capture cassette",
             "doctor_finger_coupler" => "Sterile finger coupler",
-            Restricted => "Medical Supplies (Restricted)",
+            Restricted => "Chemical Supplies (Restricted)",
             _ => "Basic Bandage"
         });
 
@@ -491,7 +491,7 @@ namespace ProbablyStolenDoctor.Host
                     RequestButton(ReserveFamily.Cassette,"Sealed capture cassette","doctor-night-reserve-cassette");
                     RequestButton(ReserveFamily.Coupler,"Sterile finger coupler","doctor-night-reserve-coupler");
                     builder.End();
-                    RequestButton(ReserveFamily.Restricted,"Medical Supplies (Restricted)","doctor-night-reserve-restricted");
+                    RequestButton(ReserveFamily.Restricted,"Chemical Supplies (Restricted)","doctor-night-reserve-restricted");
                 }
                 builder.AddButton(Texts.T("Cancel supply request"),() =>
                 {

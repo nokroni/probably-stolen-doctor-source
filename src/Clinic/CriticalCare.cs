@@ -381,6 +381,8 @@ namespace ProbablyStolenDoctor.Clinic
             if (_infused || !CriticalHas(Care.Flow)) return "The findings don't support another dose of this pack.";
             if (!examined) return "Use Body exam to check all sites.";
             if (CriticalHas(Care.Salts) && !_chemSampled) return "Collect a bedside chemistry sample.";
+            // Pump-room arrest needs correction before a measurable pressure can return.
+            if (PumpRoomPotassiumVisit && !_hasPulse && !_saltsGiven) return null;
             if (!RecentPressure) return "Check blood pressure with the cuff or arterial line.";
             return LowPressureObserved ? null : "Current blood pressure does not call for an infusion.";
         }
@@ -697,7 +699,7 @@ namespace ProbablyStolenDoctor.Clinic
                     _pumpEnd = _time + 8;
                     if (RedTagVisit) StartRedTagInfusion(doseRecord);
                     Emit(ClinicEventKind.InfusionConnected,"");
-                    return Accept("Pump running. Recheck the pressure after infusion.");
+                    return Accept(PumpRoomNoPulse ? "ClearFlow infusion is running." : "Pump running. Recheck the pressure after infusion.");
                 case CriticalAction.Blood:
                     BloodSite = site;
                     _bloodEnd = _time + TransfusionSeconds;

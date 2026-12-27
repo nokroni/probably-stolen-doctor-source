@@ -44,7 +44,7 @@ namespace ProbablyStolenDoctor.Host
             // A native better-luck refill uses the same roll with an improved threshold.
             // Use a local generator so clinic loot never changes vanilla's next roll.
             var random = new Random(crate.GetUniqueID());
-            if (random.NextDouble() >= Math.Min(2.0, Math.Max(0.0, luck)) / 3.0) return null;
+            if (random.NextDouble() >= Math.Min(.20, .08 * Math.Max(0.0, luck) + .04 * Math.Max(0.0, luck - 1.0))) return null;
             string device = RollDevice(random);
             GameItem instrument = ModHelper.SpawnItem(device);
             if (instrument == null) return null;

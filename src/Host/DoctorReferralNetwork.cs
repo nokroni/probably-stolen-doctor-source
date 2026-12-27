@@ -114,9 +114,9 @@ namespace ProbablyStolenDoctor.Host
         {
             if (MissingRequirement(Hard,store) != null || StoreStation.Instance == null || EmporiumEntry.Instance == null) return;
             int day = StoreStation.Instance.dayCounter;
-            if (ModHelper.GetModDataInt(DoctorMod.ModId,SignIssueDay,-1) == day ||
-                WalkInSignOnDisplay(store) || DoctorKit.Owns(store,DoctorKit.WalkInSign)) return;
-            if (DoctorKit.Give(store,DoctorKit.WalkInSign))
+            if (ModHelper.GetModDataInt(DoctorMod.ModId,SignIssueDay,-1) >= 0) return;
+            if (WalkInSignOnDisplay(store) || DoctorKit.Owns(store,DoctorKit.WalkInSign) ||
+                DoctorKit.Give(store,DoctorKit.WalkInSign))
                 ModHelper.SetModDataInt(DoctorMod.ModId,SignIssueDay,day);
         }
 

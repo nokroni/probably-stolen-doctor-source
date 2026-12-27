@@ -214,6 +214,11 @@ namespace ProbablyStolenDoctor.Host
             if (product == NativeMedicineProduct.Unknown || nativeMedicineSpoke) return;
             var stockBuyer = MedicalStockBuyerLines(client);
             if (stockBuyer.reply != null && !IsMedicalStockPurchase(client,item)) return;
+            // Only scripted buyers and explicit consultations get an extra closing line.
+            // Record committed follow-ups even when the native farewell stays intact.
+            if (stockBuyer.reply == null && !MedicineOnlyOpening(client) && !nativeMedicineQuoteSpoke &&
+                !privateMedicineOffered && !OxymoreFollowupBuyer(client.identifier) &&
+                client.identifier != "nurseMinor2" && item.identifier != NativeMedicine.UnlicensedPhagimycin) return;
             nativeMedicineReply = item.identifier switch
             {
                 NativeMedicine.UnlicensedPhagimycin => "It's the unlicensed pack, right? I'll keep the foil.",

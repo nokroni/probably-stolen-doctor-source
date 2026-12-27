@@ -8,6 +8,23 @@ namespace ProbablyStolenDoctor.Clinic
         private int _potassiumRuns;
 
         private bool PumpRoomPotassiumVisit => _criticalIndex == CriticalCatalog.PumpRoomCramps;
+        internal const string PumpRoomVentilate = "Keep CPR going. Open Emergency controls and choose Bag-mask.";
+        internal const string PumpRoomCorrected = "Infusion complete. Electrolytes corrected.";
+        internal bool PumpRoomInfusing => PumpRoomPotassiumVisit && _pumpEnd>0;
+        internal bool PumpRoomCorrectedByPump => PumpRoomPotassiumVisit && _infused && _saltsGiven;
+        internal bool PumpRoomNoPulse => PumpRoomPotassiumVisit && !_hasPulse;
+        internal string PumpRoomAftercare => !PumpRoomCorrectedByPump || !IsCriticalAlive || !NonShockableArrest ?
+            null : !_view.CprActive ? "No pulse felt. Start CPR at the chest." :
+            _airwayWork > 0 ? "Fitting the mask." :
+            BreathReachesPatient ? "Keep breaths going. Continue CPR until a pulse returns." : PumpRoomVentilate;
+
+        internal bool PumpRoomRescue => IsCriticalAlive && PumpRoomPotassiumVisit &&
+            NonShockableArrest && !_hasPulse && !_saltsGiven && !_infused && _view.CprActive;
+        internal string PumpRoomRescueCue => !PumpRoomRescue ? null :
+            _criticalExam < 0 ? "Use Body exam to check all sites." :
+            !_chemSampled ? "Collect a bedside chemistry sample." :
+            _pumpEnd > 0 ? "ClearFlow infusion is running." : InfusionCue;
+
         private uint PotassiumDraw => AdmissionSample(_seed ^ 0x0436a9d7);
         private bool HighPotassium => (PotassiumDraw & 1) == 0;
         private ElectricalRhythm PotassiumRunRhythm => HighPotassium ? ElectricalRhythm.Escape : ElectricalRhythm.VT;
@@ -27,6 +44,9 @@ namespace ProbablyStolenDoctor.Clinic
         private string PotassiumChemistryResult()
         {
             if (_saltsGiven) return null;
+            if (PumpRoomPotassiumVisit && !_hasPulse)
+                return HighPotassium ? "Potassium is high. Use the ClearFlow pump during CPR." :
+                    "Potassium is low. Use the ClearFlow pump during CPR.";
             if (PumpRoomPotassiumVisit) return HighPotassium ? PumpRoomHighPotassium : PumpRoomLowPotassium;
             return DialysisArrest || BackupAirLine ?
                 "Potassium is high. An electrolyte correction pack is indicated." : null;

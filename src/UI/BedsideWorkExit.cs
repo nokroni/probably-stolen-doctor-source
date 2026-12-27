@@ -118,6 +118,9 @@ namespace ProbablyStolenDoctor.UI
             if (_session.CheckingPulse) return Texts.T("Checking pulse and breathing.");
             if (exit.busy) return Texts.T("Finish the current task first.");
             if (UrgentPulse) return RescueTarget+" · "+Texts.T("Check pulse");
+            if (_session.PumpRoomAftercare is string aftercare) return Texts.T(aftercare);
+            if (_session.PumpRoomRescueCue is string rescue)
+                return rescue == ClinicSession.InfusionCue ? Texts.T("Open pump / blood") : Texts.T(rescue);
             var urgent=EmergencyBeforeSurvey();
             if (urgent!=CaseSymptom.None)
                 return Format("{0} · Open {1}",Texts.T(FindingCaption(urgent)),Texts.T("Emergency controls"));
@@ -163,6 +166,7 @@ namespace ProbablyStolenDoctor.UI
         // Use the same prerequisites as the pump controls before sending the player to the pump.
         private string RouteReason(string reason)
         {
+            if (_session.PumpRoomRescueCue is string rescue) return rescue;
             if (reason=="Recheck pressure and the blood station.") return _session.CriticalCarePrompt(reason);
             if (_session.BleedNeedsFlow && reason==_session.BleedCue && _session.BleedFlowCue==ClinicSession.BloodPressureCue)
                 return ClinicSession.BloodPressureCue;
@@ -175,7 +179,7 @@ namespace ProbablyStolenDoctor.UI
         private string WorkLinkLabel()
         {
             string reason=RouteReason(_session.ExitDecision.reason);
-            if (UrgentPulse || EmergencyBeforeSurvey()!=CaseSymptom.None || reason==ClinicSession.NoPulseTransfer)
+            if (UrgentPulse || (!_session.PumpRoomRescue && EmergencyBeforeSurvey()!=CaseSymptom.None) || reason==ClinicSession.NoPulseTransfer)
                 return Texts.T("Open emergency controls");
             if (NeedsPumpLink(reason)) return Texts.T("Open pump / blood");
             if (ExamShortcut(reason)) return Texts.T("Start full exam");
@@ -197,7 +201,7 @@ namespace ProbablyStolenDoctor.UI
                 WorkNotice(CurrentDestinationText());
                 return;
             }
-            if (UrgentPulse || EmergencyBeforeSurvey()!=CaseSymptom.None)
+            if (UrgentPulse || (!_session.PumpRoomRescue && EmergencyBeforeSurvey()!=CaseSymptom.None))
             {
                 EnterRescue();
                 return;

@@ -32,8 +32,17 @@ namespace ProbablyStolenDoctor.Host
                         item.IsGameItemType("HOUSEHOLD_GOOD") && item.IsGameItemType("WATER_PURIFICATION_SUPPLY")) return item;
             return null;
         }
+        private static bool WaterReaderReady()
+        {
+            if (!HasShop) return false;
+            foreach (var reader in TreatmentStock())
+                if (reader.identifier is "aquascan" or "chem_scanner") return true;
+            return false;
+        }
+
         internal static int StoryPrice(string key)
         {
+            if (key == "water-strip" && WaterReaderReady()) return 0;
             var item = StoryUnit(key);
             return item==null ? -1 : UnitMarketPrice(item);
         }
@@ -61,6 +70,12 @@ namespace ProbablyStolenDoctor.Host
             GameItem item = null;
             if (serial == 0)
             {
+                // Never replace a pending strip debit while recovering an interrupted save.
+                if (key == "water-strip" && WaterReaderReady())
+                {
+                    DoctorStory.Set(done,1);
+                    return true;
+                }
                 item = StoryUnit(key);
                 if (item == null) return false;
                 before = item.unitCount;

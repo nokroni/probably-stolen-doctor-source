@@ -1751,10 +1751,10 @@ clinic_pure_lot,循环支持包 · 纯度至少 90%
 clinic_pure_graft,四级 · 纯度至少 90% 的循环支持包
 clinic_score_receipt,诊疗记录 · 满意度 {0}/100
 story_water_test,检测龙头水样
-story_water_filed,水样试纸已归档
-story_water_result,水样测完了，用过的那张试纸我也夹进病历里了。
-story_water_shelf,要测水样，得先在店铺货架上放一张没用过的水质试纸。
-story_water_handover,医疗舱已经收到病历，还有随病历一起送去的水质试纸。
+story_water_filed,水样结果已归档
+story_water_result,水样检测完了，结果已记入病历。
+story_water_shelf,备好水质扫描仪、化学扫描仪或一张新水质试纸。
+story_water_handover,医疗舱已收到病历和水样检测结果。
 payer_east,东货闸互助金
 payer_ward,夜班病房
 payer_voucher,医疗舱代付
@@ -3441,7 +3441,7 @@ chase_ward_waiting,我哥的病历，还在接送班组手里呢。我还在等�
 chase_ward_signed,病区已经签了单子，把我哥接进去了，病历也收下了。可再往后，我就没听到什么消息了。
 chase_sister_called_strips,他自己给我打电话了！开口第一句就问我，值班本交了没有。大夫，多亏您把那几张心电图都记进了病历里。
 chase_sister_called,他自己给我打电话了！开口第一句就问我，值班本交了没有。您听听，这就是我哥啊。
-desk_restricted_item,医疗用品（管制）
+desk_restricted_item,化学用品（管制）
 desk_stock_shortage,货让病区领走了一大半。不过，我给你们诊所留了一包基础绷带。
 desk_stock_surplus,夜班货梯多送来了一批货。你回店之前，可以去架子那儿挑一挑。
 desk_stock_arrived,你要的东西到了。我在上面写了你的名字，就留在柜台后头呢。
@@ -4562,16 +4562,16 @@ paper_guide_invoice_heading,病人付得起多少
 paper_guide_invoice_paragraph_one,接诊时问清预算。基础诊费看执照等级和付款方。第一位快递员的报价里有 15 信用点是奖金。给药前先看托盘小计，药没起效也会用掉药包和针筒。
 paper_guide_invoice_paragraph_two,短缺时物价上涨，过剩时下跌。自来水试纸按日用品计价。已经入账的费用照原价算，整单实收不超过预算。演练免费。看完收据，回窗口听对方怎么说。
 paper_guide_growing_heading,自己做第一批药
-paper_guide_growing_paragraph_one,先给水培机装好电池、供上水，然后种下糖荚。看机器的提示来收成，收的时候把继承了性状的种子留下。接着拿一只空的 25 mL 量筒，搅一份糖荚仁。要是想提高产量，可以加 2 mL 无菌澄清液。最后用低档加热到 65 °C。
+paper_guide_growing_paragraph_one,先给水培机装好电池、供上水，然后种下糖荚。看机器的提示来收成，收的时候把继承了性状的种子留下。接着拿一只空的 25 mL 量筒，搅一份糖荚仁。要是想提高产量，可以加 2 mL 无菌澄清液。最后用高档加热到 65 °C。
 paper_guide_growing_paragraph_two,先把韧棉织物装进干净的水罐，再把加热过的原料从量筒倒进水罐里过滤。然后把水罐装进化学制剂成型机，点「配置」，选「补糖剂提取物」，再点「输出」，每次用 2 mL。一份合格的提取物送到无菌配制台以后，可以封成两包药。
 paper_guide_heating_heading,用加热板配药
 paper_guide_heating_paragraph_one,要做广谱抗感染包，先搅碎一份月苔叶，再加 1 mL 红瓶里的酸性溶液。要是想提高纯度，就在加热之前加 2 mL 无菌澄清液。然后把加热板调到低档，一直等到 45 °C。
-paper_guide_heating_paragraph_two,要做循环支持包，先用干净的量筒搅一份脉藤嫩梢，再加 1 mL 蓝瓶里的碱性溶液，然后用低档加热到 55 °C。要是想多出一份提取物，就在加热之前再加 2 mL 脉稳载液。等反应完成了，到成型机上选对应的提取物，再送去封装。
+paper_guide_heating_paragraph_two,要做循环支持包，先用干净的量筒搅一份脉藤嫩梢，再加 1 mL 蓝瓶里的碱性溶液，然后用高档加热到 55 °C。要是想多出一份提取物，就在加热之前再加 2 mL 脉稳载液。等反应完成了，到成型机上选对应的提取物，再送去封装。
 paper_guide_drying_heading,蒸干原料，备好库存
 paper_guide_drying_paragraph_one,要做补液包，霜藻条和糖荚仁各取一份，放在一起搅碎。要是想多做几包，就加 2 mL 脉稳载液，再用低档加热到 40 °C。一看到结盐的提示，就把量筒取下来。要是没加载液，也可以直接拿去蒸干。
 paper_guide_drying_paragraph_two,把装着原料的量筒放进蒸发器的「容器」槽，再把一只空量筒放进「馏出液」槽，然后装上有电的电池。过一夜以后，取出第一只量筒，把里面的干料送去成型。另外，再拿两份新鲜霜藻条放进无菌配制台，还能做出两支注射器。
 paper_guide_purity_heading,先看这批药的纯度
-paper_guide_purity_paragraph_one,双击「医疗用品（普通）」或者「医疗用品（管制）」，就能拆出两瓶试剂，每瓶 10 mL。量的时候，用 1 mL 的滴管照着配方取。封装之前，先看一眼提取物的纯度，因为同一批封出来的两包药，纯度都是这个数。
+paper_guide_purity_paragraph_one,双击医疗用品或化学用品，取出两瓶各 10 mL 的试剂。用 1 mL 滴管量取。封装前看一眼提取物的纯度，做出的两包药都会保留这个纯度。
 paper_guide_purity_paragraph_two,纯度是 50%、60%、70%、80%、90%、99% 的时候，第一剂起效的概率依次是 10%、25%、50%、75%、90%、100%。同一个患者用同一种药的时候，要是这一剂没起效，没起效的那部分概率会加到下一剂的累计起效机会里。举个例子，两包纯度 70% 的对症药，最迟第二包就会起效。
 paper_guide_bench_heading,制作诊所耗材
 paper_guide_bench_paragraph_one,一包纯度至少 90% 的循环支持包，能在无菌配制台上做成一片舒痛片。如果手里还是植物，就先做提取物，再封成药包。
@@ -4827,3 +4827,7 @@ guide_devices_09,结账 · 共 {0} 信用点
 guide_devices_10,核对柜台物品
 guide_devices_11,把右边的货拖到柜台上
 guide_core_15,暂无可用液袋。点带锁的选项查看原因。
+pump_arrest_high,血钾偏高。继续按压，用输液泵补液。
+pump_arrest_low,血钾偏低。继续按压，用输液泵补液。
+pump_aftercare_air,"按压别停。点「抢救」，再点「辅助通气」。"
+pump_aftercare_finished,"补液完成，电解质紊乱已纠正。"

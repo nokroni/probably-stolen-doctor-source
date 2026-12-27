@@ -200,6 +200,7 @@ namespace ProbablyStolenDoctor.Host
         private GameObject inputShield;
         private bool shopLoaded;
         private float nextChemistryCheck;
+        private int shieldUntilFrame = -1;
         private GUIStyle titleLauncherLabel;
         private GUIStyle titleLauncherButton;
         private BedsideTypography titleLauncherTypography;
@@ -249,6 +250,7 @@ namespace ProbablyStolenDoctor.Host
                 EnsureView();
                 if (!shopLoaded) bedside.OpenTitlePractice();
                 else if (doctorStore == null || !OpenBedsideFromSign()) return;
+                SetInputShield(bedside.Visible);
                 if (log != null) log.Log("Doctor practice: clinic opened (" + (shopLoaded ? "loaded shop" : "title training") + ").");
             }
             catch (Exception error) { ReportFailure(error); }
@@ -292,7 +294,9 @@ namespace ProbablyStolenDoctor.Host
                 if (inShop && EmporiumEntry.Instance != null && Time.timeScale > 0f &&
                     Time.unscaledTime >= nextChemistryCheck)
                 {
-                    nextChemistryCheck = Time.unscaledTime + 1f;
+                    // The plate callback and item tooltip handle interaction immediately.
+                    // Periodic reconciliation also catches a hot vessel restored from a save.
+                    nextChemistryCheck = Time.unscaledTime + 8f;
                     DoctorSupplies.TickChemistry();
                 }
                 if (inShop && doctorStore != null) HandleCounter();
@@ -308,13 +312,23 @@ namespace ProbablyStolenDoctor.Host
                     float elapsed = (Application.isFocused || bedside.CanAdvancePlaytest) && !hostPaused ? Time.unscaledDeltaTime : 0f;
                     bedside.Update(elapsed,hostPaused);
                 }
-                SetInputShield(bedside != null && bedside.Visible);
+                // Keep the underlying shop from receiving the release that closed the bedside.
+                bool atBed = bedside != null && bedside.Visible;
+                if (atBed || (inputShield != null && inputShield.activeSelf && Input.GetMouseButton(0)))
+                    shieldUntilFrame = Time.frameCount + 1;
+                SetInputShield(atBed || Time.frameCount <= shieldUntilFrame);
             }
             catch (Exception error) { ReportFailure(error); }
         }
 
+        private static DoctorHost shieldOwner;
+        internal static bool BlocksShopClicks => shieldOwner != null &&
+            shieldOwner.inputShield != null && shieldOwner.inputShield.activeSelf;
+
         private void SetInputShield(bool visible)
         {
+            if (visible) shieldOwner = this;
+            else if (shieldOwner == this) shieldOwner = null;
             if (inputShield == null && visible)
             {
                 inputShield = new GameObject("Doctor training modal input shield", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
@@ -418,6 +432,7 @@ namespace ProbablyStolenDoctor.Host
             SceneManager.activeSceneChanged -= OnSceneChanged;
             RefreshLauncher();
             if (bedside != null) bedside.Dispose();
+            if (shieldOwner == this) shieldOwner = null;
             if (inputShield != null) UnityEngine.Object.Destroy(inputShield);
             titleLauncherTypography?.Dispose();
             if (titleLauncherFont != null) UnityEngine.Object.Destroy(titleLauncherFont);

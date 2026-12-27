@@ -8969,11 +8969,11 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Grow Sugarpod in a powered hydroponic unit with water. Check the grower for harvest and keep the seed, which inherits its traits. Blend one kernel into an empty 25 mL cylinder. Add 2 mL of Sterile Clarifier for extra yield. Heat on Low to 65 °C.",
+          "text": "Grow Sugarpod in a powered hydroponic unit with water. Check the grower for harvest and keep the seed, which inherits its traits. Blend one kernel into an empty 25 mL cylinder. Add 2 mL of Sterile Clarifier for extra yield. Heat on High to 65 °C.",
           "translations": {
-            "en": "Grow Sugarpod in a powered hydroponic unit with water. Check the grower for harvest and keep the seed, which inherits its traits. Blend one kernel into an empty 25 mL cylinder. Add 2 mL of Sterile Clarifier for extra yield. Heat on Low to 65 °C.",
-            "zh": "先给水培机装好电池、供上水，然后种下糖荚。看机器的提示来收成，收的时候把继承了性状的种子留下。接着拿一只空的 25 mL 量筒，搅一份糖荚仁。要是想提高产量，可以加 2 mL 无菌澄清液。最后用低档加热到 65 °C。",
-            "ja": "水でパワード水耕法ユニットにシュガーポッドを育て。育て手を確認して収穫し、特性を継承する種を保管。1粒を25mLシリンダーに混ぜ、2mLの滅菌クリアーファーマを追加。ローに65°Cまで加熱。"
+            "en": "Grow Sugarpod in a powered hydroponic unit with water. Check the grower for harvest and keep the seed, which inherits its traits. Blend one kernel into an empty 25 mL cylinder. Add 2 mL of Sterile Clarifier for extra yield. Heat on High to 65 °C.",
+            "zh": "先给水培机装好电池、供上水，然后种下糖荚。看机器的提示来收成，收的时候把继承了性状的种子留下。接着拿一只空的 25 mL 量筒，搅一份糖荚仁。要是想提高产量，可以加 2 mL 无菌澄清液。最后用高档加热到 65 °C。",
+            "ja": "水でパワード水耕法ユニットにシュガーポッドを育て。育て手を確認して収穫し、特性を継承する種を保管。1粒を25mLシリンダーに混ぜ、2mLの滅菌クリアーファーマを追加。「高」で65°Cまで加熱。"
           },
           "color": "#2c3531",
           "loc": "paper_guide_growing_paragraph_one"
@@ -9101,11 +9101,11 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "For PulseLift, blend one Pulsevine tip in a clean cylinder, add 1 mL from the blue bottle of basic solution and heat on Low to 55 °C. For extra yield, add 2 mL of Pulse Stabilizer before heating. Finish the matching extract, then seal it.",
+          "text": "For PulseLift, blend one Pulsevine tip in a clean cylinder, add 1 mL from the blue bottle of basic solution and heat on High to 55 °C. For extra yield, add 2 mL of Pulse Stabilizer before heating. Finish the matching extract, then seal it.",
           "translations": {
-            "en": "For PulseLift, blend one Pulsevine tip in a clean cylinder, add 1 mL from the blue bottle of basic solution and heat on Low to 55 °C. For extra yield, add 2 mL of Pulse Stabilizer before heating. Finish the matching extract, then seal it.",
-            "zh": "要做循环支持包，先用干净的量筒搅一份脉藤嫩梢，再加 1 mL 蓝瓶里的碱性溶液，然后用低档加热到 55 °C。要是想多出一份提取物，就在加热之前再加 2 mL 脉稳载液。等反应完成了，到成型机上选对应的提取物，再送去封装。",
-            "ja": "パルスリフト用には、清潔な円筒にパルスヴィン先端を混ぜる。青いボトルの塩基性液1mLを加え、「低」で55°Cまで加熱。収量を増やすなら、加熱前にパルスステビライザー2mLを加える。抽出液を仕上げ、密封する。"
+            "en": "For PulseLift, blend one Pulsevine tip in a clean cylinder, add 1 mL from the blue bottle of basic solution and heat on High to 55 °C. For extra yield, add 2 mL of Pulse Stabilizer before heating. Finish the matching extract, then seal it.",
+            "zh": "要做循环支持包，先用干净的量筒搅一份脉藤嫩梢，再加 1 mL 蓝瓶里的碱性溶液，然后用高档加热到 55 °C。要是想多出一份提取物，就在加热之前再加 2 mL 脉稳载液。等反应完成了，到成型机上选对应的提取物，再送去封装。",
+            "ja": "パルスリフト用には、清潔な円筒にパルスヴィン先端を混ぜる。青いボトルの塩基性液1mLを加え、「高」で55°Cまで加熱。収量を増やすなら、加熱前にパルスステビライザー2mLを加える。抽出液を仕上げ、密封する。"
           },
           "color": "#2c3531",
           "loc": "paper_guide_heating_paragraph_two"
@@ -9302,11 +9302,11 @@
           "align": "left",
           "valign": "top",
           "wrap": true,
-          "text": "Double-click Medical Supplies (Common or Restricted) for two 10 mL bottles. Measure the reagent with the 1 mL dropper. Read the finished extract before sealing. Both packs keep the purity printed on that batch.",
+          "text": "Double-click Medical or Chemical Supplies for two 10 mL bottles. Use the 1 mL dropper. Check the extract before sealing. Both packs keep its purity.",
           "translations": {
-            "en": "Double-click Medical Supplies (Common or Restricted) for two 10 mL bottles. Measure the reagent with the 1 mL dropper. Read the finished extract before sealing. Both packs keep the purity printed on that batch.",
-            "zh": "双击「医疗用品（普通）」或者「医疗用品（管制）」，就能拆出两瓶试剂，每瓶 10 mL。量的时候，用 1 mL 的滴管照着配方取。封装之前，先看一眼提取物的纯度，因为同一批封出来的两包药，纯度都是这个数。",
-            "ja": "医療品（共通・制限）をダブルクリックして2本の10mL瓶を用意。1mL滴下器で試薬を計量。密封前に完成した抽出液を確認。両方のパックは、そのバッチの純度印字を維持する。"
+            "en": "Double-click Medical or Chemical Supplies for two 10 mL bottles. Use the 1 mL dropper. Check the extract before sealing. Both packs keep its purity.",
+            "zh": "双击医疗用品或化学用品，取出两瓶各 10 mL 的试剂。用 1 mL 滴管量取。封装前看一眼提取物的纯度，做出的两包药都会保留这个纯度。",
+            "ja": "医療用品か化学用品をダブルクリックすると、試薬が各10 mL手に入る。1 mLのスポイトで量る。封入前に抽出物の純度を確認しよう。両方のパックにその純度が引き継がれる。"
           },
           "color": "#2c3531",
           "loc": "paper_guide_purity_paragraph_one"
